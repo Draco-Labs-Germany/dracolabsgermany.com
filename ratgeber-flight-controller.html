@@ -178,7 +178,7 @@
     Sache: was der Flight Controller mit dieser zurückgemeldeten Drehzahl anfängt.  Ebenfalls
     nicht behandelt: alles, was ein <strong>Autopilot</strong> zusätzlich mitbringt, also
     Zustandsschätzung, Sensorredundanz, Pixhawk-Standard, Absicherungen und die EU-Regeln der
-    offenen Kategorie.  Das folgt in einem eigenen Autopilot-Ratgeber,
+    offenen Kategorie.  Das folgt in einem eigenen <a href="ratgeber-autopilot.html">Autopilot-Ratgeber</a>,
     der genau dort ansetzt, wo dieser hier aufhört.  Und ebenfalls nicht: die Funkstrecke bis zum
     Empfänger, die im <a href="ratgeber-funk-kommunikation.html">Funk-Ratgeber</a> steht, sowie
     die Dämpfung einer Kameranutzlast, die im
@@ -224,7 +224,7 @@
     einziger Sensor, der Kreisel, und deshalb fliegt ein Rennquad ohne GPS und ohne Höhenmesser
     prima.  Sobald der Copter selbst die Lage halten oder gar eine Position anfliegen soll, kommen
     weitere Kreise dazu, die den ersten von außen umschließen, und mit ihnen weitere Sensoren.
-    Darum geht es im kommenden Autopilot-Ratgeber.  Dieser Artikel
+    Darum geht es im <a href="ratgeber-autopilot.html">Autopilot-Ratgeber</a>.  Dieser Artikel
     bleibt beim innersten Kreis, denn der ist in beiden Welten derselbe.</p>
 
     <p>Merken wir uns für den ganzen Artikel: der Flight Controller ist kein Rechner, der
@@ -389,7 +389,7 @@
     Zahl.  Die großen Autopiloten treiben das auf die Spitze: sie stellen dem schnellen H7 einen
     zweiten, zwanzigmal langsameren Prozessor zur Seite und vertrauen ausgerechnet dem ihre
     Sicherheit an.  Warum das kein Widerspruch ist, erklären wir im
-    Autopilot-Ratgeber.</p>
+    <a href="ratgeber-autopilot.html">Autopilot-Ratgeber</a>.</p>
 
     <h2 id="k5">5. Loop-Rate und Abtastung</h2>
     <!-- bild:start flight-controller-looprate -->
@@ -409,7 +409,7 @@
     <p>Dass diese Zahl weniger sagt, als sie verspricht, zeigt ein Blick über den Zaun.
     ArduPilot regelt auf Pixhawk-Hardware mit einem Zwanzigstel dieser Rate, und
     Vermessungscopter fliegen damit ruhiger als die meisten Rennquads.  Wie das zusammengeht,
-    erklären wir im Autopilot-Ratgeber.  Hier genügt die
+    erklären wir im <a href="ratgeber-autopilot.html">Autopilot-Ratgeber</a>.  Hier genügt die
     Folgerung: die Loop-Rate allein sagt wenig über Flugqualität.</p>
 
     <p>Warum sie trotzdem nicht egal ist, erklärt das <strong>Abtasttheorem</strong>.  Ein
@@ -647,7 +647,7 @@
     <p>Der Ausweg aus der UART-Knappheit besteht darin, die Einzelleitungen durch einen
     gemeinsamen Bus zu ersetzen, und genau das tun die großen Autopiloten mit CAN.  Auf
     FPV-Platinen findet man das fast nie.  Wie es funktioniert und was es einspart, erklären
-    wir im Autopilot-Ratgeber.</p>
+    wir im <a href="ratgeber-autopilot.html">Autopilot-Ratgeber</a>.</p>
 
     <h3>Die Blackbox</h3>
 
@@ -753,8 +753,7 @@
     ist und es um Wegpunktmissionen, Rückkehr zum Startpunkt sowie Positions- und Höhenhaltung
     ergänzt<sup><a href="#q23">23</a></sup>.  Ein Copter, der eine Nutzlast über fremdem Grund
     trägt oder eine Vermessung durchführt, heißt ArduPilot oder PX4 und braucht dann auch andere
-    Hardware.  Das ist das Thema des kommenden
-    Autopilot-Ratgebers.</p>
+    Hardware.  Das ist das Thema des <a href="ratgeber-autopilot.html">Autopilot-Ratgebers</a>.</p>
 
     <p><strong>Zweitens die Anschlüsse.</strong>  Zählen, was einen UART braucht, und zwei
     hinzurechnen.  Diese Rechnung, nicht der Prozessortakt, entscheidet, ob die Platine in zwei
@@ -797,7 +796,7 @@
 
     <p>Für den 13-Zoll-Long-Range-Aufbau fällt die Antwort anders aus, weil dort GPS, Kompass und
     Leistungsmessung dazukommen und der Copter über fremdem Grund fliegt.  Diese Rechnung führen
-    wir im Autopilot-Ratgeber zu Ende.</p>
+    wir im <a href="ratgeber-autopilot.html">Autopilot-Ratgeber</a> zu Ende.</p>
 
     <p>Und ein letzter Punkt, der in keiner Produktbeschreibung steht: Der Flight Controller ist
     das einzige Bauteil am Copter, das man nach dem Absturz noch befragen kann.  Wer die
@@ -1066,6 +1065,19 @@
     <section class="weiter">
     <h2>Weiterlesen</h2>
     <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-autopilot.html">
+        <img src="assets/ratgeber/autopilot-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Drei Kreisel, die einander misstrauen“, darüber das
+             Rendering eines GPS- und Kompassmoduls auf Carbon-Mast, per Kabel mit
+             einem Autopiloten verbunden.  Mit KI erstellt, Label „AI GENERATED“ im
+             Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Drei Kreisel, die einander misstrauen</div>
+          <div class="rg-teaser">Was ein Autopilot kann und ein FPV-Board nicht: Zustandsschätzung, Redundanz,
+          Pixhawk-Standard und die Regeln der offenen Kategorie.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 16 Min</div>
+        </div>
+      </a>
       <a class="rg-kachel" href="ratgeber-videouebertragung.html">
         <img src="assets/ratgeber/videouebertragung-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Analog oder digital?“, darüber das Rendering einer
              digitalen Video-Lufteinheit, Kameramodul mit Flachbandkabel zum Sender
@@ -1091,19 +1103,6 @@
           <div class="rg-teaser">Der RC-Link von ExpressLRS bis Crossfire: was RSSI und LQ bedeuten, wie GPS funktioniert
           und warum die Antenne der wichtigste Zentimeter deines Copters ist.</div>
           <div class="rg-meta">Ratgeber · Lesezeit ca. 20 Min</div>
-        </div>
-      </a>
-      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
-        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
-             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
-             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
-             Label „AI GENERATED“ im Bild"
-             width="1200" height="675" loading="lazy">
-        <div class="rg-text">
-          <div class="rg-titel">Was die Kamera wirklich misst</div>
-          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
-          Datenblattzahl trägt und welche nichts verspricht.</div>
-          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
         </div>
       </a>
     </div>

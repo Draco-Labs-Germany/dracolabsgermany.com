@@ -178,7 +178,7 @@
     matter: what the flight controller does with that reported rotational speed. Also
     not covered: everything that an <strong>autopilot</strong> brings in addition, namely
     state estimation, sensor redundancy, the Pixhawk standard, failsafes and the EU rules of the
-    open category. That follows in a separate autopilot guide,
+    open category. That follows in a separate <a href="ratgeber-autopilot.html">autopilot guide</a>,
     which starts exactly where this one ends. And also not: the radio link up to the
     receiver, which is covered in the <a href="ratgeber-funk-kommunikation.html">radio guide</a>, and
     the damping of a camera payload, which is covered in the
@@ -224,7 +224,7 @@
     single sensor, the gyro, is enough for that, which is why a racing quad flies perfectly well without GPS and without
     an altimeter. As soon as the copter is supposed to hold its attitude by itself or even fly to a position,
     further loops are added that enclose the first one from the outside, and with them further sensors.
-    That is the subject of the upcoming autopilot guide. This article
+    That is the subject of the <a href="ratgeber-autopilot.html">autopilot guide</a>. This article
     stays with the innermost loop, because it is the same in both worlds.</p>
 
     <p>Let us keep one thing in mind for the whole article: the flight controller is not a computer that
@@ -388,7 +388,7 @@
     number. The large autopilots take this to the extreme: they place a
     second processor, twenty times slower, alongside the fast H7 and entrust their
     safety to that one of all things. Why this is not a contradiction is explained in the
-    autopilot guide.</p>
+    <a href="ratgeber-autopilot.html">autopilot guide</a>.</p>
 
     <h2 id="k5">5. Loop rate and sampling</h2>
     <!-- bild:start flight-controller-looprate -->
@@ -408,7 +408,7 @@
     <p>A look over the fence shows that this number says less than it promises.
     ArduPilot controls on Pixhawk hardware at a twentieth of this rate, and
     survey copters fly more calmly with it than most racing quads. How this fits together
-    is explained in the autopilot guide. Here the
+    is explained in the <a href="ratgeber-autopilot.html">autopilot guide</a>. Here the
     conclusion is enough: the loop rate alone says little about flight quality.</p>
 
     <p>Why it still matters is explained by the <strong>sampling theorem</strong>. A
@@ -646,7 +646,7 @@
     <p>The way out of the UART shortage is to replace the individual lines with a
     shared bus, and that is exactly what the large autopilots do with CAN. On
     FPV boards you almost never find it. How it works and what it saves is explained
-    in the autopilot guide.</p>
+    in the <a href="ratgeber-autopilot.html">autopilot guide</a>.</p>
 
     <h3>The blackbox</h3>
 
@@ -753,7 +753,7 @@
     to it<sup><a href="#q23">23</a></sup>. A copter that carries a payload over other people's land
     or carries out a survey means ArduPilot or PX4 and then also needs different
     hardware. That is the subject of the upcoming
-    autopilot guide.</p>
+    <a href="ratgeber-autopilot.html">autopilot guide</a>.</p>
 
     <p><strong>Second, the connections.</strong> Count what needs a UART and add
     two. This calculation, not the processor clock speed, decides whether the board still fits in two
@@ -796,7 +796,7 @@
 
     <p>For the 13-inch long-range build the answer is different, because GPS, compass and
     power measurement are added there and the copter flies over other people's land. We take this calculation
-    to its conclusion in the autopilot guide.</p>
+    to its conclusion in the <a href="ratgeber-autopilot.html">autopilot guide</a>.</p>
 
     <p>And one last point that is in no product description: the flight controller is
     the only component on the copter that you can still question after the crash. Anyone who reads out the
@@ -1066,6 +1066,17 @@
     <section class="weiter">
     <h2>Read on</h2>
     <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-autopilot.html">
+        <img src="../assets/ratgeber/en/autopilot-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Three gyros that distrust each other</div>
+          <div class="rg-teaser">An FPV board controls a rotation rate, and does so superbly. An autopilot does something
+          else: it claims to know where it is. What that takes, and how you can tell
+          that you need it.</div>
+          <div class="rg-meta">Guide · Reading time approx. 16 min</div>
+        </div>
+      </a>
       <a class="rg-kachel" href="ratgeber-videouebertragung.html">
         <img src="../assets/ratgeber/en/videouebertragung-hook.jpg" alt=""
              width="1200" height="675" loading="lazy">
@@ -1086,17 +1097,6 @@
           Crossfire, the numbers RSSI and LQ, the GPS principle and the antenna as the
           most important component.</div>
           <div class="rg-meta">Guide · Reading time approx. 20 min</div>
-        </div>
-      </a>
-      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
-        <img src="../assets/ratgeber/en/kamerasysteme-hook.jpg" alt=""
-             width="1200" height="675" loading="lazy">
-        <div class="rg-text">
-          <div class="rg-titel">What the camera really measures</div>
-          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
-          measured quantities. And four datasheet figures that promise something other
-          than what most people read into them.</div>
-          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
         </div>
       </a>
     </div>
