@@ -155,7 +155,8 @@
     einstellst.</p>
 
     <p><strong>Was dieser Artikel nicht behandelt:</strong> die Suche nach mechanischen Ursachen von
-    Vibration.  Sie gehört vor die Abstimmung und ist ein eigenes Thema.  Ebenfalls nicht behandelt
+    Vibration.  Sie gehört vor die Abstimmung und steht im
+    <a href="ratgeber-vibrationen.html">Vibrations-Ratgeber</a>.  Ebenfalls nicht behandelt
     werden Positions- und Höhenregler, die Navigation und das Steuergefühl über Raten und Expo.</p>
 
     <p><strong>Hinweis:</strong> Jede Zahl in diesem Text hat eine Fußnote, die auf eine nachprüfbare
@@ -169,16 +170,16 @@
     <p>Bei PX4, dem dritten großen Projekt, sind die Vorgabewerte aus Sicherheitsgründen bewusst niedrig gesetzt, und für eine gute Reaktion musst du sie anheben<sup><a href="#q3">3</a></sup>.  Eine Abstimmung lohnt sich dort für jeden neuen Aufbau, denn schon andere Motoren oder Regler verändern die besten Werte<sup><a href="#q4">4</a></sup>.</p>
     <h3>Drei Dinge, die vorher erledigt sein müssen</h3>
     <ul>
-      <li><strong>Die Mechanik stimmt.</strong>  PX4 warnt ausdrücklich davor, ein stark vibrierendes Fluggerät über die Filter zu reparieren, und verlangt stattdessen, den Aufbau in Ordnung zu bringen<sup><a href="#q5">5</a></sup>.  ArduPilot zählt starkes Kreiselrauschen, biegsame Rahmen und zu weiche Dämpfer zu den Gründen, aus denen die automatische Abstimmung scheitert<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Die Mechanik stimmt.</strong>  PX4 warnt ausdrücklich davor, ein stark vibrierendes Fluggerät über die Filter zu reparieren, und verlangt stattdessen, den Aufbau in Ordnung zu bringen<sup><a href="#q5">5</a></sup>.  ArduPilot zählt starkes Kreiselrauschen, biegsame Rahmen und zu weiche Dämpfer zu den Gründen, die eine gute automatische Abstimmung verhindern können<sup><a href="#q6">6</a></sup>.</li>
       <li><strong>Der Ausgangsstand ist gesichert.</strong>  Betaflight rät, die Einstellungen vor jeder Änderung zu sichern, weil sich eine gespeicherte Voreinstellung nicht ohne Weiteres zurücknehmen lässt<sup><a href="#q1">1</a></sup>.</li>
-      <li><strong>Der Copter ist leicht.</strong>  ArduPilot stimmt in der wendigsten Konfiguration ab, also mit dem geringsten Abfluggewicht und voll geladenem Akku<sup><a href="#q7">7</a></sup>.  Vor AutoTune kommen außerdem das Gimbal und alles andere ab, was wackeln kann<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Der Copter ist leicht.</strong>  ArduPilot stimmt zuerst in der wendigsten Konfiguration ab, in der Regel also mit dem geringsten Abfluggewicht und voll geladenem Akku<sup><a href="#q7">7</a></sup>.  Vor AutoTune kommen außerdem das Gimbal und alles andere ab, was wackeln kann<sup><a href="#q6">6</a></sup>.</li>
     </ul>
 
     <h2 id="k2">2. Zwei Regler übereinander</h2>
 <!-- bild:start pid-filter-kaskade -->
 <!-- bild:ende pid-filter-kaskade -->
-    <p>In einem Multicopter arbeiten mehrere Regler in Schichten, und jeder gibt dem darunter seinen Sollwert vor.  Ganz unten sitzt der Ratenregler, der die Drehgeschwindigkeit um jede Achse einstellt.  Darüber liegt der Lageregler, der aus einem gewünschten Winkel eine Drehgeschwindigkeit macht, und darüber folgen Geschwindigkeit und Position<sup><a href="#q4">4</a></sup>.</p>
-    <p>Abgestimmt wird von unten nach oben, weil jede Schicht alle darüberliegenden beeinflusst<sup><a href="#q4">4</a></sup>.  Der Ratenregler ist dabei der wichtigste: Ist er gut eingestellt, brauchen die anderen oft keine oder nur kleine Änderungen<sup><a href="#q4">4</a></sup>.  Ein schlecht eingestellter Ratenregler zeigt sich in jedem Flugmodus, zum Beispiel als Zucken im Positionsmodus<sup><a href="#q3">3</a></sup>.</p>
+    <p>In einem Multicopter arbeiten mehrere Regler in Schichten, und jeder gibt dem darunter seinen Sollwert vor.  Ganz unten sitzt der Ratenregler, der die Drehgeschwindigkeit um jede Achse einstellt<sup><a href="#q3">3</a></sup>.  Darüber liegt der Lageregler, der aus einem gewünschten Winkel eine Drehgeschwindigkeit macht<sup><a href="#q3">3</a></sup>, und darüber folgen Geschwindigkeit und Position<sup><a href="#q4">4</a></sup>.</p>
+    <p>Abgestimmt wird von unten nach oben, weil der Ratenregler alle anderen Regler beeinflusst<sup><a href="#q4">4</a></sup>.  Der Ratenregler ist dabei der wichtigste: Ist er gut eingestellt, brauchen die anderen oft keine oder nur kleine Änderungen<sup><a href="#q4">4</a></sup>.  Ein schlecht eingestellter Ratenregler zeigt sich in jedem Flugmodus, zum Beispiel als Zucken im Positionsmodus<sup><a href="#q3">3</a></sup>.</p>
     <p>Die automatische Abstimmung von ArduPilot stellt beide Schichten ein, den Ratenregler und den Lageregler<sup><a href="#q6">6</a></sup>.</p>
     <p>Große Copter zeigen hier ein eigenes Fehlerbild.  Schwingt das Fluggerät langsam, also höchstens einmal je Sekunde, ist nach PX4 oft der Lageregler zu schnell für den Ratenregler.  Das trete häufig bei großen Plattformen auf, und die Abhilfe ist ein kleinerer P-Wert im Lageregler<sup><a href="#q8">8</a></sup>.</p>
     <p>Zur Erinnerung die drei Anteile in je einem Satz.  P reagiert auf die aktuelle Abweichung und macht die Antwort schnell.  I summiert die Abweichung auf und hält gegen alles, was dauerhaft schiebt.  D reagiert auf die Änderung und dämpft, die Regelungstechnik beschreibt ihn als Vorhersage der Abweichung<sup><a href="#q9">9</a></sup>.</p>
@@ -186,7 +187,7 @@
     <h2 id="k3">3. Warum die Filter vor dem Regler kommen</h2>
 <!-- bild:start pid-filter-verzoegerung -->
 <!-- bild:ende pid-filter-verzoegerung -->
-    <p>Der D-Anteil hat eine Eigenschaft, die das ganze Vorgehen bestimmt.  Ein idealer D-Anteil verstärkt hohe Frequenzen besonders stark, sodass hochfrequentes Messrauschen große Ausschläge im Stellsignal erzeugt.  Die Regelungstechnik behebt das, indem sie das Signal vor dem Ableiten filtert<sup><a href="#q9">9</a></sup>.  Betaflight beziffert die Verstärkung des Kreiselrauschens mit dem Zehn- bis Hundertfachen<sup><a href="#q10">10</a></sup>.  Eine Anleitung auf den Seiten des Projekts nennt D deshalb den einzigen der drei Anteile, der Motoren durchbrennen lässt, wenn man nicht aufpasst<sup><a href="#q11">11</a></sup>.</p>
+    <p>Der D-Anteil hat eine Eigenschaft, die das ganze Vorgehen bestimmt.  Ein idealer D-Anteil verstärkt hohe Frequenzen besonders stark, sodass hochfrequentes Messrauschen große Ausschläge im Stellsignal erzeugt.  Die Regelungstechnik behebt das, indem sie das Signal vor dem Ableiten filtert<sup><a href="#q9">9</a></sup>.  Nach Betaflight kann der D-Anteil hochfrequentes Rauschen um das Zehn- bis Hundertfache verstärken<sup><a href="#q10">10</a></sup>.  Eine Anleitung auf den Seiten des Projekts nennt D deshalb den einzigen der drei Anteile, der Motoren durchbrennen lässt, wenn man nicht aufpasst<sup><a href="#q11">11</a></sup>.</p>
     <p>Filter sind also Pflicht, aber sie kosten Zeit.  PX4 nennt für den Kreisel-Tiefpass eine Verzögerung von rund 8&nbsp;Millisekunden bei einer Grenzfrequenz von 30&nbsp;Hertz, 3,8&nbsp;Millisekunden bei 60&nbsp;Hertz und 1,9&nbsp;Millisekunden bei 120&nbsp;Hertz<sup><a href="#q5">5</a></sup>.  Dreht sich ein Copter mit 100&nbsp;Grad je Sekunde, sieht der Regler bei 30&nbsp;Hertz also eine Lage, die schon 0,8&nbsp;Grad alt ist (unsere Rechnung).</p>
     <p>Diese Verzögerung begrenzt den Regler direkt.  Weniger Verzögerung erlaubt nach PX4 einen höheren P-Wert und damit besseres Flugverhalten, und schon eine Millisekunde Unterschied könne sich deutlich auswirken<sup><a href="#q5">5</a></sup>.  ArduPilot beschreibt dasselbe von der anderen Seite: Ein tief gesetzter Tiefpass erzeugt viel Phasenverzug und begrenzt, wie straff die Abstimmung werden kann, bevor es schwingt<sup><a href="#q12">12</a></sup>.</p>
     <p>Daraus folgt die Reihenfolge.  Wer zuerst P und D hochzieht und danach die Filter ändert, hat die Grundlage seiner Werte verschoben und fängt von vorn an.  Zu viel Filter ist auch kein sicherer Hafen: Die zusätzliche Verzögerung kann selbst Schwingungen unterhalb von 100&nbsp;Hertz auslösen, weil die Korrektur zu spät kommt<sup><a href="#q13">13</a></sup>.</p>
@@ -197,10 +198,10 @@
     <p>Die Projekte beschreiben ihr Vorgehen unterschiedlich ausführlich, im Kern aber gleich.  Am genauesten ist ArduPilot mit sieben Schritten<sup><a href="#q7">7</a></sup>:</p>
     <ol>
       <li>Parameter für die ersten Abstimmflüge setzen</li>
-      <li>Erstflug mit dem Ziel einer stabilen, noch nicht guten Abstimmung</li>
+      <li>Erstflug mit dem Ziel einer stabilen, noch nicht unbedingt optimierten Abstimmung</li>
       <li>diese Abstimmung bewerten</li>
       <li>Kerbfilter gegen das Motorrauschen einrichten</li>
-      <li>Roll und Nick von Hand abstimmen oder das Skript QuikTune nutzen</li>
+      <li>Roll und Nick von Hand abstimmen, das Skript QuikTune nutzen oder beides</li>
       <li>AutoTune fliegen</li>
       <li>das Steuergefühl einstellen</li>
     </ol>
@@ -208,9 +209,9 @@
     <div data-nosnippet>
     <table>
       <tr><th>Projekt</th><th>Erst</th><th>Dann</th><th>Zuletzt</th></tr>
-      <tr><td>ArduPilot</td><td>Parameter und stabiler Erstflug<sup><a href="#q7">7</a></sup></td><td>Kerbfilter, grobe Abstimmung von Hand<sup><a href="#q7">7</a></sup></td><td>AutoTune<sup><a href="#q7">7</a></sup></td></tr>
+      <tr><td>ArduPilot</td><td>Parameter und stabiler Erstflug<sup><a href="#q7">7</a></sup></td><td>Kerbfilter, grobe Abstimmung von Hand<sup><a href="#q7">7</a></sup></td><td>AutoTune, danach das Steuergefühl<sup><a href="#q7">7</a></sup></td></tr>
       <tr><td>PX4</td><td>vorsichtige Reglerabstimmung mit bewusst niedrigem P und D<sup><a href="#q5">5</a></sup></td><td>Filter anhand von Logs<sup><a href="#q5">5</a></sup></td><td>Autotune oder Feinabstimmung von Hand (Folgerung aus der Filter-Anleitung)</td></tr>
-      <tr><td>Betaflight</td><td>Vorgaben oder passende Voreinstellung<sup><a href="#q1">1</a></sup></td><td>Drehzahlfilter, Kerben, Tiefpass (Reihenfolge nach dem FPV-Autor Oscar Liang)<sup><a href="#q13">13</a></sup></td><td>Schieber für P, D und Vorsteuerung<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>Betaflight</td><td>Vorgaben oder passende Voreinstellung<sup><a href="#q1">1</a></sup></td><td>Drehzahlfilter, Kerben, Tiefpass (Reihenfolge nach dem FPV-Autor Oscar Liang)<sup><a href="#q13">13</a></sup></td><td>Schieber für P und I, für D und für die Vorsteuerung<sup><a href="#q1">1</a></sup></td></tr>
     </table>
     </div>
     <p>Der scheinbare Widerspruch bei PX4 löst sich schnell auf.  Die Reglerwerte sollen vor der Filterabstimmung niedrig stehen, damit keine Schwingung des Reglers im Log wie Rauschen aussieht<sup><a href="#q5">5</a></sup>.  Daraus folgt: Die Feinabstimmung steht auch dort hinter den Filtern.</p>
@@ -232,13 +233,13 @@
 <!-- bild:ende pid-filter-testflug -->
     <p>ArduPilot nennt den ersten Start eines nicht abgestimmten Multicopters die gefährlichsten Sekunden im Leben des Fluggeräts<sup><a href="#q15">15</a></sup>.  Es kann beim Gasgeben in die Luft springen oder in der Luft kaum steuerbar sein.  Die Vorsichtsregeln der Projekte ähneln sich stark.</p>
     <ul>
-      <li><strong>Ein Schalter für den Notfall.</strong>  ArduPilot verlangt einen eingerichteten und geprüften Schalter für den Motorstopp<sup><a href="#q15">15</a></sup>, PX4 einen Notschalter (Fachwort: Kill Switch)<sup><a href="#q4">4</a></sup>.</li>
+      <li><strong>Ein Schalter für den Notfall.</strong>  ArduPilot rät zu einem eingerichteten und geprüften Schalter für den Motorstopp<sup><a href="#q15">15</a></sup>, PX4 verlangt einen Notschalter (Fachwort: Kill Switch)<sup><a href="#q4">4</a></sup>.</li>
       <li><strong>Der einfachste Flugmodus.</strong>  Nach jeder größeren Änderung fliegst du bei ArduPilot im Modus Stabilize, weil er dir bei instabilen Reglern deutlich mehr Kontrolle lässt<sup><a href="#q15">15</a></sup>.</li>
       <li><strong>Ruhiges Wetter.</strong>  Empfohlen werden wenig Wind, kein Regen und 15 bis 25&nbsp;Grad Celsius<sup><a href="#q15">15</a></sup>.</li>
       <li><strong>Abstand.</strong>  Zuschauer und Pilot stehen in sicherer Entfernung<sup><a href="#q15">15</a></sup>.</li>
     </ul>
     <h3>Die ersten Sekunden</h3>
-    <p>Gib langsam Gas und achte auf Schwingungen.  Sobald der Copter abhebt, setzt du ihn wieder ab und überlegst, was du gesehen hast<sup><a href="#q15">15</a></sup>.  Erst danach schwebst du in etwa einem Meter Höhe und gibst kleine Eingaben von 5&nbsp;Grad auf Roll und Nick<sup><a href="#q15">15</a></sup>.  Schwingt der Copter, landest du sofort und halbierst P, I und D für Roll und Nick, so oft, bis er ruhig schwebt<sup><a href="#q15">15</a></sup>.  In diesem Zustand reagiert er träge, deshalb sind die Knüppel nur sparsam zu bewegen<sup><a href="#q15">15</a></sup>.</p>
+    <p>Gib langsam Gas und achte auf Schwingungen.  Sobald der Copter abhebt, setzt du ihn wieder ab und überlegst, was du gesehen hast<sup><a href="#q15">15</a></sup>.  Erst danach schwebst du in etwa einem Meter Höhe und gibst kleine Eingaben von 5&nbsp;Grad auf Roll und Nick<sup><a href="#q15">15</a></sup>.  Schwingt der Copter, landest du sofort und halbierst P, I und D für Roll und Nick, so oft, bis er ruhig schwebt<sup><a href="#q15">15</a></sup>.  In diesem Zustand kann er träge reagieren, deshalb sind die Knüppel nur sparsam zu bewegen<sup><a href="#q15">15</a></sup>.</p>
     <h3>Regeln für jeden weiteren Flug</h3>
     <ul>
       <li><strong>Vor jeder Änderung landen.</strong>  Danach gibst du langsam Gas und achtest wieder auf Schwingungen<sup><a href="#q3">3</a></sup>.</li>
@@ -256,12 +257,13 @@
       <tr><th>Frequenzquelle</th><th>Bewertung</th></tr>
       <tr><td>Drehzahl vom Motorregler</td><td>bei ArduPilot im Allgemeinen die beste Quelle, weil sie sich wechselnder Nutzlast anpasst und am leichtesten einzurichten ist<sup><a href="#q12">12</a></sup></td></tr>
       <tr><td>Gasstellung</td><td>zweitbeste Lösung ohne Verzögerung, aber aufwendiger, und bei jeder Änderung der Nutzlast neu einzustellen<sup><a href="#q12">12</a></sup></td></tr>
-      <tr><td>Frequenzanalyse im Flug</td><td>findet die stärkste Störung selbst, braucht aber Rechenleistung<sup><a href="#q12">12</a></sup></td></tr>
+      <tr><td>Frequenzanalyse im Flug</td><td>findet die stärkste Störung selbst und ist nach ArduPilot wahrscheinlich die beste Lösung, wenn der Autopilot sie unterstützt und genug Rechenleistung hat<sup><a href="#q12">12</a></sup></td></tr>
     </table>
     </div>
+    <p>Die Seite wertet also zweimal: Die Drehzahl vom Motorregler nennt sie die im Allgemeinen beste Quelle, die Frequenzanalyse die wahrscheinlich beste, sofern der Autopilot sie rechnen kann<sup><a href="#q12">12</a></sup>.</p>
     <p>Bei Betaflight ist der Drehzahlfilter die empfohlene Lösung<sup><a href="#q1">1</a></sup>.  Die dynamischen Kerben, die Störungen selbst suchen, laufen daneben weiter: mit Drehzahlfilter genügen eine oder zwei je Achse, ohne ihn werden vier oder fünf empfohlen<sup><a href="#q10">10</a></sup>.  Weniger Kerben bedeuten weniger Verzögerung, können aber die Motoren wärmer machen<sup><a href="#q10">10</a></sup>.</p>
     <p>Resonanzen von Rahmen oder Propeller zeigen sich als kräftige Linie mit fester Frequenz, und der Drehzahlfilter entfernt sie nicht.  Betaflight lässt dafür die dynamische Kerbe aktiv<sup><a href="#q16">16</a></sup>.  Bei einer starken Resonanz mit fester Frequenz kann zusätzlich eine schmale statische Kerbe nötig sein<sup><a href="#q1">1</a></sup>.  ArduPilot hält acht davon bereit, gedacht gegen Resonanzen des Rahmens<sup><a href="#q12">12</a></sup>.  Betaflight rät, statische Kerben nur in besonderen Fällen unter 100&nbsp;Hertz zu legen und sie so schmal wie möglich zu halten<sup><a href="#q10">10</a></sup>.</p>
-    <p>Spare bei der Zahl der Kerben.  Jede kostet Rechenzeit, und bei ArduPilot entstehen an einem Octocopter mit drei Vielfachen je Motor schon 24&nbsp;Filter<sup><a href="#q12">12</a></sup>.  Das Projekt empfiehlt, nur so viele einzuschalten, wie nötig sind<sup><a href="#q12">12</a></sup>.</p>
+    <p>Spare bei der Zahl der Kerben.  Jede kostet Rechenzeit, und bei ArduPilot entstehen an einem Octocopter mit Drehzahl vom Motorregler und drei Vielfachen je Motor schon 24&nbsp;Filter<sup><a href="#q12">12</a></sup>.  Das Projekt empfiehlt, nur so viele einzuschalten, wie nötig sind<sup><a href="#q12">12</a></sup>.</p>
 
     <h2 id="k8">8. Filter, zweiter Schritt: der Tiefpass</h2>
 <!-- bild:start pid-filter-tiefpass -->
@@ -277,9 +279,9 @@
     </div>
     <p>Die rechte Spalte folgt einer festen Regel: Die Filter im Ratenregler für Roll und Nick stehen auf der Hälfte des Kreisel-Tiefpasses<sup><a href="#q2">2</a></sup>.  Für 13&nbsp;Zoll nennt die Seite keinen eigenen Wert, er liegt zwischen den Zeilen für 10 und 20&nbsp;Zoll.  Vor einem AutoTune-Flug empfiehlt ArduPilot für Propeller ab 13&nbsp;Zoll, die Ratenfilter von Roll und Nick auf 10&nbsp;Hertz zu setzen<sup><a href="#q6">6</a></sup>.</p>
     <h3>So findest du den richtigen Wert</h3>
-    <p>PX4 beschreibt dafür ein Verfahren.  Du fliegst mehrmals hintereinander dasselbe kurze Manöver: Schweben mit leichtem Rollen und Nicken in alle Richtungen und einigen Phasen mit mehr Gas, zusammen nicht länger als 30&nbsp;Sekunden<sup><a href="#q5">5</a></sup>.  Zwischen den Flügen hebst du die Grenzfrequenz des Kreisel-Tiefpasses um jeweils 10&nbsp;Hertz an, während der Filter des D-Anteils tief bei 30&nbsp;Hertz bleibt<sup><a href="#q5">5</a></sup>.</p>
+    <p>PX4 beschreibt dafür ein Verfahren.  Du fliegst mehrmals hintereinander dasselbe kurze Manöver: Schweben mit leichtem Rollen und Nicken in alle Richtungen und einigen Phasen mit mehr Gas, wofür zusammen 30&nbsp;Sekunden genügen<sup><a href="#q5">5</a></sup>.  Zwischen den Flügen hebst du die Grenzfrequenz des Kreisel-Tiefpasses um jeweils 10&nbsp;Hertz an, während der Filter des D-Anteils tief bei 30&nbsp;Hertz bleibt<sup><a href="#q5">5</a></sup>.</p>
     <p>Danach vergleichst du die Frequenzbilder der Logs und nimmst den letzten Wert, bevor das Rauschen merklich zunimmt<sup><a href="#q5">5</a></sup>.  Anschließend wiederholst du das Ganze für den Filter des D-Anteils<sup><a href="#q5">5</a></sup>.  Der D-Anteil verträgt dabei mehr Filterung als der Rest, weil er am empfindlichsten auf Rauschen reagiert und etwas mehr Verzögerung ihm kaum schadet<sup><a href="#q5">5</a></sup>.</p>
-    <p>Betaflight fasst die Tiefpässe in zwei Schiebern zusammen, einen für den Kreisel und einen für den D-Anteil.  Beim Kreisel bedeutet nach rechts weniger Filterung und weniger Verzögerung, aber mehr Rauschen in P und D, bis hin zu durchgebrannten Motoren<sup><a href="#q10">10</a></sup>.  Nach links gehst du bei Rahmenresonanzen, schlechten Lagern, beschädigten Propellern oder heißen Motoren<sup><a href="#q10">10</a></sup>.  Den Schieber für den D-Anteil nach rechts zu bewegen, wird nicht empfohlen<sup><a href="#q10">10</a></sup>.  Für den D-Anteil bleiben immer mindestens zwei einfache Tiefpässe oder ein Filter zweiter Ordnung aktiv<sup><a href="#q10">10</a></sup>.</p>
+    <p>Betaflight fasst die Tiefpässe in zwei Schiebern zusammen, einen für den Kreisel und einen für den D-Anteil.  Beim Kreisel bedeutet nach rechts weniger Filterung, aber mehr Rauschen in P und D, bis hin zu durchgebrannten Motoren<sup><a href="#q10">10</a></sup>.  Nach links gehst du bei Rahmenresonanzen, schlechten Lagern, beschädigten Propellern oder heißen Motoren<sup><a href="#q10">10</a></sup>.  Den Schieber für den D-Anteil nach rechts zu bewegen, wird nicht empfohlen<sup><a href="#q10">10</a></sup>.  Für den D-Anteil sind mindestens zwei einfache Tiefpässe oder ein Filter zweiter Ordnung nötig<sup><a href="#q10">10</a></sup>.</p>
     <p>Was zu viel Rauschen auf den Motoren anrichtet, zählt PX4 auf: Motoren und Regler werden heiß bis zur Beschädigung, die Flugzeit sinkt, und der Copter zuckt sichtbar<sup><a href="#q5">5</a></sup>.</p>
 
     <h2 id="k9">9. P und D von Hand</h2>
@@ -297,16 +299,16 @@
     </ol>
     <p>Ein Beispiel: Verschwindet die Schwingung bei einem D-Wert von 0,0040, trägst du 0,0030 ein (unsere Rechnung).  Beginnt es zu schwingen, bewegst du die Knüppel nur noch langsam und wenig und nimmst das Gas weich zurück<sup><a href="#q17">17</a></sup>.</p>
     <h3>PX4: so viel P wie möglich, so wenig D wie nötig</h3>
-    <p>PX4 erzeugt eine Sprungeingabe, indem du den Knüppel schnell zur Seite drückst und wieder loslässt.  Der Copter soll dem Befehl sofort folgen, ohne zu schwingen und ohne über das Ziel zu schießen<sup><a href="#q3">3</a></sup>.  P stellst du so hoch wie möglich, ohne dass Schwingungen entstehen, und D nur so hoch, wie es gegen das Überschwingen nötig ist<sup><a href="#q3">3</a></sup>.</p>
+    <p>PX4 erzeugt eine Sprungeingabe, indem du den Knüppel schnell zur Seite drückst und schnell zurückführst.  Der Copter soll dem Befehl sofort folgen, ohne zu schwingen und ohne über das Ziel zu schießen<sup><a href="#q3">3</a></sup>.  P stellst du so hoch wie möglich, ohne dass Schwingungen entstehen, und D nur so hoch, wie es gegen das Überschwingen nötig ist<sup><a href="#q3">3</a></sup>.</p>
     <h3>Betaflight: zwei Schieber</h3>
-    <p>Das schnellste Verfahren schiebt P und D gemeinsam nach rechts, bis die Motoren heiß werden oder der Copter in schnellen Kurven und beim Scharfschalten schlecht klingt, und nimmt dann etwas zurück<sup><a href="#q1">1</a></sup>.  Die ältere Anleitung hebt P an, bis bei Vollgas schnelle Schwingungen sichtbar und hörbar sind, und setzt den Wert dann auf rund 70&nbsp;Prozent davon<sup><a href="#q11">11</a></sup>.  Aus 60 wird so 42 (unsere Rechnung).  D kommt danach nur so weit dazu, wie es Nachschwingen nach einer Rolle verringert<sup><a href="#q11">11</a></sup>.</p>
+    <p>Das schnellste Verfahren schiebt P und D gemeinsam nach rechts, bis die Motoren heiß werden oder der Copter in schnellen Kurven und beim Scharfschalten schlecht klingt, und nimmt dann etwas zurück<sup><a href="#q1">1</a></sup>.  Die ältere Anleitung hebt P an, bis bei Vollgas schnelle Schwingungen sichtbar und hörbar sind, und setzt den Wert dann auf rund 70&nbsp;Prozent davon<sup><a href="#q11">11</a></sup>.  Aus 60 wird so 42 (unsere Rechnung).  D kommt danach nur so weit dazu, wie es Nachschwingen nach einer Rolle oder Schwingungen nach schnellem Sinkflug verringert<sup><a href="#q11">11</a></sup>.</p>
     <p>Wie viel D ein Copter verträgt, hängt vor allem davon ab, wie sauber er gebaut ist: gute Lager, gewuchtete Motoren, steifer Rahmen und steife Propeller<sup><a href="#q1">1</a></sup>.</p>
     <div data-nosnippet>
     <table>
       <tr><th>Was du beobachtest</th><th>Wahrscheinliche Ursache</th></tr>
       <tr><td>schnelle Schwingung</td><td>P zu hoch<sup><a href="#q3">3</a></sup></td></tr>
       <tr><td>träge Reaktion auf Eingaben</td><td>P zu niedrig<sup><a href="#q3">3</a></sup></td></tr>
-      <tr><td>Motoren zucken und werden warm</td><td>D zu hoch, weil D das Rauschen verstärkt<sup><a href="#q3">3</a></sup></td></tr>
+      <tr><td>Motoren zucken und werden womöglich heiß</td><td>D zu hoch, weil D das Rauschen verstärkt<sup><a href="#q3">3</a></sup></td></tr>
       <tr><td>Überschwingen nach einer schnellen Eingabe</td><td>D zu niedrig<sup><a href="#q3">3</a></sup></td></tr>
       <tr><td>langsame Schwingung</td><td>I zu hoch<sup><a href="#q3">3</a></sup></td></tr>
       <tr><td>Lage wandert langsam weg</td><td>I zu niedrig<sup><a href="#q14">14</a></sup></td></tr>
@@ -332,13 +334,13 @@
       <li><strong>Vorbereitung:</strong> Gimbal und alles abnehmen, was wackeln kann, und einen windstillen Tag auf großer freier Fläche abwarten<sup><a href="#q6">6</a></sup>.</li>
       <li><strong>Schärfe:</strong> Der Parameter AUTOTUNE_AGGR reicht von 0,05 für eine schwache bis 0,10 für eine aggressive Abstimmung, üblich ist der Start mit 0,075<sup><a href="#q6">6</a></sup>.</li>
       <li><strong>Im Flug:</strong> Der Copter neigt sich bei Roll und Nick mit den Vorgabewerten um bis zu etwa 15&nbsp;Grad.  Du kannst ihn jederzeit mit den Knüppeln zurückholen, dann pausiert das Verfahren<sup><a href="#q6">6</a></sup>.</li>
-      <li><strong>Reserve:</strong> AutoTune sucht die höchsten Werte, die jede Achse verträgt, und verringert sie danach um 25&nbsp;Prozent als Sicherheitsabstand<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Reserve:</strong> AutoTune sucht die höchsten Werte, die jede Achse verträgt, und verringert sie danach in der Vorgabe um 25&nbsp;Prozent als Sicherheitsabstand<sup><a href="#q6">6</a></sup>.</li>
     </ul>
     <p>Fühlt sich der Copter danach zu nervös an, rät ArduPilot davon ab, die gefundenen Werte von Hand zu senken.  Besser sei es, die Eingaben des Piloten weicher zu filtern oder den Sicherheitsabstand zu erhöhen und neu zu fliegen<sup><a href="#q6">6</a></sup>.</p>
     <h3>ArduPilot: QuikTune</h3>
     <p>Das Skript QuikTune geht sanfter vor.  Es hebt jeden Wert langsam an, bis es eine Schwingung erkennt, und senkt ihn dann um 60&nbsp;Prozent<sup><a href="#q20">20</a></sup>.  Aus 0,010 wird so 0,004 (unsere Rechnung).  Der Copter muss dafür nicht zucken, was das Verfahren sicherer macht.  Die höchsten Drehbeschleunigungen findet es allerdings nicht<sup><a href="#q20">20</a></sup>.</p>
     <h3>PX4: Autotune</h3>
-    <p>Vor dem Start steht ein Vortest.  Du schwebst in einem Meter Höhe und kippst den Copter mit dem Rollknüppel nach links, nach rechts und zurück zur Mitte.  Fängt er sich bis etwa 20&nbsp;Grad Neigung innerhalb von zwei Schwingungen, ist er bereit<sup><a href="#q8">8</a></sup>.  Das Verfahren selbst dauert rund 40&nbsp;Sekunden, je nach Fluggerät zwischen 19 und 68, in einer Höhe von 4 bis 20&nbsp;Metern<sup><a href="#q8">8</a></sup>.  Bei großen Multicoptern kann es nötig sein, die gewünschte Anstiegszeit zu verlängern, was etwas Ausprobieren verlangt<sup><a href="#q8">8</a></sup>.</p>
+    <p>Vor dem Start steht ein Vortest.  Du schwebst in einem Meter Höhe und kippst den Copter mit dem Rollknüppel nach links, nach rechts und zurück zur Mitte.  Fängt er sich bis etwa 20&nbsp;Grad Neigung innerhalb von zwei Schwingungen, wiederholst du den Test auf der Nickachse.  Besteht er auch den, ist er bereit<sup><a href="#q8">8</a></sup>.  Das Verfahren selbst dauert rund 40&nbsp;Sekunden, nach Angabe der Seite zwischen 19 und 68, in einer Höhe von 4 bis 20&nbsp;Metern<sup><a href="#q8">8</a></sup>.  Bei großen Multicoptern kann es nötig sein, die gewünschte Anstiegszeit zu verlängern, was etwas Ausprobieren verlangt<sup><a href="#q8">8</a></sup>.</p>
     <h3>Betaflight: Voreinstellungen</h3>
     <p>Betaflight setzt auf Voreinstellungen für bestimmte Bauarten.  Passt eine gut zur eigenen Hardware, fliegt der Copter damit nach Angabe des Projekts meist ohne weitere Änderungen<sup><a href="#q1">1</a></sup>.</p>
 
@@ -347,13 +349,13 @@
 <!-- bild:ende pid-filter-pruefen -->
     <p>Eine Abstimmung ist erst fertig, wenn sie geprüft ist.  Das Ziel beschreibt PX4 in einem Satz: Die gemessene Kurve soll der Sollkurve so eng wie möglich folgen, also schnell reagieren und nicht überschwingen<sup><a href="#q4">4</a></sup>.  Im Kunstflugmodus hält ein gut eingestellter Copter seine Lage über viele Sekunden, ohne dass du korrigierst<sup><a href="#q3">3</a></sup>.</p>
     <ul>
-      <li><strong>Sprungantwort.</strong>  Gib schnelle, kurze Eingaben und sieh dir Soll und Ist im Log an<sup><a href="#q3">3</a></sup>.  Für die Filterabstimmung empfiehlt Betaflight eine Aufzeichnung mit 2&nbsp;Kilohertz<sup><a href="#q1">1</a></sup>.</li>
-      <li><strong>Motortemperatur.</strong>  Kannst du die Motorglocke nach der Landung nicht länger als ein paar Sekunden zwischen den Fingern halten, ist sie zu heiß, und die Einstellung ist zu scharf<sup><a href="#q13">13</a></sup>.</li>
-      <li><strong>Vollgas.</strong>  Was im Schwebeflug ruhig ist, kann bei viel Gas schwingen.  Dann ist meist die Schubkennlinie aus Kapitel&nbsp;5 der richtige Ort, nicht der P-Wert<sup><a href="#q3">3</a></sup>.</li>
+      <li><strong>Sprungantwort.</strong>  Gib schnelle, kurze Eingaben und sieh dir Soll und Ist im Log an<sup><a href="#q3">3</a></sup>.  Für die Filterabstimmung nennt Betaflight eine Aufzeichnung mit 2&nbsp;Kilohertz<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Motortemperatur.</strong>  Kannst du die Motorglocke nach der Landung nicht länger als ein paar Sekunden zwischen den Fingern halten, ist sie zu heiß, und die Einstellung ist wahrscheinlich zu scharf<sup><a href="#q13">13</a></sup>.</li>
+      <li><strong>Vollgas.</strong>  Was im Schwebeflug ruhig ist, kann bei viel Gas schwingen.  PX4 stellt in diesem Fall die Schubkennlinie aus Kapitel&nbsp;5 nach<sup><a href="#q3">3</a></sup>.</li>
       <li><strong>Reserven der Motoren.</strong>  Laufen die Motoren bei einem Manöver in die Begrenzung, reagiert der Copter unvorhersehbar.  Er braucht also auf allen Achsen genug Leistung und Stellreserve<sup><a href="#q21">21</a></sup>.</li>
       <li><strong>Mit Nutzlast.</strong>  Abgestimmt hast du den leichten Copter.  Ein Kerbfilter nach Motordrehzahl folgt einer veränderten Nutzlast von selbst, ein Filter nach Gasstellung muss dagegen neu eingestellt werden<sup><a href="#q12">12</a></sup>.</li>
     </ul>
-    <p>Meldet AutoTune einen Fehler, steht die Ursache meist schon in der Meldung.  Gelingt es dem Verfahren nicht, den Copter zwischen zwei Tests zu beruhigen, liegt das häufig an Wind oder an schlechten Ausgangswerten.  Scheitert die Bestimmung von P oder D, nennt ArduPilot starkes Kreiselrauschen und Nachgiebigkeit von Rahmen oder Halterungen als übliche Gründe<sup><a href="#q6">6</a></sup>.  Im zweiten Fall führt der Weg zurück zur Mechanik.</p>
+    <p>Meldet AutoTune einen Fehler, steht die Ursache meist schon in der Meldung.  Gelingt es dem Verfahren nicht, den Copter zwischen zwei Tests zu beruhigen, liegt das häufig an Wind oder an schlechten Ausgangswerten.  Scheitert die Bestimmung von P oder D, nennt ArduPilot vier übliche Gründe: starkes Kreiselrauschen, Nachgiebigkeit von Rahmen oder Halterungen, einen zu niedrigen Wert für AUTOTUNE_AGGR oder einen zu hohen für AUTOTUNE_MIN_D<sup><a href="#q6">6</a></sup>.  Die ersten beiden führen zurück zur Mechanik.</p>
 
     <h2 id="k13">13. Der Ablauf auf einen Blick</h2>
 <!-- bild:start pid-filter-ablauf -->
@@ -381,7 +383,7 @@
 
     <h2>Quellenangaben</h2>
     <ol class="muted quellen">
-      <li id="q1">Betaflight, „4.3 Tuning Notes“.  Vorgabewerte und Voreinstellungen als Ausgangspunkt, Sicherung vor jeder Voreinstellung, Schieber für P, D und Vorsteuerung, Schnellverfahren mit beiden Schiebern, Sauberkeit des Aufbaus begrenzt D, 2 kHz Aufzeichnung für die Filterabstimmung, schmale statische Kerbe bei starker fester Resonanz:
+      <li id="q1">Betaflight, „4.3 Tuning Notes“.  Vorgabewerte und Voreinstellungen als Ausgangspunkt, Sicherung vor jeder Voreinstellung, Schieber für P und I, für D und für die Vorsteuerung, Schnellverfahren mit beiden Schiebern, Sauberkeit des Aufbaus begrenzt D, 2 kHz Aufzeichnung für die Filterabstimmung, schmale statische Kerbe bei starker fester Resonanz:
         <a href="https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes" rel="noopener" target="_blank">betaflight.com, 4.3 Tuning Notes</a></li>
       <li id="q2">ArduPilot, „Setting the Aircraft Up for Tuning“.  Drei Ursachen einer krummen Schubkennlinie, Spannungsgrenzen 4,2 und 3,3 V je Zelle, MOT_THST_EXPO 0,55 / 0,65 / 0,75 für 5, 10 und 20 Zoll, Kreisel-Tiefpass 80 / 40 / 20 Hz, Ratenfilter als Hälfte davon, Vorgabewerte meist sicher für erste Schwebeflüge:
         <a href="https://ardupilot.org/copter/docs/setting-up-for-tuning.html" rel="noopener" target="_blank">ardupilot.org, Setting the Aircraft Up for Tuning</a></li>
@@ -391,13 +393,13 @@
         <a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter_basic" rel="noopener" target="_blank">docs.px4.io, PID Tuning Guide (Basic)</a></li>
       <li id="q5">PX4, „MC Filter Tuning &amp; Control Latency“.  Verzögerung des Tiefpasses von rund 8 / 3,8 / 1,9 ms bei 30 / 60 / 120 Hz, schon 1 ms ist spürbar, erst eine vorsichtige Reglerabstimmung, keine Vibration wegfiltern, Vorgehen in Schritten von 10 Hz, Folgen von Rauschen auf den Motoren:
         <a href="https://docs.px4.io/main/en/config_mc/filter_tuning" rel="noopener" target="_blank">docs.px4.io, Filter Tuning</a></li>
-      <li id="q6">ArduPilot, „AutoTune“.  Voraussetzungen und Warnung, Störgrößen, AUTOTUNE_AGGR 0,05 bis 0,10, Ratenfilter 10 Hz ab 13 Zoll, Neigung bis etwa 15 Grad mit Vorgabewerten, Abschlag von 25 % auf die gefundenen Werte, I gleich P und Gier-I ein Zehntel, Fehlermeldungen:
+      <li id="q6">ArduPilot, „AutoTune“.  Voraussetzungen und Warnung, Störgrößen, AUTOTUNE_AGGR 0,05 bis 0,10, Ratenfilter 10 Hz ab 13 Zoll, Neigung bis etwa 15 Grad mit Vorgabewerten, Abschlag auf die gefundenen Werte, in der Vorgabe 25 %, I gleich P und Gier-I ein Zehntel, Fehlermeldungen:
         <a href="https://ardupilot.org/copter/docs/autotune.html" rel="noopener" target="_blank">ardupilot.org, AutoTune</a></li>
       <li id="q7">ArduPilot, „Tuning Process Instructions“.  Sieben Schritte von der Parametervorbereitung bis zum Steuergefühl, Abstimmung in der wendigsten Konfiguration mit geringstem Abfluggewicht und vollem Akku:
         <a href="https://ardupilot.org/copter/docs/tuning-process-instructions.html" rel="noopener" target="_blank">ardupilot.org, Tuning Process Instructions</a></li>
       <li id="q8">PX4, „Auto-tuning (Multicopter)“.  Vortest mit höchstens zwei Schwingungen bis etwa 20 Grad, Dauer rund 40 Sekunden (19 bis 68), Schweben in 4 bis 20 m, langsame Schwingungen bei großen Fluggeräten und ihre Abhilfe:
         <a href="https://docs.px4.io/main/en/config/autotune_mc" rel="noopener" target="_blank">docs.px4.io, Auto-tuning</a></li>
-      <li id="q9">K. J. Åström, R. M. Murray, „Feedback Systems“, Kapitel 10 „PID Control“.  Verbreitung des PID-Reglers, D-Anteil als Vorhersage, hohe Verstärkung des D-Anteils bei hochfrequentem Messrauschen und Abhilfe durch Filterung, Aufschaukeln des I-Anteils bei begrenztem Stellglied:
+      <li id="q9">K. J. Åström, R. M. Murray, „Feedback Systems“, Kapitel 10 „PID Control“.  D-Anteil als Vorhersage, hohe Verstärkung des D-Anteils bei hochfrequentem Messrauschen und Abhilfe durch Filterung, Aufschaukeln des I-Anteils bei begrenztem Stellglied:
         <a href="https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_04Mar10.pdf" rel="noopener" target="_blank">cds.caltech.edu (PDF)</a></li>
       <li id="q10">Betaflight, „PID Tuning Tab“.  Bedeutung der Filterschieber, statische Kerben nicht unter 100 Hz, dynamische Kerben 1 bis 2 mit und 4 bis 5 ohne Drehzahlfilter, mindestens zwei einfache Tiefpässe für D, Unterdrückung des I-Anteils bei schnellen Bewegungen, Ausgleich des Spannungseinbruchs, D verstärkt Rauschen um das Zehn- bis Hundertfache:
         <a href="https://betaflight.com/docs/wiki/app/pid-tuning-tab" rel="noopener" target="_blank">betaflight.com, PID Tuning Tab</a></li>
