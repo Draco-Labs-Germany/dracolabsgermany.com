@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How you talk to your copter: radio, GPS and antennas | Draco Labs</title>
+<meta name="description" content="How an RC link really works: ExpressLRS, Crossfire and Tracer compared, what RSSI and LQ mean and why the antenna decides everything.">
+<meta name="keywords" content="ExpressLRS ELRS, TBS Crossfire, TBS Tracer, RC link FPV, diversity receiver, CRSF protocol, GPS drone M10, Pixhawk Holybro, FPV antenna dipole, 868 MHz 2.4 GHz, LQ RSSI">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="How you talk to your copter: radio, GPS and antennas">
+<meta property="og:description" content="ExpressLRS, Crossfire and Tracer compared, RSSI and LQ explained, the legal position of the Bundesnetzagentur (the German Federal Network Agency), the GPS principle and the antenna deep dive. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/funk-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How you talk to your copter: radio, GPS and antennas">
+<meta name="twitter:description" content="How an RC link works, what RSSI and LQ really mean, what is permitted and how GPS finds your position. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/funk-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How you talk to your copter: radio, GPS and antennas",
+  "description": "How an RC link really works: ExpressLRS, TBS Crossfire and Tracer compared, RSSI and LQ explained, the legal position in Germany, the GPS principle and an antenna deep dive.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/funk-hook.jpg",
+  "datePublished": "2026-07-18",
+  "dateModified": "2026-08-31",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How you talk to your copter",
+      "item": "https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="../leistungen.html">Services</a>
+      <a href="../ratgeber.html">Guides</a>
+      <a href="../ratgeber.html#teilelisten">Parts lists</a>
+      <a href="../index.html#neuigkeiten">News</a>
+      <a href="../aktionen.html">Deals</a>
+      <a href="../index.html#ueber">About</a>
+      <a href="../index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-funk-kommunikation.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">How you talk to your copter</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>How you talk to your copter</h1>
+    <p class="teaser">What really happens between your thumbs and the motors: the RC link from ExpressLRS to Crossfire, the numbers RSSI and LQ, the GPS principle and the antenna as the most important component.</p>
+    <p class="meta">Guide · Radio technology &amp; navigation · Reading time approx. 20 min · Updated: July 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/funk-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. Two radio links and one positioning system</a></li>
+        <li><a href="#k2">2. How an RC link works: transmitter, receiver, modulation</a></li>
+        <li><a href="#k3">3. Frequency and range: the physics behind it</a></li>
+        <li><a href="#k4">4. RSSI, LQ and SNR: the numbers that warn you before the crash</a></li>
+        <li><a href="#k5">5. What is permitted in Germany</a></li>
+        <li><a href="#k6">6. TBS Crossfire: the long-range classic on 868 MHz</a></li>
+        <li><a href="#k7">7. TBS Tracer: 2.4 GHz with a constant 250 Hz</a></li>
+        <li><a href="#k8">8. ExpressLRS: open source and our choice</a></li>
+        <li><a href="#k9">9. Diversity: two antennas are better than one</a></li>
+        <li><a href="#k10">10. CRSF, SBUS and MAVLink: from the receiver to the flight controller</a></li>
+        <li><a href="#k11">11. GPS: thirty satellites for one position</a></li>
+        <li><a href="#k12">12. Holybro and Pixhawk: where everything comes together</a></li>
+        <li><a href="#k13">13. Antennas: the most important centimetre of your copter</a></li>
+        <li><a href="#k14">14. What this means for your next build</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>Your control signal is a radio link of its own, separate from the video image. The
+      most important number in flight is not RSSI but <strong>LQ</strong> (the share of packets
+      that were understood). <strong>The slower the packet rate, the further the link
+      reaches</strong>: with ExpressLRS on 2.4&nbsp;GHz there are exactly 10&nbsp;dB of
+      sensitivity between 500&nbsp;Hz and 50&nbsp;Hz, which is roughly the difference between a
+      city park and a mountain summit. In Germany the limit on 2.4&nbsp;GHz is <strong>100&nbsp;mW
+      (EIRP)</strong>. GPS works with at least <strong>four visible satellites</strong> from an
+      altitude of just over 20,000&nbsp;km, and the signal is so quiet that your carbon frame
+      shields it completely: GPS belongs on the mast. Our choice for long range:
+      <strong>ExpressLRS on 2.4&nbsp;GHz with a true diversity receiver</strong>.</p>
+    </div>
+
+    <p>Anyone who builds a copter talks a lot about motors, propellers and frames. Hardly anyone
+    talks about the radio link, although it is the only thing that connects you to the aircraft in
+    flight. If it breaks, nothing else matters, and you can only hope that the GPS Rescue mode
+    of your flight controller saves you. This guide explains how the connection between
+    radio controller and copter really works, what separates the systems from TBS and ExpressLRS,
+    what the Bundesnetzagentur (the German Federal Network Agency) permits, how your copter finds
+    its position by satellite and why in the end it is almost always the antenna that decides.</p>
+    <p><strong>What this article does not cover:</strong> video transmission. Analogue, DJI,
+    HDZero and Walksnail are a topic of their own with their own physics and have their
+    <a href="../ratgeber-videouebertragung.html">own guide</a>. This one is about the
+    control (the RC link), the feedback from the copter (the telemetry) and
+    satellite navigation (GPS).</p>
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
+    source. Where we have calculated instead of measured, it says so explicitly. In case
+    we have made a mistake, feel free to contact us at any time.</p>
+    <p class="muted klein"><strong>Transparency:</strong> Some product links in this
+    article lead to the German specialist retailer FPV24 and are affiliate links (Ad). If you buy
+    through them, we receive a small commission, and nothing changes in the price for you. We only
+    recommend what we can justify on technical grounds, and the reasoning is always in the text.</p>
+
+    <h2 id="k1">1. Two radio links and one positioning system</h2>
+<!-- bild:start funk-systeme -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-systeme.jpg" alt="Diagram with German labels in the image: three radio systems on the copter, control with telemetry, video and GPS"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Three systems, three jobs: RC link with telemetry, video link and GPS work independently. All diagrams in this guide are stills from our knowledge video series.</figcaption>
+    </figure>
+<!-- bild:ende funk-systeme -->
+    <p>An FPV copter normally runs three radio systems at the same time. The
+    <strong>control link</strong> carries your stick movements to the copter and the telemetry
+    back. The <strong>video link</strong> carries the camera image to your goggles. And the
+    <strong>GPS receiver</strong> listens passively to satellite signals, it transmits nothing itself.
+    These three systems are technically independent: they use different frequencies, different
+    methods and fail independently of each other.</p>
+    <p>This is a deliberate architecture. The control link needs reliability above all, with a
+    tiny amount of data (a few stick values, a few switches). The video link needs the
+    opposite: enormous amounts of data, but in return it may lose a frame now and then. That is why
+    a good RC link survives situations in which the video image has long gone black. Anyone who has
+    ever come back blind on return-to-home knows why you do not cut corners on the control
+    link.</p>
+
+    <h2 id="k2">2. How an RC link works: transmitter, receiver, modulation</h2>
+<!-- bild:start funk-modulation -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-modulation.jpg" alt="Diagram with German labels in the image: the transmitter module modulates data onto a carrier, the receiver recovers it"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The core of the RC link: carrier plus data gives modulation, the receiver works it back out.</figcaption>
+    </figure>
+<!-- bild:ende funk-modulation -->
+    <p>The basis is always the same. Your radio controller holds a transmitter module
+    (TX, from <em>transmitter</em>), the copter holds a receiver (RX, from <em>receiver</em>). The transmitter
+    generates a high-frequency carrier wave and impresses the control data onto it; this impressing
+    is called modulation. The receiver does the opposite: it filters the carrier wave out of the
+    air, removes it and passes the data on to the flight controller.</p>
+    <p>Modern RC systems do not transmit continuously but in small packets with a fixed
+    repetition rate (the packet rate). A packet contains the current channel values, a checksum
+    and, depending on the system, a time slot for the copter's reply. So the link is not a
+    one-way street: receivers of modern systems send telemetry back, from battery voltage to
+    GPS position.</p>
+    <p>The camps differ in their modulation. For range, ExpressLRS uses
+    a method called <strong>LoRa</strong> (from <em>long range</em>), a
+    spread-spectrum modulation based on the so-called chirp technique (technical term: Chirp Spread
+    Spectrum, CSS).<sup><a href="#q2">2</a></sup> The terms are worth a closer look: a
+    <em>chirp</em> is the twittering of a bird, and that is exactly what the
+    signal sounds like when it is made audible: a tone whose frequency glides continuously
+    from low to high during transmission (or the other way round). <em>Chirp Spread Spectrum</em> therefore
+    literally means “frequency spreading with chirping tones”. The signal is “smeared” across a wider
+    frequency band than necessary. That sounds wasteful, but it has an enormous
+    advantage: the receiver can still pick the characteristic chirp pattern out of signals
+    that are quieter than the background noise. This is exactly where the range of modern
+    RC links comes from.</p>
+    <p>So that several pilots do not interfere with each other, the systems hop through the
+    frequency band many times per second following a fixed pattern (technical term: Frequency Hopping Spread
+    Spectrum, FHSS). With ExpressLRS this hopping pattern is calculated from the binding phrase: the
+    phrase is passed through a one-way function (hashed) and feeds a random number generator
+    that determines the hopping sequence. Important to know: <strong>the binding phrase is not
+    encryption</strong>, it only prevents two pilots with the same sequence from
+    colliding.<sup><a href="#q3">3</a></sup></p>
+
+    <h2 id="k3">3. Frequency and range: the physics behind it</h2>
+    <p>RC links live in two frequency ranges: the 2.4 GHz band (the same worldwide) and the
+    range around 900&nbsp;MHz, which differs by region (868&nbsp;MHz in Europe, 915&nbsp;MHz in
+    the USA). The physics: the lower the frequency, the lower the
+    propagation loss over the same distance and the better the wave bends around
+    obstacles. That is why the 868 range was long regarded as the long-range band par excellence.</p>
+    <p>In radio engineering, power and received levels are not given in watts but
+    logarithmically in <strong>dBm</strong> (decibels relative to 1&nbsp;milliwatt). The scale takes
+    some getting used to, but it is practical: plus 3&nbsp;dB means double the power, plus
+    10&nbsp;dB means ten times the power. 100&nbsp;mW of transmit power corresponds to 20&nbsp;dBm,
+    25&nbsp;mW is 14&nbsp;dBm (calculated from the definition, not measured). Received levels
+    are tiny and therefore negative: -100&nbsp;dBm is 0.0000000001&nbsp;milliwatts.</p>
+    <p>The decisive property of a receiver is its
+    <strong>sensitivity</strong>: the quietest level at which it still understands a packet. And
+    here comes the most important relationship of this chapter: <strong>sensitivity depends on
+    the packet rate.</strong> The slower the transmission, the longer each packet is in the air
+    and the deeper the receiver can listen into the noise. With ExpressLRS on 2.4&nbsp;GHz
+    the span runs from -105&nbsp;dBm at 500&nbsp;Hz through -108&nbsp;dBm at 250&nbsp;Hz and
+    -112&nbsp;dBm at 150&nbsp;Hz to -115&nbsp;dBm at 50&nbsp;Hz. On 900&nbsp;MHz it goes even
+    lower: -111&nbsp;dBm at 250&nbsp;Hz, -117&nbsp;dBm at 100&nbsp;Hz and -123&nbsp;dBm at
+    25&nbsp;Hz.<sup><a href="#q4">4</a></sup></p>
+    <p>These numbers are the reason why “more transmit power” is the wrong first answer to
+    range problems. Switching from 500&nbsp;Hz to 50&nbsp;Hz gains 10&nbsp;dB, which
+    would correspond to a tenfold increase in transmit power, but costs nothing except latency. The
+    record list of the ExpressLRS project shows what is possible with slow rates: the longest
+    documented flight on 2.4&nbsp;GHz stands at 101.3&nbsp;km, flown with a 50&nbsp;Hz
+    packet rate and 2,000&nbsp;mW of transmit power (a power level that is not permitted in Europe,
+    see <a href="#k5">chapter&nbsp;5</a>). On 900&nbsp;MHz the list shows 50.1&nbsp;km with 500&nbsp;mW and 25&nbsp;Hz.
+    Worth noting: many of these flights did not end with a lost link, the pilots
+    simply turned back.<sup><a href="#q5">5</a></sup></p>
+    <p>That 2.4&nbsp;GHz reaches such ranges despite higher path loss is down to the
+    system design: more usable bandwidth, efficient chips and the chirp modulation. For
+    practice in Germany this means: <strong>the 2.4 GHz band is not a stopgap for long range
+    but a fully fledged option</strong>, and because of the legal position (<a href="#k5">chapter&nbsp;5</a>)
+    often even the better one.</p>
+
+    <h2 id="k4">4. RSSI, LQ and SNR: the numbers that warn you before the crash</h2>
+<!-- bild:start funk-lq -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-lq.jpg" alt="Diagram with German labels in the image: the OSD values RSSI, LQ and SNR side by side"
+        width="1200" height="675" loading="lazy">
+      <figcaption>RSSI is only the loudness of the signal: LQ is the number that counts.</figcaption>
+    </figure>
+<!-- bild:ende funk-lq -->
+    <p>Your OSD shows three values for link quality, and they are notoriously
+    confused.<sup><a href="#q4">4</a></sup></p>
+    <p><strong>RSSI</strong> (Received Signal Strength Indicator) is the loudness of the
+    incoming signal in dBm, typically between 0 and about -130. RSSI tells you how much
+    margin you have to the sensitivity limit, but not whether the packets are actually
+    understood.</p>
+    <p><strong>LQ</strong> (Link Quality) is the share of packets that actually arrive
+    correctly, in per cent. That is the number that counts: a link with a quiet RSSI and
+    100&nbsp;% LQ flies perfectly; a link with a loud RSSI and 60&nbsp;% LQ stutters. The
+    ExpressLRS developers put it in a nutshell: LQ is what matters.<sup><a href="#q4">4</a></sup></p>
+    <p><strong>SNR</strong> (Signal-to-Noise Ratio) compares the signal with the
+    background noise and, among other things, controls the dynamic power regulation. A
+    peculiarity of the fast FLRC modes (see <a href="#k8">chapter&nbsp;8</a>): there SNR constantly shows zero, which
+    is not a fault.<sup><a href="#q4">4</a></sup></p>
+    <p>For the warning threshold the project recommends setting the RSSI alarm 5 to 10&nbsp;dB above the
+    sensitivity limit of the selected packet rate.<sup><a href="#q4">4</a></sup> At
+    250&nbsp;Hz on 2.4&nbsp;GHz (limit -108&nbsp;dBm) the alarm would therefore make sense at about -103 to
+    -98&nbsp;dBm. Whoever hears the alarm turns back or reduces the packet rate before the
+    emergency mode (failsafe) takes over.</p>
+
+    <h2 id="k5">5. What is permitted in Germany</h2>
+<!-- bild:start funk-868 -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-868.jpg" alt="Diagram with German labels in the image: transmitter menu with power levels, of which only 25 and 100 milliwatts are permitted"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Selectable does not mean permitted: what counts is the general allocation, not the transmitter menu.</figcaption>
+    </figure>
+<!-- bild:ende funk-868 -->
+    <p>Short-range radio applications in Germany run under so-called
+    general allocations (Allgemeinzuteilungen) of the Bundesnetzagentur (the German Federal Network Agency): you do not need a licence of your own, but you must keep
+    to the parameters. The governing document is Verfügung (order) 91/2025.<sup><a href="#q6">6</a></sup>
+    The power figures in it are radiated powers, that is, what the antenna actually
+    emits (EIRP or ERP), not what the module generates. Any antenna gain counts
+    towards it.</p>
+    <p>The entries relevant to RC links:<sup><a href="#q6">6</a></sup></p>
+    <div data-nosnippet>
+<table>
+      <thead>
+        <tr><th>Band</th><th>Category</th><th>Permitted</th><th>Conditions</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2,400 – 2,483.5 MHz</td>
+          <td>Wideband data transmission</td>
+          <td><strong>100 mW (EIRP)</strong></td>
+          <td>with frequency hopping additionally 100 mW per 100 kHz; interference mitigation techniques</td>
+        </tr>
+        <tr>
+          <td>2,400 – 2,483.5 MHz</td>
+          <td>non-specific short-range device</td>
+          <td>10 mW (EIRP)</td>
+          <td>none</td>
+        </tr>
+        <tr>
+          <td>868 – 868.6 MHz</td>
+          <td>non-specific short-range device</td>
+          <td>25 mW (ERP)</td>
+          <td>duty cycle ≤ 1 % or frequency access and interference mitigation techniques</td>
+        </tr>
+        <tr>
+          <td>869.4 – 869.65 MHz</td>
+          <td>non-specific short-range device</td>
+          <td>500 mW (ERP)</td>
+          <td>duty cycle ≤ 10 % or frequency access and interference mitigation techniques</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+    <p>There are three things to take away from this. <strong>First:</strong> on 2.4&nbsp;GHz,
+    100&nbsp;mW EIRP is the upper limit for frequency-hopping wideband systems, which include modern
+    RC links. The 250 mW or 1 W levels that can be selected in many transmitter modules
+    are a hardware capability, not a permission. And the often quoted
+    25&nbsp;mW is not an RC link limit either: that is the value for the range
+    5,725 to 5,875&nbsp;MHz, in which the 5.8 GHz video transmitters operate, laid down in
+    the same order.<sup><a href="#q6">6</a></sup> <strong>Second:</strong> in the
+    868 range the situation is more complicated: low power or a strict limit on
+    transmit time (the duty cycle says what percentage of the time may be spent transmitting), unless
+    the device works with polite access techniques, such as listening first and then transmitting
+    (technical term: Listen Before Talk). An RC link, however, transmits practically all the time, which sits
+    badly with duty-cycle limits. <strong>Third:</strong> the 915 MHz band that is
+    everywhere in US forums simply does not appear in the German table.
+    <strong>915 MHz hardware is not permitted here</strong>, even though it can be bought without
+    difficulty. So when buying, always choose the EU variant (868&nbsp;MHz), or go straight to
+    2.4&nbsp;GHz.</p>
+    <p class="muted klein">Note: We reproduce here the state of Verfügung
+    91/2025, shortened to the rows relevant to RC links. The original text of the
+    Bundesnetzagentur is always the binding one, see Sources. This guide is not
+    legal advice.</p>
+
+    <h2 id="k6">6. TBS Crossfire: the long-range classic on 868 MHz</h2>
+    <p>With the Crossfire, Team BlackSheep built the system that made long range
+    popular in FPV. In Europe it operates in the range 860 to 885&nbsp;MHz, and the transmit power
+    can be set on the module from 10&nbsp;mW to 2,000&nbsp;mW (how much of that is permitted in Europe
+    is governed not by the module but by <a href="#k5">chapter&nbsp;5</a>). The link works bidirectionally with
+    telemetry, hops across the frequencies (FHSS with a spreading method) and repairs itself after
+    interference; the update rate is 150&nbsp;Hz.<sup><a href="#q7">7</a></sup></p>
+    <p>Two things have carried the system over the years. First, its sheer maturity: it has been flying
+    for over a decade in everything from the 5-inch racer to the mountain wing. Second, with
+    the Crossfire TBS introduced the transmission protocol <strong>CRSF</strong>, which today is the
+    de facto standard between receiver and flight controller, including among the competition
+    (<a href="#k10">chapter&nbsp;10</a>). The manufacturer advertises a sensitivity of up to
+    -130&nbsp;dB<sup><a href="#q7">7</a></sup>, which is a manufacturer's figure for the slowest
+    operating mode and fits the physics from <a href="#k3">chapter&nbsp;3</a>: low frequency plus low rate
+    equals maximum sensitivity.</p>
+    <p>The honest assessment for Germany: the 868 band is narrow (<a href="#k5">chapter&nbsp;5</a>), and the
+    power advantage that Crossfire has on paper can hardly be used legally here.
+    Anyone who flies the system from existing stock or values its enormous market penetration is doing
+    nothing wrong. Anyone buying new should make the comparison with ExpressLRS on 2.4&nbsp;GHz
+    (<a href="#k8">chapter&nbsp;8</a>).</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/team-blacksheep/tbs-crossfire-micro-tx?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the TBS Crossfire Micro TX V2 at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k7">7. TBS Tracer: 2.4 GHz with a constant 250 Hz</h2>
+    <p>The Tracer is TBS's 2.4 GHz answer and technically the counter-design to its own
+    Crossfire philosophy: instead of maximum range at a low rate it delivers a
+    <strong>constant packet rate of 250&nbsp;Hz</strong> in both directions, with no
+    mode selection and no switching. The manual states a selectable transmit power of 25 to
+    100&nbsp;mW, a TBS proprietary modulation and, on the receiver, two flexible antennas in a
+    T shape; up to 12 channels are transmitted.<sup><a href="#q8">8</a></sup></p>
+    <p>The target group is clear: pilots who want a responsive, constant link
+    and give up the last bit of range for it. The 100 mW upper limit of the
+    EU firmware also fits neatly with the 100 mW limit from <a href="#k5">chapter&nbsp;5</a>. That the manufacturer
+    built the system on the Crossfire foundation shows in the integration:
+    same protocol, same configuration environment.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/team-blacksheep/tbs-tracer-nano-rx-empfaenger?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the TBS Tracer Nano RX at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k8">8. ExpressLRS: open source and our choice</h2>
+<!-- bild:start funk-elrs -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-elrs.jpg" alt="Diagram with German labels in the image: ExpressLRS checklist for long range"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Our choice for long range: ExpressLRS with a clear 100 mW legal position on 2.4&nbsp;GHz, open firmware and true diversity.</figcaption>
+    </figure>
+<!-- bild:ende funk-elrs -->
+    <p><strong>ExpressLRS</strong> (ELRS for short) is not a manufacturer but an
+    open-source project: firmware and protocol are open, and the hardware is built by many companies, from
+    Radiomaster through BetaFPV to GEPRC.<sup><a href="#q1">1</a></sup> Technically the
+    system is based on radio chips from Semtech (the SX12xx series or the newer LR1121), that is,
+    exactly the components that also drive the LoRa world (LoRa stands for <em>long
+    range</em>, <a href="#k2">chapter&nbsp;2</a>): the worldwide radio networks over which sensors
+    and meters in the Internet of Things send their data.<sup><a href="#q3">3</a></sup> Within
+    a few years this openness has led to an ecosystem in which a receiver weighs under ten
+    grams and costs under 30&nbsp;euros, without any sacrifice in range.</p>
+    <p>With ELRS the packet rate is freely selectable and the central tool: on 2.4&nbsp;GHz there are
+    LoRa modes with 50, 150, 250 and 500&nbsp;Hz, plus particularly fast modes
+    (F500 and F1000) with a different modulation (FLRC) that trade latency against
+    sensitivity.<sup><a href="#q4">4</a></sup> The rule of thumb from <a href="#k3">chapter&nbsp;3</a> applies directly here:
+    racing takes the fast modes, long range takes 150&nbsp;Hz or less.</p>
+    <p>The telemetry is adjustable too: the ratio (technical term: Telemetry Ratio) defines
+    which share of the packets belongs to the return channel, from 1:2 to 1:64.<sup><a href="#q9">9</a></sup>
+    For long range with GPS feedback a denser return channel is worthwhile; anyone who only needs
+    battery voltage saves transmit time. There are two peculiarities you should know: the arming switch
+    (Arm) must be on channel AUX1, which is transmitted with every packet<sup><a href="#q9">9</a></sup>,
+    and the binding phrase replaces classic binding at the push of a button (<a href="#k2">chapter&nbsp;2</a>).</p>
+    <p>Why it is our choice: the system combines the 100 mW legal position of the 2.4 GHz band
+    with adjustable sensitivity down to -115&nbsp;dBm<sup><a href="#q4">4</a></sup>, open
+    firmware and a hardware market that supplies everything from the one-gram receiver to the
+    true diversity receiver (<a href="#k9">chapter&nbsp;9</a>). We fly our long-range builds
+    with ELRS on 2.4&nbsp;GHz, and the project's record list shows that range is
+    not the limiting factor.<sup><a href="#q5">5</a></sup></p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/radiomaster/radiomaster-tx16s-mkii-24-ghz-hall-gimbals-v40-elrs-fpv-fernsteuerung?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the RadioMaster TX16S MKII with internal ELRS at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k9">9. Diversity: two antennas are better than one</h2>
+<!-- bild:start funk-diversity -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-diversity.jpg" alt="Diagram with German labels in the image: depending on the flight attitude one antenna is blind or the frame casts a carbon shadow"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Why diversity: depending on the flight attitude one antenna is blind or the frame is in the way.</figcaption>
+    </figure>
+<!-- bild:ende funk-diversity -->
+    <p>Every antenna has blind angles (<a href="#k13">chapter&nbsp;13</a>), and on a copter its own
+    frame is added as an obstacle: carbon shields radio like sheet metal, which we have documented in detail in the
+    <a href="../ratgeber-carbon-frame.html">carbon guide</a>. In certain
+    flight attitudes, then, either the null of the antenna points at the pilot, or the frame is
+    simply in the way. The answer to this is called diversity, and it comes in two very
+    different stages.<sup><a href="#q10">10</a></sup></p>
+    <p><strong>Antenna diversity:</strong> the receiver has two antennas but only one
+    radio chip, and uses a switch to select the antenna with the better signal. That costs
+    almost nothing and already helps noticeably. Typical examples are the Radiomaster RP3 or the
+    Matek R24-D.<sup><a href="#q10">10</a></sup></p>
+    <p><strong>True diversity:</strong> the receiver has two complete receive chains, that is, two
+    radio chips, each permanently connected to its own antenna. Both always listen at the same time,
+    and the better packet is used. There is no switching and therefore no wrong
+    decision. Typical examples are the BetaFPV SuperD or the Happymodel EP1
+    Dual.<sup><a href="#q10">10</a></sup> For long range this is, in our view, the right
+    stage: the two antennas can be distributed on the frame so that they are never both
+    in the carbon shadow at the same time.</p>
+    <p>ExpressLRS adds one more stage on top: <strong>Gemini</strong>. Here the
+    TX module transmits the same packet simultaneously on two frequencies, which on 2.4&nbsp;GHz are 40&nbsp;MHz
+    apart, and a true diversity receiver listens to both. This does not increase the
+    range, but it does increase the probability that each individual packet gets through, so the LQ becomes
+    more stable, especially in a noisy environment.<sup><a href="#q11">11</a></sup> This requires
+    Gemini-capable hardware on both sides.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/radiomaster/radiomaster-xr4-gemini-xrossband-dual-band-elrs-empfaenger?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Radiomaster XR4 Gemini dual-band ELRS receiver at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/radiomaster/radiomaster-rp4td-elrs-24ghz-nano-receiver?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Radiomaster RP4TD true diversity receiver at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/geprc/geprc-elrs-nano-dual-24g-c3-true-diversity-receiver?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the GEPRC ELRS Nano DUAL true diversity receiver at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/radiomaster/radiomaster-rp3-elrs-24ghz-nano-receiver?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Radiomaster RP3 (antenna diversity, inexpensive entry) at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k10">10. CRSF, SBUS and MAVLink: from the receiver to the flight controller</h2>
+    <p>Between receiver and flight controller runs a wired protocol of its own,
+    and here too there has been a change of generation.</p>
+    <p>The older <strong>SBUS</strong> transmits in one direction only (receiver to flight
+    controller) and works with an inverted signal level, which needs additional
+    hardware on some boards. The even older PPM is currently disappearing from
+    autopilots altogether.<sup><a href="#q12">12</a></sup></p>
+    <p>Today's standard is <strong>CRSF</strong> (the Crossfire protocol from TBS,
+    adopted by ExpressLRS and others). It is bidirectional: a single pair of
+    serial lines (UART) carries the control channels to the flight controller and the telemetry
+    back.<sup><a href="#q12">12</a></sup> The wiring is always crossed: the TX pin of the
+    receiver to the RX pin of the flight controller and vice versa, plus 5&nbsp;V and
+    ground.<sup><a href="#q14">14</a></sup> The serial speed is 420,000&nbsp;baud by
+    default (only KISS flight controllers expect 400,000).<sup><a href="#q13">13</a></sup></p>
+    <p>On larger copters with ArduPilot a third level is added:
+    <strong>MAVLink</strong>, the telemetry protocol of the autopilot world, through which
+    ground stations exchange complete mission data. ArduPilot can process CRSF telemetry
+    directly and even allows parameters to be changed over the
+    RC link.<sup><a href="#q15">15</a></sup> Crossfire hardware can transport MAVLink
+    natively.<sup><a href="#q7">7</a></sup> For the practitioner this means: one pair of wires,
+    full control, no separate telemetry radio needed.</p>
+
+    <h2 id="k11">11. GPS: thirty satellites for one position</h2>
+<!-- bild:start funk-gps -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-gps.jpg" alt="Diagram with German labels in the image: GPS constellation with around 31 active satellites at an altitude of 20,200 kilometres"
+        width="1200" height="675" loading="lazy">
+      <figcaption>GPS from the inside: around 31 active satellites at an altitude of 20,200&nbsp;km, your receiver only listens.</figcaption>
+    </figure>
+<!-- bild:ende funk-gps -->
+    <p>GPS is the third radio link on board, and the only one where your copter only listens.
+    The American system consists of a baseline arrangement of 24 satellite slots, distributed
+    over six orbital planes; in fact around 31 satellites have been operated for years, and since an
+    expansion in 2011 effectively in a 27-slot arrangement. The satellites fly at an altitude of
+    about 20,200&nbsp;km and circle the Earth twice a day.<sup><a href="#q16">16</a></sup>
+    More precisely: one orbit takes 11&nbsp;hours and 58&nbsp;minutes, and the orbits are inclined by 55&nbsp;degrees
+    to the equator.<sup><a href="#q17">17</a></sup></p>
+    <p>The principle is time-of-flight measurement. Every satellite continuously broadcasts its position and the
+    exact time of an atomic clock. The receiver measures how long the signals were in transit
+    and calculates from that its distance to each satellite. Three distances would be enough for
+    a point in space, but the cheap quartz clock in the receiver is far too inaccurate for this
+    measurement. That is why the receiver clock is estimated as a fourth unknown, and that
+    needs the measurement to a fourth satellite. The constellation is designed for exactly
+    this: from practically every point on Earth at least four satellites are
+    visible.<sup><a href="#q16">16</a></sup></p>
+    <p>One number makes clear how quiet these signals are: the GPS interface specification
+    guarantees a minimum received power on the ground of just
+    -128.5&nbsp;dBm.<sup><a href="#q18">18</a></sup> That is orders of magnitude quieter than anything
+    your RC link processes. That is why what we derived in the
+    <a href="../ratgeber-carbon-frame.html">carbon guide</a> applies without compromise: <strong>a
+    GPS receiver belongs on a mast above the frame</strong>, not between two
+    carbon plates. The frame shields like sheet metal, and a signal at the limit of audibility
+    forgives no shielding.</p>
+    <p>Modern modules have long received more than just GPS. The widely used receiver chip u-blox
+    M10 processes the four major systems GPS, Galileo (Europe), GLONASS (Russia) and BeiDou
+    (China) simultaneously, delivers up to 10 position fixes per second with three or more
+    active systems (up to 25 with a single one), achieves a horizontal accuracy of
+    1.5&nbsp;m (CEP, that is, the radius within which half of the measurements lie), needs
+    28&nbsp;seconds from a cold start to the first position and keeps tracking signals down to about -165&nbsp;dBm,
+    with a power draw of less than 25&nbsp;mW.<sup><a href="#q19">19</a></sup> More
+    visible satellites mean better geometry and therefore more stable positions, especially
+    between obstacles.</p>
+    <p>On the usual FPV modules there is almost always a magnetic field sensor
+    (compass) next to the GNSS chip, because a GNSS receiver knows its position and, from its movement, its
+    direction of travel, but when stationary it has no heading. For position hold and return-to-home the
+    compass, like the GPS itself, belongs as far away from current-carrying conductors as possible: on the mast.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/holybro/holybro-m10-gps-gnss-u-blox-modul-mit-kompass?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Holybro M10 GPS with compass at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/hglrc/hglrc-m100-pro-gps-qmc5883l-compass-fpv?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the HGLRC M100 Pro GPS with QMC5883L compass at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k12">12. Holybro and Pixhawk: where everything comes together</h2>
+<!-- bild:start funk-pixhawk -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-pixhawk.jpg" alt="Diagram with German labels in the image: Pixhawk 6C as the collection point for RC link, GPS and telemetry"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Where everything comes together: the Pixhawk is the open standard among flight controllers.</figcaption>
+    </figure>
+<!-- bild:ende funk-pixhawk -->
+    <p>On large copters from 13&nbsp;inch upwards the electronics move away from the racing stack towards the
+    autopilot world, and there <strong>Pixhawk</strong> is the open hardware standard.
+    A widely used example is the Pixhawk 6C from Holybro: the main processor is an STM32H743
+    (32-bit ARM, 480&nbsp;MHz, 2&nbsp;MB flash, 1&nbsp;MB RAM), and alongside it works a separate
+    input/output processor (STM32F103). Attitude sensing is duplicated: two
+    independent accelerometer and gyro sensors (ICM-42688-P and BMI088), plus a
+    magnetometer (IST8310) and a barometer (MS5611), mounted with mechanical vibration
+    isolation.<sup><a href="#q20">20</a></sup></p>
+    <p>On the software side it runs the two major open autopilots: PX4 (installed at the
+    factory) and ArduPilot (supported from version 4.3). GPS modules such as the M10 from
+    <a href="#k11">chapter&nbsp;11</a> are connected with a standard plug.<sup><a href="#q20">20</a></sup>
+    The RC link from chapters <a href="#k6">6</a> to <a href="#k9">9</a> arrives via CRSF on one of the serial ports,
+    and the telemetry to the ground station runs as MAVLink (<a href="#k10">chapter&nbsp;10</a>). This closes
+    the circle: stick, radio link, receiver, flight controller, satellite navigation, everything
+    talks over open, documented interfaces.</p>
+    <p>Anyone who puts an autopilot GPS next to an FPV module for the first time immediately notices the
+    difference in size, and there is a reason for it: the antenna. The satellite signal arrives at
+    the limit of audibility (<a href="#k11">chapter&nbsp;11</a>), and an antenna can only
+    use the signal energy that its area captures. The large modules therefore carry
+    a ceramic patch antenna with a continuous ground plane underneath, which
+    focuses reception towards the sky and shields against interference from the electronics below. The
+    thumbnail-sized FPV modules work, but give away sensitivity exactly
+    where it matters: with few visible satellites, between obstacles, when
+    taking off under trees. A 13-inch copter has the space and the lifting capacity for the large module, so
+    that is where it belongs, namely on the mast (<a href="#k11">chapter&nbsp;11</a>).</p>
+    <p>Anyone who needs more ports or more redundancy will find the
+    <strong>Pixhawk 6X</strong> one step above the 6C, and it shows where the autopilot world is heading in
+    terms of construction: computer and connector board are separate. The actual
+    flight controller module (the same 480 MHz processor class, but with triplicated
+    attitude sensing with active temperature control and two barometers) is plugged onto a
+    carrier board, the so-called baseboard.<sup><a href="#q22">22</a></sup> The
+    standard baseboard V2A brings out what comes together on a large build: two
+    GPS ports, two CAN buses, three telemetry ports and even
+    Ethernet.<sup><a href="#q23">23</a></sup> Important when ordering: the baseboard alone
+    is not yet a flight controller, the 6X module comes separately. For getting started in the
+    13-inch class the 6C remains our recommendation; the 6X is worthwhile when many
+    add-on parts, a second GPS or an Ethernet connection are planned.</p>
+    <p class="abstand">
+      <a href="https://holybro.com/products/pixhawk-6c" rel="noopener" target="_blank">➜ Holybro Pixhawk 6C (Holybro shop)</a><br>
+      <a href="https://www.fpv24.com/de/holybro/holybro-pixhawk-6x-baseboard-v2a-carrier-board-fuer-autopilot?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Holybro Pixhawk 6X Baseboard V2A at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k13">13. Antennas: the most important centimetre of your copter</h2>
+<!-- bild:start funk-antenne -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/funk-antenne.jpg" alt="Diagram with German labels in the image: doughnut-shaped radiation pattern of a half-wave dipole"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The radiation pattern is a doughnut: strongest across the axis, with the null along the axis.</figcaption>
+    </figure>
+<!-- bild:ende funk-antenne -->
+    <p>You can spend money on every element of the radio chain, but no component changes the
+    link as much as the antenna and how it is mounted. Yet the standard antenna on the
+    RC receiver is unspectacular: a piece of coaxial cable whose end is exposed as the radiator,
+    usually made in a T shape. Electrically this is a half-wave dipole, the original form of the
+    antenna.</p>
+    <p>For the half-wave dipole, antenna theory provides clear characteristics: its directivity
+    is 1.64 times that of an ideal omnidirectional radiator (2.15&nbsp;dB), its impedance is
+    73&nbsp;ohms with a reactive component that disappears when the antenna is shortened to about
+    0.48 wavelengths, and its half-power beamwidth is 78&nbsp;degrees.<sup><a href="#q21">21</a></sup>
+    In plain terms: the antenna radiates most strongly across its axis, and in the direction of the axis
+    there are dips (nulls). The radiation pattern looks like a doughnut with the
+    antenna passing through its hole. That is why diversity antennas are mounted in different
+    orientations: where one has its null, the other has reception (<a href="#k9">chapter&nbsp;9</a>).</p>
+    <p>The length of the antenna follows from the wavelength, and that from the frequency (wavelength
+    equals speed of light divided by frequency, calculated, not measured): at
+    2.4&nbsp;GHz the wave is around 12.5&nbsp;cm long, so the half-wave dipole is a good 6&nbsp;cm.
+    At 868&nbsp;MHz it is around 34.5&nbsp;cm of wavelength and a good 17&nbsp;cm of antenna. That
+    explains two things at once: why 868 antennas are so awkwardly long, and why
+    you must never shorten or kink an antenna. A wrong length detunes the
+    antenna, and part of the transmit power is then reflected instead of radiated.</p>
+    <p>Antenna gain is given in <strong>dBi</strong>, the comparison with the imaginary
+    ideal omnidirectional radiator (technical term: isotropic radiator). Important for understanding: gain
+    never comes from nothing, but always from focusing. An antenna with high gain
+    radiates louder in one direction and quieter in others. On the copter, which rotates freely in
+    space, low gain and even radiation are therefore right; high gain belongs
+    on the ground side, where a directional antenna can be pointed to follow the copter.</p>
+    <p>On polarisation: a dipole radiates with linear polarisation, the wave oscillates in one
+    plane. If the transmitting and receiving antennas are crossed relative to each other, considerably less arrives,
+    hence the basic rule of aligning antennas parallel to each other (on the copter in practice:
+    vertically up or down, because the transmitter antenna is held upright too). The
+    circularly polarised mushroom antennas common in FPV video play hardly any part in the RC
+    link; they belong to the video topic and therefore in the
+    <a href="../ratgeber-videouebertragung.html">follow-up article</a>.</p>
+    <p>That leaves the mounting, and here the knowledge from the
+    <a href="../ratgeber-carbon-frame.html">carbon guide</a> pays off: to radio, the frame is
+    sheet metal. Antennas belong with their radiating end clear of the frame's shadow, not
+    stretched along the arm and not laid between the plates. Cable-tie tubes on the
+    standoffs that lead the antenna ends out of the frame at an angle upwards or downwards are the
+    simplest good solution. And connectors are wear parts: the tiny push-on connectors
+    (U.FL) on nano receivers are built for few mating cycles, so anyone who swaps often is better
+    off planning for receivers with a screw connector (SMA).</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/team-blacksheep/tbs-crossfire-immortal-t-antenna-v2-extended?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the TBS Immortal T V2 Extended receiver antenna at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/geprc/geprc-915m24g-dual-band-fpv-t-antenne?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the GEPRC dual-band T antenna (868/915 + 2.4 GHz) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/hglrc/hglrc-58g-hammer-dual-antenna-sma-lhcp-fpv-antenne?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the HGLRC 5.8G Hammer Dual antenna (SMA, LHCP) at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k14">14. What this means for your next build</h2>
+    <ul>
+      <li><strong>In flight, watch LQ, not RSSI.</strong> The LQ tells you how many
+      packets arrive; set the RSSI alarm 5 to 10&nbsp;dB above the sensitivity limit
+      of your packet rate.</li>
+      <li><strong>You buy range with packet rate, not with watts.</strong> The step from
+      500 to 50&nbsp;Hz gains 10&nbsp;dB, as much as a tenfold increase in transmit power,
+      and it is legal.</li>
+      <li><strong>In Germany, stay at 100&nbsp;mW EIRP on 2.4&nbsp;GHz</strong> and never buy
+      915 MHz hardware; the band does not exist in this country.</li>
+      <li><strong>For long range: ExpressLRS on 2.4&nbsp;GHz with a true diversity receiver.</strong>
+      Two complete receive chains, antennas oriented differently and led out of the
+      carbon shadow. That is the combination we fly ourselves.</li>
+      <li><strong>Crossfire and Tracer remain solid systems</strong>, especially as existing equipment;
+      when buying new, however, they should have to win the comparison with ELRS, not the
+      other way round.</li>
+      <li><strong>Wire the receiver via CRSF</strong> (crossed, TX to RX), then you have
+      control and telemetry over a single pair of wires.</li>
+      <li><strong>GPS and compass belong on the mast.</strong> The satellite signal arrives at
+      about -128.5&nbsp;dBm; against a shielding carbon sandwich it has no chance.</li>
+      <li><strong>Never shorten, kink or hide antennas in the frame.</strong> The length
+      is physics, not design.</li>
+    </ul>
+
+    <p class="abstand">We build 13-inch copters and give manufacturer-neutral advice on radio,
+    navigation and assembly. If you are unsure which link and which antenna arrangement suit
+    your project, talk to us before you order.</p>
+    <p class="abstand">
+      <a href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">➜ Frames and components from 13 inch upwards in the shop</a><br>
+      <a href="../ratgeber-carbon-frame.html">➜ Related: From crude oil to FPV frame (why carbon behaves like sheet metal to radio)</a><br><br>
+      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+    </p>
+
+    <p class="muted klein abstand-gross">
+      This guide does not replace an individual technical inspection or legal advice.
+      All information is provided without guarantee. Where we have calculated instead of measured, it says so
+      explicitly. All sources were retrieved and checked in July 2026.
+    </p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">ExpressLRS project: “High Performance Open Source Radio Control Link”:
+        <a href="https://www.expresslrs.org/" rel="noopener" target="_blank">expresslrs.org</a></li>
+      <li id="q2">Semtech, “What is LoRa?”: LoRa as a spread-spectrum modulation based on
+        Chirp Spread Spectrum (CSS):
+        <a href="https://www.semtech.com/lora/what-is-lora" rel="noopener" target="_blank">semtech.com/lora/what-is-lora</a></li>
+      <li id="q3">ExpressLRS documentation, FAQ: binding phrase (hashed, generates the
+        frequency hopping pattern, not a security feature), Semtech radio chips SX12xx/LR1121:
+        <a href="https://www.expresslrs.org/faq/" rel="noopener" target="_blank">expresslrs.org/faq</a></li>
+      <li id="q4">ExpressLRS documentation, “Signal Health”: RSSI, LQ, SNR, sensitivity limits
+        per packet rate (2.4 GHz: -105 to -115 dBm; 900 MHz: -111 to -123 dBm), recommendation for the
+        warning threshold, SNR behaviour of the FLRC modes:
+        <a href="https://www.expresslrs.org/info/signal-health/" rel="noopener" target="_blank">expresslrs.org/info/signal-health</a></li>
+      <li id="q5">ExpressLRS documentation, “Long Range Competition”: documented
+        range flights, including 101.3 km on 2.4 GHz (50 Hz, 2,000 mW) and 50.1 km on 900 MHz
+        (25 Hz, 500 mW):
+        <a href="https://www.expresslrs.org/info/long-range/" rel="noopener" target="_blank">expresslrs.org/info/long-range</a></li>
+      <li id="q6">Bundesnetzagentur (the German Federal Network Agency), general allocation Vfg. 91/2025 „Geräte mit geringer
+        Reichweite (SRD)“: frequency usage parameters, among others for 2,400–2,483.5 MHz (100 mW EIRP
+        wideband data transmission, 10 mW non-specific), 863–870 MHz (25 mW ERP with a
+        duty cycle ≤ 1 % or 500 mW ERP with ≤ 10 % in 869.4–869.65 MHz) and
+        5,725–5,875 MHz (25 mW EIRP, non-specific short-range devices, band 61):
+        <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&amp;v=3" rel="noopener" target="_blank">bundesnetzagentur.de: Vfg. 91/2025 (PDF)</a></li>
+      <li id="q7">Team BlackSheep, product page TBS Crossfire TX: frequency range EU 860–885 MHz,
+        transmit power adjustable from 10 mW to 2 W, DSSS/FHSS, 150 Hz update rate,
+        stated sensitivity -130 dB, CRSF and MAVLink support:
+        <a href="https://www.team-blacksheep.com/products/prod:crossfire_tx" rel="noopener" target="_blank">team-blacksheep.com: Crossfire TX</a></li>
+      <li id="q8">Team BlackSheep, TBS Tracer Manual (Revision 2022-08-08): 2.4 GHz band,
+        transmit power selectable 25–100 mW, TBS proprietary modulation, constant 250 Hz in both
+        directions, up to 12 channels, two T antennas on the receiver:
+        <a href="https://www.team-blacksheep.com/tbs-tracer-manual.pdf" rel="noopener" target="_blank">team-blacksheep.com: Tracer Manual (PDF)</a></li>
+      <li id="q9">ExpressLRS documentation, “Before First Flight”: telemetry ratio 1:2 to
+        1:64, switch modes, arm switch mandatory on AUX1 (transmitted with every packet):
+        <a href="https://www.expresslrs.org/quick-start/pre-1stflight/" rel="noopener" target="_blank">expresslrs.org/quick-start/pre-1stflight</a></li>
+      <li id="q10">ExpressLRS documentation, “Hardware Selection”: antenna diversity (two
+        antennas, one switch; e.g. Radiomaster RP3, Matek R24-D) versus true diversity
+        (two radio chips; e.g. Happymodel EP1 Dual, BetaFPV SuperD), benefit against
+        carbon shadowing and antenna nulls, power classes of the TX modules:
+        <a href="https://www.expresslrs.org/hardware/hardware-selection/" rel="noopener" target="_blank">expresslrs.org/hardware/hardware-selection</a></li>
+      <li id="q11">ExpressLRS documentation, “Gemini”: simultaneous transmission on two frequencies
+        (40 MHz apart at 2.4 GHz), requires a true diversity receiver, improves the LQ,
+        not the range:
+        <a href="https://www.expresslrs.org/software/gemini/" rel="noopener" target="_blank">expresslrs.org/software/gemini</a></li>
+      <li id="q12">ArduPilot documentation, “RC Systems”: CRSF bidirectional (RC + telemetry over
+        one UART pair), SBUS inverted and unidirectional, PPM being phased out:
+        <a href="https://ardupilot.org/copter/docs/common-rc-systems.html" rel="noopener" target="_blank">ardupilot.org: common-rc-systems</a></li>
+      <li id="q13">ExpressLRS documentation, “The Web UI”: default baud rate 420,000, exception
+        KISS with 400,000:
+        <a href="https://www.expresslrs.org/quick-start/webui/" rel="noopener" target="_blank">expresslrs.org/quick-start/webui</a></li>
+      <li id="q14">ExpressLRS documentation, “Receiver Wiring”: crossed UART wiring
+        (RX-TX to FC-RX, RX-RX to FC-TX), supply 5 V:
+        <a href="https://www.expresslrs.org/quick-start/receivers/wiring-up/" rel="noopener" target="_blank">expresslrs.org/quick-start/receivers/wiring-up</a></li>
+      <li id="q15">ArduPilot documentation, “CRSF Telemetry”: CRSF telemetry including
+        parameter access over the RC link; ELRS uses the same protocol:
+        <a href="https://ardupilot.org/copter/docs/common-crsf-telemetry.html" rel="noopener" target="_blank">ardupilot.org: common-crsf-telemetry</a></li>
+      <li id="q16">GPS.gov (U.S. Space Force), “Space Segment”: 24-slot baseline constellation in
+        six orbital planes, 31 operational satellites, orbital altitude approx. 20,200 km, two orbits of the Earth
+        per day, at least four visible satellites, “Expandable 24” expansion 2011:
+        <a href="https://www.gps.gov/space-segment" rel="noopener" target="_blank">gps.gov/space-segment</a></li>
+      <li id="q17">ESA Navipedia, “GPS Space Segment”: orbital period 11 h 58 min (half a sidereal day),
+        orbital inclination 55 degrees, semi-major axis 26,560 km:
+        <a href="https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment" rel="noopener" target="_blank">gssc.esa.int/navipedia: GPS Space Segment</a></li>
+      <li id="q18">US Space Force, Interface Specification IS-GPS-200N: minimum received power
+        of the GPS L1 signal of -128.5 dBm:
+        <a href="https://navcen.uscg.gov/sites/default/files/pdf/gps/IS-GPS-200N.pdf" rel="noopener" target="_blank">navcen.uscg.gov (PDF)</a></li>
+      <li id="q19">u-blox, MAX-M10 Product Summary (UBX-20017987): simultaneous reception of
+        GPS, Galileo, GLONASS and BeiDou (+ QZSS/SBAS), up to 10 Hz with ≥ 3 systems (25 Hz with
+        one), 1.5 m CEP, cold start 28 s, tracking sensitivity down to -167 dBm, under 25 mW
+        power consumption:
+        <a href="https://content.u-blox.com/sites/default/files/MAX-M10_ProductSummary_UBX-20017987.pdf" rel="noopener" target="_blank">u-blox.com: MAX-M10 (PDF)</a></li>
+      <li id="q20">Holybro, product page Pixhawk 6C: STM32H743 (480 MHz, 2 MB flash, 1 MB RAM),
+        IO processor STM32F103, redundant IMUs ICM-42688-P and BMI088, magnetometer IST8310,
+        barometer MS5611, PX4 preinstalled, ArduPilot from 4.3, M9N/M10 GPS port:
+        <a href="https://holybro.com/products/pixhawk-6c" rel="noopener" target="_blank">holybro.com: Pixhawk 6C</a></li>
+      <li id="q21">Antenna-Theory.com, “Half-Wave Dipole Antenna”: directivity 1.64 (2.15 dB),
+        input impedance 73 + j42.5 ohms, resonance at approx. 0.48 wavelengths (then approx. 70 ohms),
+        half-power beamwidth 78 degrees:
+        <a href="https://www.antenna-theory.com/antennas/halfwave.php" rel="noopener" target="_blank">antenna-theory.com: halfwave</a></li>
+      <li id="q22">Holybro, product page Pixhawk 6X: modular design (FMU, IMU and
+        baseboard level, connected via Pixhawk bus connectors), STM32H753 with 480 MHz,
+        triple IMU fit (ICM-45686, Rev 8) with temperature control and
+        vibration isolation, two barometers, baseboard variants Standard v2A/v2B and Mini:
+        <a href="https://holybro.com/products/pixhawk-6x" rel="noopener" target="_blank">holybro.com: Pixhawk 6X</a></li>
+      <li id="q23">Holybro documentation, “Pixhawk Baseboard v2 Ports”: ports of the
+        standard baseboard (compatible with Pixhawk 5X and 6X): two GPS ports, CAN1/CAN2,
+        Telem1 to Telem3, Ethernet port:
+        <a href="https://docs.holybro.com/autopilot/pixhawk-baseboards/pixhawk-baseboard-v2-ports" rel="noopener" target="_blank">docs.holybro.com: Baseboard v2 Ports</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>31 August 2026</strong> · Knowledge videos reissued: self-contained blocks, new voice</li>
+      <li><strong>13 August 2026</strong> · Title corrected: How you talk to your copter (previously the direction was the wrong way round)</li>
+      <li><strong>12 August 2026</strong> · Snippet protection: summary and tables blocked for Google snippets/AI Overviews (data-nosnippet), AI training crawlers excluded via robots.txt</li>
+      <li><strong>12 August 2026</strong> · Cross-references linked to the new video transmission guide</li>
+      <li><strong>12 August 2026</strong> · Video series (3 parts) embedded; diagrams from the series added; change history introduced</li>
+      <li><strong>12 August 2026</strong> · Partner cards DarwinFPV and Ampow, AI labelling in the footer</li>
+      <li><strong>18 July 2026</strong> · First publication after two review rounds; partner block added</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start funk_link -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">The number that counts in flight: the RC link from the inside · loudness, intelligibility and what range really costs. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/ey2hAopK20A" title="The number that counts in flight" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "The number that counts in flight",
+  "description": "The RC link from the inside: loudness, intelligibility and what range really costs",
+  "thumbnailUrl": "https://i.ytimg.com/vi/ey2hAopK20A/maxresdefault.jpg",
+  "uploadDate": "2026-08-29T18:00:00+02:00",
+  "duration": "PT10M55S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/ey2hAopK20A",
+  "contentUrl": "https://www.youtube.com/watch?v=ey2hAopK20A",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um die Funkstrecke zwischen dir und deiner Drohne.  Danach weißt du, welche Anzeige im Flug wirklich zählt.  Dein Empfänger meldet ein starkes Signal, und trotzdem stottert die Steuerung.  Zwei Wochen später meldet er ein schwaches — und alles läuft sauber.  Beide Anzeigen stimmen.  Nur misst die, auf die du schaust, gar nicht das, was du wissen willst.  Welche Zahl misst dann das Richtige — und warum schaut sie fast niemand an?  Stell dir ein volles Lokal vor.  Am Nebentisch brüllt jemand über drei Meter zu dir herüber, und du verstehst kein einziges Wort.  Dann beugt sich jemand zu dir und flüstert dir ins Ohr.  Leise, kaum zu hören — und du verstehst jede Silbe.  Lautstärke ist nicht Verständlichkeit.  Das eine lässt sich leicht messen, das andere entscheidet.  Genau darum geht es zwischen deiner Fernsteuerung und deiner Drohne.  Was dieses Video nicht behandelt, ist die Videoübertragung: Analog, DJI, HDZero und Walksnail sind ein eigenes Thema mit eigener Physik.  Hier geht es um Steuerung, Telemetrie und Satellitennavigation.  Auf einer FPV-Drohne laufen im Normalfall drei Funksysteme gleichzeitig.  Die Steuerstrecke bringt deine Steuerbewegungen zur Drohne und die Telemetrie zurück.  Die Videostrecke bringt das Kamerabild in die Brille.  Und der GPS-Empfänger hört nur passiv zu — er sendet selbst nichts.  Die drei sind technisch unabhängig: verschiedene Frequenzen, verschiedene Verfahren — und sie fallen unabhängig voneinander aus.  Das ist eine bewusste Architektur.  Die Steuerstrecke braucht Zuverlässigkeit bei winziger Datenmenge.  Die Videostrecke braucht das Gegenteil: enorme Datenmengen, darf dafür aber Bilder verlieren.  Deshalb überlebt ein guter RC-Link Situationen, in denen das Videobild längst schwarz ist.  Die Grundlage ist immer gleich: In der Fernsteuerung sitzt ein Sendemodul, in der Drohne ein Empfänger.  Der Sender erzeugt eine hochfrequente Trägerwelle und prägt ihr die Steuerdaten auf — das nennt man Modulation.  Der Empfänger macht das Gegenteil.  Gesendet wird in kleinen Paketen mit fester Wiederholrate, der Paketrate: Kanalwerte, Prüfsumme, ein Zeitfenster für die Antwort.  Denn der Link ist keine Einbahnstraße — moderne Empfänger senden Telemetrie zurück, von der Akkuspannung bis zur GPS-Position.  ExpressLRS nutzt für die Reichweite LoRa, eine Spreizband-Modulation auf Chirp-Basis.  Ein Chirp ist im Englischen das Zwitschern eines Vogels — und genau so klingt das Signal: ein Ton, dessen Frequenz beim Senden kontinuierlich nach oben gleitet.  Das Signal wird dabei über ein breiteres Frequenzband verschmiert als nötig.  Das klingt verschwenderisch, hat aber einen gewaltigen Vorteil: Der Empfänger kann das Chirp-Muster noch aus Signalen herausrechnen, die leiser sind als das Hintergrundrauschen.  Genau daher kommt die Reichweite moderner RC-Links.  Damit sich Piloten nicht gegenseitig stören, springen die Systeme viele Male pro Sekunde durch das Frequenzband.  Bei ExpressLRS wird das Sprungmuster aus der gehashten Bindphrase berechnet.  Wichtig: Die Bindphrase ist keine Verschlüsselung — sie verhindert nur Kollisionen.  Die Einblendung im Bild, das O S D, zeigt dir drei Werte für die Verbindungsqualität, und sie werden notorisch verwechselt.  RSSI ist die Lautstärke des ankommenden Signals in dBm, typisch zwischen 0 und etwa minus 130.  Sie sagt, wie viel Reserve bleibt — aber nicht, ob die Pakete verstanden werden.  LQ, die Link Quality, ist der Anteil der korrekt ankommenden Pakete in Prozent.  Das ist die Zahl, die zählt: Ein Link mit leisem RSSI und 100 Prozent LQ fliegt sich perfekt.  Einer mit lautem RSSI und 60 Prozent stottert.  Da ist er, der Widerspruch vom Anfang: Der eine hat gebrüllt, der andere geflüstert.  Und der Empfänger verlässt sich auf das, was er versteht.  Der dritte Wert, der Signal-Rausch-Abstand, kurz S N R, vergleicht das Signal mit dem Rauschen und steuert unter anderem die automatische Leistungsregelung.  Eine Eigenheit der schnellen FLRC-Modi: Dort zeigt S N R konstant null an — das ist kein Fehler.  Für die Warnschwelle empfiehlt das Projekt, den Alarm 5 bis 10 Dezibel über die Empfindlichkeitsgrenze der gewählten Rate zu setzen — bei 250 Hertz also etwa minus 103 bis minus 98.  Wer den Alarm hört, dreht um oder reduziert die Rate, bevor der Failsafe übernimmt.  RC-Links leben in zwei Frequenzbereichen: dem weltweit gleichen 2,4-Gigahertz-Band und dem Bereich um 900 Megahertz — in Europa 868, in den USA 915.  Die Physik dahinter: Je niedriger die Frequenz, desto geringer die Dämpfung, und desto besser schmiegt sich die Welle um Hindernisse.  Leistungen gibt man logarithmisch in dBm an, bezogen auf 1 Milliwatt: Plus 3 Dezibel heißt doppelte Leistung, plus 10 Dezibel zehnfache. 100 Milliwatt sind 20 dBm — gerechnet über die Definition.  Empfangspegel sind winzig und daher negativ.  Die entscheidende Eigenschaft des Empfängers ist die Empfindlichkeit: der leiseste Pegel, bei dem ein Paket noch verstanden wird.  Und der wichtigste Zusammenhang dieses Kapitels: Sie hängt an der Paketrate.  Je langsamer gesendet wird, desto tiefer hört der Empfänger ins Rauschen hinein.  Die Zahlen bei ExpressLRS auf 2,4 Gigahertz: minus 105 dBm bei 500 Hertz, minus 108 bei 250, minus 112 bei 150 und minus 115 bei 50 Hertz.  Auf 900 Megahertz geht es bis minus 123 bei 25 Hertz.  Deshalb ist mehr Sendeleistung die falsche erste Antwort auf Reichweitenprobleme: Von 500 auf 50 Hertz zu schalten bringt 10 Dezibel — das entspräche einer Verzehnfachung der Sendeleistung, kostet aber nichts außer Latenz.  Ein Blick in die Rekordliste des Projekts: 101,3 Kilometer auf 2,4 Gigahertz, geflogen mit 50 Hertz und 2.000 Milliwatt — einer Leistung, die in Europa nicht zulässig ist, dazu gleich mehr.  Viele dieser Flüge endeten nicht mit einem Abriss: Die Piloten sind schlicht umgekehrt. 2,4 Gigahertz ist für Long Range keine Notlösung, sondern vollwertig.  Funk mit geringer Reichweite läuft in Deutschland über Allgemeinzuteilungen der Bundesnetzagentur: keine eigene Lizenz, aber feste Parameter — maßgeblich ist die Verfügung 91 aus 2025.  Wichtig: Die Grenzwerte sind Strahlungsleistungen, E I R P.  Es zählt, was die Antenne abgibt — ihr Gewinn rechnet mit.  Auf 2,4 Gigahertz sind 100 Milliwatt Strahlungsleistung die Obergrenze für frequenzspringende Breitbandsysteme — und dazu gehören moderne RC-Links.  Die 250-Milliwatt- oder 1-Watt-Stufen im Sendemodul sind eine Hardware-Fähigkeit, keine Erlaubnis.  Und die oft zitierten 25 Milliwatt sind gar keine RC-Link-Grenze: Das ist der Wert für das 5,8-Gigahertz-Band der Videosender.  Im 868er-Bereich ist die Lage komplizierter: 25 Milliwatt mit höchstens 1 Prozent Sendezeit-Anteil — oder 500 Milliwatt in einem schmalen Fenster mit höchstens 10 Prozent.  Ein RC-Link sendet aber praktisch dauernd, und das verträgt sich damit schlecht.  Das in amerikanischen Foren allgegenwärtige 915-Megahertz-Band taucht in der deutschen Tabelle schlicht nicht auf: Diese Hardware ist hier nicht zulässig, auch wenn sie problemlos zu kaufen ist.  Beim Kauf also die EU-Variante wählen — oder gleich 2,4 Gigahertz.  Das alles ist eine verkürzte Wiedergabe der Verfügung und keine Rechtsberatung.  Für deine nächste Runde heißt das drei Dinge.  Erstens: Schau im Flug auf die LQ, nicht auf den RSSI — und setz den Alarm 5 bis 10 Dezibel über die Empfindlichkeitsgrenze deiner Paketrate.  Zweitens: Wenn die Verbindung am Rand der Reichweite unruhig wird, dreh zuerst die Paketrate herunter, nicht die Sendeleistung hoch.  Der Schritt von 500 auf 50 Hertz bringt 10 Dezibel und kostet dich nichts als ein bisschen Latenz.  Drittens: Bleib in Deutschland bei 100 Milliwatt auf 2,4 Gigahertz und lass 915-Megahertz-Hardware im Regal.  Dieses Band gibt es hier nicht.  Reichweite kaufst du nicht mit Watt.  Du kaufst sie mit Geduld.  Wir bauen 13-Zoll-Drohnen und beraten herstellerneutral.  Den Volltext-Artikel mit allen Quellen und Zahlen findest du über den Link in der Beschreibung.  Und du: Auf welcher Paketrate fliegst du — und hast du den Alarm überhaupt eingestellt? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende funk_link -->
+
+<!-- video:start funk_systeme -->
+    <p class="muted">Which link belongs on your drone: Crossfire, Tracer, ExpressLRS · and why the strongest system is the worse one here. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/7qdRSahfqpY" title="Which link belongs on your drone" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Which link belongs on your drone",
+  "description": "Crossfire, Tracer, ExpressLRS, and why the strongest system is the worse one here",
+  "thumbnailUrl": "https://i.ytimg.com/vi/7qdRSahfqpY/maxresdefault.jpg",
+  "uploadDate": "2026-08-30T18:00:00+02:00",
+  "duration": "PT9M13S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/7qdRSahfqpY",
+  "contentUrl": "https://www.youtube.com/watch?v=7qdRSahfqpY",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um die Systeme, die deine Drohne steuern.  Danach weißt du, wonach du beim Kauf wirklich aussuchst.  Das System mit der größten Reichweite auf dem Papier ist in Deutschland das schlechtere.  Nicht, weil es schlecht wäre — es ist über ein Jahrzehnt bewährt.  Sondern weil du den Vorsprung hier gar nicht ausfahren darfst.  Und was tritt an seine Stelle? Ausgerechnet etwas, das keine Firma verkauft.  Stell dir jemanden vor, der sich einen schweren Geländewagen kauft.  Allradantrieb, Untersetzung, eine Wattiefe von achtzig Zentimetern.  Gefahren wird damit durch die Innenstadt.  Vierzig Kilometer pro Stunde, Ampel, Fußgängerzone, Parkhausschranke.  Alles ist da.  Nichts davon lässt sich benutzen.  Und weil es nicht benutzt wird, zahlt er es zweimal: einmal beim Kauf und einmal an der Zapfsäule.  Bei Funksystemen ist es genau so.  Die Frage ist nicht, welches auf dem Papier am weitesten kommt.  Die Frage ist, was davon an deiner Drohne, hier, in Deutschland, übrigbleibt.  Team BlackSheep hat mit dem Crossfire das System gebaut, das Long Range im FPV-Bereich populär gemacht hat: in Europa 860 bis 885 Megahertz, am Modul 10 bis 2.000 Milliwatt einstellbar — was davon zulässig ist, regelt nicht das Modul, sondern die deutsche Frequenztabelle; im 868er-Bereich ist das eng —, bidirektional mit Telemetrie, 150 Hertz Update-Rate.  Zwei Dinge tragen das System: die schiere Reife — über ein Jahrzehnt im Einsatz, vom 5-Zoll-Racer bis zum Berg-Wing — und das mit ihm eingeführte Protokoll CRSF, heute der Quasi-Standard zwischen Empfänger und Flight Controller, auch bei der Konkurrenz.  Der Hersteller wirbt mit bis zu minus 130 Dezibel Empfindlichkeit — eine Herstellerangabe für die langsamste Betriebsart.  Und sie passt zur Physik: niedrige Frequenz plus niedrige Rate gleich maximale Empfindlichkeit.  Die ehrliche Einordnung für Deutschland: Das 868er-Band ist eng, der Papier-Vorsprung lässt sich legal kaum ausfahren.  Wer das System aus dem Bestand fliegt, macht nichts falsch — wer neu kauft, sollte den Vergleich mit ExpressLRS führen.  Der Tracer ist die 2,4-Gigahertz-Antwort von TBS — und der Gegenentwurf zur eigenen Crossfire-Philosophie: statt maximaler Reichweite eine konstante Paketrate von 250 Hertz in beide Richtungen, ohne Moduswahl. 25 bis 100 Milliwatt, eigene Modulation, bis zu 12 Kanäle, zwei T-Antennen am Empfänger.  Die Zielgruppe: Piloten, die eine reaktionsschnelle, konstante Verbindung wollen und dafür aufs letzte Quäntchen Reichweite verzichten.  Die 100-Milliwatt-Obergrenze der EU-Firmware passt sauber zur Rechtslage — und die Konfigurationswelt ist dieselbe wie beim Crossfire.  Und damit zu dem, was keine Firma verkauft.  ExpressLRS ist kein Hersteller, sondern ein Open-Source-Projekt: Firmware und Protokoll sind offen, die Hardware bauen viele Firmen — von Radiomaster über BetaFPV bis GEPRC.  Technisch stecken Funkchips von Semtech drin — dieselben Bausteine wie in den weltweiten LoRa-Funknetzen des Internets der Dinge.  Die Offenheit hat zu einem Ökosystem geführt, in dem ein Empfänger unter zehn Gramm wiegt und unter 30 Euro kostet, ohne Reichweitenverzicht.  Die Paketrate ist frei wählbar und das zentrale Werkzeug: LoRa-Modi mit 50, 150, 250 und 500 Hertz, dazu die schnellen FLRC-Modi F500 und F1000, die Latenz gegen Empfindlichkeit tauschen.  Racing nimmt die schnellen Modi, Long Range 150 Hertz oder weniger.  Auch die Telemetrie ist einstellbar — von jedem zweiten bis zu jedem 64.  Paket.  Zwei Eigenheiten: Der Arm-Schalter gehört zwingend auf den Kanal Aux eins, der mit jedem Paket übertragen wird.  Und die Bindphrase ersetzt das Binden per Knopfdruck.  Warum es unsere Wahl ist: die 100-Milliwatt-Rechtslage des 2,4-Gigahertz-Bands, Empfindlichkeit bis minus 115 dBm, offene Firmware und ein Markt vom Ein-Gramm-Empfänger bis True Diversity.  Und die Rekordliste zeigt: Die Reichweite ist nicht der begrenzende Faktor.  Jede Antenne hat blinde Winkel — und an der Drohne kommt der eigene Rahmen dazu: Carbon schirmt Funk ab wie ein Blech, das haben wir im Carbon-Ratgeber belegt.  In bestimmten Fluglagen zeigt entweder die Nullstelle zum Piloten, oder der Rahmen steht im Weg.  Die Antwort heißt Diversity, in zwei Ausbaustufen.  Stufe eins, Antennen-Diversity: zwei Antennen, aber ein Funkchip — ein Umschalter wählt das bessere Signal.  Das kostet fast nichts und hilft schon deutlich, etwa beim Radiomaster RP3 oder beim Matek R24-D.  Stufe zwei, True Diversity: zwei komplette Empfangszüge, jeder fest mit eigener Antenne — beide hören immer, das bessere Paket gewinnt.  Kein Umschalten, keine falsche Entscheidung, etwa beim BetaFPV Super D oder beim Happymodel EP1 Dual.  Für Long Range ist das aus unserer Sicht die richtige Stufe: Antennen so verteilen, dass nie beide gleichzeitig im Carbon-Schatten liegen.  ExpressLRS setzt noch Gemini obendrauf: Das Sendemodul funkt dasselbe Paket gleichzeitig auf zwei Frequenzen, 40 Megahertz auseinander — ein True-Diversity-Empfänger hört beide.  Das erhöht nicht die Reichweite, aber der Anteil sauber ankommender Pakete, die Link Quality, kurz LQ, wird stabiler, gerade in gestörter Umgebung.  Gemini-fähige Hardware auf beiden Seiten vorausgesetzt.  Zwischen Empfänger und Flight Controller läuft ein eigenes, drahtgebundenes Protokoll.  Das ältere S-Bus überträgt nur in eine Richtung und arbeitet invertiert, was auf manchen Boards Zusatz-Hardware braucht.  Der heutige Standard ist CRSF: bidirektional über ein einziges Paar serieller Leitungen — Steuerkanäle hin, Telemetrie zurück.  Die Verkabelung ist immer gekreuzt: die Sendeleitung an die Empfangsleitung, T X an R X, und umgekehrt, dazu 5 Volt und Masse.  Standard sind 420.000 Baud, nur KISS erwartet 400.000.  Bei größeren Drohnen mit ArduPilot kommt MAVLink dazu, das Telemetrie-Protokoll der Autopilot-Welt.  ArduPilot verarbeitet die CRSF-Telemetrie direkt und erlaubt sogar Parameter-Änderungen über den RC-Link — Crossfire-Hardware transportiert MAVLink nativ.  Ein Kabelpaar, volle Kontrolle, keine separate Telemetrie-Funke.  Für deinen nächsten Kauf heißt das drei Dinge.  Erstens: Crossfire und Tracer bleiben solide.  Wer sie fliegt, steht nicht im Regen und muss nichts wegwerfen.  Zweitens: Für Long Range in Deutschland ist ExpressLRS auf 2,4 Gigahertz die Kombination, die wir selbst fliegen — mit True-Diversity-Empfänger und Antennen, die nie beide gleichzeitig im Carbon-Schatten liegen.  Drittens: Plan das Kabel mit ein, bevor du bestellst.  Verkabelt wird per CRSF, gekreuzt, T X an R X.  Der beste Link nützt nichts, wenn er invertiert am falschen Anschluss hängt.  Beim Neukauf muss der Vergleich mit ExpressLRS gewonnen werden — nicht andersherum.  Welches Modell konkret, mit Preisen und der ganzen Vergleichstabelle — die Liste steht im Ratgeber, Link in der Beschreibung.  Wir bauen 13-Zoll-Drohnen und beraten herstellerneutral.  Und du: Was fliegst du gerade — und würdest du es heute nochmal kaufen? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende funk_systeme -->
+
+<!-- video:start funk_gps -->
+    <p class="muted">The most important centimetre: GPS, antennas and the mounting that decides more than any buying decision. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/T_-rfcSypHE" title="The most important centimetre" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "The most important centimetre",
+  "description": "GPS, antennas and the mounting that decides more than any buying decision",
+  "thumbnailUrl": "https://i.ytimg.com/vi/T_-rfcSypHE/maxresdefault.jpg",
+  "uploadDate": "2026-08-31T18:00:00+02:00",
+  "duration": "PT9M18S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/T_-rfcSypHE",
+  "contentUrl": "https://www.youtube.com/watch?v=T_-rfcSypHE",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um Satellitennavigation und Antennen an deiner Drohne.  Danach weißt du, warum die Montage über alles davor entscheidet.  Das Signal, mit dem deine Drohne nach Hause findet, kommt leiser an als das Rauschen der Luft.  Es ist rechnerisch nicht zu hören — und der Empfänger hört es trotzdem.  Dann schraubst du ihn zwischen zwei Carbonplatten, und plötzlich ist er taub.  Warum wiegt ein Zentimeter Montage mehr als jede Kaufentscheidung davor?  Stell dir vor, jemand ruft dir etwas zu.  Nicht aus dem Nebenzimmer, sondern aus zwanzigtausend Kilometern Entfernung.  Was bei dir ankommt, ist leiser als das Rauschen im Raum.  Leiser als der Kühlschrank, leiser als der Verkehr draußen.  Trotzdem verstehst du ihn.  Du verstehst ihn nur aus einem Grund: Du weißt vorher genau, welchen Satz er sagt.  Du musst ihn nicht hören — du musst ihn nur wiedererkennen.  Und jetzt derselbe Ruf, und du gehst dabei in den Keller.  Eine einzige Betondecke, und das Wiedererkennen funktioniert nicht mehr.  Genau das ist die Geschichte dieses Videos.  Das amerikanische GPS besteht aus einer Grundordnung von 24 Satellitenplätzen auf sechs Bahnebenen — tatsächlich betrieben werden rund 31 Satelliten.  Sie fliegen in etwa 20.200 Kilometern Höhe und umrunden die Erde zweimal pro Tag; ein Umlauf dauert 11 Stunden und 58 Minuten.  Das Prinzip ist Laufzeitmessung: Jeder Satellit funkt permanent seine Position und die exakte Zeit einer Atomuhr.  Der Empfänger misst die Laufzeiten und errechnet daraus die Entfernungen.  Drei Entfernungen würden für einen Punkt reichen — aber die billige Quarzuhr im Empfänger ist viel zu ungenau.  Deshalb wird die Empfängeruhr als vierte Unbekannte mitgeschätzt, und dafür braucht es den vierten Satelliten.  Die Konstellation ist genau darauf ausgelegt: Von praktisch jedem Punkt der Erde sind mindestens vier sichtbar.  Wie leise das Signal ist, zeigt eine Zahl: Garantiert sind am Boden gerade einmal minus 128,5 dBm — um Größenordnungen leiser als alles, was der RC-Link verarbeitet.  Deshalb kompromisslos: Der GPS-Empfänger gehört auf einen Mast über den Rahmen, nicht zwischen zwei Carbonplatten.  Moderne Module empfangen längst nicht mehr nur GPS: Der verbreitete u-blox M zehn verarbeitet GPS, Galileo, GLONASS und BeiDou gleichzeitig — bis zu 10 Positionen pro Sekunde, 1,5 Meter Genauigkeit, 28 Sekunden Kaltstart, Signale bis etwa minus 165 dBm, bei unter 25 Milliwatt Verbrauch.  Mehr sichtbare Satelliten heißt bessere Geometrie, gerade zwischen Hindernissen.  Auf den Modulen sitzt fast immer ein Kompass, denn ein Satellitenempfänger kennt seine Position, aber im Stand keine Blickrichtung.  Für Positionshaltung und Return to Home gilt: Kompass wie GPS so weit weg von Stromleitern wie möglich — auf den Mast.  Man kann an jedem Glied der Funkkette Geld ausgeben — aber kein Bauteil verändert die Verbindung so stark wie die Antenne und ihre Montage.  Die Standardantenne am Empfänger ist unspektakulär: ein Stück Koaxkabel mit freigelegtem Ende, meist in T-Form.  Elektrisch ist das ein Halbwellendipol, die Urform der Antenne.  Die Antennentheorie liefert dafür klare Kennwerte: Richtwirkung das 1,64-fache eines idealen Rundumstrahlers, Halbwertsbreite 78 Grad.  Übersetzt: quer zur Achse am stärksten, in Achsrichtung Nullstellen — das Abstrahlbild sieht aus wie ein Donut.  Deshalb montiert man Diversity-Antennen in unterschiedlicher Ausrichtung.  Die Länge folgt aus der Wellenlänge — gerechnet, nicht gemessen: Bei 2,4 Gigahertz ist die Welle rund 12,5 Zentimeter lang, der Dipol gut 6.  Bei 868 Megahertz sind es gut 17 Zentimeter.  Das erklärt die unhandlichen 868er-Antennen — und warum man Antennen nie kürzt oder knickt: Eine falsche Länge verstimmt die Antenne, die Leistung wird zum Teil reflektiert statt abgestrahlt.  Antennengewinn in dBi entsteht nie aus dem Nichts, sondern immer durch Bündelung: in eine Richtung lauter, in andere leiser.  An der Drohne, die sich frei dreht, ist wenig Gewinn und gleichmäßige Abstrahlung richtig.  Hoher Gewinn gehört auf die Bodenseite, wo eine Richtantenne nachgeführt werden kann.  Ein Dipol strahlt linear polarisiert: Stehen Sende- und Empfangsantenne gekreuzt zueinander, kommt deutlich weniger an.  Also parallel ausrichten — an der Drohne praktisch senkrecht nach oben oder unten.  Die zirkularen Pilzantennen des Videobereichs sind ein eigenes Thema: Sie gehören zur Videostrecke, nicht zur Steuerung.  Bleibt die Montage — und hier zahlt sich der Carbon-Ratgeber aus: Der Rahmen ist für Funk ein Blech.  Also Antennenenden frei aus dem Rahmenschatten führen, nicht am Arm entlang, nicht zwischen die Platten.  Kabelbinder-Röhrchen an den Standoffs sind die einfachste gute Lösung.  Und: Die winzigen U.FL-Stecker sind nur für wenige Steckzyklen gebaut — Vielwechsler planen SMA ein.  Und jetzt die Platine, die aus genau diesem Grund so groß ist.  Bei großen Drohnen ab 13 Zoll wandert die Elektronik zur Autopilot-Welt, und dort ist Pixhawk der offene Hardware-Standard.  Ein verbreiteter Vertreter ist der Pixhawk sechs C von Holybro: ein 480-Megahertz-Hauptprozessor, ein separater Ein-Ausgabe-Prozessor, die Lageerfassung doppelt ausgeführt und vibrationsentkoppelt montiert.  Softwareseitig laufen darauf die beiden großen offenen Autopiloten PX4 und ArduPilot.  GPS kommt per Standardstecker, der RC-Link per CRSF auf einen seriellen Anschluss, die Bodenstation per MAVLink.  Damit schließt sich der Kreis: alles offene, dokumentierte Schnittstellen.  Warum Autopilot-GPS-Module so groß sind? Wegen der Antenne.  Das Satellitensignal kommt an der Hörbarkeitsgrenze an, und eine Antenne kann nur die Energie verwerten, die ihre Fläche einfängt.  Die großen Module tragen eine keramische Flächenantenne mit Massefläche, die zum Himmel bündelt und die Elektronik darunter abschirmt.  Die daumennagelkleinen FPV-Module verschenken Empfindlichkeit genau dann, wenn es darauf ankommt.  Ein 13-Zöller hat Platz und Traglast — also gehört das große Modul drauf, auf den Mast.  Eine Stufe darüber steht der Pixhawk sechs X: Rechner und Anschlussplatine sind getrennt, das Modul steckt auf einem Baseboard mit zwei GPS-Anschlüssen, drei Telemetrie-Ports und Ethernet.  Wichtig beim Bestellen: Das Baseboard allein ist keine Flugsteuerung.  Für den Einstieg in die 13-Zoll-Klasse bleibt der sechs C unsere Empfehlung.  Für deinen Build heißt das drei Dinge.  Erstens: GPS und Kompass gehören auf den Mast, über den Rahmen, weg von den Stromleitern.  Minus 128,5 dBm verzeihen keine Abschirmung.  Zweitens: Führ die Antennenenden frei aus dem Rahmenschatten heraus, richte sie parallel zur Bodenantenne aus — und kürz sie niemals.  Ein Kabelbinder-Röhrchen am Standoff kostet nichts und bringt mehr als das nächstteurere Modul.  Drittens: Wenn du ohnehin in der 13-Zoll-Klasse baust, nimm das große Modul mit der keramischen Flächenantenne.  Der Platz ist da, die Traglast auch — und die Fläche ist das eigentliche Bauteil.  Antennenlänge ist Physik, keine Designfrage.  Und der Mast ist kein Schönheitsfehler.  Wir bauen 13-Zoll-Drohnen und beraten herstellerneutral zu Funk, Navigation und Aufbau.  Den Volltext-Artikel mit allen Quellen findest du über den Link in der Beschreibung.  Und du: Wo sitzt dein GPS-Modul gerade — und wie viele Satelliten siehst du damit im Stand? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende funk_gps -->
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="../ratgeber.html">All guides</a>
+        <a href="../ratgeber.html#teilelisten">Parts lists</a>
+        <a href="../index.html#neuigkeiten">News</a>
+        <a href="../aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="../service-aufbau.html">Assembly and custom builds</a>
+        <a href="../service-reparatur.html">Repair</a>
+        <a href="../service-beratung.html">Technical consulting</a>
+        <a href="../service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="../impressum.html">Legal notice</a>
+        <a href="../datenschutz.html">Privacy</a>
+        <a href="../nutzungsbedingungen.html">Terms of use</a>
+        <a href="../ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+</body>
+</html>

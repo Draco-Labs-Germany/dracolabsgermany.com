@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the copter can carry: payload and gimbal guide | Draco Labs</title>
+<meta name="description" content="Payload and image stabilisation for FPV and long-range copters: what a gimbal costs in weight and current, when two axes are enough and when EIS is better.">
+<meta name="keywords" content="drone payload, drone gimbal, 2-axis 3-axis gimbal, electronic image stabilisation, EIS drone, rolling shutter jello, copter vibration damping, multicopter centre of gravity">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the copter can carry: payload and image stabilisation">
+<meta property="og:description" content="What a gimbal costs in weight, current and build height, why the third axis is the most expensive one and when a fixed mount with damping delivers the better image.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the copter can carry: payload and image stabilisation">
+<meta name="twitter:description" content="Gimbal or electronic stabilisation? Weight, current, field of view and the law, with sourced figures.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What the copter can carry: payload, sensors and image stabilisation",
+  "description": "Payload and gimbal guide for FPV and long-range copters: power demand, centre of gravity, vibration damping, 2 versus 3 axes, electronic stabilisation and the legal limits.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg",
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-11-21",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What the copter can carry",
+      "item": "https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="../leistungen.html">Services</a>
+      <a href="../ratgeber.html">Guides</a>
+      <a href="../ratgeber.html#teilelisten">Parts lists</a>
+      <a href="../index.html#neuigkeiten">News</a>
+      <a href="../aktionen.html">Deals</a>
+      <a href="../index.html#ueber">About</a>
+      <a href="../index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-nutzlast-gimbal.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">What the copter can carry</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>What the copter can carry</h1>
+    <p class="teaser">Payload, sensors and image stabilisation: what a gimbal costs, why the third axis is the most expensive one and when a fixed mount with good damping delivers the better image.</p>
+    <p class="meta">Guide · Camera &amp; payload · Reading time approx. 26 min · Updated: November 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/nutzlast-gimbal-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. What payload really costs</a></li>
+        <li><a href="#k2">2. The centre of gravity is the harder limit</a></li>
+        <li><a href="#k3">3. Where the image shake comes from</a></li>
+        <li><a href="#k4">4. Vibration damping, and why softer is not better</a></li>
+        <li><a href="#k5">5. The mechanical gimbal</a></li>
+        <li><a href="#k6">6. Two axes or three, and what the third one costs</a></li>
+        <li><a href="#k7">7. Electronic stabilisation</a></li>
+        <li><a href="#k8">8. Rolling shutter: the limit where EIS ends</a></li>
+        <li><a href="#k9">9. Gimbal versus EIS: the honest comparison</a></li>
+        <li><a href="#k10">10. Sensors beyond the camera</a></li>
+        <li><a href="#k11">11. How a gimbal connects to the flight controller</a></li>
+        <li><a href="#k12">12. Law: weight and camera change the category</a></li>
+        <li><a href="#k13">13. The decision path</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p><strong>Payload is paid for several times over.</strong> On a 13-inch copter of around
+      3.2&nbsp;kg, 220&nbsp;g of camera and gimbal are around 7&nbsp;per cent more take-off weight.
+      According to the manufacturer's table, however, they cost around 13&nbsp;per cent more hover
+      power, because the motor moves out of its most efficient range. <strong>Gimbal and damping solve
+      different problems:</strong> the gimbal takes out the slow attitude changes, the damping takes out
+      the fast vibration. If you use one in place of the other, you get neither. <strong>The third
+      axis is the most expensive one.</strong> From the same manufacturer, with an identical load
+      capacity, the 3-axis version weighs 240&nbsp;g and the 2-axis version 180&nbsp;g: a third more
+      weight for the yaw axis alone, which removes the fewest image errors. <strong>Electronic
+      stabilisation costs field of view instead of grams</strong> and is therefore almost always the
+      right choice for light builds. And: a camera on board makes you <strong>subject to registration,
+      regardless of weight</strong>.</p>
+    </div>
+
+    <p>We have already written detailed guides on the <a href="../ratgeber-carbon-frame.html">frame</a>, the
+    <a href="../ratgeber-motoren.html">motors</a>, the <a href="../ratgeber-akku-13-zoll.html">battery</a>
+    and the <a href="../ratgeber-videouebertragung.html">video transmission</a>.
+    With those, the copter is complete and the image reaches the pilot.
+    What remains open is the question in between: <em>what</em> hangs under the copter, and why does
+    the image still look as if it were shaking? This guide treats the payload as what it
+    technically is: a mass on a lever arm that draws current, needs build height and changes the
+    legal class of the aircraft. And it treats image stabilisation as what
+    it is: two completely different methods that carry the same word in their name.</p>
+
+    <p><strong>What this article does not cover:</strong> the video transmission itself, that is the
+    link <em>after</em> the camera, is covered completely in the
+    <a href="../ratgeber-videouebertragung.html">guide to video transmission</a>. Choosing a camera
+    by image quality (sensor size, bitrate, colour profiles) is a topic of its own and will follow later.
+    The flight controller and the ESC (electronic speed controller) have their own guides
+    (<a href="../ratgeber-flight-controller.html">flight controller</a>,
+    <a href="../ratgeber-esc.html">ESC</a>). Here we only deal with the interface through which a
+    gimbal is controlled. Surveying and photogrammetry workflows
+    are application topics, not component topics, and are left out.</p>
+
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
+    source. Where we have calculated instead of measured, it says so explicitly. In case
+    we have made a mistake, feel free to contact us at any time.</p>
+    <p class="muted klein"><strong>Transparency:</strong> Some product links in
+    this article are affiliate links and marked as (Ad). If you buy through them, we receive
+    a small commission, and the price does not change for you. We only recommend what we
+    can justify technically, and the justification is always in the text.</p>
+
+
+    <h2 id="k1">1. What payload really costs</h2>
+<!-- bild:start nutzlast-gimbal-schubkette -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-schubkette.jpg" alt="Render: a motor with propeller on a thrust test stand"
+        width="1200" height="675" loading="lazy">
+      <figcaption>What counts is not the maximum thrust but how far up the throttle a motor already is in hover. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-schubkette -->
+    <p>The naive calculation goes like this: the copter lifts 5.8&nbsp;kg, it weighs 3.2&nbsp;kg, so
+    2.6&nbsp;kg remain for the payload. This calculation is correct in every single step and
+    worthless in its result, because no multicopter hovers at full throttle. What counts is not the
+    maximum thrust but the question of how far up the throttle a motor already is in hover and how
+    expensive the next gram becomes.</p>
+
+    <p>Let us calculate with an example. We assume a 13-inch copter with four MN4012 motors
+    with KV&nbsp;400 on 6S. They come from T-Motor, a manufacturer of
+    drone propulsion systems. Added to that are propellers with 13&nbsp;inch diameter and 4.4&nbsp;inch
+    pitch. The manufacturer's test stand table for exactly this combination at 22.2&nbsp;V
+    reads as follows:<sup><a href="#q1">1</a></sup></p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>Throttle</th><th>Thrust per motor</th><th>Current</th><th>Power</th><th>Efficiency</th></tr>
+    <tr><td>50 %</td><td>740 g</td><td>3.7 A</td><td>82.14 W</td><td><strong>9.01 g/W</strong></td></tr>
+    <tr><td>65 %</td><td>850 g</td><td>4.8 A</td><td>106.56 W</td><td>7.98 g/W</td></tr>
+    <tr><td>75 %</td><td>1,040 g</td><td>6.0 A</td><td>133.20 W</td><td>7.81 g/W</td></tr>
+    <tr><td>85 %</td><td>1,260 g</td><td>7.9 A</td><td>175.38 W</td><td>7.18 g/W</td></tr>
+    <tr><td>100 %</td><td>1,450 g</td><td>9.4 A</td><td>208.68 W</td><td>6.95 g/W</td></tr>
+    </table>
+</div>
+
+    <p>The decisive column is the one on the right. At half throttle this motor makes
+    9.01&nbsp;grams of thrust from every watt, at full throttle only 6.95&nbsp;grams.<sup><a href="#q1">1</a></sup>
+    This is not a peculiarity of this motor but applies to brushless drives in general and
+    is explained in more detail in the <a href="../ratgeber-motoren.html">motor guide</a>. For the payload
+    it means: <strong>every additional gram not only costs its own thrust but also
+    shifts the entire drive into a worse efficiency.</strong> You pay
+    twice.</p>
+
+    <p>For the example we assume a take-off weight of 3,156&nbsp;g. This is an assumed
+    figure, not a measurement. Four motors share
+    this load, so <strong>789&nbsp;g per motor in hover</strong> (our calculation:
+    3,156&nbsp;÷&nbsp;4). This puts the copter between the 50&nbsp;per cent row and the
+    65&nbsp;per cent row of the table.</p>
+
+    <p>Now we attach a payload: a compact 3-axis gimbal with 164&nbsp;g<sup><a href="#q2">2</a></sup>
+    and a thermal imaging module with 56&nbsp;g<sup><a href="#q3">3</a></sup>, together
+    <strong>220&nbsp;g</strong>. The take-off weight rises to 3,376&nbsp;g, the hover thrust per
+    motor to <strong>844&nbsp;g</strong> (our calculation). For the power we interpolate linearly between the two
+    measuring points of the manufacturer's table. The real curve is bent, so the
+    result is an approximation and not a measurement: one motor needs around 105.2&nbsp;W instead of
+    93.0&nbsp;W before. For all four together: <strong>421&nbsp;W instead of 372&nbsp;W</strong>.</p>
+
+    <p>The result is the core of this chapter. The payload weighs <strong>just under
+    7&nbsp;per cent</strong> of the take-off weight but costs <strong>around 13&nbsp;per cent</strong>
+    more hover power (our calculation). With the same battery this means roughly
+    <strong>12&nbsp;per cent less flight time</strong>. So if you are wondering whether the camera "will
+    still fit on as well", you should not compare the take-off weight but the power in
+    hover.</p>
+
+    <p>For the question of how much reserve has to remain at all, there is a well-documented figure.
+    ArduPilot describes the hover throttle value as the parameter <code>MOT_THST_HOVER</code> and
+    states that it is "usually between 0.2 and 0.6", and even lower with a high
+    power-to-weight ratio.<sup><a href="#q4">4</a></sup> As a starting value for the first tuning flights
+    the documentation recommends setting the parameter to "0.25 or below", that is
+    deliberately cautious.<sup><a href="#q5">5</a></sup> A copter that hovers at 60&nbsp;per cent throttle
+    has hardly any reserve left for control inputs, wind and failures. That is exactly where you end
+    up when payload is added without recalculating.</p>
+
+    <h2 id="k2">2. The centre of gravity is the harder limit</h2>
+<!-- bild:start nutzlast-gimbal-schwerpunkt -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-schwerpunkt.jpg" alt="Render: a copter with a camera at the front, the centre of gravity lies ahead of the middle"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Camera and gimbal sit at the front, so the front motors permanently have to deliver more than the rear ones. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-schwerpunkt -->
+    <p>The previous chapter pretended that the load is distributed evenly across four motors.
+    It almost never is. A camera hangs at the front, a gimbal hangs at the front and below, and both
+    therefore sit well ahead of the geometric centre of the copter. The centre of gravity moves forward,
+    and because a multicopter wants to hover level, the front motors permanently have to deliver
+    more than the rear ones.</p>
+
+    <p>A worked example with assumed figures shows how quickly this becomes uncomfortable. If the
+    thrust distribution between front and rear is <strong>64.6 to 35.4&nbsp;per cent</strong>,
+    the front motors of the example copter from chapter 1 each have to carry 1,020&nbsp;g, the rear ones
+    only 558&nbsp;g each (our calculation). The front motor therefore works at a completely different
+    operating point from the rear one. It consumes more, runs warmer and has less reserve for
+    control inputs. If the battery moves back until the distribution is 54 to 46&nbsp;per cent,
+    the front motors still deliver around 17&nbsp;per cent more than the rear ones (our
+    calculation).</p>
+
+    <p>What matters is the correct interpretation of such figures. If you weigh a fuselage on two scales to
+    determine the centre of gravity, you get a <em>support load distribution</em>. That is not
+    the same as the thrust distribution in flight, even though both look like a pair of percentages. The
+    support load distribution only tells you where the centre of gravity lies along the length of the plate. The
+    thrust distribution only results from the relation between the centre of gravity and the motor positions. If you
+    confuse the two, you take a nose-heavy copter for a balanced one.</p>
+
+    <p>The most important finding from the worked example is a different one, however:
+    <strong>payload can hardly be compensated for by moving light components.</strong>
+    On the example copter, a camera weighing 36&nbsp;g that moves 100&nbsp;mm to the rear
+    shifts the overall centre of gravity by a mere 1.1&nbsp;mm. The entire GPS assembly with
+    60&nbsp;g over 230&nbsp;mm yields 4.4&nbsp;mm. For comparison: a battery of around 1,100&nbsp;g
+    shifts it by 0.35&nbsp;mm for every millimetre it moves itself (our calculation). <strong>You can
+    only trim with the heaviest component</strong>, and that is almost always the battery. Pushing small
+    components back and forth is wasted time.</p>
+
+    <p>This results in an order of work: define the payload first,
+    then design the battery position, not the other way round. If you finish the battery mount and then
+    bolt a camera to the front, you have no degree of freedom left. A gimbal that
+    hangs under the copter should sit as far <em>behind</em> the front edge as the design allows,
+    even if that restricts the usable downward viewing angle.</p>
+
+    <h2 id="k3">3. Where the image shake comes from</h2>
+<!-- bild:start nutzlast-gimbal-frequenzen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-frequenzen.jpg" alt="Render: a frequency spectrum with individual peaks"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A shaky image has two causes, attitude and vibration, and the two need different remedies. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-frequenzen -->
+    <p>Before talking about stabilisation, you have to sort out <em>what</em> exactly is to be
+    stabilised. A shaky copter image has two completely different causes, and they are
+    fought with completely different means.</p>
+
+    <p><strong>First, the attitude.</strong> A multicopter flies forward by tilting
+    forward. It compensates for wind by tilting. Every control input is a
+    change of attitude. These are slow movements in the range of fractions of a second to
+    several seconds, and they are physically unavoidable: without tilt there is no propulsion. In the image
+    they appear as a tilting horizon and as a wandering frame.</p>
+
+    <p><strong>Second, the vibration.</strong> Motors spin, propellers beat the air, the frame
+    oscillates. These are fast, periodic excitations in the range of about a hundred to several
+    hundred hertz. In the image they do not appear as tilting but as trembling, as blur and,
+    on cameras with line-by-line readout, as a wobbling distortion (see chapter 8).</p>
+
+    <p>The frequencies can be named. The flight software Betaflight derives the fundamental frequency
+    from the motor speed by dividing the revolutions per minute by 60.
+    In addition it filters its harmonics: by default twelve notch filters run per axis, covering "the first three
+    harmonics of the noise signature of each motor".<sup><a href="#q6">6</a></sup> On a
+    copter whose motors run at around 5,000&nbsp;revolutions per minute in hover, the
+    fundamental frequency is therefore around 83&nbsp;Hz (our calculation: 5,000&nbsp;÷&nbsp;60). A
+    three-blade propeller beats the air three times per revolution, so the so-called blade pass frequency
+    is around 250&nbsp;Hz (our calculation). This is exactly the range in which damping has
+    to work.</p>
+
+    <p>Why is the separation so important? Because <strong>a gimbal does not take away the vibration and
+    damping does not compensate for the attitude.</strong> A gimbal controls angles. It is an
+    attitude controller with a bandwidth far below 250&nbsp;Hz. High-frequency
+    vibration passes through it or excites its own mechanics. Vibration
+    damping, in turn, is a spring-mass system. It blocks high frequencies but follows
+    slow attitude changes almost unhindered. If you bolt a gimbal rigidly to a vibrating
+    frame, you get a trembling image with a level horizon. If you only damp, you get a
+    steady image that tilts along with every turn.</p>
+
+    <p>That is why the order is always the same: <strong>first reduce the vibration at
+    the source</strong> (balanced propellers, firmly bolted motors, stiff
+    frame), <strong>then damp</strong>, <strong>and only then talk about attitude
+    stabilisation</strong>. A gimbal on a badly balanced copter is expensive weight.</p>
+
+    <h2 id="k4">4. Vibration damping, and why softer is not better</h2>
+<!-- bild:start nutzlast-gimbal-daempfung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-daempfung.jpg" alt="Render: a mass on a spring as a model of damping"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Damping has to match the mass it carries: softer is not automatically better. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-daempfung -->
+    <p>Vibration can be measured, and before it ruins the image. The flight controller
+    already measures it, because its own attitude control suffers from it. ArduPilot gives
+    clear limits for this: values <strong>below 30&nbsp;m/s²</strong> are "normally acceptable",
+    above that problems occur, and <strong>above 60&nbsp;m/s²</strong> there are "almost always
+    problems" with position or altitude hold.<sup><a href="#q7">7</a></sup> In addition the
+    software counts so-called clipping events, in which the accelerometer runs into its
+    limit. Zero is ideal, "low numbers (below 100)" are still considered
+    fine.<sup><a href="#q7">7</a></sup> These values apply to the flight controller, not to the
+    camera, but they are the best indicator available: a copter whose FC sits cleanly also offers
+    usable conditions for the camera.</p>
+
+    <p>For the damping itself there is a rule that is often misunderstood. The ArduPilot
+    documentation puts it unmistakably: <strong>"too much is just as bad as too
+    little".</strong><sup><a href="#q8">8</a></sup> Damping is a spring-mass system, and
+    a spring-mass system has a natural frequency. If this natural frequency happens to lie close to
+    the excitation, the damping amplifies the oscillation instead of blocking it. A soft
+    suspension with a light payload has a low natural frequency and starts to rock during
+    slow manoeuvres. A hard suspension blocks nothing at all.</p>
+
+    <p>The decisive relationship is therefore <strong>the match between the damping material
+    and the mass it is supposed to carry</strong>. The documentation explicitly points out
+    that "the amount and type of damping medium must be carefully matched to the weight (the mass) of the
+    part to be isolated".<sup><a href="#q8">8</a></sup> And it names a
+    trap for everyone who buys ready-made dampers. To work optimally, "practically all
+    off-the-shelf solutions are designed for an isolated mass that weighs at least five to
+    ten times as much as an average autopilot".<sup><a href="#q8">8</a></sup> Ready-made rubber mounts from the model shop are therefore
+    almost always intended for heavier loads than those put on them, and so they work
+    in the wrong range.</p>
+
+    <p>As materials, the documentation lists foam adhesive pads, gel tapes, printed
+    damping platforms, O-ring suspensions and foam earplugs as practicable solutions.
+    For gels it warns of failure through heat.<sup><a href="#q8">8</a></sup> And it contains
+    an inconspicuous but useful note: you should make sure that a
+    strap "does not hold the component down so tightly that it impairs the damping effect of the
+    pads".<sup><a href="#q8">8</a></sup> Exactly that happens regularly: mounted with clean
+    damping, then pulled tight with a hook-and-loop strap, which bridges the damping.</p>
+
+    <p>For a camera payload this means: the damping belongs <em>between</em> the frame and
+    the camera mount and has to be matched to the weight of exactly this camera. Nothing may
+    short-circuit it, neither a taut cable nor a hook-and-loop strap nor an additional brace "to be
+    on the safe side".
+    A cable that is stiff enough to transmit vibration is part of the suspension, whether you
+    plan it that way or not.</p>
+
+    <h2 id="k5">5. The mechanical gimbal</h2>
+<!-- bild:start nutzlast-gimbal-aufbau -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-aufbau.jpg" alt="Render: a geared drive next to a direct drive"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Today's gimbals use brushless motors in direct drive, without a gearbox between motor and axis. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-aufbau -->
+    <p>A gimbal is a cardanic suspension: the camera sits in a frame that can rotate about
+    one or more axes. Motors hold it in the desired attitude against the movement of the
+    copter. The design common today uses brushless motors in direct drive
+    (technical term: brushless gimbal), that is without a gearbox between motor and axis.</p>
+
+    <p>BaseCam Electronics, maker of the widely used gimbal controller SimpleBGC, describes the
+    principle like this: each axis of rotation runs "through the centre of gravity of the system of camera and frame" and is
+    rigidly connected to the motor.<sup><a href="#q9">9</a></sup> This sentence is the most important
+    design rule of all. <strong>A gimbal has to be balanced</strong>, in such a way
+    that the camera stays put by itself in every position. If it is not, the motor has to
+    apply a holding torque permanently, draws current, gets warm, and the control loop loses exactly
+    the reserve it would need for fast disturbances. If you swap a camera and do not
+    readjust the balance, you effectively have a different gimbal.</p>
+
+    <p>The control itself works with attitude sensors directly at the camera: gyroscopes and
+    accelerometers are "mounted on the camera platform" and supply the angles that
+    are corrected.<sup><a href="#q9">9</a></sup> Optionally a second sensor on the frame is
+    added, whose data the controller evaluates at the same time in order to stabilise more
+    precisely.<sup><a href="#q9">9</a></sup> This is an essential difference from
+    electronic stabilisation: the gimbal measures where the camera sits and closes
+    the control loop mechanically.</p>
+
+    <p>Two advantages inherent in the design follow from this. First, in direct drive there is "no
+    backlash of the kind inherent in gears or belts"<sup><a href="#q9">9</a></sup> A
+    geared gimbal always has a breakaway torque and a reversal backlash, and both are visible in the image.
+    Second, according to the manufacturer this design needs "no complex and expensive high-resolution
+    encoders for each axis", because the small sensor board on the camera platform
+    is sufficient.<sup><a href="#q9">9</a></sup> That explains why usable gimbals have become
+    affordable at all. In the top class encoders are fitted anyway, because they improve the
+    control quality and the behaviour when approaching the end positions.</p>
+
+    <p>How good the result is, manufacturers state as a residual angle error. Compact models for
+    UAS use quote an angular vibration range of <strong>±&nbsp;0.01°</strong> for the
+    3-axis model<sup><a href="#q2">2</a></sup> and <strong>±&nbsp;0.02°</strong> for the
+    2-axis model of the same series.<sup><a href="#q10">10</a></sup> These are
+    manufacturer figures, we have not verified them by measurement. As an order of magnitude, however, they say
+    something essential: the residual movement is clearly below what a single image pixel covers at
+    common focal lengths. A cleanly built and balanced gimbal is mechanically
+    superior to the image it carries.</p>
+
+    <h2 id="k6">6. Two axes or three, and what the third one costs</h2>
+<!-- bild:start nutzlast-gimbal-achsen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-achsen.jpg" alt="Render: a gimbal with two axes next to one with three axes"
+        width="1200" height="675" loading="lazy">
+      <figcaption>What is interesting is not the number of axes but which image error each axis removes. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-achsen -->
+    <p>This is the question that matters when building, and it is usually asked the wrong way.
+    "Three axes are better than two" is not an answer but a price quote. What is interesting
+    is <em>which image error</em> each axis removes.</p>
+
+    <p>The three axes are called pitch (looking up and down), roll (tilting of the
+    horizon) and yaw (rotation about the vertical axis, that is the viewing direction). Their effect on
+    the image differs clearly:</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>Axis</th><th>What it removes from the image</th><th>Correctable afterwards?</th></tr>
+    <tr><td><strong>Roll</strong></td><td>tilted horizon when flying turns</td><td>yes, but with cropping</td></tr>
+    <tr><td><strong>Pitch</strong></td><td>the frame wandering up and down when accelerating</td><td>yes, but with cropping</td></tr>
+    <tr><td><strong>Yaw</strong></td><td>the viewing direction wandering when turning</td><td>only to a limited extent</td></tr>
+    </table>
+</div>
+
+    <p>Pitch and roll are the two axes that shift the image content <em>within</em> the scene.
+    The yaw axis, by contrast, determines <em>where</em> the camera looks in the first place. Exactly
+    this leads to the point that is often overlooked: <strong>for a steady image from a fixed viewing direction
+    you do not need the yaw axis.</strong> For a camera that is to track an object independently of
+    the direction of flight, you need it without fail.</p>
+
+    <p>This classification is built into the open standards themselves. MAVLink is the common
+    protocol through which almost all flight controllers talk to accessories and the ground station. Its
+    specification lists the axes as separately <em>optional</em> capabilities of a gimbal.
+    Dedicated flags indicate whether a device supports "rotating around the roll axis", "around the pitch axis" or "around the
+    yaw axis".<sup><a href="#q11">11</a></sup> A gimbal with two axes is therefore
+    not an incomplete device but an intended design.</p>
+
+    <p>It becomes even clearer when looking at how a gimbal is <em>controlled</em>. The
+    central command in ArduPilot is called <code>MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW</code> and moves
+    the gimbal "to desired pitch/yaw angles or rates".<sup><a href="#q12">12</a></sup> The
+    roll axis does not appear in the name of this command at all, and that is no oversight: in the
+    MAVLink specification, roll is defined as a <em>stabilisation</em> axis. The
+    corresponding flag describes holding the roll angle "at an absolute angle relative to the
+    horizon" and states explicitly: "this is generally the default
+    with a stabilising gimbal".<sup><a href="#q11">11</a></sup> The specification uses the same
+    wording for the pitch axis.<sup><a href="#q11">11</a></sup></p>
+
+    <p><strong>Roll and pitch keep the image steady, the yaw axis points
+    it.</strong> For a pure camera image in the
+    direction of flight, the third axis is the one with the least benefit per gram.</p>
+
+    <p>And the grams can be quantified, because there are manufacturers that offer the same series in
+    both versions. For a compact UAS gimbal the 3-axis version weighs
+    <strong>240&nbsp;g</strong><sup><a href="#q13">13</a></sup>, the 2-axis version
+    <strong>180&nbsp;g</strong><sup><a href="#q10">10</a></sup>, and according to the data sheet both carry
+    the same payload of 400&nbsp;g.<sup><a href="#q13">13</a></sup><sup><a href="#q10">10</a></sup>
+    So here the third axis costs <strong>60&nbsp;g, a third more own weight</strong>
+    (our calculation: 240&nbsp;÷&nbsp;180), without increasing the load capacity. With the approach from
+    chapter 1, these 60&nbsp;g cost around 3.6&nbsp;per cent hover power on the example copter
+    (our calculation). That is the price of a function that does not make an image from a fixed viewing direction
+    any steadier.</p>
+
+    <p>The 2-axis version has usable ranges of travel: pitch ±&nbsp;127° and
+    roll ±&nbsp;60°.<sup><a href="#q10">10</a></sup> With such a setup you change the viewing direction
+    by turning the whole copter. For filming in motion that is the
+    more natural movement. For inspection flights, where the copter is supposed to stay put and the
+    camera is supposed to pan, it is a real disadvantage.</p>
+
+    <p><strong>Be careful with the designation.</strong> "3-axis" on the packaging does not
+    necessarily mean that all three axes are actively controlled. Some devices only follow on one axis
+    mechanically or only allow it as a preset. The reliable test is not the
+    marketing but the data sheet: is there a <em>range of travel</em> and a
+    <em>motor</em> for each axis? In the flight controller configuration this corresponds to a separate
+    pair of parameters per axis for minimum and maximum angle, for example <code>MNT1_ROLL_MIN</code> and
+    <code>MNT1_ROLL_MAX</code>, each in degrees.<sup><a href="#q14">14</a></sup> What has no
+    sensible range there is not controlled either.</p>
+
+    <h2 id="k7">7. Electronic stabilisation</h2>
+<!-- bild:start nutzlast-gimbal-eis -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-eis.jpg" alt="Render: a large sensor image with a shifted crop inside it"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Electronic stabilisation outputs only a crop and shifts it so that the movement drops out. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-eis -->
+    <p>Electronic image stabilisation (technical term: EIS, Electronic Image Stabilization) solves
+    the same problem without moving parts. In essence the camera records a larger image than it
+    outputs. It shifts the output crop from frame to frame so that the movement
+    drops out.</p>
+
+    <p>A sensor manufacturer describes it concisely: EIS "intelligently crops every single frame
+    on the basis of motion sensor data in order to reduce image shake".<sup><a href="#q15">15</a></sup>
+    The decisive clause is "on the basis of motion sensor data": modern EIS does not guess the
+    movement from the image content but reads it from a gyroscope. That way it
+    also works where methods based on image content fail: with uniform surfaces, at
+    night, with moving objects in the image.</p>
+
+    <p>The price is always the same: <strong>field of view</strong>. What is reserved at the edge for the shift
+    is no longer available as image. A study on
+    gyroscope-based video stabilisation describes exactly this procedure: after the compensation
+    there are "black areas near the image borders", which can be "removed by
+    cropping". As a simple solution it suggests "choosing the crop factor larger than the
+    maximum expected image motion".<sup><a href="#q16">16</a></sup> The rougher the flight, the
+    more edge you have to sacrifice.</p>
+
+    <p>Exactly this gives rise to the core trade-off of this guide. <strong>A gimbal costs
+    weight and current, but no field of view. EIS costs field of view, but no weight and
+    hardly any current.</strong> On a copter whose payload budget is tight, that is
+    almost always the cheaper currency, especially as a wide-angle lens has plenty of reserve in its field
+    of view.</p>
+
+    <p>A second property of EIS is often overlooked: it works <em>backwards</em>. The
+    movement is measured and afterwards compensated in the image. There is no mechanical control loop
+    that could be too slow. In return it has a different weakness. The camera rotation is determined by
+    integrating the gyroscope measurements, and this measurement systematically contains
+    <strong>drift and noise</strong>.<sup><a href="#q16">16</a></sup> Over short periods
+    this is irrelevant. Over long recordings a horizon held purely by gyroscope slowly
+    wanders off unless an accelerometer corrects it. A mechanical gimbal has
+    the same problem and solves it in the same way: with gyroscope <em>and</em> accelerometer on the
+    camera platform.<sup><a href="#q9">9</a></sup></p>
+
+    <p>What is interesting for self-builders is that EIS does not have to take place in the camera. Free
+    tools stabilise videos afterwards on the computer "using motion data
+    from a gyroscope and optionally an accelerometer".<sup><a href="#q17">17</a></sup>
+    If the camera itself does not supply motion data, these can be recorded by a separate
+    device. The flight controller is named
+    explicitly.<sup><a href="#q17">17</a></sup> This turns a blackbox recording, which many
+    log for troubleshooting, into the data basis of the image stabilisation. These
+    tools also offer an "adaptive zoom level (dynamic cropping)" with an adjustable
+    limit<sup><a href="#q17">17</a></sup>, so they crop only as much as the respective passage
+    needs.</p>
+
+    <p>The disadvantage of this route has to be named honestly: it only takes effect after the flight. The
+    live image in the goggles stays shaky, and if you fly by the image, you fly by the
+    unstabilised one.</p>
+
+    <h2 id="k8">8. Rolling shutter: the limit where EIS ends</h2>
+<!-- bild:start nutzlast-gimbal-rollingshutter -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-rollingshutter.jpg" alt="Render: an image sensor that is read out line by line"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Sensors that read out line by line distort fast movements, and electronic stabilisation cannot bring that back. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-rollingshutter -->
+    <p>There is one image error where the mechanical gimbal is superior to the electronic method,
+    and it has to do with the design of today's image sensors.</p>
+
+    <p>Almost all cameras in copters use CMOS sensors that read out the image line by line
+    (technical term: rolling shutter). Teledyne Vision Solutions, a manufacturer of cameras for
+    industrial machine vision, describes the consequence like this: such sensors "distort images
+    of moving objects because they only ever read out one line of their array at a time". By the time they
+    read the next line, "the object has moved".<sup><a href="#q19">18</a></sup></p>
+
+    <p>The counterpart is called global shutter. It "starts and stops the
+    exposure of all pixels of an array simultaneously, electronically
+    controlled".<sup><a href="#q19">18</a></sup></p>
+
+    <p>Why is this so relevant for copters? Because a vibrating copter moves the camera exactly
+    during this line-by-line readout. Each image line is recorded from a minimally different
+    camera attitude. The result is not a shifted image but one that is <em>distorted within
+    itself</em>: straight objects become wavy, vertical edges wobble. In the
+    FPV scene the effect is called jello, after the wobbly dessert.</p>
+
+    <p>And this is where the fundamental difference lies. <strong>Shifting the
+    crop cannot undo a distortion inside the image.</strong>
+    Simple EIS shifts the crop and leaves the wobble in place. More sophisticated methods
+    explicitly correct the rolling shutter as well: free stabilisation tools list
+    "rolling shutter correction" as a feature of its own.<sup><a href="#q17">17</a></sup> This
+    works because, with a known readout time and a known rotation rate, each line can be
+    calculated back individually. But it remains a reconstruction from data that are already distorted.</p>
+
+    <p>A mechanical gimbal does not have this problem in the first place, because it holds the camera steady <em>during</em>
+    the exposure. Nothing is calculated back, because nothing was distorted. If you
+    fly long focal lengths or take images for surveying and analysis, where geometric
+    fidelity counts, you have a factual argument for the gimbal here that cannot be
+    made up for with software.</p>
+
+    <p>The practical lever for everyone else remains chapters 3 and 4: jello is first of all a
+    vibration problem. Balanced propellers and a matching damping remove the cause.
+    Every form of stabilisation only treats the consequence.</p>
+
+    <h2 id="k9">9. Gimbal versus EIS: the honest comparison</h2>
+<!-- bild:start nutzlast-gimbal-vergleich -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-vergleich.jpg" alt="Render: a copter with a gimbal underneath and the ground clearance it needs"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A gimbal hangs under the copter and needs ground clearance, which means taller landing legs. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-vergleich -->
+    <p>Let us put the sourced figures side by side. The gimbal column uses a compact
+    3-axis gimbal for UAS use as an example. The values are manufacturer figures that we have not
+    verified by measurement.</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>Criterion</th><th>Mechanical gimbal</th><th>Electronic stabilisation</th></tr>
+    <tr><td>Additional weight</td><td>164 g (3 axes, compact)<sup><a href="#q2">2</a></sup> to 240 g<sup><a href="#q13">13</a></sup></td><td>none</td></tr>
+    <tr><td>Power consumption</td><td>4.5–6 W on average, 12 W peak<sup><a href="#q2">2</a></sup></td><td>none worth mentioning</td></tr>
+    <tr><td>Field of view</td><td>fully retained</td><td>cropping at the edge required<sup><a href="#q16">16</a></sup></td></tr>
+    <tr><td>Rolling shutter / jello</td><td>does not arise in the first place</td><td>can only be corrected by calculation<sup><a href="#q17">17</a></sup></td></tr>
+    <tr><td>Viewing direction can be panned</td><td>yes, with yaw axis</td><td>no</td></tr>
+    <tr><td>Build height under the copter</td><td>considerable, depends on the landing gear</td><td>none</td></tr>
+    <tr><td>Failure behaviour</td><td>mechanics can jam or break</td><td>software, no mechanical failure</td></tr>
+    <tr><td>Balancing required</td><td>yes, with every camera swap<sup><a href="#q9">9</a></sup></td><td>no</td></tr>
+    <tr><td>Works in the live image</td><td>yes</td><td>depends on the camera; post-processing only later<sup><a href="#q17">17</a></sup></td></tr>
+    </table>
+</div>
+
+    <p>The row that is underestimated most often is the build height. A gimbal
+    hangs under the copter and needs ground clearance. Compact models are around
+    7&nbsp;cm tall.<sup><a href="#q20">19</a></sup> That means taller landing legs, more leverage on
+    touchdown, a larger transport size and an exposed component in every hard landing. If you
+    build an aircraft that is sometimes set down on uneven ground, you also buy an undercarriage
+    problem along with the gimbal.</p>
+
+    <p>The second underestimated row is the power consumption. 4.5 to 6&nbsp;W on average sound
+    like nothing next to several hundred watts of drive power. But they flow regardless of the
+    flight state, even on the ground with the system running, and they come on top of the extra consumption
+    caused by the weight.</p>
+
+    <p><strong>The assessment:</strong> for a copter that is to deliver an image in the direction of
+    flight, electronic stabilisation wins clearly. It costs the currency
+    (field of view) of which a wide-angle setup has plenty, and not the one (weight and current)
+    of which it has too little. As soon as the viewing direction has to be independent of the flight path, as soon as
+    long focal lengths are involved or geometric fidelity is required, the
+    ratio turns round, and there is no alternative to the gimbal.</p>
+
+    <h2 id="k10">10. Sensors beyond the camera</h2>
+<!-- bild:start nutzlast-gimbal-sensorik -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-sensorik.jpg" alt="Render: a compact thermal imaging module"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Payload is not just a camera: thermal imaging, lidar and other sensors have requirements of their own. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-sensorik -->
+    <p>Payload is not just a camera. You regularly come across three classes, and all three have
+    requirements that go beyond weight.</p>
+
+    <p><strong>Thermal imaging.</strong> Thermal modules for UAS have become light: a
+    combined module with 640×512 thermal resolution and a 64-megapixel visible-light camera weighs
+    56&nbsp;g and draws around 1.8&nbsp;W in steady-state operation.<sup><a href="#q3">3</a></sup>
+    Weight is therefore rarely the problem. Two other things are. A thermal imaging module supplies
+    a second video stream that has to be transmitted or recorded. And a
+    radiometric module, that is one that measures real temperatures instead of only showing
+    false colours, requires an unobstructed view without a window pane in front of it. What such a module measures
+    and why emissivity decides the displayed temperature is explained in the
+    <a href="../ratgeber-kamerasysteme.html">guide to camera systems</a>.</p>
+
+    <p><strong>Downward distance measurement.</strong> Laser and ultrasonic sensors report the
+    distance to the ground to the flight controller. ArduPilot uses downward-facing
+    rangefinders "automatically in flight modes with altitude control, such as Altitude Hold, Loiter and
+    PosHold".<sup><a href="#q21">20</a></sup> Further applications are precision landing,
+    terrain following and obstacle avoidance. Depending on the device, the connection runs via I²C, analogue,
+    serial interfaces or DroneCAN.<sup><a href="#q21">20</a></sup> For camera flights this
+    is more than convenience: a copter that knows its height above ground keeps recording distances
+    constant.</p>
+
+    <p><strong>High-precision positioning.</strong> Normal GNSS is not enough for surveying. With
+    two GNSS receivers the heading can be determined as well (technical term: moving
+    baseline), which according to ArduPilot "removes the need for a compass, which can suffer from
+    magnetic interference".<sup><a href="#q22">21</a></sup> On carbon frames with
+    high motor currents in particular this is a real argument, see also our
+    <a href="../ratgeber-funk-kommunikation.html">guide to radio and GPS</a>. The requirement is
+    tangible: "Two antennas are required in any case", and they "must be at least
+    30&nbsp;cm apart on the aircraft".<sup><a href="#q22">21</a></sup> On a
+    13-inch copter that is a design task, not just a
+    purchasing decision. As a check the documentation gives a clear criterion: the
+    second receiver has to report fix type 6 (Fixed RTK). In addition, the reported distance between the
+    modules has to match the measured one "within 20&nbsp;per cent".<sup><a href="#q22">21</a></sup></p>
+
+    <p>All three classes share one point that is easily overlooked during planning. They
+    need not only space and current but also <strong>interfaces on the flight controller</strong>,
+    and those are scarce on compact stacks. If you plan a gimbal, a rangefinder and a second
+    GNSS receiver together, you should count the free serial ports before you
+    order.</p>
+
+    <h2 id="k11">11. How a gimbal connects to the flight controller</h2>
+<!-- bild:start nutzlast-gimbal-anbindung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-anbindung.jpg" alt="Render: a simple tilt mount with a servo"
+        width="1200" height="675" loading="lazy">
+      <figcaption>With simple servo gimbals the flight controller itself does the control, with brushless gimbals a dedicated controller does. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-anbindung -->
+    <p>There are two different ways to control a gimbal, and the difference
+    decides what is possible later.</p>
+
+    <p><strong>Way one: the flight controller stabilises itself.</strong> With simple,
+    servo-driven gimbals the flight software takes over the control and outputs angles as
+    PWM signals. ArduPilot explicitly distinguishes this from the second design: it supports
+    "brushless direct-drive gimbals that have their own stabilisation controllers, and the
+    simpler servo-driven gimbals where ArduPilot takes over the
+    stabilisation".<sup><a href="#q23">22</a></sup> The advantage is simplicity and price. The
+    disadvantage is that the control quality depends on the computing time and the sensor position of the flight controller,
+    which does not sit on the camera.</p>
+
+    <p><strong>Way two: the gimbal controls itself, the flight controller only points it.</strong>
+    This is the design common today and the reason why a protocol is needed. MAVLink
+    separates two roles for this. The <em>Gimbal Device</em> is "the actual hardware and
+    low-level software". The <em>Gimbal Manager</em> is the software that "untangles commands from several
+    sources and abstracts the capabilities of the device".<sup><a href="#q24">23</a></sup>
+    The manager has "a 1:1 relationship with a particular Gimbal Device and is the only
+    party in the MAVLink network that is allowed to command this device
+    directly".<sup><a href="#q24">23</a></sup></p>
+
+    <p>This separation sounds academic but solves a real problem: without it, the remote control
+    and the ground station would send contradictory commands to the same gimbal at the same time. PX4
+    implements the same model and works "as a Gimbal Manager" that accepts high-level MAVLink
+    commands and translates them for the device.<sup><a href="#q25">24</a></sup> Configuration
+    is separated into input (where the commands come from: remote control, ground station or
+    automatic switching) and output (how the gimbal is talked to).<sup><a href="#q25">24</a></sup></p>
+
+    <p>For the build this means: a gimbal that speaks the MAVLink gimbal protocol
+    is connected to a free serial port and can then be reached via the ground station, the
+    remote control and mission commands. For this, compact UAS gimbals typically state
+    "USB 2.0, UART, SBus" as interfaces and explicitly list support for the
+    gimbal MAVLink protocol.<sup><a href="#q2">2</a></sup> A gimbal that only
+    understands PWM remains limited to what can be set via one channel of the remote
+    control.</p>
+
+    <p>What this makes possible goes beyond panning. For the gimbal, ArduPilot has,
+    among other things, targeting modes that point at a geographic location
+    (<code>MAV_CMD_DO_SET_ROI_LOCATION</code>) or follow another aircraft
+    (<code>MAV_CMD_DO_SET_ROI_SYSID</code>).<sup><a href="#q12">12</a></sup> From version 4.5 the
+    software also switches "automatically to RC targeting mode as soon as the pilot moves a configured
+    roll/pitch/yaw input".<sup><a href="#q14">14</a></sup> For a camera that is to keep a
+    fixed object in view during an automatic flight, this is the main reason
+    for a protocol-capable gimbal.</p>
+
+    <h2 id="k12">12. Law: weight and camera change the category</h2>
+<!-- bild:start nutzlast-gimbal-recht -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-recht.jpg" alt="Render: steps for the subcategories by take-off mass"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Weight and camera change, independently of each other, which category a copter falls into. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-recht -->
+    <p>Payload is not only a technical topic but also a legal one, and this part is regularly
+    forgotten when building. Two rules apply independently of each other.</p>
+
+    <p><strong>First, the weight.</strong> The European rules divide the open category into
+    three subcategories with different take-off masses. The Luftfahrt-Bundesamt (LBA, the German Federal Aviation Office), the German
+    supervisory authority, names for subcategory A1 "UAS with a maximum take-off mass
+    of less than 900&nbsp;g". For A2 it is "UAS with a maximum take-off mass of up to
+    4&nbsp;kg", for A3 "UAS of less than
+    25&nbsp;kg maximum take-off mass".<sup><a href="#q26">25</a></sup> This corresponds to the class identification labels of the
+    EU as follows: C0 below 250&nbsp;g, C1 below 900&nbsp;g, C2 below 4&nbsp;kg, C3 and
+    C4 below 25&nbsp;kg.<sup><a href="#q27">26</a></sup></p>
+
+    <p>In practice the relevant figure is <strong>the take-off mass, not the empty weight</strong>.
+    Payload counts. A copter that is at 3.8&nbsp;kg empty is above the 4&nbsp;kg limit with a
+    240&nbsp;g gimbal and therefore changes subcategory. For the example copter from chapter 1
+    with around 3.2&nbsp;kg the margin is more comfortable, but finite. A good 800&nbsp;g separate it
+    from the limit, and with a heavy payload they are used up faster than it sounds.</p>
+
+    <p>The subcategories differ not only in the paperwork but in what you are
+    allowed to fly. In A2, drones may be "flown horizontally up to 30&nbsp;m from uninvolved
+    persons", in low-speed mode "up to 5&nbsp;m". In A3 a "minimum distance
+    of 150&nbsp;m from residential, commercial, industrial or recreational areas"
+    has to be kept.<sup><a href="#q26">25</a></sup> For A2 an EU remote pilot certificate is required,
+    for A1 and A3 an online course with a passed
+    online theory exam.<sup><a href="#q26">25</a></sup></p>
+
+    <p><strong>Second, the camera itself.</strong> And this is the rule that surprises many:
+    the obligation to register as a UAS operator applies "if the UAS has a take-off mass of
+    250&nbsp;g or more <em>or</em> has a sensor for capturing personal data (e.g.
+    a camera)".<sup><a href="#q28">27</a></sup> The "or" is decisive:
+    <strong>a camera makes you subject to registration, regardless of weight.</strong> Even an
+    80-gram copter with a camera falls under it.</p>
+
+    <p>The same logic reappears in the overflight rules. Flying over residential properties is
+    only permitted under narrow conditions. One of them is that the device weighs less than 250&nbsp;g
+    <em>and</em> "has no camera or sensors for recording optical, acoustic or
+    radio signals".<sup><a href="#q28">27</a></sup> So if you build a light copter in order to
+    avoid requirements, you lose this advantage the moment a camera is added.</p>
+
+    <p class="muted klein">This summary is no substitute for legal advice. The
+    rules change, and for the specific operation local restrictions
+    (nature conservation, no-fly zones, state law) and data protection law apply in addition. What counts are always
+    the current publications of LBA and EASA.</p>
+
+    <h2 id="k13">13. The decision path</h2>
+<!-- bild:start nutzlast-gimbal-auswahl -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/nutzlast-gimbal-auswahl.jpg" alt="Render: a path with branches as a sequence of decisions"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The decision follows a fixed series of questions and ends at the fixed mount or at the gimbal. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende nutzlast-gimbal-auswahl -->
+    <p>At the end there is a decision, and it follows a fixed series of questions. If you answer them
+    in order, you end up either with the fixed mount with damping or with the mechanical
+    gimbal.</p>
+
+    <p><strong>You can do without a gimbal when three points come together.</strong> The camera looks in the
+    direction of flight, the payload budget is tight, and the aircraft is also set down on uneven
+    ground. Then a fixed camera mount with clean damping and electronic
+    stabilisation is usually the better choice. On the example copter from chapter 1, gimbal and
+    thermal imaging module cost around 13&nbsp;per cent hover power (our calculation). And chapter 2 shows
+    how little additional weight at the front can be trimmed out with light components.</p>
+
+    <p><strong>There is no way around a mechanical gimbal</strong> as soon as one of these
+    conditions applies:</p>
+
+    <ul>
+      <li>The viewing direction has to be independent of the flight path, for example when flying around and looking at
+      an object. Then you need the yaw axis, and then it is three axes.</li>
+      <li>A longer focal length is used. Every angle error is multiplied by the focal
+      length, and the loss of field of view through electronic cropping really hurts with a narrow
+      field of view.</li>
+      <li>The images are to be analysed, not looked at. For surveying,
+      geometric fidelity counts, and a rolling shutter that has been calculated back is a reconstruction, not a
+      measured value.</li>
+      <li>A second sensor stream, such as thermal imaging, is to stay congruent with the visible image.</li>
+    </ul>
+
+    <p><strong>The order when building:</strong></p>
+
+    <ol>
+      <li><strong>Define the payload first</strong>, with weight and mounting position, because it determines
+      the battery position (chapter 2).</li>
+      <li><strong>Recalculate the hover power</strong> with the test stand table of the motor, not
+      with the maximum thrust (chapter 1).</li>
+      <li><strong>Measure vibration</strong> before anything is stabilised: below 30&nbsp;m/s²,
+      clipping as close to zero as possible (chapter 4).</li>
+      <li><strong>Match the damping to the actual payload mass</strong> and make sure
+      that no cable and no strap bridges it.</li>
+      <li><strong>Only then</strong> decide whether to stabilise mechanically or
+      electronically.</li>
+      <li><strong>Check the take-off mass against the category limit</strong> and do not forget the
+      registration as soon as a camera is on board (chapter 12).</li>
+    </ol>
+
+    <p>You can find small gimbals for FPV cameras at our partner FPV24. Caddx, a manufacturer
+    of FPV cameras and accessories, offers the same series with two and with three axes. This
+    lets you follow chapter 6 on real parts: the GM2 with pitch and roll axis weighs
+    30&nbsp;g, the GM3 V2 with an additional yaw axis 48&nbsp;g.<sup><a href="#q29">28</a></sup><sup><a href="#q30">29</a></sup>
+    The GM2 fits cameras in the 19-millimetre format.<sup><a href="#q29">28</a></sup> The GM3 V2
+    is built for cameras from Walksnail, a manufacturer of digital FPV video systems, and can
+    be controlled via MAVLink, among other options.<sup><a href="#q30">29</a></sup></p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/caddx/caddx-gm2-fpv-kamera-gimbal-stabilisator-headtracking?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Caddx GM2 (2 axes, 30&nbsp;g, control via PWM or UART) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/caddx/caddx-gm3-v2-fpv-kamera-gimbal-stabilisator-headtracking?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Caddx GM3 V2 (3 axes, 48&nbsp;g, control via MAVLink among other options) at FPV24 (Ad)</a>
+    </p>
+
+    <p>What a build with specific parts looks like is shown by the parts lists for the
+    <a href="../ratgeber-teileliste-13-build-1.html">13-inch build</a> and the
+    <a href="../ratgeber-teileliste-10-zoll.html">10-inch build</a>. If you are unsure about sizing your
+    payload or need a second opinion on centre of gravity and power demand:
+    <a href="../index.html#kontakt">write to us</a>, we are happy to take a look.</p>
+
+    <p class="muted klein">This guide is no substitute for an individual technical
+    inspection. All information is provided without guarantee. Where we have calculated instead of measured, it says so
+    explicitly. The sources were retrieved in August 2026 and checked again in November 2026.</p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">T-Motor, "MN4012 KV400". Test stand table at 22.2&nbsp;V with propeller 13×4.4:
+        thrust, current, power and efficiency from 50 to 100&nbsp;per cent throttle; motor dimensions and weight:
+        <a href="https://store.tmotor.com/goods-345-MN4012+KV400.html" rel="noopener" target="_blank">store.tmotor.com: MN4012 KV400</a></li>
+      <li id="q2">Gremsy, "G-Hadron Specification". Gimbal weight 164&nbsp;g, three axes,
+        angular vibration ±&nbsp;0.01°, ranges of travel, power consumption 4.5–6&nbsp;W on average and
+        12&nbsp;W peak, interfaces USB 2.0 / UART / SBus and MAVLink gimbal protocol:
+        <a href="https://docs.gremsy.com/tiny-gimbal/g-hadron/getting-started/specification" rel="noopener" target="_blank">docs.gremsy.com: G-Hadron</a></li>
+      <li id="q3">Teledyne FLIR OEM, "Hadron 640 Series". Module weight 56&nbsp;g, power consumption
+        1.8&nbsp;W, thermal resolution 640×512, visible-light camera 64&nbsp;MP:
+        <a href="https://oem.flir.com/products/hadron-640?vertical=lwir&amp;segment=oem" rel="noopener" target="_blank">oem.flir.com: Hadron 640</a></li>
+      <li id="q4">ArduPilot, "Setting Hover Throttle". <code>MOT_THST_HOVER</code> is
+        "usually between 0.2 and 0.6", lower with a high power-to-weight ratio:
+        <a href="https://ardupilot.org/copter/docs/ac_throttlemid.html" rel="noopener" target="_blank">ardupilot.org: Hover Throttle</a></li>
+      <li id="q5">ArduPilot, "Setting the Aircraft Up for Tuning". Starting value for
+        <code>MOT_THST_HOVER</code>: "0.25 or below the expected actual
+        hover thrust percentage":
+        <a href="https://ardupilot.org/copter/docs/setting-up-for-tuning.html" rel="noopener" target="_blank">ardupilot.org: Setting Up for Tuning</a></li>
+      <li id="q6">Betaflight, "DShot RPM Filtering". Motor speed via bidirectional DShot,
+        twelve notch filters per axis, first three harmonics per motor, recommendation 4k/4k:
+        <a href="https://betaflight.com/docs/wiki/guides/current/DSHOT-RPM-Filtering" rel="noopener" target="_blank">betaflight.com: DShot RPM Filtering</a></li>
+      <li id="q7">ArduPilot, "Measuring Vibration". Limits: below 30&nbsp;m/s² acceptable, above
+        60&nbsp;m/s² almost always problems with position and altitude hold; clipping ideally zero,
+        below 100 tolerable:
+        <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" rel="noopener" target="_blank">ardupilot.org: Measuring Vibration</a></li>
+      <li id="q8">ArduPilot, "Vibration Damping". "Too much is just as bad as too little";
+        match the damping medium to the mass to be isolated; off-the-shelf solutions are designed for five
+        to ten times the weight of an autopilot; materials; warning about straps that bridge
+        the damping:
+        <a href="https://ardupilot.org/copter/docs/common-vibration-damping.html" rel="noopener" target="_blank">ardupilot.org: Vibration Damping</a></li>
+      <li id="q9">BaseCam Electronics, "SimpleBGC". Axes of rotation through the centre of gravity of the system
+        of camera and frame, IMU on the camera platform, optional frame IMU, no backlash as with
+        gears or belts, no expensive encoders needed per axis:
+        <a href="https://www.basecamelectronics.com/simplebgc/" rel="noopener" target="_blank">basecamelectronics.com: SimpleBGC</a></li>
+      <li id="q10">Gremsy, "Mio Two-Axis Specification". Gimbal weight 180&nbsp;g, load capacity
+        400&nbsp;g, angular vibration ±&nbsp;0.02°, ranges of travel pitch ±&nbsp;127° and roll
+        ±&nbsp;60°, power consumption, MAVLink gimbal protocol:
+        <a href="https://docs.gremsy.com/gimbals/mio-two-axis/getting-started/specification" rel="noopener" target="_blank">docs.gremsy.com: Mio Two-Axis</a></li>
+      <li id="q11">MAVLink, "common.xml" (message definitions). <code>GIMBAL_DEVICE_CAP_FLAGS</code>
+        with separate flags for roll, pitch and yaw axis; <code>GIMBAL_DEVICE_FLAGS</code>
+        with <code>ROLL_LOCK</code> and <code>PITCH_LOCK</code> as the default of a
+        stabilising gimbal:
+        <a href="https://raw.githubusercontent.com/mavlink/mavlink/master/message_definitions/v1.0/common.xml" rel="noopener" target="_blank">github.com/mavlink: common.xml</a></li>
+      <li id="q12">ArduPilot (Dev), "Control a Gimbal / Camera Mount". Command overview,
+        <code>MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW</code> for pitch and yaw angles or rates,
+        <code>MAV_CMD_DO_SET_ROI_LOCATION</code> and <code>MAV_CMD_DO_SET_ROI_SYSID</code>:
+        <a href="https://ardupilot.org/dev/docs/mavlink-gimbal-mount.html" rel="noopener" target="_blank">ardupilot.org/dev: MAVLink Gimbal Mount</a></li>
+      <li id="q13">Gremsy, "Mio Specification". Gimbal weight 240&nbsp;g, maximum load capacity
+        400&nbsp;g, input voltage, interfaces:
+        <a href="https://docs.gremsy.com/gimbals/mio/getting-started/specification" rel="noopener" target="_blank">docs.gremsy.com: Mio</a></li>
+      <li id="q14">ArduPilot, "Mount Targeting". Targeting modes of the gimbal, automatic switch to
+        RC targeting mode from version 4.5, angle limits per axis via <code>MNT1_ROLL_MIN</code>/
+        <code>MNT1_ROLL_MAX</code> and the corresponding pitch and yaw parameters:
+        <a href="https://ardupilot.org/copter/docs/common-mount-targeting.html" rel="noopener" target="_blank">ardupilot.org: Mount Targeting</a></li>
+      <li id="q15">TDK InvenSense, "Image Stabilization". Distinction between optical and electronic
+        stabilisation; EIS "intelligently crops every single frame on the basis of
+        motion sensor data":
+        <a href="https://www.invensense.tdk.com/en-us/image-stabilization" rel="noopener" target="_blank">invensense.tdk.com: Image Stabilization</a></li>
+      <li id="q16">Sensors (MDPI) / PMC, "Gyroscope-Based Video Stabilization for Electro-Optical
+        Long-Range Surveillance Systems". Black border areas after the compensation and their
+        removal by cropping, crop factor larger than the maximum expected image motion,
+        integration of the gyroscope measurements with drift and noise:
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8473288/" rel="noopener" target="_blank">pmc.ncbi.nlm.nih.gov: Gyroscope-Based Video Stabilization</a></li>
+      <li id="q17">Gyroflow. Stabilisation with motion data from a gyroscope and optionally an
+        accelerometer, rolling shutter correction, adaptive dynamic cropping with
+        zoom limit, motion data optionally from the flight controller:
+        <a href="https://gyroflow.xyz/" rel="noopener" target="_blank">gyroflow.xyz</a></li>
+      <li id="q19">Teledyne Vision Solutions, "Global Shutter Imaging". Rolling shutter sensors
+        read out only one line at a time, the object moves in the meantime; global shutter
+        starts and stops the exposure of all pixels simultaneously:
+        <a href="https://www.teledynevisionsolutions.com/learn/learning-center/machine-vision/global-shutter-imaging/" rel="noopener" target="_blank">teledynevisionsolutions.com: Global Shutter Imaging</a></li>
+      <li id="q20">SIYI, "A8 mini". Compact 3-axis gimbal camera as a size comparison: weight
+        95&nbsp;g, dimensions 55 × 55 × 70&nbsp;mm:
+        <a href="https://siyi.biz/en/product/tri-axis-single-camera-gimbal/a8-mini/spec/" rel="noopener" target="_blank">siyi.biz: A8 mini, specification</a></li>
+      <li id="q21">ArduPilot, "Rangefinders (Landing Page)". Types (lidar, sonar, radar,
+        depth cameras), automatic use in altitude-controlled flight modes, precision landing,
+        terrain following and obstacle avoidance, connection via I²C, analogue, serial or DroneCAN:
+        <a href="https://ardupilot.org/copter/docs/common-rangefinder-landingpage.html" rel="noopener" target="_blank">ardupilot.org: Rangefinders</a></li>
+      <li id="q22">ArduPilot, "GPS for Yaw (Moving Baseline)". Heading determination with two
+        GNSS receivers instead of a compass, two antennas at least 30&nbsp;cm apart, check criterion
+        fix type 6 and distance match within 20&nbsp;per cent:
+        <a href="https://ardupilot.org/copter/docs/common-gps-for-yaw.html" rel="noopener" target="_blank">ardupilot.org: GPS for Yaw</a></li>
+      <li id="q23">ArduPilot, "Cameras and Gimbals". Distinction between brushless
+        direct-drive gimbals with their own stabilisation controller and servo-driven gimbals where
+        ArduPilot stabilises; support for up to three axes; control via
+        serial interfaces, PWM or SBUS:
+        <a href="https://ardupilot.org/copter/docs/common-cameras-and-gimbals.html" rel="noopener" target="_blank">ardupilot.org: Cameras and Gimbals</a></li>
+      <li id="q24">MAVLink, "Gimbal Protocol v2". Separation of Gimbal Device and Gimbal Manager,
+        1:1 relationship and sole responsibility of the manager for the device, message overview:
+        <a href="https://mavlink.io/en/services/gimbal_v2.html" rel="noopener" target="_blank">mavlink.io: Gimbal Protocol v2</a></li>
+      <li id="q25">PX4, "Gimbal Control". PX4 as Gimbal Manager, separation of input and
+        output method (<code>MNT_MODE_IN</code>, <code>MNT_MODE_OUT</code>), MAVLink gimbal
+        protocol v2 as the recommended route, alternatively PWM outputs for roll, pitch and yaw:
+        <a href="https://docs.px4.io/main/en/advanced/gimbal_control.html" rel="noopener" target="_blank">docs.px4.io: Gimbal Control</a></li>
+      <li id="q26">Luftfahrt-Bundesamt, "Anforderungen an Fernpiloten für den Betrieb eines UAS in
+        der offenen Kategorie". Take-off masses of the subcategories A1 (below 900&nbsp;g), A2 (up to
+        4&nbsp;kg) and A3 (below 25&nbsp;kg), distance rules 30&nbsp;m / 5&nbsp;m / 150&nbsp;m,
+        required proofs of competence:
+        <a href="https://www.lba.de/DE/Drohnen/Fernpiloten/Anforderung_offene_Kat.html" rel="noopener" target="_blank">lba.de: requirements for the open category</a></li>
+      <li id="q27">EASA, "Open category (civil drones)". Class identification labels C0 to C4 with the
+        associated take-off masses and the assignment to the subcategories A1, A2 and A3:
+        <a href="https://www.easa.europa.eu/en/domains/civil-drones/drones-regulatory-framework-background/open-category-civil-drones" rel="noopener" target="_blank">easa.europa.eu: Open Category</a></li>
+      <li id="q28">Luftfahrt-Bundesamt, "FAQ Allgemein (Drohnen)". Obligation to register from
+        250&nbsp;g take-off mass or with a sensor for capturing personal data,
+        conditions for flying over residential properties:
+        <a href="https://www.lba.de/DE/Drohnen/FAQ/01_FAQ_Allgemein/FAQ_node.html" rel="noopener" target="_blank">lba.de: FAQ drones</a></li>
+      <li id="q29">FPV24, "Caddx GM2 FPV Kamera Gimbal Stabilisator Headtracking". Two axes,
+        rotation range pitch ±&nbsp;120° and roll ±&nbsp;60°, weight 30&nbsp;g, control PWM/UART,
+        power consumption 1.2&nbsp;W, compatible with 19&nbsp;mm cameras:
+        <a href="https://www.fpv24.com/de/caddx/caddx-gm2-fpv-kamera-gimbal-stabilisator-headtracking" rel="noopener" target="_blank">fpv24.com, Caddx GM2</a></li>
+      <li id="q30">FPV24, "Caddx GM3 V2 FPV Kamera Gimbal Stabilisator Headtracking". Three axes
+        (pitch, roll, yaw), weight 48&nbsp;g, control via UART, S.Bus, CRSF, MAVLink and PWM,
+        for cameras of the Walksnail series Avatar and Ascent:
+        <a href="https://www.fpv24.com/de/caddx/caddx-gm3-v2-fpv-kamera-gimbal-stabilisator-headtracking" rel="noopener" target="_blank">fpv24.com, Caddx GM3 V2</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>21 November 2026</strong> · Knowledge video series added</li>
+      <li><strong>20 November 2026</strong> · Reference to the newly published camera systems guide linked</li>
+      <li><strong>20 November 2026</strong> · First publication</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start nutzlast -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">What a drone can carry: understanding payload, gimbal and image stabilisation. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/iHh9i96NEN0" title="What a drone can carry" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "What a drone can carry",
+  "description": "Understanding payload, gimbal and image stabilisation",
+  "thumbnailUrl": "https://i.ytimg.com/vi/iHh9i96NEN0/maxresdefault.jpg",
+  "uploadDate": "2026-12-16T18:00:00+01:00",
+  "duration": "PT10M",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/iHh9i96NEN0",
+  "contentUrl": "https://www.youtube.com/watch?v=iHh9i96NEN0",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  Heute geht es um die Nutzlast deiner Drohne, um Gimbals und um ruhige Kamerabilder.  Ein kompakter Gimbal und ein Wärmebildmodul wiegen zusammen 220 Gramm.  An einer angenommenen Beispieldrohne mit rund 3,2 Kilogramm sind das knapp 7 Prozent des Abfluggewichts.  Die Leistung, die diese Drohne zum Schweben braucht, steigt nach der Prüfstandstabelle des Motorherstellers um rund 13 Prozent.  Bei einem Gimbal derselben Baureihe wiegt die Ausführung mit drei Achsen 60 Gramm mehr als die mit zwei Achsen.  Ein Bild aus fester Blickrichtung macht die dritte Achse nicht ruhiger.  Eine einfache Rechnung zieht das Gewicht einer Drohne von ihrem maximalen Schub ab und nennt den Rest die Nutzlast.  Bei 5,8 Kilogramm Schub und 3,2 Kilogramm Gewicht ergibt diese Rechnung 2,6 Kilogramm für die Nutzlast.  Jeder Schritt dieser Rechnung stimmt.  Der maximale Schub entsteht bei Vollgas, und im Schwebeflug läuft keine Drohne mit Vollgas.  Für die Nutzlast zählt deshalb, wie viel Gas ein Motor im Schwebeflug braucht und wie viel Leistung jedes weitere Gramm kostet.  Dazu kommt der Ort der Last, denn eine Kamera hängt meist vorn an der Drohne und verteilt ihr Gewicht ungleich auf die Motoren.  Kurz zusammengefasst: Der maximale Schub sagt wenig über die tragbare Nutzlast.  Maßgeblich sind die Leistung im Schwebeflug und der Ort, an dem die Last hängt.  Für die Rechnung dient eine angenommene Beispieldrohne mit 13 Zoll und vier Motoren vom Typ MN4012 an einem Akku mit sechs Zellen.  Die Motoren stammen von T-Motor, einem Hersteller von Drohnenantrieben, und haben eine Drehzahlkonstante von 400 KV.  Dazu kommen Propeller mit 13 Zoll Durchmesser und 4,4 Zoll Steigung.  Für diese Kombination nennt der Hersteller eine Prüfstandstabelle bei 22,2 Volt.  Bei halbem Gas macht der Motor laut Tabelle 740 Gramm Schub mit 82,14 Watt, also 9,01 Gramm Schub je Watt.  Bei Vollgas macht derselbe Motor 1.450 Gramm Schub mit 208,68 Watt, und die Effizienz sinkt auf 6,95 Gramm je Watt.  Diese Abnahme gilt für bürstenlose Antriebe allgemein, denn mit mehr Gas liefert jedes Watt weniger Schub.  Jedes zusätzliche Gramm kostet damit seinen eigenen Schub und schiebt zugleich den ganzen Antrieb in einen Bereich mit schlechterem Wirkungsgrad.  Für das Beispiel gilt ein angenommenes Abfluggewicht von 3.156 Gramm, und diese Zahl ist keine Messung.  Vier Motoren teilen sich diese Last, und jeder Motor trägt im Schwebeflug 789 Gramm.  Damit liegt der Schwebeflug in der Tabelle zwischen der Zeile für 50 Prozent Gas und der Zeile für 65 Prozent Gas.  Als Nutzlast kommen ein kompakter Gimbal mit drei Achsen und 164 Gramm sowie ein Wärmebildmodul mit Sichtkamera und 56 Gramm dazu.  Mit diesen 220 Gramm steigt das Abfluggewicht auf 3.376 Gramm, und jeder Motor trägt im Schwebeflug 844 Gramm.  Für die Leistung wird zwischen den beiden Messpunkten der Tabelle linear interpoliert, und weil die echte Kurve gekrümmt ist, bleibt das Ergebnis eine Näherung.  Ein Motor braucht danach rund 105,2 Watt statt vorher 93,0 Watt, und alle vier Motoren zusammen brauchen 421 Watt statt 372 Watt.  Die Nutzlast macht knapp 7 Prozent des Abfluggewichts aus, und die Leistung im Schwebeflug steigt um rund 13 Prozent.  Bei gleichem Akku bedeutet das etwa 12 Prozent weniger Flugzeit.  Für die Frage, ob eine Kamera noch mitpasst, ist die Leistung im Schwebeflug der Vergleichswert.  Die Flugsoftware ArduPilot beschreibt die Reserve mit dem Gaswert im Schwebeflug, der laut Dokumentation üblicherweise zwischen 0,2 und 0,6 liegt.  Bei hohem Leistungsgewicht liegt er auch darunter, und als vorsichtigen Startwert für das Einfliegen empfiehlt die Dokumentation 0,25 oder darunter.  Eine Drohne, die bei 60 Prozent Gas schwebt, hat für Steuereingaben, Wind und Ausfälle kaum noch Reserve.  Dorthin führt Nutzlast ohne Nachrechnen.  Kurz zusammengefasst: In der angenommenen Rechnung kosten 7 Prozent mehr Gewicht rund 13 Prozent mehr Schwebeleistung.  Der Gaswert im Schwebeflug zeigt die Reserve.  Die Rechnung bisher verteilt die Last gleichmäßig auf vier Motoren, und an einer Drohne mit Kamera ist das selten der Fall.  Kamera und Gimbal hängen vorn und unten und sitzen damit weit vor dem geometrischen Mittelpunkt der Drohne.  Der Schwerpunkt wandert nach vorn.  Weil die Drohne waagerecht schweben soll, leisten die vorderen Motoren dauerhaft mehr als die hinteren.  Ein Rechenbeispiel mit angenommenen Zahlen setzt die Schubverteilung zwischen Front und Heck auf 64,6 zu 35,4 Prozent.  Die vorderen Motoren der Beispieldrohne tragen dann je 1.020 Gramm und die hinteren je 558 Gramm, und damit arbeiten sie in verschiedenen Betriebspunkten.  Der vordere Motor verbraucht mehr Strom und wird wärmer, und für Steuereingaben bleibt ihm weniger Reserve.  Wandert der Akku nach hinten, bis die Verteilung bei 54 zu 46 Prozent liegt, leisten die vorderen Motoren immer noch rund 17 Prozent mehr.  Wiegt man einen Rumpf auf zwei Waagen, erhält man eine Auflagerverteilung.  Sie ist etwas anderes als die Schubverteilung im Flug.  Die Auflagerverteilung zeigt, wo der Schwerpunkt entlang der Plattenlänge liegt.  Die Schubverteilung ergibt sich aus der Lage des Schwerpunkts zu den Motoren.  Beide erscheinen als Prozentpaar, und wer sie verwechselt, hält eine kopflastige Drohne für ausgewogen.  Aus dem Rechenbeispiel folgt außerdem, dass sich Nutzlast durch Verschieben leichter Bauteile kaum ausgleichen lässt.  An der Beispieldrohne verschiebt eine Kamera mit 36 Gramm, die 100 Millimeter nach hinten wandert, den Gesamtschwerpunkt um 1,1 Millimeter.  Die Baugruppe für die Satellitenortung, kurz GPS, wiegt 60 Gramm und verschiebt den Schwerpunkt über 230 Millimeter Weg um 4,4 Millimeter.  Ein Akku mit rund 1.100 Gramm verschiebt den Schwerpunkt um 0,35 Millimeter je Millimeter, den er selbst wandert.  Getrimmt wird deshalb mit dem schwersten Bauteil, und das ist meist der Akku, während kleine Bauteile wenig bewirken.  Daraus folgt eine Reihenfolge für den Bau, in der zuerst die Nutzlast festgelegt und danach der Platz für den Akku konstruiert wird.  Ein Gimbal unter der Drohne sitzt so weit hinter der Vorderkante, wie es baulich möglich ist, auch wenn das den Blickwinkel nach unten einschränkt.  Kurz zusammengefasst: Nutzlast vorn belastet die vorderen Motoren stärker.  Ausgeglichen wird mit dem Akku, und deshalb steht die Nutzlast vor dem Akkuplatz fest.  Ein unruhiges Bild aus einer Drohne hat zwei Ursachen, und für beide gibt es verschiedene Gegenmittel.  Die erste Ursache ist die Fluglage, denn eine Drohne fliegt vorwärts, indem sie sich nach vorn neigt, und gleicht Wind durch Neigen aus.  Diese Lageänderungen dauern Bruchteile einer Sekunde bis einige Sekunden und gehören zum Fliegen, weil es ohne Neigung keinen Vortrieb gibt.  Im Bild erscheinen sie als kippender Horizont und als Bildausschnitt, der über die Szene wandert.  Die zweite Ursache ist die Vibration, die in den drehenden Motoren und an den Propellern entsteht und sich auf den Rahmen überträgt.  Diese Anregungen sind schnell und periodisch und liegen im Bereich von etwa hundert bis mehreren hundert Hertz.  Im Bild erscheinen sie als Zittern und Unschärfe, und bei Kameras, die zeilenweise auslesen, kommt eine wabernde Verzerrung hinzu.  Die Flugsoftware Betaflight bestimmt die Grundfrequenz eines Motors, indem sie seine Drehzahl je Minute durch 60 teilt.  Dreht ein Motor im Schwebeflug mit rund 5.000 Umdrehungen je Minute, liegt seine Grundfrequenz bei rund 83 Hertz.  Ein Dreiblattpropeller schlägt bei jeder Umdrehung dreimal Luft, und diese Blattfolgefrequenz von rund 250 Hertz ist der Bereich, in dem eine Dämpfung wirken muss.  Ein Gimbal ist ein Lageregler mit einer Bandbreite weit unterhalb von 250 Hertz.  Hochfrequente Vibration geht durch ihn hindurch oder regt seine Mechanik an.  Eine Schwingungsdämpfung ist ein Feder-Masse-System, das hohe Frequenzen sperrt und langsamen Lageänderungen nahezu ungehindert folgt.  Ein Gimbal, der starr an einem vibrierenden Rahmen sitzt, liefert ein zitterndes Bild mit geradem Horizont.  Eine Dämpfung ohne Gimbal liefert ein ruhiges Bild, das sich in jeder Kurve mit der Drohne neigt.  Zuerst wird deshalb die Vibration an der Quelle verringert, mit ausgewuchteten Propellern, fester Motorverschraubung und einem steifen Rahmen.  Danach wird gedämpft, und erst dann geht es um die Stabilisierung der Lage.  Auf einer schlecht gewuchteten Drohne bringt ein Gimbal Gewicht mit und lässt das Zittern im Bild.  Kurz zusammengefasst: Die langsame Fluglage gehört zum Gimbal und die schnelle Vibration zur Dämpfung.  Die Quelle der Vibration wird zuerst beruhigt.  Vibration lässt sich messen, bevor sie im Bild auftaucht.  Die Flugsteuerung der Drohne misst sie für ihre eigene Lageregelung.  ArduPilot nennt Werte unter 30 Meter je Sekunde im Quadrat normalerweise akzeptabel, und darüber treten Probleme auf.  Über 60 Meter je Sekunde im Quadrat gibt es laut Dokumentation fast immer Probleme mit der Positions- oder Höhenhaltung.  Zusätzlich zählt die Software Übersteuerungen, englisch Clipping, bei denen der Beschleunigungssensor an seine Messgrenze stößt.  Ideal sind null solcher Ereignisse, und niedrige Zahlen unter 100 gelten noch als in Ordnung.  Diese Werte beschreiben die Flugsteuerung, und wo sie ruhig liegt, hat auch die Kamera in der Regel brauchbare Verhältnisse.  Für die Dämpfung selbst schreibt die Dokumentation, dass zu viel Dämpfung ebenso schlecht ist wie zu wenig.  Eine Dämpfung ist ein Feder-Masse-System mit einer Eigenfrequenz.  Liegt diese in der Nähe der Anregung, verstärkt die Dämpfung die Schwingung.  Eine weiche Aufhängung mit leichter Nutzlast hat eine niedrige Eigenfrequenz und schaukelt bei langsamen Manövern.  Eine harte Aufhängung sperrt nichts.  Das Dämpfungsmaterial wird deshalb in Menge und Art auf die Masse abgestimmt, die es tragen soll.  Praktisch alle Standardlösungen sind laut Dokumentation für eine Masse ausgelegt, die das Fünf- bis Zehnfache eines durchschnittlichen Autopiloten wiegt.  Fertige Gummipuffer aus dem Modellbauhandel sind deshalb meist für schwerere Lasten gedacht und arbeiten an einem leichten Bauteil im falschen Bereich.  Als praktikabel nennt die Dokumentation geschäumte Klebepads, Gelbänder, gedruckte Dämpfungsplattformen, Aufhängungen mit O-Ringen und Ohrstöpsel aus Schaumstoff.  Bei Gelen warnt sie vor Versagen durch Hitze.  Ein Spanngurt soll das Bauteil nicht so fest niederhalten, dass er die Dämpfung behindert.  In der Praxis wird ein sauber gedämpftes Teil regelmäßig mit einem Klettband stramm festgezogen, und die Dämpfung ist damit überbrückt.  Für eine Kamera sitzt die Dämpfung zwischen Rahmen und Kamerahalter und ist auf das Gewicht dieser Kamera abgestimmt.  Ein straffes Kabel, ein Klettband oder eine zusätzliche Strebe dürfen sie nicht kurzschließen, denn ein steifes Kabel wird Teil der Aufhängung.  Kurz zusammengefasst: Die Flugsteuerung liefert die Vibrationswerte.  Die Dämpfung wird auf die Masse der Kamera abgestimmt und von nichts überbrückt.  Ein Gimbal ist eine kardanische Aufhängung, in der die Kamera in einem Rahmen sitzt, der sich um eine oder mehrere Achsen drehen kann.  Motoren halten die Kamera gegen die Bewegung der Drohne in der gewünschten Lage, ohne Getriebe zwischen Motor und Achse.  Diese übliche Bauart mit bürstenlosen Motoren im Direktantrieb heißt Brushless Gimbal.  BaseCam Electronics, Hersteller der verbreiteten Gimbal-Steuerung SimpleBGC, beschreibt jede Drehachse so, dass sie durch den Schwerpunkt aus Kamera und Rahmen verläuft.  Daraus folgt die Bauvorschrift, einen Gimbal so auszubalancieren, dass die Kamera in jeder Lage von selbst stehen bleibt.  Andernfalls bringt der Motor dauerhaft ein Haltemoment auf, zieht Strom und wird warm.  Der Regelung fehlt dann die Reserve für schnelle Störungen.  Wer eine Kamera tauscht und die Balance nicht neu einstellt, hat danach einen anderen Gimbal.  Gyroskope und Beschleunigungssensoren sind auf der Kameraplattform montiert und liefern die Winkel, die ausgeregelt werden.  Der Gimbal misst damit dort, wo die Kamera sitzt, und schließt den Regelkreis mechanisch.  Der Direktantrieb hat laut Hersteller kein Spiel, wie es bei Zahnrädern oder Riemen auftritt.  Ein Gimbal mit Getriebe hat ein Losbrechmoment und ein Umkehrspiel, und beides ist im Bild zu sehen.  Außerdem braucht diese Bauart keine teuren hochauflösenden Drehgeber, englisch Encoder, an jeder Achse.  Das erklärt, warum brauchbare Gimbals bezahlbar geworden sind.  Hersteller geben die Güte als Restwinkelfehler an, und kompakte Gimbals für Drohnen nennen beim Modell mit drei Achsen plus minus 0,01 Grad.  Das Modell mit zwei Achsen derselben Baureihe nennt plus minus 0,02 Grad, und beide Werte sind Angaben der Hersteller.  Als Größenordnung liegt diese Restbewegung unter dem, was ein einzelner Bildpunkt bei üblichen Brennweiten abdeckt.  Kurz zusammengefasst: Der Gimbal misst an der Kamera und regelt über Motoren ohne Getriebe.  Nach jedem Kameratausch wird er neu balanciert.  Bei der Auswahl eines Gimbals steht die Zahl der Achsen im Vordergrund.  Für die Auswahl zählt, welchen Bildfehler jede Achse entfernt.  Die Nickachse, englisch Pitch, bewegt den Blick nach oben und unten und hält den Ausschnitt ruhig, der beim Beschleunigen auf- und abwandert.  Die Rollachse, englisch Roll, entfernt den schiefen Horizont im Kurvenflug, und beide Fehler lassen sich auch nachträglich mit Beschnitt korrigieren.  Die Gierachse, englisch Yaw, dreht die Kamera um die Hochachse und bestimmt die Blickrichtung, und nachträglich lässt sich das nur eingeschränkt korrigieren.  Nick und Roll verschieben den Bildinhalt innerhalb der Szene, und die Gierachse bestimmt, wohin die Kamera schaut.  Für ein ruhiges Bild aus fester Blickrichtung braucht man die Gierachse deshalb nicht.  Eine Kamera, die einem Objekt folgen soll, braucht sie zwingend.  MAVLink ist das gemeinsame Protokoll, über das nahezu alle Flugsteuerungen mit Zubehör und Bodenstation sprechen.  Es führt jede Achse als eigene, optionale Fähigkeit.  Ein Gimbal mit zwei Achsen ist damit eine vorgesehene Bauform, und der zentrale Befehl in ArduPilot nennt im Namen Nick und Gier.  In der Spezifikation von MAVLink ist das Rollen als Achse der Stabilisierung festgelegt.  Bei einem stabilisierenden Gimbal hält die Voreinstellung Roll und Nick fest.  Roll und Nick halten das Bild ruhig, die Gierachse richtet es aus.  Für ein Kamerabild in Flugrichtung bringt sie den geringsten Nutzen je Gramm.  Das Gewicht der dritten Achse lässt sich beziffern, weil ein Hersteller dieselbe Baureihe in beiden Ausführungen anbietet.  Die Ausführung mit drei Achsen wiegt 240 Gramm und die mit zwei Achsen 180 Gramm, und laut Datenblatt tragen beide 400 Gramm Nutzlast.  Die dritte Achse kostet hier 60 Gramm und damit ein Drittel mehr Eigengewicht, ohne die Traglast zu erhöhen.  Nach der Rechnung mit der Prüfstandstabelle kosten diese 60 Gramm an der angenommenen Beispieldrohne rund 3,6 Prozent Schwebeleistung.  Bezahlt wird damit eine Funktion, die ein Bild aus fester Blickrichtung nicht ruhiger macht.  Die Ausführung mit zwei Achsen hat Stellbereiche von plus minus 127 Grad beim Nicken und plus minus 60 Grad beim Rollen.  Die Blickrichtung ändert man dann, indem man die ganze Drohne dreht.  Für Filmaufnahmen aus der Bewegung ist das die natürlichere Bewegung.  Für Inspektionsflüge, bei denen die Drohne stehen bleibt und die Kamera schwenkt, ist es ein Nachteil.  Die Bezeichnung auf der Verpackung ist kein sicherer Hinweis, denn manche Geräte mit drei Achsen führen eine Achse nur mechanisch mit.  Verlässlich ist das Datenblatt, in dem jede geregelte Achse einen eigenen Stellbereich und einen eigenen Motor hat.  Kurz zusammengefasst: Nick und Roll halten das Bild ruhig, die Gierachse bestimmt die Blickrichtung und wiegt im Beispiel 60 Gramm mehr bei gleicher Traglast.  Die elektronische Bildstabilisierung, englisch Electronic Image Stabilization, kurz EIS, löst dieselbe Aufgabe ohne bewegte Teile.  Die Kamera nimmt ein größeres Bild auf, als sie ausgibt, und verschiebt den Ausschnitt von Bild zu Bild so, dass die Bewegung herausfällt.  Ein Sensorhersteller beschreibt, dass EIS jedes einzelne Bild auf Basis von Bewegungssensordaten beschneidet, um die Bildunruhe zu verringern.  Moderne EIS liest die Bewegung aus einem Gyroskop und funktioniert deshalb auch bei gleichförmigen Flächen und bei Nacht, wo Verfahren auf Basis des Bildinhalts scheitern.  Der Preis der EIS ist Bildwinkel, denn was am Rand für die Verschiebung reserviert wird, steht als Bild nicht mehr zur Verfügung.  Eine Untersuchung zur Stabilisierung mit Gyroskop beschreibt schwarze Randbereiche nach dem Ausgleich, die durch Beschneiden entfernt werden.  Als einfache Lösung nennt sie einen Beschnittfaktor, der größer ist als die größte erwartete Bildbewegung.  Je unruhiger der Flug, desto mehr Rand fällt weg.  Ein Gimbal kostet Gewicht und Strom und keinen Bildwinkel, und EIS kostet Bildwinkel, kein Gewicht und kaum Strom.  Bei knappem Nutzlastbudget ist Bildwinkel meist die günstigere Währung, zumal ein Weitwinkelobjektiv reichlich Reserve im Bildwinkel hat.  EIS misst die Bewegung und gleicht sie danach im Bild aus, und es gibt keinen mechanischen Regelkreis, der zu langsam sein könnte.  Die Drehung der Kamera entsteht durch Aufsummieren der Gyroskopwerte, und diese Messung enthält systematisch Drift und Rauschen.  Über lange Aufnahmen wandert ein Horizont, den nur das Gyroskop hält, langsam weg, wenn kein Beschleunigungssensor ihn nachführt.  Ein Gimbal hat dafür beide Sensoren auf der Kameraplattform.  EIS muss nicht in der Kamera stattfinden, denn freie Programme stabilisieren Videos nachträglich am Rechner mit Bewegungsdaten eines Gyroskops.  Liefert die Kamera keine Bewegungsdaten, zeichnet ein anderes Gerät sie auf, und ausdrücklich genannt wird dafür die Flugsteuerung.  Die Flugaufzeichnung, die viele zur Fehlersuche mitschreiben, wird so zur Datengrundlage der Bildstabilisierung.  Dieser Weg wirkt erst nach dem Flug, und das Livebild in der Videobrille bleibt für den Piloten unstabilisiert.  Kurz zusammengefasst: EIS verschiebt einen Ausschnitt nach den Daten eines Gyroskops und kostet Bildwinkel statt Gewicht.  Am Rechner wirkt sie erst nach dem Flug.  Bei einem Bildfehler ist der mechanische Gimbal der elektronischen Stabilisierung überlegen, und dieser Fehler hängt mit der Bauart heutiger Bildsensoren zusammen.  Fast alle Kameras an Drohnen nutzen Sensoren, die das Bild Zeile für Zeile auslesen, und das Fachwort dafür ist Rolling Shutter.  Teledyne Vision Solutions, ein Hersteller von Kameras für die industrielle Bildverarbeitung, beschreibt, dass solche Sensoren Bilder bewegter Objekte verzerren.  Bis der Sensor die nächste Zeile liest, hat sich das Objekt bewegt.  Das Gegenstück heißt Global Shutter und startet und stoppt die Belichtung aller Bildpunkte gleichzeitig, elektronisch gesteuert.  An einer vibrierenden Drohne bewegt sich die Kamera während des Auslesens, und jede Bildzeile entsteht aus einer etwas anderen Lage.  Das Bild ist dadurch in sich verzerrt, sodass gerade Objekte wellig werden und senkrechte Kanten wackeln.  In der FPV-Szene, also beim Fliegen mit Videobrille, heißt der Effekt Jello, nach dem Wackelpudding.  Eine Verschiebung des Bildausschnitts macht eine Verzerrung innerhalb des Bildes nicht rückgängig, und einfache EIS lässt das Wabern stehen.  Aufwendigere Verfahren korrigieren den Rolling Shutter mit, und freie Stabilisierungsprogramme führen diese Korrektur als eigenes Merkmal.  Mit bekannter Auslesezeit und bekannter Drehrate lässt sich jede Zeile einzeln zurückrechnen.  Das Ergebnis bleibt eine Rekonstruktion aus verzerrten Daten.  Ein mechanischer Gimbal hält die Kamera während der Belichtung ruhig, und dabei entsteht keine Verzerrung, die zurückgerechnet werden müsste.  Für lange Brennweiten und für Vermessung, bei der geometrische Treue zählt, ist das ein sachliches Argument für den Gimbal.  In allen anderen Fällen liegt der Hebel bei der Vibration, denn ausgewuchtete Propeller und eine passende Dämpfung entfernen die Ursache.  Kurz zusammengefasst: Zeilenweises Auslesen verzerrt das Bild bei Vibration, ein Gimbal verhindert die Verzerrung, und Software rechnet sie zurück.  Im Vergleich steht auf der Seite des Gimbals ein kompakter Gimbal mit drei Achsen für Drohnen, und die Werte sind Angaben der Hersteller.  Der Gimbal bringt je nach Modell 164 bis 240 Gramm Zusatzgewicht, und die elektronische Stabilisierung bringt kein Zusatzgewicht.  Der Gimbal nimmt im Mittel 4,5 bis 6 Watt und in der Spitze 12 Watt auf.  Bei EIS ist der Strombedarf nicht nennenswert.  Der Gimbal erhält den vollen Bildwinkel und verhindert Jello, und EIS braucht Beschnitt und korrigiert Jello nur rechnerisch.  Mit Gierachse kann der Gimbal die Blickrichtung schwenken, und dafür wird er bei jedem Kameratausch neu balanciert.  Unterschätzt wird oft die Bauhöhe, denn ein Gimbal hängt unter der Drohne, und kompakte Modelle bauen rund 7 Zentimeter hoch.  Das bedeutet höhere Landebeine und mehr Hebel beim Aufsetzen, und dazu kommen ein größeres Transportmaß und ein exponiertes Bauteil bei jeder harten Landung.  Wer ein Fluggerät auf unebenem Gelände absetzt, kauft mit dem Gimbal auch ein Problem am Fahrwerk.  Die 4,5 bis 6 Watt sind klein neben mehreren hundert Watt Antriebsleistung.  Sie fließen aber auch am Boden bei laufendem System und kommen zum Mehrverbrauch durch das Gewicht hinzu.  Für eine Drohne, die ein Bild aus der Flugrichtung liefern soll, liegt die elektronische Stabilisierung damit vorn.  Sie kostet Bildwinkel, von dem ein Weitwinkelaufbau reichlich hat, und kaum Gewicht und Strom, von denen er zu wenig hat.  Muss die Blickrichtung unabhängig vom Flugweg sein, kommen lange Brennweiten zum Einsatz oder ist geometrische Treue gefordert, liegt der Gimbal vorn.  Kurz zusammengefasst: Der Gimbal kostet Gewicht, Strom und Bauhöhe, EIS kostet Bildwinkel, und für das Bild in Flugrichtung reicht meist die elektronische Lösung.  Zur Nutzlast gehören neben Kameras drei weitere Klassen von Sensoren, und alle drei stellen Anforderungen, die über das Gewicht hinausgehen.  Die erste Klasse ist das Wärmebild, und ein kombiniertes Modul mit 640 mal 512 Bildpunkten im Wärmebild und einer Sichtkamera mit 64 Megapixeln wiegt 56 Gramm.  Im stationären Betrieb nimmt es rund 1,8 Watt auf, und sein Gewicht ist selten das Problem.  Ein Wärmebildmodul liefert einen zweiten Videostrom, der übertragen oder aufgezeichnet werden muss.  Ein radiometrisches Modul misst echte Temperaturen, statt nur Falschfarben zu zeigen, und braucht eine ungestörte Sicht ohne Fensterscheibe davor.  Die zweite Klasse ist die Entfernungsmessung nach unten, bei der Sensoren mit Laser oder Ultraschall der Flugsteuerung den Abstand zum Boden melden.  ArduPilot nutzt sie automatisch in Flugmodi mit Höhenregelung, und weitere Anwendungen sind Präzisionslandung, Geländefolgeflug und Hindernisvermeidung.  Die Anbindung läuft je nach Gerät über den Bus I²C, analog, seriell oder über DroneCAN.  Eine Drohne, die ihre Höhe über Grund kennt, hält bei Kameraflügen den Aufnahmeabstand konstant.  Die dritte Klasse ist die hochgenaue Positionierung, denn für Vermessung reicht normale Satellitennavigation, kurz GNSS, nicht aus.  Mit zwei GNSS-Empfängern lässt sich zusätzlich die Ausrichtung der Drohne bestimmen, und das Fachwort dafür ist Moving Baseline.  Laut ArduPilot entfällt damit der Kompass, der unter magnetischer Störung leiden kann.  Auf Rahmen aus Kohlefaser mit starken Motorströmen spricht das für dieses Verfahren.  Laut Dokumentation sind zwei Antennen erforderlich, die am Fluggerät mindestens 30 Zentimeter voneinander entfernt sind.  An einer Drohne mit 13 Zoll ist das eine Konstruktionsaufgabe.  Zur Kontrolle meldet der zweite Empfänger den Fixtyp 6, und der gemeldete Abstand passt innerhalb von 20 Prozent zum gemessenen.  Alle drei Klassen brauchen Platz, Strom und Anschlüsse an der Flugsteuerung, und diese Anschlüsse sind an kompakten Flugsteuerungen knapp.  Wer Gimbal, Entfernungsmesser und zweiten GNSS-Empfänger zusammen plant, zählt vor der Bestellung die freien seriellen Anschlüsse.  Kurz zusammengefasst: Wärmebild bringt einen zweiten Videostrom, der Entfernungsmesser misst die Höhe über Grund, und zwei Antennen ersetzen den Kompass.  Ein Gimbal lässt sich auf zwei Wegen ansteuern, und der Weg bestimmt, welche Funktionen möglich sind.  Beim ersten Weg stabilisiert die Flugsteuerung selbst, und bei einfachen Gimbals mit Servos gibt sie die Winkel als Signale der Pulsweitenmodulation aus, kurz PWM.  Der Vorteil dieses Weges sind Einfachheit und Preis.  Der Nachteil ist, dass die Regelgüte an der Flugsteuerung hängt, die nicht auf der Kamera sitzt.  Beim zweiten Weg regelt der Gimbal selbst mit eigenem Stabilisierungsregler, und die Flugsteuerung richtet ihn nur aus.  Das ist heute die übliche Bauart, und sie braucht ein Protokoll, in dem MAVLink zwei Rollen trennt.  Das Gimbal Device ist die eigentliche Hardware mit der Software der unteren Ebene.  Der Gimbal Manager ist die Software, die Befehle aus mehreren Quellen entflicht und die Fähigkeiten des Geräts abstrahiert.  Nur er kommandiert das Gerät direkt.  Diese Trennung verhindert widersprüchliche Befehle von Fernsteuerung und Bodenstation, und die Flugsoftware PX4 setzt dasselbe Modell um.  Konfiguriert wird getrennt nach dem Eingang, also der Herkunft der Befehle, und dem Ausgang, also der Verbindung zum Gimbal.  Ein Gimbal mit dem Gimbal-Protokoll von MAVLink hängt an einem freien seriellen Anschluss und ist dann über Bodenstation, Fernsteuerung und Missionsbefehle erreichbar.  Kompakte Gimbals für Drohnen nennen als Anschlüsse typischerweise USB und serielle Schnittstellen und weisen das Gimbal-Protokoll von MAVLink ausdrücklich aus.  Ein Gimbal, der nur PWM versteht, bleibt auf das beschränkt, was sich über einen Kanal der Fernsteuerung einstellen lässt.  Mit dem Protokoll kennt ArduPilot Zielmodi, in denen der Gimbal auf einen geografischen Punkt zeigt oder einem anderen Fluggerät folgt.  Ab Version 4.5 wechselt die Software automatisch in den Zielmodus der Fernsteuerung, sobald der Pilot einen eingestellten Eingang für Roll, Nick oder Gier bewegt.  Soll eine Kamera während eines automatischen Fluges ein festes Objekt im Blick behalten, ist das der Hauptgrund für einen Gimbal mit Protokoll.  Kurz zusammengefasst: Einfache Gimbals regelt die Flugsteuerung über PWM, Gimbals mit eigenem Regler sprechen MAVLink, und der Gimbal Manager ordnet die Befehle.  Nutzlast ist auch ein rechtliches Thema, das beim Bauen regelmäßig vergessen wird, und zwei Regeln greifen dabei unabhängig voneinander.  Die erste Regel betrifft das Gewicht, denn die europäischen Regeln teilen die offene Kategorie in drei Unterkategorien mit unterschiedlichen Startmassen.  Das Luftfahrt-Bundesamt, die deutsche Aufsichtsbehörde, nennt für die Unterkategorie A1 eine höchstzulässige Startmasse von unter 900 Gramm.  Für A2 gilt eine höchstzulässige Startmasse bis zu 4 Kilogramm, und für A3 eine Höchstabflugmasse von weniger als 25 Kilogramm.  Die Klassenkennzeichen der Europäischen Union passen dazu, mit C0 unter 250 Gramm, C1 unter 900 Gramm, C2 unter 4 Kilogramm und C3 und C4 unter 25 Kilogramm.  Maßgeblich ist die Startmasse, und eine Drohne mit 3,8 Kilogramm Leergewicht liegt mit einem Gimbal von 240 Gramm über der Grenze von 4 Kilogramm.  Sie wechselt damit die Unterkategorie, und die angenommene Beispieldrohne mit rund 3,2 Kilogramm hat gut 800 Gramm Abstand, der bei schwerer Nutzlast schnell aufgebraucht ist.  Die Unterkategorien unterscheiden sich auch darin, was geflogen werden darf.  In A2 dürfen Drohnen horizontal bis zu 30 Meter an unbeteiligte Personen heranfliegen.  Im Langsamflugmodus sind es bis zu 5 Meter.  In A3 gilt ein Mindestabstand von 150 Metern zu Wohn-, Gewerbe-, Industrie- und Erholungsgebieten.  Für A2 wird ein EU-Fernpiloten-Zeugnis verlangt, und für A1 und A3 genügt ein Online-Lehrgang mit bestandener Online-Theorieprüfung.  Die zweite Regel betrifft die Kamera.  Die Pflicht zur Registrierung als Betreiber gilt ab 250 Gramm Startmasse oder bei einem Sensor für personenbezogene Daten.  Eine Kamera ist ein solcher Sensor und macht registrierungspflichtig, unabhängig vom Gewicht.  Auch eine Drohne mit 80 Gramm und Kamera fällt darunter.  Der Überflug von Wohngrundstücken ist nur unter engen Bedingungen zulässig, und eine davon lautet, dass das Gerät unter 250 Gramm wiegt und keine Kamera hat.  Wer eine leichte Drohne baut, um Auflagen zu vermeiden, verliert diesen Vorteil, sobald eine Kamera dazukommt.  Diese Zusammenfassung ersetzt keine Rechtsberatung, und für den Einsatz gelten zusätzlich örtliche Beschränkungen und das Datenschutzrecht.  Die Regeln ändern sich, und maßgeblich sind die aktuellen Veröffentlichungen des Luftfahrt-Bundesamts und der Agentur der Europäischen Union für Flugsicherheit.  Kurz zusammengefasst: Die Nutzlast zählt zur Startmasse und kann die Unterkategorie ändern.  Eine Kamera macht registrierungspflichtig, unabhängig vom Gewicht.  Aus diesen Kapiteln ergibt sich ein Entscheidungsweg, der entweder zum festen Halter mit Dämpfung oder zum mechanischen Gimbal führt.  Ohne Gimbal geht es, wenn die Kamera in Flugrichtung schaut, das Budget für Nutzlast knapp ist und die Drohne auch auf unebenem Gelände landet.  Dann ist ein fester Kamerahalter mit sauberer Dämpfung und elektronischer Stabilisierung meist die bessere Wahl.  An der angenommenen Beispieldrohne kosten Gimbal und Wärmebildmodul rund 13 Prozent Schwebeleistung, und Frontgewicht lässt sich mit leichten Bauteilen kaum austrimmen.  Ein mechanischer Gimbal ist nötig, sobald eine von vier Bedingungen zutrifft, und die erste ist eine Blickrichtung, die unabhängig vom Flugweg sein muss.  Das gilt etwa beim Umfliegen eines Objekts, und dann braucht es die Gierachse und damit drei Achsen.  Die zweite Bedingung ist eine längere Brennweite, denn jeder Winkelfehler wird mit der Brennweite multipliziert, und der Beschnitt wiegt bei engem Bildwinkel schwerer.  Die dritte Bedingung sind Aufnahmen zur Auswertung, denn ein zurückgerechneter Rolling Shutter ist eine Rekonstruktion und kein Messwert.  Die vierte Bedingung ist ein zweiter Sensorstrom, etwa ein Wärmebild, der mit dem Sichtbild deckungsgleich bleiben soll.  Für den Bau ergibt sich eine Reihenfolge in sechs Schritten.  Zuerst wird die Nutzlast mit Gewicht und Einbauort festgelegt, weil sie den Akkuplatz bestimmt.  Danach wird die Schwebeleistung mit der Prüfstandstabelle des Motors nachgerechnet, und der maximale Schub bleibt dabei außen vor.  Der dritte Schritt ist die Messung der Vibration, mit Werten unter 30 Meter je Sekunde im Quadrat und möglichst ohne Clipping.  Der vierte Schritt stimmt die Dämpfung auf die tatsächliche Masse der Nutzlast ab, und kein Kabel und kein Gurt überbrückt sie.  Erst im fünften Schritt fällt die Entscheidung, ob mechanisch oder elektronisch stabilisiert wird.  Im sechsten Schritt wird die Startmasse gegen die Grenze der Kategorie geprüft, und mit einer Kamera an Bord folgt die Registrierung.  Kleine Gimbals für Kameras an FPV-Drohnen führt der deutsche Fachhändler FPV24, mit dem Draco Labs als Partner zusammenarbeitet.  Caddx, ein Hersteller von Kameras und Zubehör für diesen Bereich, bietet eine Baureihe mit zwei und mit drei Achsen an.  Der GM2 mit Nick- und Rollachse wiegt 30 Gramm, und der GM3 V2 mit zusätzlicher Gierachse wiegt 48 Gramm.  Kurz zusammengefasst: Zuerst die Nutzlast, dann Leistung, Vibration und Dämpfung, danach die Wahl der Stabilisierung und zum Schluss die Prüfung der Startmasse.  Eine Nutzlast wird mehrfach bezahlt, mit Schwebeleistung, mit der Lage des Schwerpunkts und mit Bauhöhe unter der Drohne.  Die dritte Achse eines Gimbals wiegt im Beispiel 60 Gramm mehr und richtet die Kamera aus.  Ruhig halten das Bild die Nickachse und die Rollachse.  Gimbal und Dämpfung lösen verschiedene Aufgaben, und die Vibration wird zuerst an Motoren und Propellern verringert.  Nicht vorgelesen sind die Tabellen, die Parameternamen der Flugsoftware, die Quellen und die Produktlinks.  Sie stehen im Ratgeber, der Link ist in der Beschreibung.  Schreib gern in die Kommentare, mit wie viel Gas deine Drohne schwebt und welche Dämpfung unter deiner Kamera sitzt."
+}
+    </script>
+<!-- video:ende nutzlast -->
+
+
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="../ratgeber.html">All guides</a>
+        <a href="../ratgeber.html#teilelisten">Parts lists</a>
+        <a href="../index.html#neuigkeiten">News</a>
+        <a href="../aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="../service-aufbau.html">Assembly and custom builds</a>
+        <a href="../service-reparatur.html">Repair</a>
+        <a href="../service-beratung.html">Technical consulting</a>
+        <a href="../service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="../impressum.html">Legal notice</a>
+        <a href="../datenschutz.html">Privacy</a>
+        <a href="../nutzungsbedingungen.html">Terms of use</a>
+        <a href="../ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

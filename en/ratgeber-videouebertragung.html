@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What your copter shows you: FPV video systems | Draco Labs</title>
+<meta name="description" content="FPV video transmission explained: analogue, DJI O4, Walksnail, HDZero and OpenIPC compared, latency, range, antennas and the legal situation in Germany.">
+<meta name="keywords" content="FPV video transmission, DJI O4 Air Unit, Walksnail Avatar, Caddx, HDZero, analogue VTX 5.8 GHz, FPV latency, FPV range, OpenIPC wfb-ng, Walksnail Ascent, FPV patch antenna, 25 mW EIRP, VLOS 120 m">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-videouebertragung.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="What your copter shows you: FPV video transmission from analogue to digital">
+<meta property="og:description" content="Analogue, DJI O4, Walksnail Avatar and HDZero compared: latency, range, antennas, records and the legal situation in Germany. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-videouebertragung.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/videouebertragung-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What your copter shows you: FPV video transmission from analogue to digital">
+<meta name="twitter:description" content="Analogue, DJI O4, Walksnail Avatar and HDZero compared: latency, range, antennas and the legal situation in Germany. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/videouebertragung-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What your copter shows you: FPV video transmission from analogue to digital",
+  "description": "FPV video transmission explained: analogue, DJI O4, Walksnail Avatar and HDZero compared, latency and range, antennas, records and the legal situation in Germany.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/videouebertragung-hook.jpg",
+  "datePublished": "2026-07-18",
+  "dateModified": "2026-09-06",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-videouebertragung.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What your copter shows you",
+      "item": "https://dracolabsgermany.com/en/ratgeber-videouebertragung.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="../leistungen.html">Services</a>
+      <a href="../ratgeber.html">Guides</a>
+      <a href="../ratgeber.html#teilelisten">Parts lists</a>
+      <a href="../index.html#neuigkeiten">News</a>
+      <a href="../aktionen.html">Deals</a>
+      <a href="../index.html#ueber">About</a>
+      <a href="../index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-videouebertragung.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">What your copter shows you</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>What your copter shows you</h1>
+    <p class="teaser">The video link from analogue to digital: DJI O4, Walksnail Avatar and HDZero compared, what latency and bitrate really mean, how to extend range legally and what the legal situation in Germany allows.</p>
+    <p class="meta">Guide · Video technology &amp; FPV · Reading time approx. 25 min · Updated: July 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/videouebertragung-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. The second radio link: why video has its own physics</a></li>
+        <li><a href="#k2">2. Analogue: television technology on the copter</a></li>
+        <li><a href="#k3">3. Digital: images become packets</a></li>
+        <li><a href="#k4">4. DJI: the corporation that digitised the hobby</a></li>
+        <li><a href="#k5">5. Walksnail Avatar: the answer from Caddx</a></li>
+        <li><a href="#k6">6. HDZero: digital, but without compression</a></li>
+        <li><a href="#k7">7. OpenIPC and Ascent: the current state of development</a></li>
+        <li><a href="#k8">8. Latency: the most important and the least comparable number</a></li>
+        <li><a href="#k9">9. What is permitted in Germany</a></li>
+        <li><a href="#k10">10. Line of sight, height and horizon</a></li>
+        <li><a href="#k11">11. Extending range legally: the receiving side</a></li>
+        <li><a href="#k12">12. Records, honestly put in context</a></li>
+        <li><a href="#k13">13. Which system for whom</a></li>
+        <li><a href="#k14">14. What this means for your next build</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>Your video image is a radio link of its own, separate from the control signal. Analogue
+      transmits television technology from the fifties: coarse in resolution, but without compression
+      latency, and the image gets noisy instead of freezing. Digital (DJI, Walksnail, HDZero) delivers
+      HD, but depending on the system pays for it with latency and an abrupt loss of image. In Germany
+      the limit on 5.8&nbsp;GHz is <strong>25&nbsp;mW (EIRP)</strong>; the manufacturers' ranges of
+      many kilometres are FCC figures and not permitted here. Interesting:
+      DJI's second band, 5,170 to 5,250&nbsp;MHz, is explicitly provided for unmanned aircraft in
+      Germany, with <strong>200&nbsp;mW mean EIRP</strong>. The legal lever
+      for range sits on the receiving side anyway: a directional antenna on the goggles. And
+      legally it stays as it is: flight in direct line of sight, with FPV goggles only with an observer,
+      at most 120&nbsp;m above ground.</p>
+    </div>
+
+    <p>In the <a href="../ratgeber-funk-kommunikation.html">radio guide</a> we took the control link
+    apart and explicitly left out video transmission. Here is the promised guide of its own.
+    It is about the link between the camera on your copter and the image in front of
+    your eyes: how the analogue veteran works, what technically distinguishes DJI, Walksnail (the FPV
+    brand of the camera manufacturer Caddx) and HDZero, why latency is the most important and the
+    least comparable number of the topic, what the Bundesnetzagentur (the German Federal Network
+    Agency) allows and where the physical limits lie.</p>
+    <p><strong>Note:</strong> Every number in this text has a footnote pointing to a verifiable
+    source. Where we calculated instead of measuring, it says so explicitly. In case
+    we have made a mistake, feel free to contact us at any time.</p>
+    <p class="muted klein"><strong>Transparency:</strong> Some product links in this
+    article lead to the German specialist retailer FPV24 and are affiliate links (Ad). If you buy
+    through them, we receive a small commission, and the price does not change for you. We only
+    recommend what we can justify technically, and the justification is always in the text.</p>
+
+    <h2 id="k1">1. The second radio link: why video has its own physics</h2>
+<!-- bild:start vtx-zweistrecken -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-zweistrecken.jpg" alt="Diagram: narrow control path and wide stream of video tiles between remote controller, copter and goggles"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Two radio links, two worlds: a few robust control values going out, an image stream of many millions of bits per second coming back. All diagrams in this guide are stills from our five-part knowledge video series.</figcaption>
+    </figure>
+<!-- bild:ende vtx-zweistrecken -->
+    <p>On an FPV copter, control and video are two separate radio systems, and they could not
+    be more different. The RC link transmits a few flight stick values, in other words tiny
+    amounts of data, and can therefore be extremely robust. The video link has to do the opposite:
+    it continuously shovels an entire image stream through the air, many millions of bits per
+    second, and so quickly that your eyes do not lag behind the copter.</p>
+    <p>Almost everything in this article follows from this difference. If you want to transmit a lot
+    of data, you need a lot of bandwidth, and a lot of bandwidth is only available in high frequency
+    bands, where range is physically more expensive. If you want to save latency, you cannot buffer
+    and compress much, but you give away efficiency by doing so. And if you want range, you quickly
+    run into legal limits, because transmit power is regulated. Every video system on the market is a
+    different answer to this triangle of image quality, latency and range.</p>
+
+    <h2 id="k2">2. Analogue: television technology on the copter</h2>
+<!-- bild:start vtx-tvnorm -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-tvnorm.jpg" alt="Diagram: CRT image with 625 lines, 50 fields and a 4:3 frame"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Analogue is television technology: 625 lines, 50 fields, aspect ratio four to three. And not a buffer anywhere.</figcaption>
+    </figure>
+<!-- bild:ende vtx-tvnorm -->
+    <p>The classic FPV image is technically a television signal. The analogue camera produces a
+    composite video signal according to the old TV standards: in Europe that is 625 lines per frame
+    at 50 fields per second (the system family B/G, on which PAL is based), in America 525
+    lines at 60 fields (system M, the basis of NTSC). Transmission uses interlaced scanning
+    (interlacing 2:1) with an aspect ratio of 4:3.<sup><a href="#q1">1</a></sup> These
+    standards date from the early days of television, and that is exactly the point: the signal is
+    continuous, there is no digitisation, no compression and no buffer between
+    camera and transmitter.</p>
+    <p>The video transmitter (VTX) puts this signal directly onto a carrier in the 5.8 GHz range. The
+    channel landscape has grown over the years: a modern transmitter such as the TBS Unify Pro32
+    handles 40 channels in five bands (A, B, E, Airwave and the Raceband) between 5,658 and
+    5,945&nbsp;MHz, with power levels from 25 through 100 and 400 to over 1,000&nbsp;mW. The factory
+    setting is 25&nbsp;mW; the higher levels require deliberate unlocking, which the
+    manufacturer ties to an amateur radio licence.<sup><a href="#q2">2</a></sup> Added to this are
+    convenience functions that originated in racing: a whisper mode with minimal power
+    for working at the track (PIT Mode), configuration via the flight controller (SmartAudio
+    or CRSF) and clean switching of channels without interfering with other pilots
+    (CleanSwitch).<sup><a href="#q2">2</a></sup></p>
+    <p>Why is this museum piece still flying? Because its weaknesses are honest and its strengths real.
+    The image is coarse, noisy and miles away from HD. But the chain of camera, transmitter
+    and goggles gets by without computing time: latency is typically 10 to 20&nbsp;ms from glass to
+    glass.<sup><a href="#q3">3</a></sup> A nano transmitter weighs a single gram.<sup><a href="#q2">2</a></sup>
+    And, for many the most important argument: analogue degrades gracefully. When the signal weakens,
+    the image becomes increasingly noisy, but it remains an image; digital systems show
+    blocks instead and in the worst case freeze.<sup><a href="#q3">3</a></sup> A noisy
+    image can be flown home, a frozen one cannot.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/team-blacksheep/tbs-unify-pro-32hv-mmcx-video-transmitter?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the TBS Unify Pro32 HV analogue VTX at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k3">3. Digital: images become packets</h2>
+<!-- bild:start vtx-paketkette -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-paketkette.jpg" alt="Diagram: digital chain of camera, encoder, radio, buffer, decoder, display with a clock under each link"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Every link costs time: the sum of all clocks is the latency that everything revolves around in the digital camp.</figcaption>
+    </figure>
+<!-- bild:ende vtx-paketkette -->
+    <p>A digital system breaks the task down in a completely different way. The camera delivers a
+    data stream, an encoder compresses it (at DJI and Walksnail with the video codec H.265, which
+    comes from the streaming world<sup><a href="#q4">4</a></sup>), and the compressed data
+    is sent by radio in packets, much like in a Wi-Fi network. The receiver buffers, decodes and
+    displays the image. Each of these steps costs time, and the sum of these times is the
+    latency that everything revolves around in the digital camp.</p>
+    <p>Compression is both a curse and a blessing here. A blessing because it turns a raw
+    HD image stream into one that can be sent by radio: only then does 1080p video fit into a radio
+    channel. A curse because it changes the behaviour with a weak signal. A digital system can
+    request missing packets again or lower the bitrate, but when that is no longer enough, the
+    decoder lacks its basis, and the image becomes blocky or stops.<sup><a href="#q3">3</a></sup>
+    The transition from “perfect” to “gone” is considerably sharper than with analogue. Modern systems
+    therefore put a lot of effort into this border zone, with two receive chains, adaptive bitrate
+    and warning indicators in the goggles.</p>
+    <p>As a general rule: the more image per second has to go through the air, the wider the
+    radio channel must be. DJI's current system occupies up to 60&nbsp;MHz of channel width<sup><a href="#q6">6</a></sup>,
+    which is 40&nbsp;per cent of the entire German 5.8 GHz range for short-range radio
+    (calculated from 60 out of 150&nbsp;MHz, see <a href="#k9">chapter&nbsp;9</a>). This too
+    shows: video transmission is the most bandwidth-hungry radio application on the copter.</p>
+
+    <h2 id="k4">4. DJI: the corporation that digitised the hobby</h2>
+<!-- bild:start vtx-o4karte -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-o4karte.jpg" alt="Diagram: system card for the DJI O4 with transmission, data rate, latency, range, radio chains and channel width"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The market leader in numbers: 1080p at up to 100&nbsp;fps, 15&nbsp;ms in race mode and two complete receive chains (manufacturer's figures).</figcaption>
+    </figure>
+<!-- bild:ende vtx-o4karte -->
+    <p>The turning point is dated to 31&nbsp;July 2019. On that day DJI presented its
+    “Digital FPV System”: goggles, transmitter unit (Air Unit), camera and remote controller from a
+    single source, with 720p transmission at 120&nbsp;fps, an end-to-end latency of 28&nbsp;ms and eight
+    channels in the 5.8 GHz band.<sup><a href="#q5">5</a></sup> Before that, HD video and FPV flying
+    were practically mutually exclusive. Since then DJI has followed up over several generations, and the
+    current one is called O4.</p>
+    <p>The <strong>O4 Air Unit Pro</strong> transmits 1080p at up to 100&nbsp;fps with a
+    video bitrate of 130&nbsp;Mbit/s and, with the Goggles&nbsp;3 in race mode, reaches a
+    latency of 15&nbsp;ms. As maximum range DJI states 15&nbsp;km under the FCC standard and
+    8&nbsp;km under CE; the device contains two antennas, two transmitters and two receivers, and the
+    radio channel is up to 60&nbsp;MHz wide. On the side, the Pro unit is a fully fledged
+    action camera: 4K recording at up to 120&nbsp;fps on a 1/1.3-inch sensor, at around
+    32&nbsp;g total weight.<sup><a href="#q6">6</a></sup> The smaller <strong>O4 Air Unit</strong>
+    weighs only about 8.2&nbsp;g, likewise transmits 1080p at up to 100&nbsp;fps (100&nbsp;Mbit/s,
+    one transmitter, one antenna) and reaches 10&nbsp;km FCC or 6&nbsp;km CE at
+    20&nbsp;ms latency.<sup><a href="#q6">6</a></sup></p>
+    <p>The frequency strategy is remarkable: the O4 series transmits not only at
+    5,725 to 5,850&nbsp;MHz, but additionally at 5,170 to 5,250&nbsp;MHz, and the
+    CE power figures differ drastically: below 14&nbsp;dBm on 5.8&nbsp;GHz, but
+    below 23&nbsp;dBm on 5.1&nbsp;GHz.<sup><a href="#q6">6</a></sup> What lies behind these numbers
+    is the most exciting part of the German legal situation and makes its appearance in
+    <a href="#k9">chapter&nbsp;9</a>.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-fpv-lufteinheit-pro?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the DJI O4 Air Unit Pro at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-lite-fpv-air-unit?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the DJI O4 Air Unit (the light variant) at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k5">5. Walksnail Avatar: the answer from Caddx</h2>
+    <p>Behind the Walksnail brand is the camera manufacturer Caddx, and the Avatar system is the
+    most direct competitor to the DJI world: the same basic idea (H.265-compressed HD video in
+    packets), but a more open ecosystem with transmitters and goggles in many form factors. The
+    current top model, the <strong>Avatar HD Pro Kit</strong>, transmits 1080p at
+    60&nbsp;fps or 720p at up to 120&nbsp;fps in the band 5,725 to 5,850&nbsp;MHz and states the
+    mean latency as 22&nbsp;ms, in the 50 Mbit/s mode as 18&nbsp;ms.<sup><a href="#q7">7</a></sup><sup><a href="#q4">4</a></sup>
+    The camera is built on a 1/1.8-inch sensor of the Sony Starvis II family, which is bred for
+    low-light sensitivity; the transmitter unit weighs 17.6&nbsp;g, the camera
+    9.5&nbsp;g.<sup><a href="#q7">7</a></sup></p>
+    <p>For the power figures Caddx states below 30&nbsp;dBm for FCC and below 14&nbsp;dBm for
+    CE, and 4&nbsp;km as range.<sup><a href="#q7">7</a></sup> The 14&nbsp;dBm are the same
+    CE limit that DJI also observes on 5.8&nbsp;GHz, and we will meet it again in
+    <a href="#k9">chapter&nbsp;9</a>: it is no coincidence, but German
+    or rather European law cast into firmware.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/walksnail/walksnail-avatar-hd-digital-fpv-camera-pro-kit?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Walksnail Avatar HD Pro Kit at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k6">6. HDZero: digital, but without compression</h2>
+<!-- bild:start vtx-hdzero -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-hdzero.jpg" alt="Diagram: HDZero chain in which the encoder is crossed out and omitted completely"
+        width="1200" height="675" loading="lazy">
+      <figcaption>HDZero's alternative design: the encoder is omitted completely. Internally below 1&nbsp;ms, glass to glass from 14.1&nbsp;ms, fixed.</figcaption>
+    </figure>
+<!-- bild:ende vtx-hdzero -->
+    <p><strong>HDZero</strong> (developed by the company Divimath) is the technical
+    alternative design to DJI and Walksnail. The system transmits the video stream uncompressed and
+    thereby does without exactly the step that creates the latency elsewhere: between video input
+    and video output there is less than 1&nbsp;ms, from glass to glass it is from
+    14.1&nbsp;ms.<sup><a href="#q8">8</a></sup><sup><a href="#q9">9</a></sup> What matters
+    here is less the absolute value than its constancy: the latency is fixed and independent of
+    reception quality; with distance it grows only by the signal propagation time of about
+    3&nbsp;µs per kilometre.<sup><a href="#q9">9</a></sup> With DJI and Walksnail, by contrast, the
+    latency can fluctuate when the system has to rework things on a weak signal.</p>
+    <p>In its error behaviour, too, HDZero goes the analogue way: transmission errors remain limited to
+    individual pixels instead of breaking up entire image blocks.<sup><a href="#q8">8</a></sup>
+    With weak reception the image therefore becomes grainy like an analogue image, only in HD resolution.
+    The price for this is the data rate: without compression, moderate resolution is the limit.
+    A current transmitter such as the Race&nbsp;V3 transmits 540p at 90&nbsp;fps, 720p at
+    60&nbsp;fps or 1080p at 30&nbsp;fps with 25 or 200&nbsp;mW transmit power and weighs
+    5.5&nbsp;g.<sup><a href="#q10">10</a></sup> As line-of-sight range the manufacturer states
+    up to 7.3&nbsp;km.<sup><a href="#q8">8</a></sup> The target group is clear: racing and everyone
+    for whom a constant, low latency is more important than the most beautiful image.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/hdzero/hdzero-race-v3-vtx?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the HDZero Race V3 VTX at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k7">7. OpenIPC and Ascent: the current state of development</h2>
+<!-- bild:start vtx-openipc -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-openipc.jpg" alt="Diagram: video chain of five open-source components with code symbols"
+        width="1200" height="675" loading="lazy">
+      <figcaption>OpenIPC plus wfb-ng: for the first time the complete digital video chain is open source, and every component is interchangeable.</figcaption>
+    </figure>
+<!-- bild:ende vtx-openipc -->
+    <p>The market is not yet settled, and two more recent developments show the
+    directions in which it is currently moving: radically open and radically inexpensive.</p>
+    <p><strong>OpenIPC</strong> is not a product but an open-source project: an
+    alternative, open-source firmware for IP cameras (core components under the MIT licence) that is
+    developed by a community and replaces the closed manufacturer firmware of such
+    cameras.<sup><a href="#q18">11</a></sup> The FPV branch of the project combines this
+    firmware with <em>wfb-ng</em>, a transmission method that misuses ordinary Wi-Fi chips as
+    pure video transmitters: on the copter sits a camera module with a SigmaStar processor
+    and an RTL8812 Wi-Fi chip.<sup><a href="#q19">12</a></sup> This makes the
+    complete digital video chain open source for the first time: anyone who wants to can swap every
+    component, change every parameter and is not tied to any manufacturer.</p>
+    <p>The trick behind wfb-ng is worth understanding. Normal Wi-Fi is about as unsuitable as it gets
+    for video from the copter: it sets up connections, waits for acknowledgements of receipt and
+    repeats lost packets until everything has arrived correctly. That is exactly what you do not
+    want at the edge of range, where a fast image counts for more than a complete one.
+    wfb-ng therefore switches the Wi-Fi chips into monitor mode and sends raw packets without
+    association and without acknowledgements, as a pure one-way broadcast; lost packets are made up for
+    by a forward error correction which, in the default setting, reconstructs four lost packets out of
+    twelve.<sup><a href="#q22">22</a></sup> The idea comes from the
+    wifibroadcast project, which occupied the maker scene as early as 2015 because it deliberately
+    modifies Wi-Fi hardware so that it behaves like an analogue transmitter: better a disturbed
+    image at once than a perfect one later.<sup><a href="#q23">23</a></sup></p>
+    <p>The ground station is open too: a single-board computer with a USB Wi-Fi adapter
+    (RTL8812AU), or simply an Android device with the app
+    PixelPilot.<sup><a href="#q19">12</a></sup> PixelPilot decodes the H.265 stream from
+    wfb-ng directly on the phone, shows link statistics in real time, records as a DVR and
+    adapts the error correction adaptively to the link quality; a smartphone plus
+    USB Wi-Fi adapter thus replaces the ready-made receiver.<sup><a href="#q24">24</a></sup></p>
+    <p>That this is becoming more than a tinkering project is shown by finished hardware such as the RunCam
+    WiFiLink&nbsp;2: SigmaStar SSC338Q, IMX415 sensor with 160-degree optics, Wi-Fi in the 5 GHz range
+    with a selectable channel width of 5, 10 or 20&nbsp;MHz, transmit power 630&nbsp;mW under FCC
+    or 100&nbsp;mW under CE, at 25 to 30&nbsp;g weight.<sup><a href="#q20">13</a></sup>
+    On latency the project itself is pleasingly honest: the official FAQ states 80 to
+    100&nbsp;ms at 60&nbsp;fps and recommends operation at
+    120&nbsp;fps for less latency.<sup><a href="#q25">25</a></sup> An independent test saw, under
+    ideal conditions, values down to about 25&nbsp;ms, strongly dependent on the hardware
+    used.<sup><a href="#q26">26</a></sup> OpenIPC therefore does not currently play in the latency
+    league of DJI or HDZero (<a href="#k8">chapter&nbsp;8</a>). The same test
+    classes the finished hardware as alpha stage, with image dropouts at greater distance,
+    and there are no ready-made goggles from a single source; the system is recommended to users who
+    like to do things with their own hands.<sup><a href="#q26">26</a></sup> Legally, a
+    Wi-Fi-based system moves in the same 5 GHz landscape as all the others
+    (<a href="#k9">chapter&nbsp;9</a>); which channel is permitted with which power depends
+    on the band chosen.</p>
+    <p>How seriously the approach has to be taken is shown by a look beyond the edge of the hobby:
+    according to a report by the trade service UAS Vision, Russian fibre-optic drones in
+    Ukraine use digital IP cameras whose software is based on the open-source OpenIPC
+    code.<sup><a href="#q27">27</a></sup> Open-source video chains have thus long ceased to be a
+    mere playground.</p>
+    <p><strong>Ascent</strong> is the second trend, and it also comes from the
+    house of Caddx: a budget line below the Avatar system. The associated receiver
+    (VRX) costs 99&nbsp;US dollars, has an HDMI output and thereby makes existing analogue
+    goggles and monitors digital-capable. It transmits 1080p at 60&nbsp;fps or 720p at
+    120&nbsp;fps in the range 5.725 to 5.829&nbsp;GHz with 5, 10 or 20&nbsp;MHz channel width;
+    the manufacturer states the latency as “from 35&nbsp;ms” and the range as
+    6&nbsp;km.<sup><a href="#q21">14</a></sup> Here too the honest assessment from the
+    specialist discussion: in image quality, range and latency Ascent currently lies behind the
+    established systems.<sup><a href="#q3">3</a></sup> It is interesting nonetheless, because it
+    pushes the entry price for digital FPV into regions that were previously reserved for
+    analogue.</p>
+    <p>In summary, the field is developing in three directions at once. Upwards:
+    DJI keeps pushing the performance limit further out with 4K recording and 15 ms latency
+    (<a href="#k4">chapter&nbsp;4</a>). Sideways: OpenIPC opens the complete chain for
+    self-build and research. And downwards: 99-dollar receivers bring digital HD into
+    price classes in which only analogue existed until now. Analogue does not disappear as a result,
+    but piece by piece it is losing its last unique selling point: the price.</p>
+
+    <h2 id="k8">8. Latency: the most important and the least comparable number</h2>
+<!-- bild:start vtx-latenztafel -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-latenztafel.jpg" alt="Diagram: latency values of analogue, DJI O4 Pro, HDZero and Avatar with their respective method of measurement"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Four systems, four methods of measurement: the values are only comparable if you know what was measured.</figcaption>
+    </figure>
+<!-- bild:ende vtx-latenztafel -->
+    <p>Latency is the time between the moment something happens in front of the lens and the
+    moment you see it. At 100&nbsp;km/h a copter covers a good half
+    metre in 20&nbsp;ms (calculated: 27.8&nbsp;m/s times 0.02&nbsp;s); anyone flying close to obstacles feels
+    every one of these milliseconds in their fingers.</p>
+    <p>Before comparing numbers, you have to know what was measured. <strong>Glass to glass</strong>
+    means: from the camera lens to the lit display, in other words the whole chain including camera,
+    processing and screen. Manufacturer figures for <strong>transmission latency</strong>, by contrast,
+    often measure only part of this chain, under ideal conditions and in the fastest
+    mode in each case. The following values come from the sources given and are therefore comparable
+    with one another only to a limited extent:</p>
+    <div data-nosnippet>
+<table>
+      <thead>
+        <tr><th>System</th><th>Latency according to source</th><th>Type of figure</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Analogue</td>
+          <td>typically 10 – 20 ms</td>
+          <td>Glass to glass, empirical value from a specialist blog<sup><a href="#q3">3</a></sup></td>
+        </tr>
+        <tr>
+          <td>DJI O4 Pro</td>
+          <td>15 ms (O4: 20 ms)</td>
+          <td>Transmission, race mode with Goggles 3, manufacturer's figure<sup><a href="#q6">6</a></sup></td>
+        </tr>
+        <tr>
+          <td>HDZero</td>
+          <td>from 14.1 ms, fixed</td>
+          <td>Glass to glass, manufacturer's figure<sup><a href="#q9">9</a></sup></td>
+        </tr>
+        <tr>
+          <td>Walksnail Avatar Pro</td>
+          <td>22 ms on average, 18 ms at 50 Mbit/s</td>
+          <td>Mean value, manufacturer's figure<sup><a href="#q7">7</a></sup><sup><a href="#q4">4</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+    <p>The honest summary: all current systems lie in a range in which you can
+    fly precisely, and the differences between the digital camps have become smaller.
+    The structural difference remains, however: analogue and HDZero have a fixed latency,
+    DJI and Walksnail a variable one that can rise under pressure.<sup><a href="#q9">9</a></sup><sup><a href="#q3">3</a></sup>
+    For racing, constancy is the harder criterion than the best value on the data sheet.</p>
+
+    <h2 id="k9">9. What is permitted in Germany</h2>
+<!-- bild:start vtx-band51 -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-band51.jpg" alt="Diagram: power comparison of 25 mW on 5.8 GHz against 200 mW on 5.1 GHz with a factor of eight"
+        width="1200" height="675" loading="lazy">
+      <figcaption>DJI's second band: in the 5.1 GHz range 200&nbsp;mW mean EIRP are allocated, eight times more than on 5.8&nbsp;GHz. Entirely legal.</figcaption>
+    </figure>
+<!-- bild:ende vtx-band51 -->
+    <p>The video link is subject to the same general allocations (Allgemeinzuteilungen) of the
+    Bundesnetzagentur that we cited in the radio guide for the RC link, only different rows of the
+    table. Decisive for 5.8&nbsp;GHz is order (Verfügung) 91/2025: in band&nbsp;61, that is 5,725 to 5,875&nbsp;MHz,
+    <strong>25&nbsp;mW radiated power (EIRP)</strong> are allocated for short-range devices and
+    non-specific applications.<sup><a href="#q11">15</a></sup>
+    EIRP means: the gain of the antenna counts too; anyone who screws a directional antenna onto the
+    transmitter exceeds the limit even with low module power.</p>
+    <p>Three uncomfortable truths hang on this number. <strong>First:</strong> the
+    FCC ranges from the data sheets (15&nbsp;km at DJI, transmit powers up to 1&nbsp;W and
+    more) belong to power levels that are not allocated here. The CE firmware of the
+    digital systems keeps exactly to the limit: the figure “below 14&nbsp;dBm” at DJI and
+    Walksnail corresponds to around 25&nbsp;mW (calculated via the dBm definition from the
+    radio guide).<sup><a href="#q6">6</a></sup><sup><a href="#q7">7</a></sup> With the
+    analogue VTX, too, the factory setting of 25&nbsp;mW is no coincidence; the manufacturer locks the
+    higher levels away behind an amateur radio notice.<sup><a href="#q2">2</a></sup>
+    <strong>Second:</strong> the allocation begins at 5,725&nbsp;MHz. A look at the
+    analogue channel table shows that quite a few channels lie below that, for example the lower
+    Raceband and E-band channels down to 5,658&nbsp;MHz.<sup><a href="#q2">2</a></sup> These
+    frequencies are simply not covered by the general allocation. So anyone flying analogue chooses
+    their channels not only by signal-to-interference margin, but also by the legal situation.
+    <strong>Third:</strong> the upper end of the band is real too: 5,875&nbsp;MHz is the end, and the
+    topmost analogue channels (up to 5,945&nbsp;MHz) likewise lie outside.<sup><a href="#q2">2</a></sup></p>
+    <p>And then there is DJI's second band. For 5,150 to 5,250&nbsp;MHz the
+    Wi-Fi general allocation Vfg.&nbsp;136/2022 applies, and it contains a sentence that you read
+    twice in the FPV context: <em>“Use by unmanned aircraft systems (UAS) is restricted to
+    the frequency band 5170 – 5250&nbsp;MHz.”</em> Permitted there are
+    <strong>200&nbsp;mW mean EIRP</strong> (at no more than 10&nbsp;mW/MHz), and when used outdoors
+    the equipment must not be attached to fixed outdoor antennas or fixed
+    infrastructure, which by nature is the case for a flying copter and goggles in your
+    hand.<sup><a href="#q12">16</a></sup> DJI's CE figure of
+    below 23&nbsp;dBm in the 5.1 GHz band fits this exactly; that is around 200&nbsp;mW (calculated), on precisely
+    the approved range 5,170 to 5,250&nbsp;MHz.<sup><a href="#q6">6</a></sup> The
+    neighbouring band 5,250 to 5,350&nbsp;MHz, by contrast, remains expressly reserved for
+    indoor use.<sup><a href="#q12">16</a></sup> In practice this means: a CE-compliant
+    DJI system may transmit in the 5.1 GHz band with eight times the radiated power of the 5.8 GHz
+    band. This is the quiet, legal range advantage of the system that hardly anyone
+    talks about.</p>
+    <p class="muted klein">Note: We reproduce the orders shortened to the
+    rows relevant for FPV video. The original text of the
+    Bundesnetzagentur is always binding, see Sources. This guide is not legal advice.</p>
+
+    <h2 id="k10">10. Line of sight, height and horizon</h2>
+<!-- bild:start vtx-fresnel -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-fresnel.jpg" alt="Diagram: Fresnel zone as an ellipse between pilot and copter, with vegetation growing into it while the signal level collapses"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A clear view is not enough: if ground or foliage grows into the Fresnel zone, the image breaks off first close to the ground.</figcaption>
+    </figure>
+<!-- bild:ende vtx-fresnel -->
+    <p>Before the physics gets its turn, the legal situation, because it is stricter. In the open
+    category, the European drone regulation requires that the remote pilot keeps the aircraft
+    <em>“in VLOS at all times”</em>, that is in direct sight with their own
+    eyes. The exception: <em>“when flying in follow-me mode or when using an unmanned aircraft observer
+    [&#8230;].”</em><sup><a href="#q13">17</a></sup> For FPV this means: with the
+    goggles on your head you only fly legally if an observer stands next to you who follows the copter
+    with the naked eye and keeps watch over the airspace. Added to this is the height limit: the
+    unmanned aircraft is to be kept at a distance of no more than <strong>120&nbsp;m from the
+    closest point of the surface of the earth</strong>.<sup><a href="#q13">17</a></sup></p>
+    <p>And now the physics, which shows how little the radio horizon limits things within this framework. Purely
+    geometrically, the line of sight from a point 120&nbsp;m high reaches about 39&nbsp;km, until
+    the curvature of the earth cuts it off; the antenna height of the pilot adds a few more kilometres
+    (calculated via the geometric horizon, square root of two times earth radius times height, without
+    atmospheric effects). No legal FPV scenario in Germany comes even close to
+    this distance. What actually limits the link are the 25&nbsp;mW from
+    <a href="#k9">chapter&nbsp;9</a>, the antennas and above all obstacles in the
+    radio link.</p>
+    <p>Because a “clear view” is not enough for a radio wave. Around the direct line it needs
+    an elliptical clearance, the so-called Fresnel zone. At 5.8&nbsp;GHz (wavelength
+    around 5.2&nbsp;cm, calculated from the speed of light divided by frequency) this zone has, over a
+    distance of one kilometre, a radius of about 3.6&nbsp;m in the middle (calculated via the
+    Fresnel formula, half the square root of wavelength times distance). Anyone standing just above a meadow
+    and flying just above treetops fills this zone with ground and foliage, and that is exactly why
+    the image breaks off first close to the ground. The most effective “range extension” is often
+    banal: stand higher, stand more in the open, and keep the path clear of obstacles.</p>
+
+    <h2 id="k11">11. Extending range legally: the receiving side</h2>
+<!-- bild:start vtx-empfangstreppe -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/vtx-empfangstreppe.jpg" alt="Diagram: three steps on the receiving side: better mushroom antennas, patch antenna facing forward, diversity receiver"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The legal lever in three steps: better mushrooms, a patch for distance, diversity for the best signal at any moment.</figcaption>
+    </figure>
+<!-- bild:ende vtx-empfangstreppe -->
+    <p>Transmit power is capped, specifically as radiated power including antenna gain
+    (<a href="#k9">chapter&nbsp;9</a>). So there is nothing to be gained legally at the transmitter; amplifiers
+    or directional antennas on the copter break the EIRP limit immediately. The good news: on the
+    receiving side there is no such limit, because receiving is passive. Every dB of
+    antenna gain on the goggles acts on the link like more transmit power on the copter, only
+    legally.</p>
+    <p>For this you have to understand polarisation. FPV video antennas are almost always circularly
+    polarised: the wave rotates, right-handed (RHCP) or left-handed (LHCP). There is a
+    solid reason for this: when a circularly polarised wave is reflected off a surface, its
+    sense of rotation reverses, and RHCP becomes LHCP.<sup><a href="#q14">18</a></sup> The
+    receiving antenna with a fixed sense of rotation thereby partly suppresses such reflections, and
+    it is exactly these reflections (multipath reception) that tear video images apart. Two rules
+    follow from this: transmitter and receiver antenna must have the same sense of rotation, otherwise
+    you give away a massive amount of signal. And a linearly polarised antenna on a circular system costs
+    a flat half of the power, that is 3&nbsp;dB, no matter how you turn it.<sup><a href="#q14">18</a></sup></p>
+    <p>The tools of the receiving side, in ascending order of effort:</p>
+    <p><strong>Better omnidirectional antennas:</strong> The standard antennas of many goggles are
+    compromises. High-quality circular mushroom antennas with a clean sense of rotation are the most
+    inexpensive first step.</p>
+    <p><strong>Directional antennas (patch):</strong> A flat patch antenna bundles reception in
+    the direction in which it points, with several dB of gain over the omnidirectional antenna. On
+    goggles with two connectors the classic combination is an omnidirectional antenna (for close range, in
+    all directions) with a patch (for distance, in the direction of flight). This works with
+    analogue goggles just as it does with DJI and Walksnail goggles, for which there are matching
+    clip-on patches.</p>
+    <p><strong>Diversity receivers:</strong> Analogue goggle modules such as the ImmersionRC rapidFIRE
+    receive on two antennas at the same time and assemble the image from whichever signal is better
+    at the moment.<sup><a href="#q15">19</a></sup> The principle corresponds to the diversity idea that
+    we know from the RC link: two differently oriented antennas rarely have a hole at the same
+    time. The digital systems have diversity built in as standard, the O4 Pro for instance with
+    two complete receive chains.<sup><a href="#q6">6</a></sup></p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/lumenier/lumenier-axii-hd-58ghz-fpv-patch-antenna-rhcp?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the Lumenier AXII HD patch antenna (RHCP) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/truerc/truerc-x-air-mk-ii-58-fpv-antenne-fuer-dji-fpv-lhcp?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the TrueRC X-Air MK II for DJI goggles at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/immersionrc/immersionrc-rapidfire-analog-plus-fpv-glasses-receiver-module?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the ImmersionRC rapidFIRE diversity module at FPV24 (Ad)</a>
+    </p>
+
+    <h2 id="k12">12. Records, honestly put in context</h2>
+    <p>Range records are the shop window of the scene, and they have to be sorted cleanly,
+    because very few “record” videos on the internet are verifiable. Three categories stand up to
+    scrutiny.</p>
+    <p><strong>Manufacturer figures under ideal conditions:</strong> The 15&nbsp;km of the O4 Air Unit
+    Pro apply to FCC mode in an open, interference-free environment; under the CE standard
+    DJI states 8&nbsp;km.<sup><a href="#q6">6</a></sup> These are laboratory limits of what is feasible, not a
+    recommendation and not a permitted mode of operation in Germany (<a href="#k9">chapter&nbsp;9</a>).</p>
+    <p><strong>Documented community records:</strong> The record list of the
+    ExpressLRS project, which we cited in the radio guide, requires a
+    DVR video as proof for every entry; the furthest entry stands at 101.3&nbsp;km.<sup><a href="#q16">20</a></sup>
+    The DVR video proves that on these flights the video link also worked over such
+    distances; which video system flew in each case, however, the list does not
+    document.<sup><a href="#q16">20</a></sup> Such flights take place outside the European
+    legal framework.</p>
+    <p><strong>Officially verified world records:</strong> The Guinness World Record for the
+    furthest flight of a hydrogen-powered multicopter has been held since 16&nbsp;November 2025
+    by the Tianmushan-1 of Beihang University with <strong>188.605&nbsp;km</strong> in over four
+    hours.<sup><a href="#q17">21</a></sup> This is not an FPV flight, but it shows where
+    platform ranges are heading, and thus also why the question of
+    video transmission over such distances (beyond classic FPV radio links) is being worked on so
+    intensively right now.</p>
+
+    <h2 id="k13">13. Which system for whom</h2>
+    <div data-nosnippet>
+<table>
+      <thead>
+        <tr><th>You want&nbsp;&#8230;</th><th>Our assessment</th><th>Why</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>best image, cinematic, one camera for everything</td>
+          <td>DJI O4 Pro</td>
+          <td>1080p/100 transmission, 4K120 recording, two receive chains<sup><a href="#q6">6</a></sup></td>
+        </tr>
+        <tr>
+          <td>HD outside the DJI ecosystem</td>
+          <td>Walksnail Avatar</td>
+          <td>H.265 HD with many hardware options, Starvis II night vision<sup><a href="#q7">7</a></sup></td>
+        </tr>
+        <tr>
+          <td>HD in a light build</td>
+          <td>DJI O4 (8.2&nbsp;g) or Walksnail transmitter</td>
+          <td>low weight with full transmission quality<sup><a href="#q6">6</a></sup><sup><a href="#q7">7</a></sup></td>
+        </tr>
+        <tr>
+          <td>to get started as inexpensively as possible or to run a whoop fleet</td>
+          <td>Analogue</td>
+          <td>transmitters from one gram, goggles and spare parts dirt cheap<sup><a href="#q2">2</a></sup><sup><a href="#q3">3</a></sup></td>
+        </tr>
+        <tr>
+          <td>racing, bandos, tight gaps</td>
+          <td>HDZero or analogue</td>
+          <td>fixed, low latency; image degrades gracefully instead of freezing<sup><a href="#q9">9</a></sup><sup><a href="#q3">3</a></sup></td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+    <p>This assessment matches the state of the specialist discussion<sup><a href="#q3">3</a></sup>
+    and the manufacturers' data sheets. It is deliberately manufacturer-neutral: there is no
+    “best” system, only the right one for your use.</p>
+
+    <h2 id="k14">14. What this means for your next build</h2>
+    <ul>
+      <li><strong>Choose the ecosystem first, not the transmitter.</strong> Goggles, transmitter and
+      camera must belong to the same system; the most expensive bad purchase is the wrong goggles.</li>
+      <li><strong>Treat latency as a question of constancy, not as a data-sheet race.</strong>
+      A fixed 14 to 20&nbsp;ms flies better than variable best values.</li>
+      <li><strong>Stay on 5.8&nbsp;GHz at 25&nbsp;mW EIRP</strong> and leave out FCC modes and
+      amplifiers. With analogue transmitters in addition: no channels below
+      5,725&nbsp;MHz.</li>
+      <li><strong>If CE DJI, then work with the 5.1 GHz band:</strong> there, 200&nbsp;mW mean EIRP are
+      allocated for unmanned aircraft, eight times more than on
+      5.8&nbsp;GHz.</li>
+      <li><strong>Invest in the receiving side.</strong> A patch antenna plus a clean
+      omnidirectional antenna on the goggles is the only legal and at the same time the most effective
+      range measure.</li>
+      <li><strong>Polarisation is a system:</strong> same sense of rotation on both sides,
+      never mix linear and circular (costs a flat 3&nbsp;dB).</li>
+      <li><strong>Fly high enough and keep the Fresnel zone clear.</strong> Proximity to the ground eats
+      range faster than any weak transmitter module.</li>
+      <li><strong>Legally: visual flight with an observer, at most 120&nbsp;m above ground.</strong>
+      The range of your video link is never the limit that applies first.</li>
+    </ul>
+
+    <p class="abstand">We build 13-inch copters and give manufacturer-neutral advice on video,
+    radio and assembly. If you are unsure which video system and which antenna arrangement suit
+    your project, talk to us before you order.</p>
+    <p class="abstand">
+      <a href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">➜ Frames and components from 13 inch in the shop</a><br>
+      <a href="../ratgeber-funk-kommunikation.html">➜ Related: How you talk to your copter (RC link, GPS and antennas)</a><br>
+      <a href="../ratgeber-carbon-frame.html">➜ Also related: From crude oil to FPV frame (why carbon behaves like sheet metal for radio)</a><br><br>
+      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+    </p>
+
+    <p class="muted klein abstand-gross">
+      This guide does not replace an individual technical inspection or legal advice.
+      All information is provided without guarantee. Where we calculated instead of measuring, it says so
+      explicitly. All sources were retrieved and checked in July 2026.
+    </p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">ITU-R, Recommendation BT.470-6 “Conventional television systems”: 625 lines /
+        50 fields (systems B, G), 525 lines / 60 fields (system M), interlacing 2:1,
+        aspect ratio 4:3:
+        <a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.470-6-199811-S!!PDF-E.pdf" rel="noopener" target="_blank">itu.int: BT.470-6 (PDF)</a></li>
+      <li id="q2">Team BlackSheep, TBS Unify Pro32 Manual (Revision 2024-08-15): channel table for
+        bands A/B/E/Airwave/Raceband (5,658–5,945 MHz), power levels 25/100/400/1000+ mW
+        (factory setting 25 mW, higher levels according to the manufacturer only with an amateur radio licence), PIT Mode,
+        SmartAudio 2.1/CRSF, CleanSwitch, weight of the nano version 1 g:
+        <a href="https://www.team-blacksheep.com/tbs-unify-pro32-manual.pdf" rel="noopener" target="_blank">team-blacksheep.com: Unify Pro32 Manual (PDF)</a></li>
+      <li id="q3">Oscar Liang, “Which FPV System Should You Buy?”: classification of latency (analogue and
+        HDZero typically 10–20 ms glass to glass, DJI and Walksnail 20–50 ms depending on frame rate),
+        degradation behaviour (noise versus freezing), market overview and
+        recommendations for use:
+        <a href="https://oscarliang.com/fpv-system/" rel="noopener" target="_blank">oscarliang.com/fpv-system</a></li>
+      <li id="q4">Caddx, “Walksnail Avatar System: A Complete Guide”: H.265 encoding, mean
+        latency 22 ms or 18 ms in the 50 Mbit/s mode, transmission 1080p/60 and 720p/100:
+        <a href="https://www.caddxfpv.com/blogs/news/walksnail-avatar-system-a-complete-guide" rel="noopener" target="_blank">caddxfpv.com: Avatar Complete Guide</a></li>
+      <li id="q5">DJI press release of 31 July 2019 (PRNewswire): presentation of the DJI Digital
+        FPV System: goggles, Air Unit, camera and remote controller, 720p/120 fps, 28 ms
+        end-to-end latency, eight 5.8 GHz channels:
+        <a href="https://www.prnewswire.com/news-releases/take-drone-racing-to-the-next-level-with-the-dji-digital-fpv-ecosystem-the-first-low-latency-hd-video-transmission-signal-300893992.html" rel="noopener" target="_blank">prnewswire.com: DJI Digital FPV Ecosystem</a></li>
+      <li id="q6">DJI, „O4 Air Unit Series – Technische Daten“: frequencies 5.170–5.250 GHz and
+        5.725–5.850 GHz, EIRP per region (5.8 GHz: &lt;33 dBm FCC / &lt;14 dBm CE; 5.1 GHz:
+        &lt;23 dBm CE), range O4 Pro 15 km FCC / 8 km CE (O4: 10/6 km), latency 15 ms or
+        20 ms, bitrate 130 or 100 Mbit/s, channel width max. 60 MHz, 2 antennas/2 transmitters/
+        2 receivers (O4 Pro), weights and sensor sizes:
+        <a href="https://www.dji.com/o4-air-unit/specs" rel="noopener" target="_blank">dji.com: O4 Air Unit Specs</a></li>
+      <li id="q7">Caddx, product page Walksnail Avatar HD Pro Kit: band 5.725–5.850 GHz, EIRP
+        FCC &lt;30 dBm / CE &lt;14 dBm, mean latency 22 ms, transmission modes 1080p/60 and
+        720p/120, 4 km range figure, sensor 1/1.8 inch Sony Starvis II, weights
+        (VTX 17.6 g, camera 9.5 g):
+        <a href="https://www.caddxfpv.com/products/walksnail-avatar-hd-pro-kit" rel="noopener" target="_blank">caddxfpv.com: Avatar HD Pro Kit</a></li>
+      <li id="q8">HDZero (Divimath), “Technology”: uncompressed video transmission,
+        transmission errors limited to pixels, range figure up to 7.3 km in line of sight,
+        developer Divimath Inc.:
+        <a href="https://www.hd-zero.com/technology" rel="noopener" target="_blank">hd-zero.com/technology</a></li>
+      <li id="q9">HDZero, “Fixed Low Latency”: input-to-output latency below 1 ms, glass to
+        glass from 14.1 ms, increase of approx. 3 µs per km of distance, latency fixed and independent of
+        reception quality:
+        <a href="https://www.hd-zero.com/fixed-low-latency" rel="noopener" target="_blank">hd-zero.com/fixed-low-latency</a></li>
+      <li id="q10">FPV24, product data sheet HDZero Race V3 VTX: resolution modes 540p90/720p60/
+        1080p30, transmit power 25/200 mW, band 5.725–5.850 GHz, weight 5.5 g:
+        <a href="https://www.fpv24.com/de/hdzero/hdzero-race-v3-vtx" rel="noopener" target="_blank">fpv24.com: HDZero Race V3</a></li>
+      <li id="q18">OpenIPC project: open-source alternative firmware for IP cameras (core under the
+        MIT licence), developed by an open community, with FPV as a use case:
+        <a href="https://openipc.org/" rel="noopener" target="_blank">openipc.org</a></li>
+      <li id="q19">OpenIPC documentation, “WFB-NG Quick Start”: structure of the FPV system:
+        transmitter made up of sensor, SigmaStar SoC (SSC338Q/SSC30KQ) and RTL8812 Wi-Fi chip; ground station
+        as a single-board computer with RTL8812AU adapter or an Android device with PixelPilot:
+        <a href="https://docs.openipc.org/use-cases/fpv/wfb-ng/-quick-start/" rel="noopener" target="_blank">docs.openipc.org: WFB-NG Quick Start</a></li>
+      <li id="q20">OpenIPC documentation, “Runcam WiFiLink 2”: SigmaStar SSC338Q, IMX415,
+        160-degree optics, 5 GHz Wi-Fi with 5/10/20 MHz channel width, 630 mW (FCC) or 100 mW (CE),
+        25–30 g, RTL8812 receiving adapter:
+        <a href="https://docs.openipc.org/hardware/runcam/vtx/runcam-wifilink-v2/" rel="noopener" target="_blank">docs.openipc.org: Runcam WiFiLink 2</a></li>
+      <li id="q21">Caddx, product page Walksnail Ascent FPV VRX: end-to-end latency “from
+        35 ms”, 1080p/60 and 720p/120, band 5.725–5.829 GHz, channel widths 5/10/20 MHz,
+        HDMI output, 6 km range figure, price 99 USD:
+        <a href="https://www.caddxfpv.com/products/walksnail-ascent-fpv-vrx" rel="noopener" target="_blank">caddxfpv.com: Ascent FPV VRX</a></li>
+      <li id="q11">Bundesnetzagentur, Allgemeinzuteilung Vfg. 91/2025 „Geräte mit geringer
+        Reichweite (SRD)“: band 61: 5,725–5,875 MHz, short-range devices for
+        non-specific applications, 25 mW (EIRP):
+        <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&amp;v=3" rel="noopener" target="_blank">bundesnetzagentur.de: Vfg. 91/2025 (PDF)</a></li>
+      <li id="q12">Bundesnetzagentur, Allgemeinzuteilung Vfg. 136/2022 (amended by
+        Vfg. 49/2023) for WAS/radio LANs in the 5 GHz band: 5150–5250 MHz: 200 mW mean EIRP,
+        max. 10 mW/MHz, indoor use and restricted outdoor use without fixed
+        outdoor antennas; UAS use restricted to 5170–5250 MHz; 5250–5350 MHz: indoor only:
+        <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg136_2022.pdf?__blob=publicationFile&amp;v=2" rel="noopener" target="_blank">bundesnetzagentur.de: Vfg. 136/2022 (PDF)</a></li>
+      <li id="q13">Durchführungsverordnung (EU) 2019/947 (consolidated version): Art. 4(1)(d)
+        (VLOS obligation, exceptions follow-me mode and observer), UAS.OPEN.060(2)(b)
+        (visual contact and scanning of the airspace), UAS.OPEN.010(2) (120 m limit):
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02019R0947-20220404" rel="noopener" target="_blank">eur-lex.europa.eu: VO (EU) 2019/947</a></li>
+      <li id="q14">Antenna-Theory.com, “Antenna Polarization”: circular polarisation
+        (RHCP/LHCP), reversal of the sense of rotation on reflection, loss of 3 dB (factor 0.5) between
+        linear and circular polarisation regardless of the angle of rotation:
+        <a href="https://www.antenna-theory.com/basics/polarization.php" rel="noopener" target="_blank">antenna-theory.com: polarization</a></li>
+      <li id="q15">FPV24, product page ImmersionRC rapidFIRE: analogue goggle receiver module
+        with two receivers, signal selection from both antennas for the best possible image:
+        <a href="https://www.fpv24.com/de/immersionrc/immersionrc-rapidfire-analog-plus-fpv-glasses-receiver-module" rel="noopener" target="_blank">fpv24.com: rapidFIRE</a></li>
+      <li id="q16">ExpressLRS documentation, “Long Range Competition”: record list with
+        mandatory DVR video as proof, furthest entry 101.3 km; the video system used is
+        not documented in the list:
+        <a href="https://www.expresslrs.org/info/long-range/" rel="noopener" target="_blank">expresslrs.org/info/long-range</a></li>
+      <li id="q17">Xinhua, “Chinese hydrogen-powered drone sets longest distance flight record”
+        (11 December 2025): Tianmushan-1 (Beihang University), 188.605 km on 16 November 2025 in Hangzhou,
+        verified by Guinness World Records, flight duration over four hours:
+        <a href="https://english.news.cn/20251211/596efb3f79994ecf8d3b0d10682e1d34/c.html" rel="noopener" target="_blank">english.news.cn: hydrogen drone record</a></li>
+      <li id="q22">svpcom, wfb-ng (GitHub README): raw Wi-Fi radio link: Wi-Fi cards in
+        monitor mode, sending without association and without ACK packets, one-way broadcast,
+        forward error correction reconstructs, in the default setting, 4 lost packets out of
+        12; licence GPLv3:
+        <a href="https://github.com/svpcom/wfb-ng" rel="noopener" target="_blank">github.com/svpcom/wfb-ng</a></li>
+      <li id="q23">Hackaday, “Wifibroadcast Makes WiFi FPV Video More Like Analog”
+        (13 June 2015): basic idea: normal Wi-Fi (two-way, 100 % correct) is unsuitable for
+        FPV, at the edge of range a timely image counts for more than a
+        complete one; wifibroadcast makes Wi-Fi hardware behave like an analogue transmitter:
+        <a href="https://hackaday.com/2015/06/13/wifibroadcast-makes-wifi-fpv-video-more-like-analog/" rel="noopener" target="_blank">hackaday.com: wifibroadcast</a></li>
+      <li id="q24">OpenIPC project, PixelPilot (GitHub): Android app decodes the H.264/H.265 video
+        stream sent by wfb-ng, real-time link statistics, adaptive
+        error correction, DVR recording, RTL8812AU/EU USB adapter; licence GPLv3:
+        <a href="https://github.com/OpenIPC/PixelPilot" rel="noopener" target="_blank">github.com/OpenIPC/PixelPilot</a></li>
+      <li id="q25">OpenIPC documentation, FAQ: latency “generally around 80–100 ms at 60fps”,
+        recommendation: 120 fps encoding with a 120 Hz monitor for lower latency:
+        <a href="https://docs.openipc.org/resources/faq/" rel="noopener" target="_blank">docs.openipc.org/resources/faq</a></li>
+      <li id="q26">UnmannedTech blog (DroneTrest), “Exploring Open Source HD FPV Video Link”
+        (2024): test of RunCam WiFiLink and Emax Wyvern Link: classed as alpha stage
+        (“NOT finished hardware”), image dropouts at greater distance, best latency values around
+        25 ms under ideal conditions and strongly hardware-dependent, target group technically minded
+        tinkerers:
+        <a href="https://blog.unmanned.tech/exploring_open_source_hd_fpv_video_link/" rel="noopener" target="_blank">blog.unmanned.tech: Open Source HD FPV</a></li>
+      <li id="q27">UAS Vision, “Accuracy Comparison of Ukrainian and Russian Fiber Optic
+        Drones” (29 April 2025, after Militarnyi): Russian fibre-optic drones use digital
+        IP cameras with a media converter and software based on the open-source OpenIPC code:
+        <a href="https://www.uasvision.com/2025/04/29/accuracy-comparison-of-ukrainian-and-russian-fiber-optic-drones/" rel="noopener" target="_blank">uasvision.com: fiber optic drones</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>6 September 2026</strong> · Knowledge videos reissued: self-contained blocks, new voice</li>
+      <li><strong>12 August 2026</strong> · Ten diagrams from the five-part knowledge video series inserted into the chapters</li>
+      <li><strong>12 August 2026</strong> · Snippet protection: summary and tables blocked for Google snippets/AI Overviews (data-nosnippet), AI training crawlers excluded via robots.txt</li>
+      <li><strong>12 August 2026</strong> · Go-live: guide released, linked on the home page and in the sitemap, robots set to index</li>
+      <li><strong>12 August 2026</strong> · Partner cards DarwinFPV and Ampow, AI label in the footer; change history introduced</li>
+      <li><strong>18 July 2026</strong> · First publication as an unlinked preview (review)</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start vtx_physik -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">How the image gets into the goggles: Analogue versus digital · and why the worse image gets you home. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/x_NWB5tx-Co" title="How the image gets into the goggles" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "How the image gets into the goggles",
+  "description": "Analogue versus digital, and why the worse image gets you home",
+  "thumbnailUrl": "https://i.ytimg.com/vi/x_NWB5tx-Co/maxresdefault.jpg",
+  "uploadDate": "2026-09-01T18:00:00+02:00",
+  "duration": "PT11M37S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/x_NWB5tx-Co",
+  "contentUrl": "https://www.youtube.com/watch?v=x_NWB5tx-Co",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um das Bild, das deine Drohne dir schickt.  Danach weißt du, wofür du dabei eigentlich bezahlst.  Zwei Piloten fliegen dieselbe Strecke.  Der eine sieht ein grobes, rauschendes Bild — Fernsehtechnik von vor siebzig Jahren.  Der andere sieht Full HD.  Am Rand der Reichweite wird das grobe Bild körniger, und der Pilot dreht um und fliegt nach Hause.  Das HD-Bild friert ein.  Die Drohne fliegt weiter, blind.  Nichts war defekt.  Keiner hat gespart.  Wer von beiden hat die bessere Technik gekauft?  Denk an zwei Leitungen, die aus deiner Drohne herausführen.  Über die eine schickst du ein paar Zahlen nach oben: wie weit die Sticks stehen.  Das sind ein paar Byte, und sie dürfen zur Not zehnmal wiederholt werden.  Über die andere kommt ein ganzer Film zurück.  In Echtzeit, ohne Nachladen, ohne Puffer, den du merkst.  Wenn zuhause bei einem Videoanruf das Netz kurz hustet, dann ruckelt es eben.  Deine Drohne ruckelt in dem Moment mit hundert Sachen auf einen Baum zu.  Weil diese zweite Leitung so viel mehr tragen muss, gelten für sie andere Regeln — physikalisch, technisch und rechtlich.  Steuerung und Video sind auf einer FPV-Drohne zwei getrennte Funksysteme, und sie könnten unterschiedlicher nicht sein.  Der RC-Link überträgt ein paar Flightstick-Werte — winzige Datenmengen — und darf dafür extrem robust sein.  Die Videostrecke muss das Gegenteil leisten: einen ganzen Bildstrom durch die Luft schaufeln, viele Millionen Bit pro Sekunde, so schnell, dass deine Augen der Drohne nicht hinterherhängen.  Aus diesem Unterschied folgt fast alles.  Viele Daten brauchen viel Bandbreite, und die gibt es nur in hohen Frequenzbändern, wo Reichweite physikalisch teurer ist.  Wer Latenz sparen will, darf nicht viel puffern und komprimieren, verschenkt damit aber Effizienz.  Und wer Reichweite will, stößt an rechtliche Grenzen, denn die Sendeleistung ist reguliert.  Jedes Videosystem am Markt ist eine andere Antwort auf dieses Dreieck aus Bildqualität, Latenz und Reichweite.  Das klassische FPV-Bild ist technisch ein Fernsehsignal.  Die analoge Kamera erzeugt ein Signal nach den alten TV-Normen: in Europa 625 Zeilen bei 50 Halbbildern pro Sekunde — die Systemfamilie, auf der PAL aufsetzt.  In Amerika sind es 525 Zeilen bei 60 Halbbildern, die Basis von NTSC.  Übertragen wird im Zeilensprungverfahren, mit einem Seitenverhältnis von vier zu drei.  Diese Normen stammen aus der Frühzeit des Fernsehens, und genau das ist der Punkt: Das Signal ist kontinuierlich.  Es gibt keine Digitalisierung, keine Kompression und keinen Puffer zwischen Kamera und Sender.  Der Videosender legt dieses Signal direkt auf einen Träger im 5,8-Gigahertz-Bereich.  Ein moderner Sender wie der TBS Unify Pro 32 beherrscht 40 Kanäle in fünf Bändern zwischen 5.658 und 5.945 Megahertz, mit Leistungsstufen von 25 über 100 und 400 bis über 1.000 Milliwatt.  Ab Werk sind 25 Milliwatt eingestellt — die höheren Stufen verlangen ein bewusstes Entsperren, das der Hersteller an eine Amateurfunklizenz knüpft.  Dazu kommen Komfortfunktionen aus dem Rennbetrieb: ein Flüstermodus für Arbeiten an der Strecke, die Konfiguration über den Flight Controller und ein sauberes Umschalten der Kanäle ohne Störfeuer für andere Piloten.  Warum fliegt dieses Museum noch? Weil seine Schwächen ehrlich und seine Stärken real sind.  Das Bild ist grob und verrauscht, aber die Kette kommt ohne Rechenzeit aus: typisch 10 bis 20 Millisekunden von Glas zu Glas.  Und ein Nano-Sender wiegt ein einziges Gramm.  Für viele das wichtigste Argument: Analog degradiert graziös.  Wird das Signal schwächer, rauscht das Bild zunehmend — aber es bleibt ein Bild.  Digitale Systeme zeigen stattdessen Klötzchen und frieren im schlimmsten Fall ein.  Ein verrauschtes Bild kann man nach Hause fliegen, ein eingefrorenes nicht.  Ein digitales System zerlegt die Aufgabe komplett anders: Die Kamera liefert einen Datenstrom, ein Encoder komprimiert ihn — bei DJI und Walksnail mit dem Videocodec H.265 aus der Streaming-Welt — und die komprimierten Daten werden in Paketen gefunkt, ähnlich wie in einem WLAN.  Der Empfänger puffert, dekodiert und zeigt an.  Jeder dieser Schritte kostet Zeit — und die Summe dieser Zeiten ist die Latenz, um die sich im Digitallager alles dreht.  Die Kompression ist Fluch und Segen zugleich.  Segen, weil erst sie 1080p-Video in einen Funkkanal passen lässt.  Fluch, weil sie das Verhalten bei schwachem Signal verändert: Das System kann Pakete nachfordern und die Bitrate absenken — aber wenn das nicht mehr reicht, fehlt dem Decoder die Grundlage, und das Bild wird blockig oder bleibt stehen.  Der Übergang von perfekt zu weg ist deutlich schärfer als bei analog.  Moderne Systeme stecken deshalb viel Aufwand in genau diesen Grenzbereich: zwei Empfangszüge, adaptive Bitrate und Warnanzeigen in der Brille.  Grundsätzlich gilt: Je mehr Bild pro Sekunde durch die Luft soll, desto breiter muss der Funkkanal sein.  DJIs aktuelles System belegt bis zu 60 Megahertz Kanalbreite — das sind 40 Prozent des gesamten deutschen 5,8-Gigahertz-Bereichs für Kurzstreckenfunk, gerechnet aus 60 von 150 Megahertz.  Videoübertragung ist die bandbreitenhungrigste Funkanwendung an der Drohne.  Den Umbruch datiert man auf den 31.  Juli 2019.  An diesem Tag stellte DJI sein Digital-FPV-System vor: Brille, Sendeeinheit, Kamera und Fernsteuerung aus einer Hand — mit 720p-Übertragung bei 120 Bildern pro Sekunde, 28 Millisekunden Ende-zu-Ende-Latenz und acht Kanälen im 5,8-Gigahertz-Band.  Vorher schlossen sich HD-Video und FPV-Fliegen praktisch aus.  Die aktuelle Generation heißt O4.  Die O4 Air Unit Pro überträgt 1080p mit bis zu 100 Bildern pro Sekunde bei 130 Megabit pro Sekunde und erreicht mit der Goggles 3 im Renn-Modus 15 Millisekunden Latenz — Herstellerangabe.  Als maximale Reichweite nennt DJI 15 Kilometer nach den Regeln der amerikanischen Funkbehörde, kurz FCC, und 8 Kilometer nach CE.  Im Gerät stecken zwei Antennen, zwei Sender und zwei Empfänger, und der Funkkanal ist bis zu 60 Megahertz breit.  Nebenbei ist die Pro-Einheit eine vollwertige Action-Kamera: 4K-Aufnahme mit bis zu 120 Bildern pro Sekunde auf einem großen Sensor — bei rund 32 Gramm Gesamtgewicht.  Die kleinere O4 Air Unit wiegt nur etwa 8,2 Gramm, überträgt ebenfalls 1080p mit bis zu 100 Bildern pro Sekunde über einen Sender und eine Antenne — und kommt auf 10 Kilometer nach FCC beziehungsweise 6 nach CE, bei 20 Millisekunden Latenz.  Bemerkenswert ist die Frequenzstrategie: Die O4-Serie funkt nicht nur bei 5.725 bis 5.850 Megahertz, sondern zusätzlich bei 5.170 bis 5.250 — und die CE-Leistungsangaben unterscheiden sich drastisch: unter 14 dBm auf 5,8 Gigahertz, aber unter 23 dBm auf 5,1.  Hinter diesen beiden Zahlen steckt deutsches Funkrecht — und ein legaler Reichweitenvorteil, über den kaum jemand spricht.  Er steht ausführlich im Ratgeber, Link in der Beschreibung.  Hinter der Marke Walksnail steht der Kamerahersteller Caddx, und das Avatar-System ist der direkteste Konkurrent zur DJI-Welt: die gleiche Grundidee — H-265-komprimiertes HD-Video in Paketen — aber ein offeneres Ökosystem mit Sendern und Brillen in vielen Bauformen.  Das aktuelle Spitzenmodell, das Avatar HD Pro Kit, überträgt 1080p mit 60 oder 720p mit bis zu 120 Bildern pro Sekunde und gibt die mittlere Latenz mit 22 Millisekunden an, im 50-Megabit-Modus mit 18 — Herstellerangaben.  Die Kamera sitzt auf einem Sony-Nachtsicht-Sensor der Starvis-Familie, der auf Restlichtempfindlichkeit gezüchtet ist.  Die Sendeeinheit wiegt 17,6 Gramm, die Kamera 9,5.  Bei den Leistungsangaben nennt Caddx unter 30 dBm für FCC und unter 14 dBm für CE, als Reichweite 4 Kilometer.  Die 14 dBm sind dieselbe CE-Grenze, die auch DJI auf 5,8 Gigahertz einhält — kein Zufall, sondern deutsches beziehungsweise europäisches Recht in Firmware gegossen.  Was heißt das für deinen nächsten Build? Entscheide zuerst, welche Ecke des Dreiecks du aufgibst.  Alle drei gleichzeitig gibt es nicht, und kein Datenblatt schreibt dir das hin.  Wenn du ein Bild willst, das du auch dann noch fliegen kannst, wenn es hässlich wird, ist analog keine Sparlösung, sondern eine Entscheidung.  Wenn du HD willst, kauf nicht den Sender zuerst, sondern die Brille: Sie bindet dich ans Ökosystem, nicht umgekehrt — der teuerste Fehlkauf ist die falsche Brille.  Und wenn du eine Kamera suchst, die beides kann, fliegen und aufzeichnen, dann ist genau das die Frage, die du dem Datenblatt stellst, bevor du auf die Reichweitenangabe schaust.  Welches System zu welchem Piloten passt, steht als Tabelle im Ratgeber — Link in der Beschreibung.  Hier ging es um die Physik dahinter.  Du kaufst kein Bild.  Du kaufst, wie das Bild kaputtgeht.  Wann hat dich dein Bild zuletzt im Stich gelassen — hat es gerauscht, oder ist es einfach stehengeblieben? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende vtx_physik -->
+
+<!-- video:start vtx_kette -->
+    <p class="muted">Opening up the chain: Leaving out a link, opening the chain · and what the latency numbers really measure. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/600vHoOI0ss" title="Opening up the chain" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Opening up the chain",
+  "description": "Leaving out a link, opening the chain, and what the latency numbers really measure",
+  "thumbnailUrl": "https://i.ytimg.com/vi/600vHoOI0ss/maxresdefault.jpg",
+  "uploadDate": "2026-09-02T18:00:00+02:00",
+  "duration": "PT11M12S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/600vHoOI0ss",
+  "contentUrl": "https://www.youtube.com/watch?v=600vHoOI0ss",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um die Kette zwischen Kamera und Auge.  Danach weißt du, warum manche Glieder darin fehlen dürfen.  Drei Datenblätter, drei Zahlen: fünfzehn Millisekunden.  Zweiundzwanzig.  Und achtzig.  Die fünfzehn gehören zum teuersten System am Markt, die achtzig zu einem, das du dir selbst zusammenbaust.  Trotzdem fliegt in engen Gaps nicht die fünfzehn vorne, sondern eine Zahl, die in dieser Liste gar nicht steht.  Kein Hersteller lügt dabei.  Wie kann eine langsamere Kette sich schneller anfühlen?  Stell dir vor, zwischen der Kamera und deinem Auge steht eine Reihe von Leuten, und jeder reicht das Bild weiter.  Einer packt es ein, damit es durch die Tür passt.  Einer trägt es durch den Flur.  Einer packt es wieder aus.  Einer hängt es an die Wand.  Jeder von ihnen braucht einen Moment, und die Summe dieser Momente ist das, was du in den Fingern spürst.  Jetzt gibt es zwei Wege, diese Reihe schneller zu machen.  Du kannst einen weglassen — den, der einpackt.  Oder du kannst die Tür öffnen und dir jeden einzelnen selbst aussuchen.  Beide Wege gibt es zu kaufen.  Beide werden gerade ausprobiert.  HDZero, entwickelt von der Firma Divimath, ist der technische Gegenentwurf zu DJI und Walksnail: Es überträgt den Videostrom unkomprimiert — und verzichtet damit genau auf den Schritt, der anderswo die Latenz erzeugt.  Zwischen Videoeingang und Videoausgang liegt weniger als eine Millisekunde, von Glas zu Glas sind es ab 14,1 — Herstellerangaben.  Entscheidend ist weniger der Absolutwert als seine Konstanz: Die Latenz ist fest und unabhängig von der Empfangsqualität.  Mit der Entfernung wächst sie nur um die Signallaufzeit von etwa 3 Mikrosekunden pro Kilometer.  Bei DJI und Walksnail kann die Latenz dagegen schwanken, wenn das System bei schwachem Signal nacharbeitet.  Auch beim Fehlerverhalten geht HDZero den Analog-Weg: Übertragungsfehler bleiben auf einzelne Pixel beschränkt, statt ganze Bildblöcke zu zerlegen.  Das Bild wird bei schwachem Empfang körnig wie ein Analogbild — nur eben in HD.  Der Preis dafür ist die Datenrate: Ohne Kompression ist bei moderater Auflösung Schluss.  Ein aktueller Sender wie der Race V3 überträgt 540p mit 90, 720p mit 60 oder 1080p mit 30 Bildern pro Sekunde, sendet mit 25 oder 200 Milliwatt und wiegt 5,5 Gramm.  Als Reichweite in Sichtlinie nennt der Hersteller bis zu 7,3 Kilometer.  Die Zielgruppe ist klar: Racing — und alle, für die eine konstante, niedrige Latenz wichtiger ist als das schönste Bild.  Ein Glied wegzulassen ist das eine.  Man kann die Kette aber auch komplett aufmachen — und genau das passiert gerade.  Der Markt ist nicht fertig sortiert, und zwei jüngere Entwicklungen zeigen die Richtungen: radikal offen und radikal günstig.  OpenIPC ist kein Produkt, sondern ein Open-Source-Projekt: eine quelloffene Firmware für IP-Kameras, die die geschlossene Hersteller-Firmware ersetzt.  Der FPV-Zweig kombiniert sie mit wfb-ng — einem Übertragungsverfahren, das gewöhnliche WLAN-Chips als reine Videosender missbraucht.  Damit ist erstmals die komplette digitale Videokette quelloffen: Wer will, kann jede Komponente tauschen und ist an keinen Hersteller gebunden.  Der Trick ist es wert, verstanden zu werden.  Normales WLAN ist für Video von der Drohne denkbar ungeeignet: Es baut Verbindungen auf, wartet auf Empfangsbestätigungen und wiederholt verlorene Pakete, bis alles korrekt angekommen ist.  Genau das will man am Rand der Reichweite nicht — dort zählt ein schnelles Bild mehr als ein vollständiges.  wfb-ng schaltet die WLAN-Chips deshalb in den Monitor-Modus und sendet rohe Pakete ohne Anmeldung und ohne Bestätigungen — als reinen Einweg-Broadcast.  Verlorene Pakete gleicht eine Vorwärtsfehlerkorrektur aus, die in der Standardeinstellung vier verlorene von zwölf Paketen rekonstruiert.  Die Idee stammt aus dem Wifibroadcast-Projekt, das die Maker-Szene schon 2015 beschäftigte: WLAN-Hardware, die sich wie ein Analogsender verhält — lieber sofort ein gestörtes Bild als später ein perfektes.  Auch die Bodenstation ist offen: ein Einplatinenrechner mit USB-WLAN-Adapter — oder gleich ein Android-Gerät mit der App PixelPilot.  Sie dekodiert den H-265-Strom direkt auf dem Handy, zeigt Link-Statistiken in Echtzeit, zeichnet als Videorekorder auf — kurz DVR — und passt die Fehlerkorrektur adaptiv an.  Ein Smartphone plus Adapter ersetzt damit den fertigen Empfänger.  Dass daraus mehr als ein Bastelprojekt wird, zeigt fertige Hardware wie der RunCam WiFi-Link 2: ein Kameramodul mit 160-Grad-Optik, WLAN im 5-Gigahertz-Bereich mit wählbarer Kanalbreite von 5, 10 oder 20 Megahertz, Sendeleistung 630 Milliwatt nach den Regeln der amerikanischen Funkbehörde, kurz FCC, beziehungsweise 100 nach CE — bei 25 bis 30 Gramm.  Bei der Latenz ist das Projekt erfreulich ehrlich: Die offizielle Fragen-Seite nennt 80 bis 100 Millisekunden bei 60 Bildern pro Sekunde und empfiehlt für weniger Latenz den Betrieb mit 120.  Ein unabhängiger Test sah unter Idealbedingungen Werte bis hinab zu etwa 25 Millisekunden, stark abhängig von der Hardware.  In der Latenzliga von DJI oder HDZero spielt OpenIPC damit derzeit nicht.  Derselbe Test stuft die fertige Hardware als Alpha-Stadium ein, mit Bildaussetzern auf größere Distanz — und es gibt keine fertige Brille aus einem Guss.  Empfohlen wird das System Nutzern, die gerne selbst Hand anlegen.  Rechtlich bewegt sich ein WLAN-basiertes System in derselben 5-Gigahertz-Landschaft wie alle anderen — dieselben Grenzwerte, dieselbe Tabelle.  Wie ernst man den Ansatz nehmen muss, zeigt ein Blick über den Hobbyrand hinaus: Nach einem Bericht des Branchendiensts UAS Vision setzen russische Glasfaser-Drohnen in der Ukraine digitale IP-Kameras ein, deren Software auf dem quelloffenen OpenIPC-Code basiert.  Quelloffene Videoketten sind also längst keine reine Spielwiese mehr.  Der zweite Trend heißt Ascent und kommt ebenfalls aus dem Caddx-Haus: eine Budget-Linie unterhalb des Avatar-Systems.  Der Empfänger kostet 99 US-Dollar, hat einen HDMI-Ausgang und macht damit vorhandene analoge Brillen und Monitore digitalfähig.  Übertragen wird 1080p mit 60 oder 720p mit 120 Bildern pro Sekunde.  Die Latenz gibt der Hersteller mit ab 35 Millisekunden an, die Reichweite mit 6 Kilometern.  Die ehrliche Einordnung aus der Fachdiskussion: In Bildqualität, Reichweite und Latenz liegt Ascent derzeit hinter den etablierten Systemen.  Interessant ist es trotzdem, denn es drückt den Einstiegspreis für digitales FPV in Regionen, die bisher analog vorbehalten waren.  Dreimal ist jetzt eine Millisekunden-Zahl gefallen.  Zeit, sie ernst zu nehmen.  Latenz ist die Zeit zwischen dem Moment, in dem etwas vor der Linse passiert, und dem Moment, in dem du es siehst.  Bei 100 Kilometern pro Stunde legt eine Drohne in 20 Millisekunden gut einen halben Meter zurück — gerechnet, nicht gemessen.  Wer eng an Hindernissen fliegt, spürt jede dieser Millisekunden in den Fingern.  Bevor man Zahlen vergleicht, muss man wissen, was gemessen wurde.  Glas zu Glas heißt: von der Kameralinse bis zum leuchtenden Display — die ganze Kette.  Herstellerangaben zur Übertragungslatenz messen dagegen oft nur einen Teil, unter Idealbedingungen und im schnellsten Modus.  Deshalb sind die Werte nur bedingt vergleichbar.  Analog liegt typisch bei 10 bis 20 Millisekunden Glas zu Glas — ein Erfahrungswert aus der Fachdiskussion.  DJI nennt für die O4 Pro 15 Millisekunden Übertragungslatenz im Renn-Modus, für die O4 20.  HDZero gibt ab 14,1 Millisekunden Glas zu Glas an — fest.  Und Walksnail nennt im Mittel 22, im 50-Megabit-Modus 18.  Die ehrliche Zusammenfassung: Alle aktuellen Systeme liegen in einem Bereich, mit dem sich präzise fliegen lässt, und die Unterschiede zwischen den Digitallagern sind kleiner geworden.  Der strukturelle Unterschied bleibt aber: Analog und HDZero haben eine feste Latenz.  DJI und Walksnail haben eine variable, die unter Druck steigen kann.  Für Rennen ist Konstanz das härtere Kriterium als der Bestwert auf dem Datenblatt.  Für deinen Build heißt das dreierlei.  Erstens: Wenn du Latenz-Zahlen vergleichst, frag zuerst, was gemessen wurde.  Glas zu Glas ist die ganze Kette; alles andere ist ein Ausschnitt im schnellsten Modus.  Zweitens: Wenn du eng an Hindernissen fliegst, ist eine feste Latenz mehr wert als eine kleine.  Ein System, dessen Verzögerung sich unter Druck ändert, zwingt dich, dich jedes Mal neu darauf einzustellen.  Und drittens: Wenn du basteln willst, ist die offene Kette heute ein echtes Angebot — aber sie ist ein Projekt, kein Produkt.  Wer abends fliegen will und nicht löten, kauft geschlossen.  Welche Marke und welches Kit zu welchem Budget passt, steht im Ratgeber — Link in der Beschreibung.  Hier ging es um die Kette.  Nicht die kleinste Latenz gewinnt.  Die, die sich nicht ändert.  Woran hast du eigentlich gemerkt, dass deine Latenz schwankt — oder ist sie dir noch nie aufgefallen? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende vtx_kette -->
+
+<!-- video:start vtx_recht -->
+    <p class="muted">25 milliwatts and what you make of them: What part of your drone's range you are actually allowed to use in Germany. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/c9UTReTgyv8" title="25 milliwatts and what you make of them" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "25 milliwatts and what you make of them",
+  "description": "What part of your drone's range you are actually allowed to use in Germany",
+  "thumbnailUrl": "https://i.ytimg.com/vi/c9UTReTgyv8/maxresdefault.jpg",
+  "uploadDate": "2026-09-03T18:00:00+02:00",
+  "duration": "PT12M47S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/c9UTReTgyv8",
+  "contentUrl": "https://www.youtube.com/watch?v=c9UTReTgyv8",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um die Reichweite deiner Drohne.  Danach weißt du, welchen Teil davon du hier benutzen darfst.  Auf dem Karton steht fünfzehn Kilometer.  In Deutschland darfst du davon nichts benutzen.  Deine Drohne darf hier mit fünfundzwanzig Milliwatt senden.  Sender, die das Vierzigfache können, kannst du kaufen — die Stufe einschalten darfst du nicht.  Und die Brille darfst du nur aufsetzen, wenn jemand neben dir steht und hinschaut.  Trotzdem gibt es einen Weg, legal deutlich weiter zu kommen.  Er steht in einer Verfügung, über die kaum jemand redet.  Wo ist er?  Stell dir eine Straße mit Tempo dreißig vor.  Dein Auto könnte zweihundert.  Das ändert nichts am Schild, und es ändert nichts daran, dass da ein Blitzer steht.  Beim Funken ist es ähnlich — mit einem Unterschied, der die meisten überrascht: Gemessen wird nicht, was im Motor steckt, sondern was hinten ankommt.  Eine Antenne, die bündelt, ist wie ein Rückenwind: Du bist schneller, ohne mehr Gas zu geben.  Und genau das zählt mit.  Deshalb ist die Zahl, um die es hier geht, keine Leistung im Sender.  Sie ist eine Leistung in der Luft.  Für die Videostrecke gelten dieselben Allgemeinzuteilungen der Bundesnetzagentur wie für den RC-Link — nur andere Zeilen der Tabelle.  Maßgeblich für 5,8 Gigahertz ist die Verfügung 91 aus 2025: Im Band 61, also 5.725 bis 5.875 Megahertz, sind 25 Milliwatt Strahlungsleistung zugeteilt — kurz EIRP.  Das heißt: Der Gewinn der Antenne zählt mit.  Wer eine Richtantenne an den Sender schraubt, überschreitet die Grenze schon mit kleiner Modulleistung.  An dieser Zahl hängen drei unbequeme Wahrheiten.  Erstens: Die Reichweiten aus den Datenblättern — 15 Kilometer bei DJI, Sendeleistungen bis 1 Watt und mehr — gelten nach den Regeln der amerikanischen Funkbehörde, kurz FCC, und gehören zu Leistungsstufen, die hier nicht zugeteilt sind.  Die CE-Firmware hält sich exakt an die Grenze: Unter 14 dBm entspricht rund 25 Milliwatt, gerechnet.  Auch die 25-Milliwatt-Werkseinstellung des Analog-Senders ist kein Zufall.  Zweitens: Die Zuteilung beginnt bei 5.725 Megahertz und endet bei 5.875.  Etliche Analogkanäle liegen darunter — etwa die unteren Raceband- und E-Band-Kanäle bis hinab zu 5.658 — und die obersten bis 5.945 liegen darüber.  Diese Frequenzen sind von der Allgemeinzuteilung schlicht nicht abgedeckt.  Wer analog fliegt, wählt seine Kanäle also nicht nur nach Störabstand, sondern auch nach Rechtslage.  Und dann ist da DJIs zweites Band.  Für 5.150 bis 5.250 Megahertz gilt die WLAN-Allgemeinzuteilung, Verfügung 136 aus 2022 — und die enthält einen Satz, den man im FPV-Kontext zweimal liest: Die Nutzung durch unbemannte Luftfahrzeugsysteme ist auf das Frequenzband 5.170 bis 5.250 Megahertz beschränkt.  Erlaubt sind dort 200 Milliwatt mittlere EIRP.  Und die Ausrüstung darf im Außeneinsatz nicht an ortsfesten Außenantennen befestigt sein — was auf eine fliegende Drohne und eine Brille in der Hand naturgemäß zutrifft.  Genau dazu passt DJIs CE-Angabe von unter 23 dBm im 5,1-Gigahertz-Band — das sind rund 200 Milliwatt, gerechnet, auf exakt dem zugelassenen Bereich.  Das Nachbarband bis 5.350 bleibt dagegen den Innenräumen vorbehalten.  Praktisch heißt das: Ein CE-konformes DJI-System darf im 5,1-Gigahertz-Band mit der achtfachen Strahlungsleistung des 5,8er-Bands senden.  Das ist der leise, legale Reichweitenvorteil, über den kaum jemand spricht.  Wir geben die Verfügungen verkürzt wieder — verbindlich ist der Originaltext, das ist keine Rechtsberatung.  Bevor die Physik drankommt, die Rechtslage — denn sie ist strenger.  Die europäische Drohnenverordnung verlangt in der offenen Kategorie, dass der Fernpilot das Luftfahrzeug jederzeit in direkter Sicht hält — es sei denn, es fliegt im Follow-me-Modus, oder ein Beobachter wird hinzugezogen.  Für FPV heißt das: Mit der Brille auf dem Kopf fliegst du legal nur, wenn neben dir ein Beobachter steht, der die Drohne mit bloßem Auge verfolgt und den Luftraum im Blick behält.  Dazu kommt die Höhengrenze: höchstens 120 Meter über dem nächstgelegenen Punkt der Erdoberfläche.  Und nun die Physik, die zeigt, wie wenig der Funkhorizont in diesem Rahmen begrenzt: Rein geometrisch reicht die Sichtlinie von einem 120 Meter hohen Punkt etwa 39 Kilometer weit, bis die Erdkrümmung sie abschneidet — gerechnet, ohne atmosphärische Effekte.  Kein legales FPV-Szenario kommt auch nur in die Nähe.  Was die Verbindung tatsächlich begrenzt, sind die 25 Milliwatt, die Antennen und vor allem Hindernisse.  Denn freie Sicht genügt einer Funkwelle nicht.  Sie braucht um die direkte Linie herum einen ellipsenförmigen Freiraum, die Fresnel-Zone.  Bei 5,8 Gigahertz — Wellenlänge rund 5,2 Zentimeter, gerechnet — hat diese Zone auf einem Kilometer Strecke in der Mitte einen Radius von etwa 3,6 Metern, ebenfalls gerechnet.  Wer knapp über einer Wiese steht und knapp über Baumkronen fliegt, füllt diese Zone mit Boden und Blattwerk — genau deshalb bricht das Bild in Bodennähe zuerst ab.  Die wirksamste Reichweitenverlängerung ist oft banal: höher stehen, freier stehen, die Strecke von Hindernissen freihalten.  Am Sender ist also nichts zu holen.  Aber eine Funkstrecke hat zwei Enden — und am zweiten steht keine Zahl in der Tabelle.  Die Sendeleistung ist gedeckelt, und zwar als Strahlungsleistung inklusive Antennengewinn.  Am Sender ist legal nichts zu holen — Verstärker oder Richtantennen an der Drohne sprengen die Grenze sofort.  Die gute Nachricht: Auf der Empfangsseite gibt es keine solche Grenze, denn Empfangen ist passiv.  Jedes Dezibel Antennengewinn an der Brille wirkt wie mehr Sendeleistung an der Drohne — nur eben legal.  Dafür muss man die Polarisation verstehen.  FPV-Videoantennen sind fast immer zirkular polarisiert: Die Welle rotiert, rechtsdrehend oder linksdrehend.  Der Grund ist handfest: Wird eine zirkulare Welle reflektiert, kehrt sich ihr Drehsinn um — die Empfangsantenne mit festem Drehsinn blendet solche Reflexionen teilweise aus.  Und genau diese Reflexionen sind es, die Videobilder zerreißen.  Zwei Regeln folgen daraus: Sender- und Empfängerantenne müssen denselben Drehsinn haben, sonst verschenkt man massiv Signal.  Und eine linear polarisierte Antenne an einem zirkularen System kostet pauschal die Hälfte der Leistung, also 3 Dezibel — egal, wie man sie dreht.  Die Werkzeuge der Empfangsseite, aufsteigend nach Aufwand.  Erstens: bessere Rundstrahler.  Die Standardantennen vieler Brillen sind Kompromisse — hochwertige zirkulare Pilzantennen mit sauberem Drehsinn sind der günstigste erste Schritt.  Zweitens: Richtantennen.  Eine flache Patch-Antenne bündelt den Empfang in die Richtung, in die sie zeigt, mit mehreren Dezibel Gewinn.  Auf Brillen mit zwei Anschlüssen kombiniert man klassisch einen Rundstrahler für die Nähe mit einer Patch für die Ferne — das funktioniert bei analogen Brillen genauso wie bei DJI- und Walksnail-Brillen mit Aufsteck-Patches.  Drittens: Diversity-Empfänger.  Analoge Brillenmodule wie das Rapidfire empfangen auf zwei Antennen gleichzeitig und setzen das Bild aus dem jeweils besseren Signal zusammen — zwei unterschiedlich ausgerichtete Antennen haben selten gleichzeitig ein Loch.  Die Digitalsysteme haben Diversity von Haus aus eingebaut, die O4 Pro etwa mit zwei kompletten Empfangszügen.  Reichweiten-Rekorde sind das Schaufenster der Szene, und man muss sie sauber sortieren, denn die wenigsten Rekord-Videos im Netz sind nachprüfbar.  Drei Kategorien halten der Prüfung stand.  Erstens, Herstellerangaben unter Idealbedingungen: Die 15 Kilometer der O4 Pro gelten für den FCC-Modus in offener, störungsfreier Umgebung — nach CE nennt DJI 8.  Das sind Laborgrenzen des Machbaren, keine Empfehlung und in Deutschland keine erlaubte Betriebsart.  Zweitens, dokumentierte Community-Rekorde: Die Rekordliste des ExpressLRS-Projekts verlangt für jeden Eintrag einen Videomitschnitt aus der Brille, kurz DVR, als Beleg — der weiteste Eintrag steht bei 101,3 Kilometern.  Das Video belegt, dass auf diesen Flügen auch die Videostrecke funktioniert hat.  Welches Videosystem im Einzelnen flog, dokumentiert die Liste allerdings nicht.  Und solche Flüge finden außerhalb des europäischen Rechtsrahmens statt.  Drittens, offiziell verifizierte Weltrekorde: Den Guinness-Weltrekord für den weitesten Flug eines wasserstoffbetriebenen Multicopters hält seit dem 16.  November 2025 die Tianmushan-1 der Universität Beihang — mit 188,605 Kilometern in über vier Stunden.  Kein FPV-Flug, aber der Maßstab, an dem jede Zahl aus dem Netz gemessen werden sollte.  Für deinen Build bleiben daraus fünf Punkte, und keiner davon kostet Sendeleistung.  Bleib auf 5,8 Gigahertz bei 25 Milliwatt EIRP und lass FCC-Modi und Verstärker weg.  Bei analogen Sendern zusätzlich: keine Kanäle unterhalb von 5.725 Megahertz.  Wenn CE-DJI, dann mit dem 5,1-Gigahertz-Band arbeiten: Dort sind für unbemannte Luftfahrzeuge 200 Milliwatt mittlere EIRP zugeteilt — achtmal mehr als auf 5,8.  Investiere in die Empfangsseite: Eine Patch-Antenne plus sauberer Rundstrahler an der Brille ist die einzige legale und zugleich wirksamste Reichweitenmaßnahme.  Polarisation ist ein System: gleicher Drehsinn auf beiden Seiten, niemals linear und zirkular mischen — das kostet pauschal 3 Dezibel.  Flieg hoch genug und halte die Fresnel-Zone frei — Bodennähe frisst Reichweite schneller als jedes schwache Sendemodul.  Und rechtlich gilt: Sichtflug mit Beobachter, maximal 120 Meter über Grund.  Welches System zu welchem Piloten passt, steht als Tabelle im Ratgeber — Link in der Beschreibung.  Hier ging es um das, was du davon benutzen darfst.  Die Grenze deiner Reichweite steht nicht im Datenblatt deines Senders.  Sie steht in einer Tabelle der Bundesnetzagentur — und an deiner Brille.  Wie löst ihr das mit dem Beobachter in der Praxis — feste Fluggruppe, oder nehmt ihr jemanden mit? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende vtx_recht -->
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="../ratgeber.html">All guides</a>
+        <a href="../ratgeber.html#teilelisten">Parts lists</a>
+        <a href="../index.html#neuigkeiten">News</a>
+        <a href="../aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="../service-aufbau.html">Assembly and custom builds</a>
+        <a href="../service-reparatur.html">Repair</a>
+        <a href="../service-beratung.html">Technical consulting</a>
+        <a href="../service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="../impressum.html">Legal notice</a>
+        <a href="../datenschutz.html">Privacy</a>
+        <a href="../nutzungsbedingungen.html">Terms of use</a>
+        <a href="../ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+</body>
+</html>

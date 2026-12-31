@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the camera really measures: camera systems guide | Draco Labs</title>
+<meta name="description" content="RGB, thermal imaging, LiDAR and multispectral compared: what each sensor physically measures, which datasheet figure holds up and which one promises nothing.">
+<meta name="keywords" content="drone camera systems, thermal imaging camera drone, LiDAR drone, multispectral camera agriculture, NDVI drone, ground sample distance GSD, emissivity thermography, microbolometer">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the camera really measures: RGB, thermal imaging, LiDAR, multispectral">
+<meta property="og:description" content="Four sensors, four kinds of physics: why the figure on the datasheet describes the sensor and not the result, with sourced numbers and open calculations.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/kamerasysteme-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the camera really measures: RGB, thermal imaging, LiDAR, multispectral">
+<meta name="twitter:description" content="Four sensors, four measured quantities. What each datasheet figure delivers, and what it does not promise.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/kamerasysteme-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What the camera really measures: RGB, thermal imaging, LiDAR and multispectral",
+  "description": "Technical comparison of the four camera systems for drones: measured quantity, sensor design, key figures and the limits that are not on the datasheet.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/kamerasysteme-hook.jpg",
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-11-21",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "What the camera really measures",
+      "item": "https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="../leistungen.html">Services</a>
+      <a href="../ratgeber.html">Guides</a>
+      <a href="../ratgeber.html#teilelisten">Parts lists</a>
+      <a href="../index.html#neuigkeiten">News</a>
+      <a href="../aktionen.html">Deals</a>
+      <a href="../index.html#ueber">About</a>
+      <a href="../index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-kamerasysteme.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">What the camera really measures</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>What the camera really measures</h1>
+    <p class="teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different measured quantities. And four datasheet figures that promise something other than what most people read into them.</p>
+    <p class="meta">Guide · Camera &amp; payload · Reading time approx. 33 min · Updated: November 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/kamerasysteme-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. Four systems, four measured quantities</a></li>
+        <li><a href="#k2">2. The spectrum as a shared map</a></li>
+        <li><a href="#k3">3. The RGB camera and the question of what “megapixel” means</a></li>
+        <li><a href="#k4">4. Ground resolution: the calculation that connects all four systems</a></li>
+        <li><a href="#k5">5. The thermal imaging camera: the microbolometer</a></li>
+        <li><a href="#k6">6. NETD and the shutter that makes the image freeze</a></li>
+        <li><a href="#k7">7. Why the thermal imaging camera does not see temperature</a></li>
+        <li><a href="#k8">8. LiDAR: time of flight instead of an image</a></li>
+        <li><a href="#k9">9. Why LiDAR is worthless without IMU and GNSS</a></li>
+        <li><a href="#k10">10. LiDAR versus photogrammetry</a></li>
+        <li><a href="#k11">11. Multispectral cameras: few bands, precisely placed</a></li>
+        <li><a href="#k12">12. Why multispectral without calibration only delivers colourful images</a></li>
+        <li><a href="#k13">13. What all this means for the drone</a></li>
+        <li><a href="#k14">14. The decision path</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p><strong>The four systems do not measure the same thing at different levels of quality, they measure different things.</strong> RGB and multispectral measure <strong>reflected sunlight</strong>, the thermal imaging camera measures the object's <strong>own emitted radiation</strong>, LiDAR measures the <strong>time of flight of its own light pulse</strong>. The first three are passive, the fourth is active and therefore works at night.<sup><a href="#q1">1</a></sup> <strong>With each of the four, the result is decided by something that does not sit in the sensor.</strong> A 640×512 thermal imaging camera with a 32° field of view resolves around 4.5&nbsp;cm per pixel from 50&nbsp;m. It can only <em>measure</em> reliably on objects from about 13&nbsp;cm upwards, though, because a temperature measurement needs three by three pixels (our calculation). A bare polished aluminium surface at 60&nbsp;°C reads <strong>22.5&nbsp;°C</strong> on the same camera if the emissivity is set incorrectly (our calculation). A LiDAR that measures to within 2&nbsp;cm delivers 5&nbsp;cm system accuracy, because the rest comes from determining the position and attitude of the drone.<sup><a href="#q20">20</a></sup> And a multispectral camera without a sunlight sensor and calibration panel delivers images that <strong>cannot be compared between two flights</strong>.<sup><a href="#q29">29</a></sup></p>
+    </div>
+
+    <p>The <a href="../ratgeber-nutzlast-gimbal.html">guide to payload and gimbal</a> covers the
+    mounting. It deals with what a gram of payload costs in hover power, where the
+    centre of gravity becomes the harder limit and when a fixed mount delivers the better image. It
+    announces the choice of camera itself as a separate topic. This is that article. It does not cover
+    <em>how</em> a sensor is mounted, but <em>what</em> it measures. Transmission and recording
+    are covered in the <a href="../ratgeber-videouebertragung.html">guide to video transmission</a>. How much
+    flight time a heavy payload costs is in the <a href="../ratgeber-akku-13-zoll.html">battery guide</a>.
+    Satellite-based positioning, without which chapter&nbsp;9 does not work, is covered
+    in the <a href="../ratgeber-funk-kommunikation.html">guide to radio and GPS</a>.</p>
+
+    <p><strong>What this article does not cover:</strong> stabilisation, damping and gimbal
+    are covered in full in the <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a>. The
+    processing software is left out: the article says which data are produced, not how to
+    classify point clouds or compute orthomosaics. FPV cameras for visual flying have
+    different key figures and are covered in the
+    <a href="../ratgeber-videouebertragung.html">video transmission guide</a>. Hyperspectral
+    sensing appears only in one paragraph, to draw the line. For self-built 13&nbsp;inch copters
+    it is not a realistic payload.</p>
+
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
+    source. Where we have calculated instead of measured, it says so explicitly. In case
+    we have made a mistake, feel free to contact us at any time.</p>
+
+
+    <h2 id="k1">1. Four systems, four measured quantities</h2>
+<!-- bild:start kamerasysteme-messgroessen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-messgroessen.jpg" alt="Render: four camera heads side by side: colour camera, thermal imaging camera, multispectral camera and LiDAR"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The four systems do not measure the same thing at different levels of quality, they measure different physical quantities. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-messgroessen -->
+    <p>Most comparison tables online place the four systems side by side and
+    compare resolutions. That is about as helpful as comparing scales,
+    a thermometer and a tape measure by the number of digits on the display. The systems do not measure
+    the same thing at different levels of quality, they measure <strong>different physical quantities</strong>.</p>
+
+    <p>Remote sensing first classifies sensors by their energy source. This classification
+    is the most useful way in: “Passive systems detect radiation that is generated by an external
+    energy source, such as the sun, while active systems generate and direct energy toward
+    a target and subsequently detect the radiation.”<sup><a href="#q1">1</a></sup> Three
+    of the four systems in this article are passive, one is active.</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>System</th><th>Measured quantity</th><th>Energy source</th><th>Result</th></tr>
+    <tr><td>RGB camera</td><td>reflected sunlight in the visible range</td><td>passive (sun)</td><td>image, and a 3D model from several images</td></tr>
+    <tr><td>Thermal imaging camera</td><td>the object's own emitted radiation in the long-wave infrared</td><td>passive (the object itself)</td><td>image, and with radiometric devices a temperature per pixel</td></tr>
+    <tr><td>LiDAR</td><td>time of flight of a laser pulse it emits itself</td><td>active (own laser)</td><td>point cloud with coordinates</td></tr>
+    <tr><td>Multispectral camera</td><td>reflected sunlight in a few narrow bands</td><td>passive (sun)</td><td>band stack, and index maps computed from it</td></tr>
+    </table>
+</div>
+
+    <p>The most important practical difference follows directly from this classification. LiDAR brings its
+    own light source and is therefore independent of the sun. The source on this: “This feature allows
+    lidar data to be collected at night, when the air is usually clearer and the sky contains less
+    air traffic. In fact, most lidar data are collected at
+    night.”<sup><a href="#q1">1</a></sup> The same source names the downside in the same breath:
+    “Unlike radar, lidar cannot penetrate clouds, rain, or dense haze and must be flown during
+    fair weather.”<sup><a href="#q1">1</a></sup></p>
+
+    <p>The thermal imaging camera is the special case among the passive systems. It needs no
+    sun, because its radiation source is the object itself. A warm motor radiates at two o'clock
+    at night just as it does at two o'clock in the afternoon. That makes it the only one of the three passive systems
+    that works in the dark. Thermal surveys of buildings are therefore usually made
+    at night, because during the day the image is overlaid by heated masonry and by reflections
+    of the sun.</p>
+
+    <p>A second distinction is just as important and is overlooked even more often: <strong>imaging
+    versus measuring</strong>. RGB and multispectral image. LiDAR measures. The thermal imaging camera
+    does both, but only if it is radiometric, that is, calibrated so that it can “measure the temperature
+    of every pixel in the scene”.<sup><a href="#q10">10</a></sup> Non-radiometric
+    modules only deliver false colours, in which light and dark are correct relative to each other and have no
+    absolute meaning. Anyone who buys a thermal imaging camera and wants to expect temperatures must
+    look for this one word on the datasheet.</p>
+
+    <h2 id="k2">2. The spectrum as a shared map</h2>
+<!-- bild:start kamerasysteme-spektrum -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-spektrum.jpg" alt="Render: a band of the spectrum from violet through red into the infrared, with the camera heads above their section"
+        width="1200" height="675" loading="lazy">
+      <figcaption>All four systems work with electromagnetic radiation, only in different sections of the spectrum. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-spektrum -->
+    <p>All four systems work with electromagnetic radiation, only in different
+    sections of the spectrum. These sections are not chosen arbitrarily, they follow the
+    physics of the atmosphere and of the objects.</p>
+
+    <p>Visible light lies between 0.4 and 0.7&nbsp;µm. That is the same range in which
+    chlorophyll works: “Chlorophyll strongly absorbs visible light (from 0.4 to 0.7&nbsp;µm)
+    for use in photosynthesis. The cell structure of the leaves, on the other hand, strongly reflects
+    near-infrared light (from 0.7 to 1.1&nbsp;µm).”<sup><a href="#q28">28</a></sup> These
+    two pairs of numbers are the entire physical basis of multispectral photography in
+    agriculture. Chapter&nbsp;11 comes back to this.</p>
+
+    <p>The other relevant section lies far outside what the eye or silicon can
+    see. Thermal imaging cameras for drones almost all work in the long-wave infrared
+    (technical term: LWIR) between 8 and 14&nbsp;µm. That applies to the OEM core
+    Boson<sup><a href="#q3">3</a></sup> just as it does to a complete payload such as the DJI
+    Zenmuse&nbsp;H30T, whose datasheet states the same range, “8 to 14&nbsp;μm”.<sup><a href="#q19">19</a></sup> The reason is twofold: for
+    objects at ambient temperature the maximum of their own emitted radiation lies in this range, and the atmosphere is
+    largely transparent here.</p>
+
+    <p>This wavelength has a consequence that regularly causes trouble in the field: <strong>glass is
+    opaque to it.</strong> Standard optical glass “is opaque in this part of the
+    spectrum”, which is why germanium is the material of choice, one that “efficiently transmits infrared radiation in the 8 to
+    14&nbsp;µm range”.<sup><a href="#q12">12</a></sup> The camera manufacturer says
+    the same from the application side: for a protective window in front of an LWIR camera, “germanium is
+    a recommended window material”, or alternatively anti-reflection coated silicon, which is less transparent
+    but less expensive.<sup><a href="#q11">11</a></sup></p>
+
+    <p>In practice this means: a thermal imaging camera cannot measure through a window pane, through an
+    acrylic dome or through a normal lens filter. Anyone who puts a thermal payload into
+    a housing needs a germanium window. That is not a minor detail: germanium lenses
+    “are almost always protected by hard surface coatings, usually diamond-like
+    carbon (DLC) and anti-reflection coatings that are tuned to the LWIR
+    spectrum”.<sup><a href="#q12">12</a></sup> Such a window costs more than the entire
+    plastic housing around it. That is also the reason why the thermal optics of a
+    drone payload never sit behind the same dome as the visible-light camera.</p>
+
+    <h2 id="k3">3. The RGB camera and the question of what “megapixel” means</h2>
+<!-- bild:start kamerasysteme-bayer -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-bayer.jpg" alt="Render: a section of a sensor with red, green and blue filters in the pattern of the Bayer matrix"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A colour filter sits above every pixel: half of them green, a quarter each red and blue. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-bayer -->
+    <p>The sensor of a normal colour camera does not measure colour. It measures brightness, and a
+    colour filter sits above every pixel. The usual arrangement is the Bayer matrix: “The filter pattern
+    is 50&nbsp;percent green, 25&nbsp;percent red and 25&nbsp;percent
+    blue.”<sup><a href="#q4">4</a></sup> Every single pixel therefore delivers exactly one of the three
+    colour values, “the gaps are filled by interpolation, which is often called
+    demosaicing”.<sup><a href="#q4">4</a></sup></p>
+
+    <p>This has a sobering consequence for every figure given in megapixels. On a 45-megapixel sensor
+    around 11&nbsp;million pixels are sensitive to red. The remaining red values in the
+    finished image are calculated. For a photo this is entirely unproblematic, because the eye sees green
+    most sharply and the reconstruction works well. For remote sensing it is the
+    reason why multispectral cameras do <em>not</em> use a Bayer matrix, but a separate lens with its own
+    filter for every band. Anyone who computes a plant analysis from interpolated
+    colour values is calculating partly with invented numbers. The manufacturer itself points
+    out that “insufficient demosaicing is one of the main causes of artefacts in
+    colour images, especially at sharp edges”.<sup><a href="#q4">4</a></sup></p>
+
+    <p>The second number that says more than the megapixels is the <strong>pixel size</strong>. It
+    determines how much light a pixel can collect before it is full. This saturation quantity
+    is called full well capacity and is “the amount of charge that can be stored within an individual pixel
+    without the pixel becoming saturated”.<sup><a href="#q5">5</a></sup> The
+    relationship with pixel size is more than proportional: “An increase of more than
+    1.5 times can lead to a 3.8 times increase in the electrons stored in the
+    pixel.”<sup><a href="#q5">5</a></sup> Larger pixels therefore mean more dynamic range and
+    better behaviour in low light. Exactly this advantage is given up by anyone who raises the megapixel
+    count on the same sensor format.</p>
+
+    <p>An example from surveying practice is the Zenmuse&nbsp;P1 payload from DJI, the
+    Chinese market leader in camera drones. Its full-frame sensor measures
+    “35.9&nbsp;×&nbsp;24&nbsp;mm” and has “45&nbsp;megapixels” of effective resolution at a
+    “pixel size: 4.4&nbsp;μm”. It weighs “approx.&nbsp;800&nbsp;g” and carries interchangeable lenses of 24,
+    35 and 50&nbsp;mm.<sup><a href="#q6">6</a></sup> For comparison: the
+    Boson thermal core has a pixel pitch of “12&nbsp;µm”.<sup><a href="#q3">3</a></sup> A
+    thermal pixel therefore has around <strong>7.4 times the area</strong> of a pixel of this
+    survey camera (our calculation: 12&nbsp;µm to 4.4&nbsp;µm, squared). Anyone who reads the figure
+    “640&nbsp;×&nbsp;512” as a paltry resolution is unknowingly comparing unequal pixels. They
+    differ in area by almost an order of magnitude and work in entirely
+    different wavelength ranges.</p>
+
+    <p>The third number is the <strong>shutter</strong>. The P1 states a “mechanical
+    shutter speed: 1/2,000 to 1&nbsp;s”, in addition to the electronic
+    shutter.<sup><a href="#q6">6</a></sup> That a survey camera still comes with a
+    mechanical shutter at all has a solid reason, and that is in the next
+    chapter.</p>
+
+    <h2 id="k4">4. Ground resolution: the calculation that connects all four systems</h2>
+<!-- bild:start kamerasysteme-gsd -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-gsd.jpg" alt="Render: a drone with a camera, below it the viewing cone down to a grid on the ground"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Ground resolution is not on any datasheet, it only arises in flight. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-gsd -->
+    <p>The most important key figure of an imaging sensor on a drone is not on any datasheet,
+    because it only arises in flight. What is meant is the ground resolution, that is, the edge length of the
+    patch of ground that one pixel covers (technical term: ground sample distance, GSD for short). The formula for it is
+    “GSD = sensor width (mm) × flight height (m) / focal length (mm) × image width
+    (pixels)”.<sup><a href="#q7">7</a></sup> Shorter and equivalent: pixel size times flight height,
+    divided by focal length.</p>
+
+    <p>An example with the P1, the 24 mm lens and 100&nbsp;m flight height: 4.4&nbsp;µm
+    times 100&nbsp;m divided by 24&nbsp;mm gives <strong>1.83&nbsp;cm per pixel</strong> (our
+    calculation). The cross-check via the sensor width comes to 1.83&nbsp;cm, which confirms that
+    both notations are the same formula.</p>
+
+    <p>With this, each of the four payloads can be put on a common scale. The
+    results lie remarkably far apart:</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>Sensor</th><th>Flight height</th><th>Ground resolution</th><th>Source</th></tr>
+    <tr><td>DJI Zenmuse P1, 24&nbsp;mm</td><td>100&nbsp;m</td><td>1.83&nbsp;cm/px (our calculation)</td><td>sensor data<sup><a href="#q6">6</a></sup></td></tr>
+    <tr><td>MicaSense RedEdge-P, multispectral band</td><td>120&nbsp;m</td><td>7.7&nbsp;cm/px</td><td>datasheet<sup><a href="#q24">24</a></sup></td></tr>
+    <tr><td>MicaSense RedEdge-P, panchromatic</td><td>120&nbsp;m</td><td>3.98&nbsp;cm/px</td><td>datasheet<sup><a href="#q24">24</a></sup></td></tr>
+    <tr><td>Boson 640 thermal core, 32°</td><td>50&nbsp;m</td><td>4.48&nbsp;cm/px (our calculation)</td><td>resolution and field of view<sup><a href="#q9">9</a></sup></td></tr>
+    </table>
+</div>
+
+    <p>The thermal row is calculated, and the working should be open to view. With a 32°&nbsp;horizontal
+    field of view the camera covers a strip around 28.7&nbsp;m wide from 50&nbsp;m. Spread
+    over 640&nbsp;pixels that is 4.48&nbsp;cm per pixel (our calculation, checked in
+    <code>check_ratgeber.py</code>). The thermal imaging camera flies half as high here as the
+    survey camera and still delivers the coarser resolution. That is not a weakness of the
+    device, it is the price of the long wavelength and the large pixels.</p>
+
+    <p><strong>GSD is not recognisability.</strong> A ground resolution of 2&nbsp;cm does not
+    mean that an object 2&nbsp;cm in size can be recognised. It means that it occupies exactly one
+    pixel, and a single pixel with unknown surroundings is not information. In
+    temperature measurement this rule of thumb even becomes a hard requirement, see
+    chapter&nbsp;7.</p>
+
+    <p>And now to the shutter. A sensor with a rolling shutter (technical term: rolling shutter)
+    reads out the image line by line. The maker of a processing software describes it like this: “Rolling shutter cameras record each frame line by line, from top
+    to bottom”, while global shutter cameras “record the entire frame at almost exactly
+    the same time”.<sup><a href="#q8">8</a></sup> If the drone moves during the
+    readout, the image is distorted within itself. The same manufacturer works this through for a
+    specific case. With 74&nbsp;milliseconds of readout time, 8&nbsp;m/s flight speed and
+    70&nbsp;m flight height the result is an offset of 10&nbsp;pixels. The drone has moved around 60&nbsp;centimetres during the
+    readout of a single image.<sup><a href="#q8">8</a></sup></p>
+
+    <p>For a video that is an optical flaw. For photogrammetry it is a measurement error,
+    because the software assumes that all image points of a photo belong to the same camera
+    position. That is why a survey camera weighing 800&nbsp;g has a mechanical shutter. According to
+    the manufacturer it achieves an absolute accuracy of “Horizontal: 3&nbsp;cm, Vertical:
+    5&nbsp;cm” with it. That applies at 3&nbsp;cm ground resolution, 15&nbsp;m/s flight speed,
+    75&nbsp;percent forward overlap and 55&nbsp;percent side overlap.<sup><a href="#q6">6</a></sup> Note
+    how many conditions are attached to this one accuracy figure. That is the
+    normal case in this field and not the exception.</p>
+
+    <h2 id="k5">5. The thermal imaging camera: the microbolometer</h2>
+<!-- bild:start kamerasysteme-mikrobolometer -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-mikrobolometer.jpg" alt="Render: a grid of small plates on stilts, one plate glows warm"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Every pixel of a microbolometer is a tiny resistor that heats up under infrared radiation. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-mikrobolometer -->
+    <p>A thermal imaging sensor for drones is as a rule an uncooled microbolometer. The
+    design principle is refreshingly simple: every pixel is a tiny resistor that heats up
+    when infrared radiation falls on it, and whose change in resistance is read out. No
+    photon counting, no cooling to nitrogen temperature, no compressor. That is exactly what makes the
+    design light enough for a drone.</p>
+
+    <p>A widely used core is the Boson from Teledyne FLIR, a US manufacturer of
+    thermal imaging technology. Its key data: resolution “640&nbsp;×&nbsp;512 or 320&nbsp;×&nbsp;256”,
+    pixel size “12&nbsp;µm” and spectral range “8&nbsp;μm to 14&nbsp;μm”. Added to this are the
+    frame rate “60&nbsp;Hz and 9&nbsp;Hz” and a power consumption “as low as 600&nbsp;mW”.<sup><a href="#q3">3</a></sup> The successor generation Boson+ offers the same
+    resolution and the same pixel pitch with better sensitivity.<sup><a href="#q3">3</a></sup></p>
+
+    <p>As a finished dual module with a visible-light camera it looks like this: the Hadron&nbsp;640 weighs
+    a “lightweight 56&nbsp;g” with a “low steady-state power consumption of 1.8&nbsp;W”. It combines the
+    640&nbsp;×&nbsp;512 thermal core with a 64-megapixel visible-light camera and outputs both streams at
+    60&nbsp;Hz via USB or MIPI. The horizontal field of view is
+    32°.<sup><a href="#q9">9</a></sup> For payload planning this is the decisive
+    message: <strong>with thermal imaging, weight is almost never the problem.</strong> Any usable copter
+    carries 56&nbsp;g. The problems lie elsewhere: in the second data stream,
+    in the optics from chapter&nbsp;2 and in the measurement accuracy from chapter&nbsp;7.</p>
+
+    <p>That leaves the odd specification “60&nbsp;Hz and 9&nbsp;Hz”. Why would anyone deliberately
+    throttle a camera to nine frames per second? The answer has nothing to do with optics:
+    “The US government allows the export of thermal imaging cameras with frame rates below 9&nbsp;frames
+    per second without a licence.” Cameras from 30&nbsp;frames per second upwards, by contrast, are export controlled.
+    Depending on the model they require an export licence from the US Department of Commerce or
+    Department of State.<sup><a href="#q13">13</a></sup> The 9 Hz variant is therefore an
+    export-law product, not a technical one.</p>
+
+    <p>It is a technical decision all the same as soon as you fly. At 9&nbsp;Hz there are
+    111&nbsp;milliseconds between two frames. A drone at 10&nbsp;m/s covers
+    1.11&nbsp;m in that time. At the ground resolution of 4.48&nbsp;cm calculated above, that corresponds to
+    around <strong>25&nbsp;pixels of offset between two consecutive frames</strong>
+    (our calculation). At 60&nbsp;Hz it is 3.7&nbsp;pixels. Anyone who wants to compute a mosaic from
+    thermal images or follow a moving heat source notices the difference at once. Anyone who
+    looks at a roof from a hover does not notice it at all.</p>
+
+    <h2 id="k6">6. NETD and the shutter that makes the image freeze</h2>
+    <p>The key figure that determines image quality in a thermal imaging camera is not the
+    resolution, but the <strong>noise equivalent temperature difference</strong> (technical term: NETD,
+    Noise Equivalent Temperature Difference). It states how large a temperature difference
+    must be for it to stand out from the sensor's own noise, and is given in
+    millikelvin.</p>
+
+    <p>The Boson is supplied in three sensitivity grades: “Industrial: ≤40&nbsp;mK,
+    Professional: ≤50&nbsp;mK, Consumer: ≤60&nbsp;mK”. The Boson+ improves this to
+    “Industrial: ≤20&nbsp;mK, Professional: ≤30&nbsp;mK”.<sup><a href="#q3">3</a></sup> A
+    complete payload such as the Zenmuse&nbsp;H30T sits in the middle of the field with “≤50&nbsp;mk at f/1.0”.
+    In return it brings the higher resolution of “1280&nbsp;×&nbsp;1024”. Depending on the
+    gain mode it measures from “-20° to 150°&nbsp;C” or “0° to 600°&nbsp;C”.<sup><a href="#q19">19</a></sup></p>
+
+    <p>The note “at f/1.0” is not a minor detail. NETD depends on the aperture of the lens, and
+    a camera with slower optics does not reach the same sensor value. Two
+    NETD figures are therefore only comparable if the aperture is stated alongside. If it is not
+    stated, the figure is incomplete at best.</p>
+
+    <p>The second peculiarity of this type of sensor is noticed immediately in operation. Uncooled
+    microbolometers drift with their own temperature, and therefore they calibrate themselves at
+    intervals against a uniform reference surface. This correction is called
+    flat field correction, FFC for short: “During FFC, the shutter presents a uniform temperature source to each detector element
+    in the array.”<sup><a href="#q14">14</a></sup> What the
+    operator notices of this is described soberly by the same manufacturer: “While the shutter is in the
+    field of view of the sensor, the image is frozen immediately before the shutter movement
+    and displayed until the FFC process is complete.” Added to this is a quiet click. The
+    whole process takes about half a second.<sup><a href="#q14">14</a></sup></p>
+
+    <p>These events are closest together directly after power-on. The manufacturer writes
+    this for its Tau2 module: “When a Tau2 camera
+    is powered, two mandatory shutter events occur: one within
+    2&nbsp;seconds of start-up, the other within 6&nbsp;seconds of the
+    first.”<sup><a href="#q14">14</a></sup> After that the camera triggers automatically by time and
+    temperature change. Anyone who wants to measure precisely gives the camera time anyway. For
+    verifying the measurement accuracy the manufacturer requires 30&nbsp;minutes of
+    stabilisation time.<sup><a href="#q16">16</a></sup></p>
+
+    <p>For flight planning something uncomfortable follows from this: in the first minutes after power-on
+    a thermal payload delivers its worst readings, and every calibration event
+    interrupts the recording for a fraction of a second. Anyone who needs a gapless image sequence for a
+    mosaic plans in the lead time instead of taking the copter out of the case and
+    taking off.</p>
+
+    <h2 id="k7">7. Why the thermal imaging camera does not see temperature</h2>
+<!-- bild:start kamerasysteme-emissionsgrad -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-emissionsgrad.jpg" alt="Render: five material samples side by side, from bare metal to a black surface"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A radiometric thermal imaging camera measures radiation and calculates a temperature from it, under an assumed emissivity. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-emissionsgrad -->
+    <p>This is the most important chapter of the article. It closes the largest gap between
+    expectation and physics. A radiometric thermal imaging camera does not measure temperature. It measures
+    <strong>radiation</strong> and calculates a temperature from it, under assumptions that the operator
+    sets.</p>
+
+    <p>The most important of these assumptions is the emissivity. It lies between 0 and 1 and
+    describes the ratio of the power radiated by a real surface to that of an
+    ideal radiator. How much it varies between materials is shown by a table from Optris,
+    a German manufacturer of non-contact thermometers. Polished aluminium at 50 to
+    100&nbsp;°C lies between 0.04 and 0.06, heavily oxidised aluminium between 0.2 and 0.3 and thus considerably higher. Oxidised
+    steel comes to 0.74 at 100&nbsp;°C, white paint to 0.91 to 0.95 and matt black paint
+    to 0.96 to 0.98. Human skin lies at 0.98, distilled water at
+    0.96.<sup><a href="#q15">15</a></sup> Between the bare and the oxidised surface of
+    <em>the same</em> metal there is thus a factor of around five.</p>
+
+    <p>What that means is put vividly by the camera manufacturer in its guidance for
+    drone cameras: “An object with an emissivity of 48&nbsp;percent radiates
+    half as much thermal radiation as an object with an emissivity of
+    96&nbsp;percent.”<sup><a href="#q18">18</a></sup> Surfaces with low emissivity
+    “also reflect more thermal radiation from their surroundings”. That is why the
+    background temperature must be known.<sup><a href="#q18">18</a></sup></p>
+
+    <p>What an incorrectly set emissivity does can be calculated. Assume
+    a bare polished aluminium surface with an emissivity of 0.05 that is at 60&nbsp;°C.
+    The surroundings are at 20&nbsp;°C. The camera is set to 0.95, because that is where the default value for
+    paint lies. According to the Stefan-Boltzmann law the
+    incoming radiation is made up of the object's own share and the reflected share of the
+    surroundings. Solving this for the displayed temperature gives
+    <strong>22.5&nbsp;°C</strong>. That is an error of 37.5&nbsp;kelvin (our
+    calculation, simplified as a grey body without an atmospheric share, checked in
+    <code>check_ratgeber.py</code>). The surface at 60&nbsp;°C thus appears barely warmer than
+    the air in front of it.</p>
+
+    <p>This is not a contrived extreme example, only the upper end of a series. For
+    heavily oxidised aluminium at 0.30 the error in the same calculation is still
+    25.6&nbsp;kelvin, for oxidised steel at 0.74 still 7.6&nbsp;kelvin (our calculation).
+    Even the most benign of these three cases therefore lies far outside what the
+    datasheet accuracy promises. In the workshop the remedy is to stick a surface
+    with a known, high emissivity onto the bare spot. From the air exactly
+    this way out is not available.</p>
+
+    <p>Against this background the usual accuracy specification reads differently. For
+    measuring instruments under laboratory conditions the manufacturer states “-20 to 100&nbsp;°C, accuracy
+    ±2&nbsp;°C” and “100 to 650&nbsp;°C, accuracy ±2&nbsp;percent”. To this it adds the
+    sentence that puts everything before it into perspective: “The emissivity of your target is the most important object parameter
+    to determine.”<sup><a href="#q16">16</a></sup> This accuracy is therefore not a promise made by the
+    camera, but a promise <em>on the condition</em> that the operator knows the physics of the
+    surface.</p>
+
+    <p>For drone cameras the manufacturer is correspondingly more cautious. Asked about the
+    measurement accuracy of a drone camera, it states “the greater of ±5&nbsp;degrees Celsius or
+    5&nbsp;percent”. The “typical accuracy is often better, especially in the centre of the image”.<sup><a href="#q18">18</a></sup> The specification for the radiometric
+    Hadron&nbsp;640R fits with this: measurement range “zero to 100&nbsp;degrees Celsius”, accuracy “generally about
+    plus/minus five degrees Celsius”.<sup><a href="#q10">10</a></sup> Five kelvin is the
+    starting position with a correctly set emissivity. Everything that goes wrong in the field comes
+    on top. The manufacturer names that too: “Long distances or atmospheric
+    obscurants affect the amount of thermal radiation that the camera receives from an
+    object.”<sup><a href="#q18">18</a></sup></p>
+
+    <p>The third limit is geometric and is overlooked even more often than emissivity.
+    A single pixel is not enough for a temperature measurement. The ratio of
+    distance to the smallest measurable object is called the spot size ratio. It is based on the
+    viewing angle of a single pixel (technical term: IFOV, Instantaneous Field of View). What is meant is
+    “an angular projection of just one single detector pixel in the
+    infrared image”.<sup><a href="#q17">17</a></sup> That one pixel is not enough has an
+    optical reason: “Due to a phenomenon called optical dispersion, radiation from a very
+    small area does not give a detector element enough energy for a correct value.” The
+    manufacturer therefore advises “making sure that the hot area for which the spot value
+    is required is at least 3&nbsp;×&nbsp;3&nbsp;pixels in size”. For verifying the
+    calibration against a reference source it even requires an area of
+    6&nbsp;×&nbsp;6&nbsp;pixels.<sup><a href="#q17">17</a></sup><sup><a href="#q16">16</a></sup>
+    Important here: “Digital zoom does not improve
+    accuracy.”<sup><a href="#q17">17</a></sup></p>
+
+    <p>Applied to the example camera: 4.48&nbsp;cm ground resolution from 50&nbsp;m height, times
+    three, gives <strong>13.4&nbsp;cm</strong> as the smallest reliably measurable object (our
+    calculation). An overheated cable clamp 5&nbsp;cm wide on a flat roof is visible in the image from this
+    height and still not measurable: its pixel value is a mixture of clamp
+    and cold roof. The displayed value is too low, and without any warning at all. Anyone who wants to
+    measure instead of only seeing must fly lower or use a longer focal length.</p>
+
+    <h2 id="k8">8. LiDAR: time of flight instead of an image</h2>
+<!-- bild:start kamerasysteme-echos -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-echos.jpg" alt="Render: a LiDAR head sends a light pulse at an angle to the ground, the echo comes back"
+        width="1200" height="675" loading="lazy">
+      <figcaption>LiDAR measures the time between emitting a light pulse and the arrival of its echo. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-echos -->
+    <p>LiDAR stands for “light detection and ranging” and denotes “a remote sensing technology
+    that emits intense, focused beams of light and measures the time it takes for the reflections
+    to be detected by the sensor”.<sup><a href="#q1">1</a></sup> The decisive
+    sentence follows immediately. The coordinates of a point in space result from three quantities.
+    The first is “the time difference between the laser pulse being emitted and
+    returned”. The second is the “angle at which the pulse was fired”. The
+    third is “the absolute location of the sensor on or above the surface of the
+    Earth”.<sup><a href="#q1">1</a></sup></p>
+
+    <p>Two of the three quantities have nothing to do with the laser. Chapter&nbsp;9 comes back
+    to this, because that is where the real error budget lies.</p>
+
+    <p>First the performance data. Historically, early systems managed 10,000&nbsp;points per
+    second. Today's devices reach “pulse rates of more than 300,000 per second”, the usual range being
+    “approximately 50,000 to 150,000 pulses per second”.<sup><a href="#q1">1</a></sup> A current
+    drone device lies exactly in this field: the DJI Zenmuse&nbsp;L2 delivers “up to
+    240,000&nbsp;pts/s” with single return and “up to 1,200,000&nbsp;pts/s” with
+    multiple returns.<sup><a href="#q20">20</a></sup> The bare sensor Livox Avia reaches
+    “≥&nbsp;240,000” points per second in the non-repetitive pattern and weighs
+    “498&nbsp;g”.<sup><a href="#q21">21</a></sup></p>
+
+    <p>The range depends heavily on how well the surface reflects the laser light. The
+    L2 states two operating points: “450&nbsp;m at 50&nbsp;percent reflectivity, 0&nbsp;klx” and
+    “250&nbsp;m at 10&nbsp;percent reflectivity, 100&nbsp;klx”.<sup><a href="#q20">20</a></sup>
+    That is a factor of 1.8 between the better and the worse of the two figures, from
+    surface and sunlight alone. For flight planning this means: the range figure on a
+    LiDAR datasheet without a reflectivity figure is worthless.</p>
+
+    <p>The laser operates at “905&nbsp;nm” and is classified as “Class&nbsp;1 (to IEC/EN
+    60825-1:2014)”.<sup><a href="#q20">20</a></sup> The Livox sensor carries the same
+    classification, certified by TÜV Rheinland.<sup><a href="#q21">21</a></sup> Class&nbsp;1
+    means that the device is safe under all reasonably foreseeable operating
+    conditions. So nobody on the ground needs safety goggles. That does not release you from not holding the sensor
+    directly at eye level when handling it, but it is no obstacle to operation.</p>
+
+    <p>What is special about LiDAR are the <strong>multiple returns</strong>. A single
+    laser pulse has a spatial extent. If it hits a tree crown, part of it is reflected by the foliage,
+    part penetrates and hits branches, part reaches the ground. “Multiple-return
+    systems, which are common, can capture up to five returns per pulse.
+    This can increase the amount of data by 30&nbsp;percent or more and increases the ability to
+    look at the three-dimensional structure of the features above the ground surface, such as the forest canopy
+    and understory.”<sup><a href="#q1">1</a></sup> The L2 uses exactly that with “5” returns, the Livox
+    Avia with “triple return”.<sup><a href="#q20">20</a></sup><sup><a href="#q21">21</a></sup></p>
+
+    <p>How dense the resulting point cloud becomes can be calculated. The L2 has a
+    horizontal field of view of 70°.<sup><a href="#q20">20</a></sup> From 100&nbsp;m flight height
+    it therefore covers a strip around 140&nbsp;m wide. At 5&nbsp;m/s
+    flight speed it sweeps 700&nbsp;m² per second. With 240,000&nbsp;points per
+    second in single return that gives around <strong>343&nbsp;points per square metre</strong> (our
+    calculation). For comparison: the most demanding quality level of the US national mapping agency
+    requires “≥&nbsp;8&nbsp;pts/m²”.<sup><a href="#q22">22</a></sup> A drone LiDAR therefore delivers
+    43 times the required point density (our calculation). Why that still does not produce a
+    map 43 times better is in the next chapter.</p>
+
+    <h2 id="k9">9. Why LiDAR is worthless without IMU and GNSS</h2>
+    <p>A LiDAR measures a distance. It only becomes a point in space once you know where the
+    sensor was and where it was pointing. That applies to the exact moment at which the pulse left.
+    The specialist literature sets out the requirement on the aircraft. You have to <strong>“know within
+    about a centimetre”</strong> where the aircraft is. And that “while it is
+    flying at 100 to 200&nbsp;miles per hour, bumping up and down, and keeping track of hundreds of thousands
+    of lidar pulses per second”<sup><a href="#q1">1</a></sup></p>
+
+    <p>This is solved by two systems that support each other. The
+    inertial measurement unit (technical term: IMU) measures motion in all directions, but is not
+    perfect and “loses precision after a short time (for example, after one second)”. A
+    high-grade satellite receiver (technical term: GNSS) “updates or resets the INS or IMU
+    about every second”. A ground station at a known position supplies a
+    correction factor for this.<sup><a href="#q1">1</a></sup> Exactly this principle is behind the
+    RTK figures of modern payloads: “RTK FIX: 1&nbsp;cm + 1&nbsp;ppm” horizontal and
+    “1.5&nbsp;cm + 1&nbsp;ppm” vertical.<sup><a href="#q20">20</a></sup></p>
+
+    <p>How strongly this share determines the result is shown by two numbers from the same
+    datasheet. The <strong>ranging accuracy</strong> of the laser is “2&nbsp;cm at
+    150&nbsp;m”. The <strong>system accuracy</strong> of the finished point is “Horizontal:
+    5&nbsp;cm at 150&nbsp;m” and “Vertical: 4&nbsp;cm at 150&nbsp;m”.<sup><a href="#q20">20</a></sup>
+    The laser, the component that plays the leading role in the brochure, contributes less to the total error
+    than everything else together. Anyone who selects a LiDAR system and looks at the
+    ranging accuracy is looking at the smaller half.</p>
+
+    <p>That is also why the point density from chapter&nbsp;8 is not a measure of accuracy. The
+    US national mapping agency separates the two cleanly. Its quality levels QL0 and QL1 require the same
+    point density of “≥&nbsp;8&nbsp;pts/m²” and the same point spacing of “≤&nbsp;0.35&nbsp;m”.
+    They differ in vertical accuracy: “5&nbsp;cm” against
+    “10&nbsp;cm”.<sup><a href="#q22">22</a></sup> The same points, twice the accuracy requirement.
+    A dense point cloud from a poorly georeferenced flight is a precise
+    representation of a wrong terrain shape.</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>Quality level</th><th>Vertical accuracy (RMSEz)</th><th>Point spacing</th><th>Point density</th></tr>
+    <tr><td>QL0</td><td>5&nbsp;cm</td><td>≤&nbsp;0.35&nbsp;m</td><td>≥&nbsp;8&nbsp;pts/m²</td></tr>
+    <tr><td>QL1</td><td>10&nbsp;cm</td><td>≤&nbsp;0.35&nbsp;m</td><td>≥&nbsp;8&nbsp;pts/m²</td></tr>
+    <tr><td>QL2</td><td>10&nbsp;cm</td><td>≤&nbsp;0.71&nbsp;m</td><td>≥&nbsp;2&nbsp;pts/m²</td></tr>
+    <tr><td>QL3</td><td>20&nbsp;cm</td><td>≤&nbsp;1.41&nbsp;m</td><td>≥&nbsp;0.5&nbsp;pts/m²</td></tr>
+    </table>
+</div>
+    <p class="muted klein">Quality levels according to the Lidar Base Specification of the
+    US Geological Survey.<sup><a href="#q22">22</a></sup></p>
+
+    <p>One last term helps when reading LiDAR reports. The
+    Fundamental&nbsp;Vertical&nbsp;Accuracy “is a measure of the accuracy of the data in open
+    terrain at a high confidence level (95&nbsp;percent); it is calculated from the RMSE using the formula
+    RMSE&nbsp;×&nbsp;1.96&nbsp;=&nbsp;FVA”.<sup><a href="#q1">1</a></sup> An
+    FVA figure is therefore around twice as large as the corresponding RMSE figure, although both
+    describe the same data. Anyone comparing two quotes must check which of the two
+    numbers is stated.</p>
+
+    <h2 id="k10">10. LiDAR versus photogrammetry</h2>
+    <p>The most common misconception in this field is that LiDAR is the more accurate photogrammetry. It
+    is not. On open, textured terrain the two methods lie close together. Wingtra, a
+    Swiss manufacturer of survey drones, offers both. For the horizontal
+    accuracy of both methods it states “down to 1&nbsp;cm”. Vertically, LiDAR at “slightly
+    better 1&nbsp;to 3&nbsp;cm” is ahead of photogrammetry at “good 2&nbsp;to 4&nbsp;cm”.<sup><a href="#q23">23</a></sup> That is a
+    difference, but not one that justifies a tenfold sensor price.</p>
+
+    <p>The difference arises where photogrammetry fails structurally. It relies
+    on the same spot being recognised again in several images. If the texture is missing, the
+    recognition is missing. That is why, for photogrammetry, “results depend on lighting,
+    shadows and texture”, while LiDAR “can even work in the
+    dark”.<sup><a href="#q23">23</a></sup></p>
+
+    <p>The second and more important difference is vegetation. Photogrammetry sees the
+    canopy and reconstructs exactly that. Under trees it is “limited by shadows and
+    occlusions”, while LiDAR pulses “scatter and reflect off the ground and complex
+    surfaces”.<sup><a href="#q23">23</a></sup> That is the practical application
+    of the multiple returns from chapter&nbsp;8. The remote sensing literature therefore lists
+    “ground detection in forested terrain” as one of the three main advantages of LiDAR.<sup><a href="#q1">1</a></sup></p>
+
+    <p>The third difference is how readable the result is, and it comes out in favour of
+    photogrammetry. Photogrammetry delivers “lifelike and accurate views” with “texture, shape and colour”,
+    LiDAR delivers “point clouds from laser pulses”.<sup><a href="#q23">23</a></sup> For a
+    report to a client who is not a surveyor that is a solid advantage. That is
+    also the reason why serious LiDAR payloads bring an RGB camera with them: the
+    Zenmuse&nbsp;L2 combines the LiDAR with a “4/3&nbsp;CMOS, Effective Pixels:
+    20&nbsp;MP”.<sup><a href="#q20">20</a></sup> The point cloud gets its colour from the photo.</p>
+
+    <p>That leaves the volume of data. At 240,000&nbsp;points per second in single return,
+    a 20-minute flight produces <strong>288&nbsp;million points</strong> (our calculation). In
+    multiple-return operation that becomes a multiple. These data have to be written on board,
+    downloaded and processed. In LiDAR projects that regularly takes longer
+    than the flight itself.</p>
+
+    <p><strong>The assessment:</strong> LiDAR is the right choice when the terrain lies under
+    vegetation, when flying has to be done without daylight or when a uniform
+    point density over low-texture surfaces is required. In all other cases a good
+    RGB camera with RTK delivers a result in the same accuracy class, looks better and costs
+    a fraction.</p>
+
+    <h2 id="k11">11. Multispectral cameras: few bands, precisely placed</h2>
+<!-- bild:start kamerasysteme-bandpass -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/kamerasysteme-bandpass.jpg" alt="Render: a multispectral camera with several lenses, next to it coloured bandpass filters"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A multispectral camera is a collection of small monochrome cameras, each with its own narrow bandpass filter. Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende kamerasysteme-bandpass -->
+    <p>A multispectral camera is at its core a collection of small monochrome cameras, each of
+    which has its own narrow bandpass filter in front of the lens. No Bayer matrix, no
+    interpolation: every band is measured at full resolution by its own sensor. That is the
+    structural difference from the RGB camera in chapter&nbsp;3 and the reason why a
+    multispectral camera delivers the more reliable values despite smaller individual sensors.</p>
+
+    <p>A typical device is the RedEdge-P from MicaSense, a US manufacturer of
+    multispectral cameras for agriculture. Its datasheet states the bands with
+    centre wavelength and bandwidth. In the visible range these are “Blue (475&nbsp;nm centre,
+    32&nbsp;nm bandwidth), Green (560&nbsp;nm centre, 27&nbsp;nm bandwidth), Red (668&nbsp;nm
+    centre, 14&nbsp;nm bandwidth)”. Added to these are “RedEdge (717&nbsp;nm centre, 12&nbsp;nm bandwidth), Near-infrared (842&nbsp;nm centre,
+    57&nbsp;nm bandwidth)”.<sup><a href="#q24">24</a></sup> The sensor resolution is
+    “1456&nbsp;×&nbsp;1088 (1.6&nbsp;MP per multispectral band), 2464&nbsp;×&nbsp;2056 (5.1&nbsp;MP
+    panchromatic band)”. The field of view measures “50°&nbsp;horizontal ×&nbsp;38°&nbsp;vertical”,
+    the capture interval “0.8&nbsp;seconds” and the weight ready to fly
+    “503.7&nbsp;g”.<sup><a href="#q24">24</a></sup></p>
+
+    <p>The bandwidths are the point. A red channel of a normal camera roughly captures everything that
+    looks reddish. The red channel of this camera is 14&nbsp;nm wide and sits at 668&nbsp;nm,
+    that is, exactly at the absorption maximum of chlorophyll. That is not a colour, that is a measurement.
+    The manufacturer therefore also offers the same camera with other filter sets, for example a
+    variant for bodies of water with “Coastal blue 444(28), Green 531(14), Red 650(16), Red Edge 705(10),
+    Red Edge 740(18)”.<sup><a href="#q25">25</a></sup> The same optics, different filters, a different
+    field of application.</p>
+
+    <p>The ground resolution can be cross-checked against the datasheet. Stated are “7.7&nbsp;cm per
+    pixel (per MS band) at 120&nbsp;m above ground”.<sup><a href="#q24">24</a></sup> If you calculate a strip of 111.9&nbsp;m from
+    the field of view of 50° and the flight height of 120&nbsp;m and
+    spread it over 1456&nbsp;pixels, the result is 7.69&nbsp;cm (our calculation). Datasheet and
+    geometry agree, which speaks for the figure. Such cross-checks are worth it: they
+    cost little and expose those datasheets in which the GSD figure comes from a different
+    configuration than the optics figure.</p>
+
+    <p>As a built-in solution the same principle exists in a more compact form. The DJI Mavic&nbsp;3M carries four
+    multispectral sensors with “Green (G): 560&nbsp;±16&nbsp;nm”, “Red (R): 650&nbsp;±16&nbsp;nm”,
+    “Red Edge (RE): 730&nbsp;±16&nbsp;nm” and “Near-infrared (NIR): 860&nbsp;±26&nbsp;nm”. Each
+    of them has a “1/2.8″&nbsp;CMOS, effective pixels: 5&nbsp;MP”. Added to this is an RGB camera
+    with “4/3&nbsp;CMOS, effective pixels: 20&nbsp;MP”.<sup><a href="#q26">26</a></sup> The band centres
+    lie close to those of the RedEdge-P, the bandwidths at ±16&nbsp;nm are somewhat more generous.</p>
+
+    <p>Why these wavelengths in particular? The answer lies in the plant physiology from
+    chapter&nbsp;2. Between the strongly absorbed red and the strongly reflected near-infrared
+    lies a steep slope, the red edge (technical term: red edge). It is the most informative
+    place in the entire plant spectrum, because its exact position shifts with the state of the
+    plant. The European Earth observation programme Copernicus has therefore specifically set up “4 narrow bands in the
+    VNIR vegetation red edge spectral domain”, at 704, 740 and 783&nbsp;nm as well as
+    a narrow near-infrared band at 865&nbsp;nm.<sup><a href="#q27">27</a></sup> When a
+    satellite system and a drone camera arrive at the same wavelengths independently of each
+    other, that is not down to agreement, but to the plant.</p>
+
+    <p>The best-known analysis value from these bands is the normalised difference
+    vegetation index: “NDVI = (NIR − VIS)/(NIR + VIS)”.<sup><a href="#q28">28</a></sup> The
+    space agency NASA gives value ranges for it. “Very low values of NDVI (0.1 and below) correspond to barren
+    areas of rock, sand or snow.” “Moderate values represent shrub and grassland (0.2 to
+    0.3)”. “High values indicate temperate and tropical rainforests (0.6 to
+    0.8)”.<sup><a href="#q28">28</a></sup></p>
+
+    <p>It is worth calculating these values backwards. Doing so makes clear how strong the
+    contrast between the two bands is in healthy vegetation. An NDVI of 0.8 requires
+    the near-infrared to be reflected <strong>nine times</strong> as strongly as the red. An NDVI
+    of 0.6 requires a factor of 4, an NDVI of 0.2 only a factor of 1.5 (our calculation).
+    Between sparse grassland and a dense stand there is therefore a reflectance ratio that diverges by a
+    factor of 6. That is the reason why this one index has worked so
+    robustly for decades: it measures a large effect.</p>
+
+    <p><strong>Distinction from hyperspectral.</strong> The difference is not one of degree, but
+    of order of magnitude: “Typically, multispectral imagery refers to 3 to
+    10&nbsp;bands, while hyperspectral imagery consists of hundreds or thousands of (narrower)
+    bands.”<sup><a href="#q2">2</a></sup> Hyperspectral sensors deliver a continuous spectral curve for every
+    image pixel instead of a few sampling points. They are heavy, expensive,
+    data-intensive and not a realistic payload for a self-built copter. For
+    completeness they belong on this map, for the purchase decision of a 13&nbsp;inch self-build
+    they do not.</p>
+
+    <h2 id="k12">12. Why multispectral without calibration only delivers colourful images</h2>
+    <p>Here the common thread of this article appears in its clearest form. A
+    multispectral camera initially delivers raw values, and these raw values are not a measured quantity:
+    “These pixel values are relative to the conditions under which the data were captured and
+    are not absolute. This is largely due to changes in
+    lighting conditions.”<sup><a href="#q29">29</a></sup> The consequence is uncomfortable: “Time-based
+    analysis is not possible without accounting for the lighting
+    conditions.”<sup><a href="#q29">29</a></sup></p>
+
+    <p>That removes exactly the application for which one buys such a camera in the first place.
+    A single NDVI flight shows where the differences lie in the field. The benefit only arises
+    in the comparison over weeks, and that is worthless without calibration, because between two flights
+    the position of the sun, the cloud cover and the exposure time were different.</p>
+
+    <p>Two aids solve this, and they work together. The first is a calibration panel with a
+    known reflectance: “A photo of the calibration panel makes it possible to assign the
+    known reflectance values to the pixels of the panel and to adjust the rest of the dataset accordingly.”
+    It is captured “before and after each flight”.<sup><a href="#q29">29</a></sup> The second is an
+    upward-facing sunlight sensor on the drone (technical term: Downwelling Light Sensor,
+    DLS). It “records the lighting conditions throughout the flight and writes them into the
+    metadata of every image captured, which can be used later in image processing
+    to fine-tune the radiometric correction made by the
+    panel”.<sup><a href="#q29">29</a></sup> The DJI Mavic&nbsp;3M lists the same
+    sunlight sensor as a “built-in module”.<sup><a href="#q26">26</a></sup></p>
+
+    <p>The division of labour is logical: the panel supplies the absolute reference point on the ground, the
+    sensor tracks the change during the flight. Anyone who has only one of the two has either
+    a reference point without a progression or a progression without a reference point.</p>
+
+    <p>A third point concerns the design from chapter&nbsp;11. If every band has its own
+    lens, the lenses see the subject from slightly different viewing angles. The
+    bands therefore have to be brought into registration before they are computed against each other. The
+    manufacturer solves this on the RedEdge-P with a panchromatic channel whose
+    “5.1&nbsp;MP&nbsp;(global shutter, aligned with all bands)” relate the bands to each
+    other and additionally sharpen them.<sup><a href="#q24">24</a></sup> That a global
+    shutter is fitted here is, after chapter&nbsp;4, no coincidence. Such a camera captures four
+    or five images simultaneously and overlays them pixel for pixel. A rolling shutter would be
+    a systematic error in every single index value there.</p>
+
+    <p>One last key figure is rarely discussed and yet counts for the analysis. What is meant is
+    the radiometric resolution, that is, the bit depth. It “describes the ability of a sensor to
+    discriminate differences in energy (or radiance). The better the radiometric
+    resolution, the more sensitive the sensor is to small differences in
+    energy.”<sup><a href="#q2">2</a></sup> A 12-bit sensor distinguishes 4,096
+    levels, an 8-bit sensor 256.<sup><a href="#q2">2</a></sup> Anyone who computes an index map from an
+    8-bit JPEG has thrown away most of the measurement information before the calculation
+    has begun.</p>
+
+    <h2 id="k13">13. What all this means for the drone</h2>
+    <p>Now to bring it together. All four systems are payload, and the rules
+    from the <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a> apply to that. Every gram is paid for several times over via
+    the drivetrain, and the centre of gravity is usually the harder limit than
+    the weight. Here are the sourced key values side by side:</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>Payload</th><th>Weight</th><th>Power</th><th>Remark</th></tr>
+    <tr><td>Teledyne FLIR Hadron 640 (thermal + visible)</td><td>56&nbsp;g<sup><a href="#q9">9</a></sup></td><td>1.8&nbsp;W<sup><a href="#q9">9</a></sup></td><td>bare module, without housing and mounting</td></tr>
+    <tr><td>DJI Zenmuse P1 (RGB full frame)</td><td>approx. 800&nbsp;g<sup><a href="#q6">6</a></sup></td><td>no manufacturer figure given</td><td>finished payload with gimbal</td></tr>
+    <tr><td>DJI Zenmuse H30T (thermal + zoom)</td><td>920&nbsp;±&nbsp;5&nbsp;g<sup><a href="#q19">19</a></sup></td><td>no manufacturer figure given</td><td>finished payload with gimbal</td></tr>
+    <tr><td>Livox Avia (LiDAR sensor)</td><td>498&nbsp;g<sup><a href="#q21">21</a></sup></td><td>no manufacturer figure given</td><td>sensor alone, without GNSS and storage</td></tr>
+    <tr><td>DJI Zenmuse L2 (LiDAR + RGB + IMU)</td><td>905&nbsp;±&nbsp;5&nbsp;g<sup><a href="#q20">20</a></sup></td><td>no manufacturer figure given</td><td>complete system</td></tr>
+    <tr><td>MicaSense RedEdge-P (multispectral)</td><td>503.7&nbsp;g ready to fly<sup><a href="#q24">24</a></sup></td><td>5.5&nbsp;/&nbsp;7.0&nbsp;/&nbsp;10&nbsp;W<sup><a href="#q24">24</a></sup></td><td>standby, average, peak</td></tr>
+    </table>
+</div>
+
+    <p>The “Power” column is mostly empty, and that is a statement in itself. For the
+    complete payloads in the table the datasheets state no power consumption. For a
+    self-build that is exactly the number you need. Where it is missing, it has to be requested or
+    measured. Without evidence the cell stays empty here.</p>
+
+    <p>The second aspect is <strong>flight time</strong>, and here the problem shifts
+    from weight to coverage. A worked example for a multispectral survey flight: the RedEdge-P covers
+    a strip of 111.9&nbsp;m from 120&nbsp;m (chapter&nbsp;11). With 70&nbsp;percent
+    side overlap, as is usual for band registration, 33.6&nbsp;m of effective
+    track width remain. A square field of 100&nbsp;hectares, that is 1,000&nbsp;×&nbsp;1,000&nbsp;m,
+    therefore needs <strong>30&nbsp;flight lines</strong> and 30&nbsp;km of flight distance. At the
+    17&nbsp;m/s stated by the manufacturer that gives around <strong>29&nbsp;minutes</strong> of pure
+    time on the lines (our calculation, without turns and without the flight out and back). The
+    platform including payload has to fly this time on one battery charge, and a multicopter usually flies the lines
+    more slowly. The limit therefore lies not in the camera, but in the
+    area coverage rate.</p>
+
+    <p>The third aspect is the <strong>interface</strong>. A survey camera has to be
+    triggered, and the triggering has to be logged, otherwise the image cannot be
+    georeferenced afterwards. ArduPilot, the widely used open-source autopilot software, offers two ways of doing this, servo output or
+    relay/GPIO pin, configured via the parameters <code>CAM1_TYPE</code>,
+    <code>CAM1_SERVO_ON</code> and <code>CAM1_DURATION</code>.<sup><a href="#q30">30</a></sup> The
+    decisive part is the feedback. The system “logs TRIG messages when it triggers the
+    camera”. Only when the hot shoe output of the camera goes to a GPIO pin and
+    <code>CAM1_FEEDBAK_PIN</code> is set are CAM messages produced “at the exact moment that
+    the pictures are taken”.<sup><a href="#q30">30</a></sup> At 15&nbsp;m/s flight speed the difference between “I
+    have triggered” and “the image was taken now” is
+    quickly half a metre of position error.</p>
+
+    <p>And because each of these payloads occupies ports, the autopilot itself becomes a scarce
+    resource. ArduPilot has responded to this and since version&nbsp;4.5 allows serial ports
+    to be added via the CAN bus: “Up to three ports can be integrated into the vehicle from the
+    peripheral.”<sup><a href="#q31">31</a></sup> Anyone who wants to run camera, rangefinder, gimbal and a
+    second GNSS receiver at the same time can hardly avoid this technology.</p>
+
+    <p>The fourth aspect is legal and applies regardless of which of the four systems you
+    fly. The European Union Aviation Safety Agency (EASA) asks whether the smallest classes
+    have to be registered. Its answer: “No, unless there is a camera or a sensor on board
+    <strong>and</strong> the drone is not a toy”.<sup><a href="#q32">32</a></sup> Each of the
+    four sensors discussed here meets this condition. The weight limits of the classes are
+    quickly reached anyway: “C0 below 250&nbsp;g, C1 below 900&nbsp;g, C2 below 4&nbsp;kg, C3 and
+    C4 below 25&nbsp;kg”.<sup><a href="#q32">32</a></sup> A LiDAR payload weighing 905&nbsp;g
+    on its own already uses up more than the entire take-off weight of class&nbsp;C1. How that affects
+    operating categories and distances is covered in the
+    <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a>.</p>
+
+    <h2 id="k14">14. The decision path</h2>
+    <p>There is no ranking at the end, because the four systems do not do the same thing. The path
+    begins with the question that is to be answered, and leads from there to the sensor. After that
+    comes the check of what of this flies sensibly on a self-built 13-inch copter.</p>
+
+    <div data-nosnippet>
+<table>
+    <tr><th>The question is</th><th>The sensor is</th><th>The catch is</th></tr>
+    <tr><td>What does it look like, how big is it, how is the terrain shaped?</td><td>RGB with RTK</td><td>needs texture and daylight; blind under vegetation</td></tr>
+    <tr><td>Where is it warmer than elsewhere?</td><td>thermal imaging, radiometric</td><td>the emissivity decides; measurement area at least 3×3 pixels</td></tr>
+    <tr><td>How high is the ground under the vegetation?</td><td>LiDAR with RTK and IMU</td><td>accuracy comes from determining position and attitude, not from the laser</td></tr>
+    <tr><td>How is the plant doing, compared with last week?</td><td>multispectral with DLS and panel</td><td>not comparable without calibration; area coverage rate limited</td></tr>
+    </table>
+</div>
+
+    <p>For a self-built 13-inch copter the answer is clear. <strong>RGB is
+    the only one of the four payloads that it carries without compromise.</strong> A good camera with a
+    global or mechanical shutter, mounted with clean damping and with logged
+    triggering, delivers results in the same accuracy class as considerably more expensive methods,
+    as long as the terrain is open.</p>
+
+    <p><strong>Thermal imaging is the second realistic payload.</strong> 56&nbsp;g and 1.8&nbsp;W
+    for a complete dual module can be accommodated on any copter capable of carrying a load. The effort
+    lies not in the weight, but in the second data stream, in the germanium window and in the discipline
+    of measuring. Anyone who flies thermal imaging and reports temperatures must know and document the emissivity of the
+    surface observed. Otherwise they report numbers that can be wrong by
+    double-digit kelvin amounts.</p>
+
+    <p><strong>LiDAR and multispectral do not fail in this class because of the sensor.</strong> The
+    Livox Avia weighs 498&nbsp;g, the RedEdge-P 503.7&nbsp;g, and both can be carried. They fail because of
+    what is attached to them: high-precision GNSS with a ground station, time synchronisation between sensor
+    and position and attitude data, storage for hundreds of millions of points, calibration panel and processing chain.
+    This chain is the actual object of purchase. That is why these systems are sold as
+    finished payloads for finished platforms. Anyone who wants to run them on a self-build
+    is not buying a sensor, but building a survey system. That is
+    feasible, but it is a different project from a copter with a camera.</p>
+
+    <p>What applies in each of the four cases is the common thread of this article: <strong>the number on
+    the datasheet describes the sensor, not the result.</strong> The flight height decides
+    the ground resolution, the emissivity the temperature, the position and attitude determination the
+    point accuracy and the calibration the comparability. None of the four is in the
+    brochure.</p>
+
+    <p>Which camera suits which build depends on the question that is to be
+    answered. The <a href="../ratgeber-teileliste-13-build-1.html">13-inch parts list</a> shows what is available in
+    load capacity and installation space. If you are unsure which sensor actually answers your
+    question, write to us via <a href="../index.html#kontakt">the contact section</a>.
+    Half an hour of conversation costs less than a payload that measures the wrong quantity.</p>
+
+    <p class="muted klein">This guide does not replace an individual technical
+    assessment. All information is provided without guarantee. Where we have calculated instead of measured, it says so
+    explicitly. The sources were accessed in August 2026 and checked again in November 2026.</p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">NOAA Coastal Services Center, “Lidar 101: An Introduction to Lidar Technology, Data, and Applications”. Active versus passive remote sensing, definition and time-of-flight principle, the three quantities for a point coordinate, night flights and weather dependence, pulse rates, multiple returns up to five and 30&nbsp;percent more data, centimetre requirement for the aircraft position, IMU drift and GPS aiding, FVA formula, ground detection in forest:
+        <a href="https://coast.noaa.gov/data/digitalcoast/pdf/lidar-101.pdf" rel="noopener" target="_blank">coast.noaa.gov: Lidar 101 (PDF)</a></li>
+      <li id="q2">NASA Applied Remote Sensing Training (ARSET), “Fundamentals of Remote Sensing”. Spectral resolution, multispectral 3 to 10 bands versus hyperspectral hundreds to thousands, radiometric resolution with the bit depths 12&nbsp;bit / 4,096&nbsp;levels and 8&nbsp;bit / 256&nbsp;levels:
+        <a href="https://appliedsciences.nasa.gov/sites/default/files/2023-02/Fundamentals_of_RS.pdf" rel="noopener" target="_blank">appliedsciences.nasa.gov: Fundamentals of Remote Sensing (PDF)</a></li>
+      <li id="q3">Teledyne FLIR OEM, “Boson Family”. Resolutions 640×512 and 320×256, pixel size 12&nbsp;µm, spectral range 8 to 14&nbsp;µm, frame rates 60&nbsp;Hz and 9&nbsp;Hz, power consumption from 600&nbsp;mW, NETD grades for Boson (≤40/50/60&nbsp;mK) and Boson+ (≤20/30&nbsp;mK):
+        <a href="https://oem.flir.com/boson-family/" rel="noopener" target="_blank">oem.flir.com: Boson Family</a></li>
+      <li id="q4">Adimec, “In-camera color processing from a mosaic color filter array (e.g. Bayer)”. Filter pattern 50&nbsp;percent green, 25&nbsp;percent red, 25&nbsp;percent blue; every pixel measures only one colour value, the gaps are interpolated by demosaicing; artefacts at sharp edges:
+        <a href="https://www.adimec.com/in-camera-color-processing-from-a-mosaic-color-filter-array-e-g-bayer/" rel="noopener" target="_blank">adimec.com: Bayer colour processing</a></li>
+      <li id="q5">Teledyne Vision Solutions, “Full Well Capacity and Pixel Saturation”. Definition of full well capacity, more than proportional relationship with pixel size (1.5 times the size, 3.8 times the number of electrons), effect on dynamic range and low-light behaviour:
+        <a href="https://www.teledynevisionsolutions.com/en-gb/learn/learning-center/imaging-fundamentals/full-well-capacity-and-pixel-saturation/" rel="noopener" target="_blank">teledynevisionsolutions.com: Full Well Capacity</a></li>
+      <li id="q6">DJI, “Zenmuse P1: Technische Daten”. Full-frame sensor 35.9&nbsp;×&nbsp;24&nbsp;mm, 45&nbsp;MP, pixel size 4.4&nbsp;µm, mechanical shutter 1/2,000 to 1&nbsp;s, interchangeable lenses 24/35/50&nbsp;mm, weight approx.&nbsp;800&nbsp;g, absolute accuracy 3&nbsp;cm horizontal and 5&nbsp;cm vertical under stated flight conditions:
+        <a href="https://enterprise.dji.com/zenmuse-p1/specs" rel="noopener" target="_blank">enterprise.dji.com: Zenmuse P1</a></li>
+      <li id="q7">Wingtra, “Ground sample distance: what GSD means for drone surveys”. GSD formula from sensor width, flight height, focal length and image width; definition of the variables:
+        <a href="https://wingtra.com/surveying-gis/ground-sample-distance/" rel="noopener" target="_blank">wingtra.com: Ground Sample Distance</a></li>
+      <li id="q8">Pix4D, “Improved accuracy for rolling shutter cameras”. Rolling versus global shutter, example calculation with 74&nbsp;ms readout time, 8&nbsp;m/s, 70&nbsp;m flight height, 10&nbsp;pixels of offset and around 60&nbsp;cm of flight path during one image:
+        <a href="https://www.pix4d.com/blog/rolling-shutter-correction" rel="noopener" target="_blank">pix4d.com: rolling shutter correction</a></li>
+      <li id="q9">Teledyne FLIR OEM, “Hadron 640 Series”. Module weight 56&nbsp;g, steady-state power consumption 1.8&nbsp;W, thermal resolution 640×512 with 12&nbsp;µm pixel pitch, visible-light camera 64&nbsp;MP, 60&nbsp;Hz via USB or MIPI, horizontal field of view 32°:
+        <a href="https://oem.flir.com/products/hadron-640?vertical=lwir&amp;segment=oem" rel="noopener" target="_blank">oem.flir.com: Hadron 640</a></li>
+      <li id="q10">Teledyne FLIR OEM, “Hadron 640R FAQ”. Radiometry per pixel, measurement range zero to 100&nbsp;°C, measurement accuracy generally about ±5&nbsp;°C, 12 µm Boson with radiometry, up to 60&nbsp;Hz:
+        <a href="https://oem.flir.com/learn/discover/faq---everything-you-need-to-know-about-hadron-640r/" rel="noopener" target="_blank">oem.flir.com: Hadron 640R FAQ</a></li>
+      <li id="q11">Teledyne FLIR OEM, Support, “For protection, is a special window needed in front of my FLIR camera?”. Germanium as the recommended window material for LWIR cameras, anti-reflection coated silicon as the less expensive and less transparent alternative:
+        <a href="https://oem.flir.com/support/support-center/knowledge-base/for-protection-is-a-special-window-needed-in-front-of-my-flir-camera-that-wont-interfere-with-the-thermal-imaging/" rel="noopener" target="_blank">oem.flir.com: protective windows for thermal cameras</a></li>
+      <li id="q12">Workswell, “Germanium lens &amp; LWIR optics for thermal cameras and modules”. LWIR range 8 to 14&nbsp;µm, standard optical glass is opaque there, germanium transmits efficiently, high refractive index allows compact optics, protective coatings of diamond-like carbon and anti-reflection coatings:
+        <a href="https://workswell.eu/germanium-lens-lwir-optics-thermal-cameras-modules/" rel="noopener" target="_blank">workswell.eu: germanium optics for LWIR</a></li>
+      <li id="q13">Teledyne FLIR OEM, Support, “As far as 30 fps vs. 9 fps video rates are concerned, why use one over the other?”. Cameras below 9&nbsp;frames per second can be exported without a licence, from 30&nbsp;frames per second upwards they are export controlled and require a licence:
+        <a href="https://oem.flir.com/support/support-center/knowledge-base/as-far-as-30-fps-vs.-9-fps-video-rates-are-concerned-why-use-one-over-the-other" rel="noopener" target="_blank">oem.flir.com: 30 fps versus 9 fps</a></li>
+      <li id="q14">Teledyne FLIR OEM, Support, “What is the occasional clicking sound made by the Tau2 camera? What is FFC?”. Flat field correction, uniform reference surface for every detector element, freezing of the last image shown during the process, quiet click, duration around half a second, two mandatory events within 2 and 6&nbsp;seconds after power-on, after that automatically by time and temperature:
+        <a href="https://oem.flir.com/support/support-center/knowledge-base/what-is-the-occasional-clicking-sound-made-by-the-tau2-camera-what-is-ffc/" rel="noopener" target="_blank">oem.flir.com: flat field correction</a></li>
+      <li id="q15">Optris, “Emissivity Table”. Emissivities by material and temperature: aluminium polished 0.04 to 0.06 (50 to 100&nbsp;°C), aluminium heavily oxidised 0.2 to 0.3, copper polished 0.02, steel oxidised 0.74 (100&nbsp;°C), paint white 0.91 to 0.95, paint black matt 0.96 to 0.98, human skin 0.98, water distilled 0.96:
+        <a href="https://optris.com/us/technology/emissivity-table/" rel="noopener" target="_blank">optris.com: Emissivity Table</a></li>
+      <li id="q16">Teledyne FLIR, support knowledge base, “FLIR Cameras - Verifying the thermal accuracy of your camera”. Accuracy figures by measurement range (±2&nbsp;°C from -20 to 100&nbsp;°C, ±2&nbsp;percent from 100 to 650&nbsp;°C), the emissivity as the most important object parameter to determine, requirement for a measurement area of 6&nbsp;×&nbsp;6&nbsp;pixels on the reference source, 30&nbsp;minutes of stabilisation time before the measurement:
+        <a href="https://flir.custhelp.com/app/answers/detail/a_id/4217/~/flir-cameras---verifing-the-thermal-accuracy-of-your-camera" rel="noopener" target="_blank">flir.custhelp.com: verifying thermal accuracy</a></li>
+      <li id="q17">FLIR Systems, Technical Note 17-1465, “How Far Can You Measure? Considering Spot Size Ratio is Key”. Definition of spot size ratio and IFOV, IFOV formula with worked example, optical dispersion as the reason why a single pixel is not enough, recommendation of at least 3&nbsp;×&nbsp;3&nbsp;pixels, note that digital zoom does not improve accuracy:
+        <a href="https://www.itm.com/pdfs/resources/FLIR/flir-technical-note-spot-size-ratio-is-key-to-how-far-you-can-measure-USD.pdf" rel="noopener" target="_blank">FLIR Technical Note: Spot Size Ratio (PDF)</a></li>
+      <li id="q18">Teledyne FLIR, support knowledge base, “FLIR - UAS camera temperature reading accuracy?”. Accuracy of a drone thermal imaging camera as “the greater of ±5&nbsp;°C or 5&nbsp;percent”, typically better in the centre of the image; emissivity, reflected background temperature as well as distance and atmosphere as influencing factors; only radiometric cameras measure temperature:
+        <a href="https://flir.custhelp.com/app/answers/detail/a_id/3489/~/flir---uas-camera-temperature-reading-accuracy" rel="noopener" target="_blank">flir.custhelp.com: measurement accuracy of UAS cameras</a></li>
+      <li id="q19">DJI, “Zenmuse H30 Series: Technische Daten”. Thermal resolution 1280×1024, NETD ≤50&nbsp;mK at f/1.0, spectral range 8 to 14&nbsp;µm, measurement ranges -20 to 150&nbsp;°C and 0 to 600&nbsp;°C, weight 920&nbsp;±&nbsp;5&nbsp;g:
+        <a href="https://enterprise.dji.com/zenmuse-h30-series/specs" rel="noopener" target="_blank">enterprise.dji.com: Zenmuse H30 Series</a></li>
+      <li id="q20">DJI, “Zenmuse L2: Technische Daten”. Range 450&nbsp;m at 50&nbsp;percent reflectivity and 250&nbsp;m at 10&nbsp;percent, point rate 240,000 single and 1,200,000 multiple, five returns, ranging accuracy 2&nbsp;cm at 150&nbsp;m, system accuracy 5&nbsp;cm horizontal and 4&nbsp;cm vertical, wavelength 905&nbsp;nm, laser class 1 to IEC/EN 60825-1:2014, field of view 70° horizontal, RTK accuracy, RGB camera 4/3&nbsp;CMOS with 20&nbsp;MP, weight 905&nbsp;±&nbsp;5&nbsp;g:
+        <a href="https://enterprise.dji.com/zenmuse-l2/specs" rel="noopener" target="_blank">enterprise.dji.com: Zenmuse L2</a></li>
+      <li id="q21">Livox, “Avia LiDAR sensor”. Weight 498&nbsp;g, maximum range 450&nbsp;m, ranging accuracy 2&nbsp;cm, triple return, point rate ≥240,000 per second, fields of view 70.4°&nbsp;×&nbsp;77.2° and 70.4°&nbsp;×&nbsp;4.5°, laser class 1 with TÜV Rheinland certification, built-in IMU, IP67:
+        <a href="https://www.livoxtech.com/avia" rel="noopener" target="_blank">livoxtech.com: Avia</a></li>
+      <li id="q22">U.S. Geological Survey, “Topographic Data Quality Levels (QLs)”. Quality levels QL0 to QL3 with vertical accuracy, point spacing, point density and grid spacing; identical point density for QL0 and QL1 with twice the accuracy requirement for QL0:
+        <a href="https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls" rel="noopener" target="_blank">usgs.gov: Topographic Data Quality Levels</a></li>
+      <li id="q23">Wingtra, “LIDAR vs. photogrammetry: which one is better for drone surveying”. Horizontal accuracy of both methods down to 1&nbsp;cm, vertical accuracy 1 to 3&nbsp;cm versus 2 to 4&nbsp;cm, behaviour in vegetation, dependence of photogrammetry on lighting and texture, LiDAR operation in the dark, type of the respective result data:
+        <a href="https://wingtra.com/lidar-drone/lidar-vs-photogrammetry-what-sensor-to-choose/" rel="noopener" target="_blank">wingtra.com: LiDAR versus photogrammetry</a></li>
+      <li id="q24">MicaSense, “RedEdge-P - Technical Specification” (datasheet in the camera overview for the Quantum-Systems Trinity F90+). Bands with centre wavelength and bandwidth, sensor resolution 1456×1088 per band and 2464×2056 panchromatic, RGB output 5.1&nbsp;MP with global shutter and band alignment, GSD 7.7&nbsp;cm and 3.98&nbsp;cm at 120&nbsp;m, capture interval 0.8&nbsp;s, field of view 50°&nbsp;×&nbsp;38°, weight ready to fly 503.7&nbsp;g, power consumption 5.5/7.0/10&nbsp;W, example flight at 17&nbsp;m/s:
+        <a href="https://geobauen.com/wp-content/uploads/2022/08/MicaSense-RedEdge-P-RGB-and-Multispectral-Data.pdf" rel="noopener" target="_blank">MicaSense RedEdge-P datasheet (PDF)</a></li>
+      <li id="q25">AgEagle / MicaSense, “RedEdge-P”. The three filter variants (standard, green, blue) with their respective band centres and bandwidths, 15 multispectral bands of 1.6&nbsp;MP each, panchromatic band 5.1&nbsp;MP, global shutter, up to three captures per second, CFexpress storage:
+        <a href="https://eaglenxt.com/products/sensors/micasense-series/rededge-p/" rel="noopener" target="_blank">eaglenxt.com: RedEdge-P</a></li>
+      <li id="q26">DJI, “Mavic 3M: Technische Daten”. Four multispectral bands at 560&nbsp;±16, 650&nbsp;±16, 730&nbsp;±16 and 860&nbsp;±26&nbsp;nm, sensor 1/2.8″&nbsp;CMOS with 5&nbsp;MP per band, RGB camera 4/3&nbsp;CMOS with 20&nbsp;MP, sunlight sensor as a built-in module, RTK accuracy, take-off weight 951&nbsp;g:
+        <a href="https://ag.dji.com/mavic-3-m/specs" rel="noopener" target="_blank">ag.dji.com: Mavic 3M</a></li>
+      <li id="q27">Copernicus SentiWiki (ESA), “Sentinel-2 Mission”. Four narrow bands in the vegetation red edge domain, centre wavelengths 704&nbsp;nm (B5), 740&nbsp;nm (B6), 783&nbsp;nm (B7) and 865&nbsp;nm (B8A) with the associated bandwidths:
+        <a href="https://sentiwiki.copernicus.eu/web/s2-mission" rel="noopener" target="_blank">sentiwiki.copernicus.eu: Sentinel-2 Mission</a></li>
+      <li id="q28">NASA Earth Observatory, “Measuring Vegetation (NDVI &amp; EVI)”. NDVI formula, absorption of visible light from 0.4 to 0.7&nbsp;µm by chlorophyll and reflection of near-infrared from 0.7 to 1.1&nbsp;µm by the leaf cell structure, value ranges for barren areas, shrub and grassland as well as dense vegetation:
+        <a href="https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi" rel="noopener" target="_blank">science.nasa.gov: Measuring Vegetation</a></li>
+      <li id="q29">AgEagle / MicaSense, “Let's talk about calibration”. Raw pixel values are relative to the capture conditions and not absolute, time-based analysis not possible without accounting for the lighting conditions, calibration panel before and after each flight, task of the upward-facing sunlight sensor and its metadata:
+        <a href="https://eaglenxt.com/lets-talk-about-calibration/" rel="noopener" target="_blank">eaglenxt.com: Let's talk about calibration</a></li>
+      <li id="q30">ArduPilot, “Camera Shutter with Servo”. Triggering via servo output or relay/GPIO, parameters CAM1_TYPE, CAM1_SERVO_ON, CAM1_SERVO_OFF and CAM1_DURATION, TRIG messages on triggering, CAM messages via the hot shoe feedback pin for georeferencing:
+        <a href="https://ardupilot.org/copter/docs/common-camera-shutter-with-servo.html" rel="noopener" target="_blank">ardupilot.org: Camera Shutter with Servo</a></li>
+      <li id="q31">ArduPilot, “DroneCAN Serial PassThrough”. Bidirectional pass-through of serial data to DroneCAN peripherals, up to three additional ports per bus, available from firmware 4.5:
+        <a href="https://ardupilot.org/copter/docs/common-dronecan-serial.html" rel="noopener" target="_blank">ardupilot.org: DroneCAN Serial PassThrough</a></li>
+      <li id="q32">EASA, “Open Category - Low Risk - Civil Drones”. Registration obligation of the operator as soon as a camera or sensor is on board and the drone is not a toy; mass limits of classes C0 to C4 and assignment to the subcategories A1, A2 and A3:
+        <a href="https://www.easa.europa.eu/en/domains/drones-air-mobility/operating-drone/open-category-low-risk-civil-drones" rel="noopener" target="_blank">easa.europa.eu: Open Category</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>21 November 2026</strong> · Explainer video series added</li>
+      <li><strong>20 November 2026</strong> · First published</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start kamera -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">Camera systems on the drone: RGB, thermal imaging, LiDAR and multispectral and their measured quantities. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/koG1eHG5Edc" title="Camera systems on the drone" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Camera systems on the drone",
+  "description": "RGB, thermal imaging, LiDAR and multispectral and their measured quantities",
+  "thumbnailUrl": "https://i.ytimg.com/vi/koG1eHG5Edc/maxresdefault.jpg",
+  "uploadDate": "2026-12-02T18:00:00+01:00",
+  "duration": "PT10M",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/koG1eHG5Edc",
+  "contentUrl": "https://www.youtube.com/watch?v=koG1eHG5Edc",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  Heute geht es um Kameras und Sensoren an der Drohne und um das, was sie messen.  Eine Wärmebildkamera mit 640 mal 512 Pixeln löst aus 50 Metern Höhe rund 4,5 Zentimeter je Pixel auf.  Eine Temperatur misst dieselbe Kamera zuverlässig erst an Objekten ab etwa 13 Zentimetern, weil eine Messung drei mal drei Pixel braucht.  Eine 60 Grad Celsius heiße, blank polierte Aluminiumfläche zeigt sie mit 22,5 Grad Celsius an, wenn der Emissionsgrad falsch eingestellt ist.  Bei allen vier Systemen in diesem Video hängt das Ergebnis an einer Größe außerhalb des Sensors.  Viele Vergleichstabellen stellen die vier Systeme nebeneinander und vergleichen ihre Auflösung in Pixeln.  Das ähnelt einem Vergleich von Waage, Thermometer und Bandmaß nach der Zahl der Ziffern auf ihrem Display.  Die vier Systeme messen verschiedene physikalische Größen, und die Farbkamera, kurz RGB-Kamera nach Rot, Grün und Blau, misst reflektiertes Sonnenlicht im sichtbaren Bereich.  Die Wärmebildkamera misst die Eigenstrahlung des Objekts im langwelligen Infrarot, und die Multispektralkamera misst reflektiertes Sonnenlicht in wenigen schmalen Bändern.  LiDAR steht für light detection and ranging und misst die Laufzeit eines Laserimpulses, den das Gerät selbst aussendet.  Kurz zusammengefasst: Die vier Systeme messen vier verschiedene physikalische Größen, und die Zahl ihrer Pixel sagt darüber wenig.  Die Fernerkundung teilt Sensoren zuerst nach ihrer Energiequelle ein, und passive Systeme erfassen Strahlung aus einer fremden Quelle, etwa der Sonne.  Aktive Systeme erzeugen selbst Energie, richten sie auf ein Ziel und erfassen die zurückkommende Strahlung.  Drei der vier Systeme sind passiv, LiDAR ist aktiv.  LiDAR bringt eine eigene Lichtquelle mit und ist deshalb unabhängig von der Sonne, und die meisten LiDAR-Daten werden nachts erhoben.  Nachts ist die Luft üblicherweise klarer, und am Himmel ist weniger Flugverkehr.  Wolken, Regen und dichten Dunst durchdringt LiDAR nicht, es braucht gutes Wetter.  Die Wärmebildkamera braucht ebenfalls keine Sonne, weil ihre Strahlungsquelle das Objekt selbst ist.  Ein warmer Motor strahlt um zwei Uhr nachts so wie um zwei Uhr mittags.  Von den drei passiven Systemen arbeitet sie deshalb auch im Dunkeln.  Thermische Gebäudeaufnahmen entstehen üblicherweise nachts, weil tagsüber aufgeheiztes Mauerwerk und Sonnenreflexe das Bild überlagern.  Ein zweiter Unterschied trennt abbildende Systeme wie Farbkamera und Multispektralkamera von LiDAR, das misst.  Die Wärmebildkamera tut beides, wenn sie radiometrisch ist, also so kalibriert, dass sie die Temperatur jedes Pixels misst.  Nicht radiometrische Module liefern Falschfarben, in denen Hell und Dunkel relativ zueinander stimmen und keine absolute Bedeutung haben.  Wer von einer Wärmebildkamera Temperaturen erwartet, sucht im Datenblatt deshalb das Wort radiometrisch.  Kurz zusammengefasst: Drei Systeme sind passiv und eines aktiv.  Farbkamera und Multispektralkamera bilden ab, und Temperaturen messen radiometrische Wärmebildkameras.  Alle vier Systeme arbeiten mit elektromagnetischer Strahlung, jeweils in einem anderen Abschnitt des Spektrums.  Die Lage der Abschnitte folgt der Physik der Atmosphäre und der Objekte.  Das sichtbare Licht liegt zwischen 0,4 und 0,7 Mikrometern, und im selben Bereich arbeitet das Chlorophyll der Pflanzen.  Chlorophyll absorbiert sichtbares Licht stark und nutzt es für die Photosynthese, und die Zellstruktur der Blätter reflektiert dagegen nahes Infrarot stark.  Das nahe Infrarot reicht von 0,7 bis 1,1 Mikrometern.  Diese beiden Zahlenpaare sind die physikalische Grundlage der Multispektralfotografie in der Landwirtschaft.  Wärmebildkameras für Drohnen arbeiten fast alle im langwelligen Infrarot zwischen 8 und 14 Mikrometern.  Das gilt für einzelne Wärmebildkerne und für komplette Nutzlasten wie die Zenmuse H30T von DJI, dem chinesischen Marktführer bei Kameradrohnen.  In diesem Bereich liegt das Maximum der Eigenstrahlung von Objekten mit Umgebungstemperatur, und die Atmosphäre ist hier weitgehend durchlässig.  Optisches Standardglas ist für diese Wellenlänge undurchlässig, und Linsen und Fenster bestehen aus Germanium, das den Bereich von 8 bis 14 Mikrometern überträgt.  Für eine Schutzscheibe empfiehlt ein Hersteller von Wärmebildkameras Germanium.  Entspiegeltes Silizium ist günstiger und lässt weniger Strahlung durch.  Eine Wärmebildkamera misst deshalb nicht durch eine Fensterscheibe, eine Plexiglashaube oder einen normalen Objektivfilter.  Germaniumlinsen tragen meist harte Schutzschichten aus diamantähnlichem Kohlenstoff und Antireflexschichten für das langwellige Infrarot.  Ein solches Fenster kostet mehr als das Kunststoffgehäuse darum herum, und die Wärmebildoptik einer Nutzlast sitzt deshalb nicht hinter derselben Kuppel wie die Sichtkamera.  Kurz zusammengefasst: Farbkamera und Multispektralkamera arbeiten im sichtbaren Licht und im nahen Infrarot, die Wärmebildkamera zwischen 8 und 14 Mikrometern.  Dort ist Glas undurchlässig, und die Optik ist aus Germanium.  Der Sensor einer normalen Farbkamera misst Helligkeit, und über jedem Pixel sitzt ein Farbfilter.  Die übliche Anordnung heißt Bayer-Matrix, und ihr Filtermuster besteht zu 50 Prozent aus Grün und zu je 25 Prozent aus Rot und Blau.  Jedes Pixel liefert einen der drei Farbwerte, und die Lücken füllt die Kamera durch Interpolation, und dieser Schritt heißt Demosaicing.  Bei einem Sensor mit 45 Megapixeln sind damit rund 11 Millionen Pixel rotempfindlich, und die übrigen roten Werte im fertigen Bild sind gerechnet.  Für ein Foto ist das unproblematisch, weil das Auge Grün am schärfsten sieht und die Rekonstruktion gut funktioniert.  Multispektralkameras verwenden deshalb keine Bayer-Matrix und haben für jeden Kanal ein eigenes Objektiv mit eigenem Filter.  Eine Pflanzenanalyse aus interpolierten Farbwerten rechnet zum Teil mit Werten, die nicht gemessen wurden.  Laut Hersteller verursacht unzureichendes Demosaicing Artefakte, besonders an scharfen Kanten.  Die zweite Zahl neben den Megapixeln ist die Pixelgröße, und sie bestimmt, wie viel Licht ein Pixel sammeln kann, bevor es voll ist.  Diese Sättigungsmenge heißt Full Well Capacity und ist die Ladungsmenge, die ein einzelnes Pixel speichert, bevor es in Sättigung geht.  Der Zusammenhang ist überproportional, denn ein um mehr als das 1,5-Fache größeres Pixel kann die 3,8-fache Menge an Elektronen speichern.  Größere Pixel bringen mehr Dynamikumfang und besseres Verhalten bei wenig Licht.  Wer auf demselben Sensorformat die Megapixelzahl erhöht, gibt diesen Vorteil auf.  Ein Beispiel aus der Vermessung ist die Nutzlast Zenmuse P1 von DJI mit einem Vollformatsensor von 35,9 mal 24 Millimetern.  Sie hat 45 Megapixel bei einer Pixelgröße von 4,4 Mikrometern, wiegt ungefähr 800 Gramm und trägt Wechselobjektive mit 24, 35 und 50 Millimetern Brennweite.  Der Wärmebildkern Boson hat einen Pixelabstand von 12 Mikrometern, und ein Wärmebildpixel hat damit rund die 7,4-fache Fläche eines Pixels der Vermessungskamera.  Die Auflösung von 640 mal 512 Pixeln beschreibt also Pixel, die sich in der Fläche um fast eine Größenordnung unterscheiden und in anderen Wellenlängen arbeiten.  Die dritte Zahl ist der Verschluss, und die P1 hat neben dem elektronischen einen mechanischen Verschluss mit Zeiten von einer Zweitausendstel Sekunde bis zu einer Sekunde.  Kurz zusammengefasst: Eine Farbkamera ergänzt fehlende Farbwerte durch Interpolation.  Neben den Megapixeln zählen die Pixelgröße und der Verschluss.  Eine Kennzahl abbildender Sensoren an der Drohne entsteht erst im Flug und steht deshalb auf keinem Datenblatt.  Gemeint ist die Bodenauflösung, englisch Ground Sample Distance, kurz GSD, also die Kantenlänge des Bodenstücks, das ein Pixel abdeckt.  Die Formel lautet Pixelgröße mal Flughöhe, geteilt durch die Brennweite, und eine gleichwertige Schreibweise rechnet mit Sensorbreite und Bildbreite in Pixeln.  Für die P1 mit dem Objektiv von 24 Millimetern ergeben sich aus 100 Metern Flughöhe 1,83 Zentimeter je Pixel.  Die Gegenprobe über die Sensorbreite kommt ebenfalls auf 1,83 Zentimeter, und beide Schreibweisen sind damit dieselbe Formel.  Damit lassen sich alle vier Nutzlasten auf eine gemeinsame Skala bringen, und die Ergebnisse liegen weit auseinander.  Die Multispektralkamera RedEdge-P liefert aus 120 Metern 7,7 Zentimeter je Kanal, und ihr panchromatischer Schwarzweißkanal liefert 3,98 Zentimeter.  Der Wärmebildkern Boson mit 640 Pixeln Breite und 32 Grad Bildwinkel kommt aus 50 Metern auf 4,48 Zentimeter je Pixel.  Bei 32 Grad Bildwinkel deckt die Kamera aus 50 Metern einen Streifen von rund 28,7 Metern ab, und auf 640 Pixel verteilt sind das 4,48 Zentimeter.  Die Wärmebildkamera fliegt hier halb so hoch wie die Vermessungskamera und liefert die gröbere Auflösung, was aus der langen Wellenlänge und den großen Pixeln folgt.  Eine Bodenauflösung von 2 Zentimetern bedeutet, dass ein 2 Zentimeter großes Objekt ein Pixel belegt.  Ein einzelnes Pixel mit unbekannter Umgebung ist keine Information.  Bodenauflösung und Erkennbarkeit sind deshalb zwei verschiedene Größen, und bei der Temperaturmessung wird aus dieser Faustregel eine feste Vorschrift.  Beim Verschluss gibt es zwei Bauarten, und ein rollender Verschluss, englisch Rolling Shutter, liest das Bild Zeile für Zeile von oben nach unten aus.  Ein globaler Verschluss zeichnet das gesamte Bild nahezu gleichzeitig auf.  Bewegt sich die Drohne während des zeilenweisen Auslesens, ist das Bild in sich verzerrt.  Ein Hersteller von Auswertesoftware rechnet einen Fall mit 74 Millisekunden Auslesedauer, 8 Metern je Sekunde Fluggeschwindigkeit und 70 Metern Flughöhe vor.  Das ergibt einen Versatz von 10 Pixeln, und die Drohne bewegt sich während eines einzelnen Bildes um rund 60 Zentimeter.  Im Video ist das ein optischer Fehler.  In der Fotogrammetrie, der Vermessung aus Fotos, ist es ein Messfehler, weil die Software alle Bildpunkte eines Fotos einem Aufnahmeort zuordnet.  Deshalb hat die 800 Gramm schwere P1 einen mechanischen Verschluss, und laut Hersteller erreicht sie damit 3 Zentimeter horizontal und 5 Zentimeter vertikal.  Diese Genauigkeit gilt bei 3 Zentimetern Bodenauflösung, 15 Metern je Sekunde sowie 75 Prozent Längs- und 55 Prozent Querüberdeckung.  Solche Bedingungen hängen in diesem Feld an fast jeder Genauigkeitsangabe.  Kurz zusammengefasst: Die Bodenauflösung folgt aus Pixelgröße, Flughöhe und Brennweite, und für die Vermessung braucht die Kamera einen globalen oder mechanischen Verschluss.  Ein LiDAR sendet gebündelte Lichtimpulse aus und misst die Zeit, bis die Reflexionen zum Sensor zurückkommen.  Die Koordinaten eines Punktes ergeben sich aus drei Größen, und die erste ist die Zeit zwischen dem Aussenden und dem Zurückkommen des Impulses.  Die zweite ist der Winkel, unter dem der Impuls abgefeuert wurde, und die dritte die absolute Position des Sensors über der Erdoberfläche.  Zwei dieser drei Größen haben mit dem Laser nichts zu tun, und dort liegt der größere Teil des Fehlerbudgets.  Frühe Systeme schafften 10.000 Punkte je Sekunde.  Heutige Geräte erreichen Pulsraten über 300.000 je Sekunde, üblich sind 50.000 bis 150.000.  Die Zenmuse L2 von DJI liefert bis zu 240.000 Punkte je Sekunde bei Einzelecho und bis zu 1.200.000 Punkte je Sekunde bei Mehrfachecho.  Der Sensor Livox Avia kommt auf mindestens 240.000 Punkte je Sekunde und wiegt 498 Gramm.  Die Reichweite hängt davon ab, wie stark die Oberfläche das Laserlicht zurückwirft, und die L2 nennt dafür zwei Betriebspunkte.  Bei 50 Prozent Reflektivität und Dunkelheit reicht sie 450 Meter, bei 10 Prozent Reflektivität und 100 Kilolux Sonnenlicht 250 Meter.  Zwischen beiden Angaben liegt der Faktor 1,8, allein durch Oberfläche und Sonnenlicht.  Eine Reichweite ohne Reflektivität sagt für die Flugplanung deshalb wenig aus.  Der Laser arbeitet bei 905 Nanometern und ist als Laserklasse 1 eingestuft, und der Livox-Sensor hat dieselbe Einstufung.  Klasse 1 bedeutet, dass das Gerät unter allen vernünftigerweise vorhersehbaren Betriebsbedingungen sicher ist.  Eine Schutzbrille braucht am Boden niemand.  Beim Hantieren hält man den Sensor trotzdem nicht direkt in Augenhöhe, und für den Betrieb ist die Einstufung kein Hindernis.  Ein LiDAR erfasst Mehrfachechos, weil ein einzelner Laserimpuls eine räumliche Ausdehnung hat.  Trifft er eine Baumkrone, wirft das Blattwerk einen Teil zurück, ein Teil trifft Äste, und ein Teil erreicht den Boden.  Verbreitete Systeme erfassen bis zu fünf Rückstreuungen je Impuls, und die Datenmenge steigt dadurch um 30 Prozent oder mehr.  Dafür wird die Struktur über dem Boden sichtbar, etwa Kronendach und Unterwuchs.  Die L2 erfasst fünf Echos, der Livox Avia drei.  Die Dichte der Punktwolke lässt sich ausrechnen.  Die L2 hat einen horizontalen Sichtbereich von 70 Grad und deckt aus 100 Metern einen Streifen von rund 140 Metern ab.  Bei 5 Metern je Sekunde überstreicht sie 700 Quadratmeter je Sekunde.  Mit 240.000 Punkten je Sekunde ergeben sich rund 343 Punkte je Quadratmeter.  Die höchste Qualitätsstufe der US-Landesvermessung verlangt mindestens 8 Punkte je Quadratmeter, und das Drohnen-LiDAR liefert das 43-Fache dieser Punktdichte.  Kurz zusammengefasst: LiDAR misst die Laufzeit des eigenen Laserimpulses und erfasst mehrere Echos je Impuls.  Für einen Punkt braucht es dazu Winkel und Position des Sensors.  Ein LiDAR misst eine Strecke, und ein Punkt im Raum entsteht daraus, wenn bekannt ist, wo der Sensor beim Aussenden des Impulses war und wohin er zeigte.  Die Fachliteratur beschreibt die Anforderung am Flugzeug.  Seine Position muss auf etwa einen Zentimeter bekannt sein, während es schnell fliegt, schwankt und Hunderttausende Impulse je Sekunde aussendet.  Zwei Systeme lösen das gemeinsam, und das erste ist die Trägheitsmesseinheit, englisch inertial measurement unit, kurz IMU, die Bewegungen in allen Richtungen misst.  Ihre Messung verliert nach kurzer Zeit an Präzision, zum Beispiel nach einer Sekunde.  Ein hochwertiger Empfänger für Satellitennavigation, kurz GNSS, setzt sie etwa jede Sekunde zurück.  Eine Bodenstation an bekannter Position liefert dafür einen Korrekturwert, und dieses Prinzip steckt hinter den Angaben zur Echtzeitkinematik, kurz RTK, auf modernen Nutzlasten.  Die L2 nennt mit dieser Korrektur 1 Zentimeter horizontal und 1,5 Zentimeter vertikal, jeweils zuzüglich eines Millionstels der Entfernung.  Wie stark dieser Anteil das Ergebnis bestimmt, zeigen zwei Zahlen desselben Datenblatts.  Der Laser misst Entfernungen auf 2 Zentimeter bei 150 Metern.  Der fertige Punkt hat eine Systemgenauigkeit von 5 Zentimetern horizontal und 4 Zentimetern vertikal, ebenfalls bei 150 Metern.  Der Laser trägt damit weniger zum Gesamtfehler bei als alle anderen Anteile zusammen, und die Entfernungsgenauigkeit beschreibt den kleineren Teil des Fehlers.  Die Punktdichte ist deshalb kein Maß für die Genauigkeit, und die US-Landesvermessung trennt beide Größen in ihren Qualitätsstufen.  Die beiden höchsten Stufen verlangen dieselbe Punktdichte von mindestens 8 Punkten je Quadratmeter und denselben Punktabstand von höchstens 0,35 Metern.  In der Höhengenauigkeit verlangen sie 5 Zentimeter und 10 Zentimeter, und bei denselben Punkten unterscheidet sich die Anforderung um den Faktor zwei.  Die dritte Stufe verlangt 10 Zentimeter bei mindestens 2 Punkten je Quadratmeter, die vierte 20 Zentimeter bei mindestens 0,5 Punkten.  Eine dichte Punktwolke aus einer schlecht verorteten Befliegung ist eine präzise Darstellung einer falschen Geländeform.  In Berichten über LiDAR-Daten steht oft die fundamentale vertikale Genauigkeit, kurz FVA.  Sie beschreibt die Genauigkeit in offenem Gelände mit 95 Prozent Konfidenz.  Sie entsteht aus dem quadratischen Mittel der Fehler, kurz RMSE, multipliziert mit 1,96.  Eine FVA-Angabe ist damit rund doppelt so groß wie die zugehörige RMSE-Angabe, bei derselben Datenlage.  Beim Vergleich zweier Angebote prüft man, welche Zahl genannt ist.  Kurz zusammengefasst: Die Genauigkeit eines LiDAR-Punkts kommt überwiegend aus der Lagebestimmung, und Punktdichte und Genauigkeit sind zwei getrennte Größen.  LiDAR gilt häufig als die genauere Fotogrammetrie.  Auf offenem, texturiertem Gelände liegen beide Verfahren nah beieinander.  Wingtra, ein Schweizer Hersteller von Vermessungsdrohnen, bietet beide Verfahren an und nennt für beide eine horizontale Genauigkeit bis 1 Zentimeter.  Vertikal nennt er für LiDAR 1 bis 3 Zentimeter und für die Fotogrammetrie 2 bis 4 Zentimeter.  Dieser Unterschied rechtfertigt keinen zehnfachen Sensorpreis.  Die Fotogrammetrie beruht darauf, dass dieselbe Stelle in mehreren Bildern wiedererkannt wird, und ohne Textur findet die Software die Stelle nicht wieder.  Ihre Ergebnisse hängen von Beleuchtung, Schatten und Textur ab, während LiDAR auch im Dunkeln arbeitet.  Der zweite Unterschied betrifft die Vegetation, und die Fotogrammetrie sieht das Kronendach und rekonstruiert dessen Oberfläche.  Unter Bäumen ist sie durch Schatten und Verdeckungen eingeschränkt, während LiDAR-Impulse streuen und den Boden und komplexe Oberflächen erreichen.  Das ist die praktische Folge der Mehrfachechos, und die Fernerkundungsliteratur nennt die Bodenerkennung in bewaldetem Gelände als einen der drei Hauptvorteile von LiDAR.  Der dritte Unterschied ist die Anschaulichkeit, denn die Fotogrammetrie liefert lebensechte Ansichten mit Textur, Form und Farbe, LiDAR liefert Punktwolken.  Für einen Bericht an einen Auftraggeber ohne Vermessungshintergrund ist das ein Vorteil der Fotogrammetrie.  LiDAR-Nutzlasten bringen deshalb eine Farbkamera mit.  Die L2 kombiniert das LiDAR mit einer Kamera mit 20 Megapixeln, und die Punktwolke bekommt ihre Farbe aus dem Foto.  Dazu kommt die Datenmenge, und bei 240.000 Punkten je Sekunde entstehen in einem Flug von 20 Minuten 288 Millionen Punkte, im Mehrfachecho ein Vielfaches.  Diese Daten werden an Bord geschrieben, heruntergeladen und verarbeitet, und bei LiDAR-Projekten dauert das regelmäßig länger als der Flug.  LiDAR passt, wenn das Gelände unter Bewuchs liegt, wenn ohne Tageslicht geflogen wird oder wenn eine gleichmäßige Punktdichte über texturarmen Flächen gefordert ist.  In den anderen Fällen liefert eine gute Farbkamera mit RTK ein Ergebnis in derselben Genauigkeitsklasse, sieht besser aus und kostet einen Bruchteil.  Kurz zusammengefasst: Auf offenem Gelände liegen LiDAR und Fotogrammetrie nah beieinander, und LiDAR erreicht den Boden unter Bewuchs und arbeitet im Dunkeln.  Eine Multispektralkamera besteht im Kern aus mehreren kleinen Schwarzweißkameras, und jede hat einen eigenen schmalen Bandpassfilter vor dem Objektiv.  Jeden Kanal misst ein eigener Sensor in voller Auflösung, ohne Bayer-Matrix und ohne Interpolation, und deshalb liefert die Kamera trotz kleinerer Einzelsensoren die verlässlicheren Werte.  Ein typisches Gerät ist die RedEdge-P von MicaSense, einem US-Hersteller von Multispektralkameras für die Landwirtschaft.  Ihr Blauband liegt bei 475 Nanometern mit 32 Nanometern Bandbreite, ihr Grünband bei 560 Nanometern mit 27 Nanometern.  Der Rotkanal liegt bei 668 Nanometern mit 14 Nanometern Breite, der Kanal der roten Kante bei 717 Nanometern mit 12 Nanometern.  Der Nahinfrarotkanal liegt bei 842 Nanometern mit 57 Nanometern Breite, und jeder Kanal hat 1456 mal 1088 Pixel, der panchromatische Kanal 2464 mal 2056 Pixel.  Das Blickfeld misst 50 mal 38 Grad, die Kamera löst alle 0,8 Sekunden aus und wiegt flugfertig 503,7 Gramm.  Der Rotkanal einer normalen Kamera erfasst grob alles Rötliche, und der Rotkanal dieser Kamera ist 14 Nanometer breit und sitzt bei 668 Nanometern im Absorptionsmaximum des Chlorophylls.  Der Hersteller bietet dieselbe Kamera mit anderen Filtersätzen an, etwa für Gewässer mit einem Ozeanblau bei 444 Nanometern.  Die Optik bleibt dieselbe, Filter und Anwendungsbereich ändern sich.  Die Bodenauflösung lässt sich am Datenblatt gegenprüfen, und angegeben sind 7,7 Zentimeter je Pixel und Kanal bei 120 Metern über Grund.  Aus 50 Grad Blickfeld und 120 Metern Flughöhe ergibt sich ein Streifen von 111,9 Metern, und auf 1456 Pixel verteilt sind das 7,69 Zentimeter.  Datenblatt und Geometrie stimmen überein.  Solche Gegenproben kosten wenig und decken Datenblätter auf, deren Bodenauflösung aus einer anderen Konfiguration stammt als die Optikangabe.  Kompakter gibt es das Prinzip als eingebaute Lösung, und die Mavic 3M von DJI trägt vier Multispektralsensoren mit je 5 Megapixeln und eine Farbkamera mit 20 Megapixeln.  Ihre Bänder liegen bei 560, 650, 730 und 860 Nanometern, nah an denen der RedEdge-P, mit etwas breiteren Bändern von plus minus 16 Nanometern.  Die Wahl dieser Wellenlängen folgt aus der Pflanzenphysiologie.  Zwischen dem stark absorbierten Rot und dem stark reflektierten Nahinfrarot liegt eine steile Flanke, die Rote Kante.  Ihre Lage verschiebt sich mit dem Zustand der Pflanze, und im Englischen heißt sie Red Edge.  Das europäische Erdbeobachtungsprogramm Copernicus hat dafür eigene schmale Bänder bei 704, 740 und 783 Nanometern und ein Nahinfrarotband bei 865 Nanometern eingerichtet.  Satellit und Drohnenkamera kommen unabhängig voneinander auf dieselben Wellenlängen, und der Grund dafür liegt in der Pflanze.  Der bekannteste Auswertewert ist der normierte differenzierte Vegetationsindex, kurz NDVI, also die Differenz aus Nahinfrarot und sichtbarem Licht, geteilt durch ihre Summe.  Die Raumfahrtbehörde NASA nennt Wertebereiche, und Werte von 0,1 und darunter stehen für kahle Flächen aus Fels, Sand oder Schnee.  Werte von 0,2 bis 0,3 stehen für Busch- und Grasland, Werte von 0,6 bis 0,8 für gemäßigte und tropische Regenwälder.  Rückwärts gerechnet verlangt ein Wert von 0,8, dass das Nahinfrarot neunmal so stark reflektiert wird wie das Rot.  Ein Wert von 0,6 verlangt den Faktor 4, ein Wert von 0,2 den Faktor 1,5, und zwischen Grasland und dichtem Bestand liegt also der Faktor 6.  Der Index misst damit einen großen Effekt und hat über Jahrzehnte robust funktioniert.  Hyperspektrale Sensoren arbeiten mit Hunderten oder Tausenden schmaler Bänder, multispektrale Bildgebung mit 3 bis 10 Bändern.  Hyperspektrale Sensoren liefern für jedes Pixel eine durchgehende Spektralkurve.  Sie sind schwer, teuer und datenintensiv und für eine selbstgebaute Drohne keine realistische Nutzlast.  Kurz zusammengefasst: Eine Multispektralkamera misst wenige schmale Bänder mit eigenen Sensoren.  Die Bänder liegen dort, wo Rot und Nahinfrarot den Zustand der Pflanze zeigen.  Eine Multispektralkamera liefert zunächst Rohwerte, die sich auf die Bedingungen bei der Aufnahme beziehen und nicht absolut sind, vor allem wegen wechselnder Lichtverhältnisse.  Eine Analyse über die Zeit ist ohne Berücksichtigung der Lichtverhältnisse nicht möglich.  Ein einzelner NDVI-Flug zeigt, wo im Feld Unterschiede liegen, und der Nutzen entsteht beim Vergleich über Wochen.  Ohne Kalibrierung lässt sich dieser Vergleich nicht auswerten, weil Sonnenstand, Bewölkung und Belichtungszeit zwischen zwei Flügen andere waren.  Zwei Hilfsmittel lösen das gemeinsam, und das erste ist ein Kalibrierpanel mit bekanntem Reflexionsgrad, aufgenommen vor und nach jedem Flug.  Auf dem Foto des Panels bekommen dessen Pixel die bekannten Reflexionswerte, und der restliche Datensatz wird entsprechend angepasst.  Das zweite ist ein nach oben gerichteter Sonnenlichtsensor auf der Drohne, englisch Downwelling Light Sensor, kurz DLS.  Er zeichnet die Lichtverhältnisse während des ganzen Flugs auf und schreibt sie in die Metadaten jedes Bildes.  Bei der Bildverarbeitung justiert er damit die Korrektur des Panels nach, und die Mavic 3M hat diesen Sensor als integriertes Modul.  Das Panel liefert den absoluten Bezugspunkt am Boden, und der Sensor verfolgt die Änderung während des Flugs.  Mit einem der beiden allein hat man einen Bezugspunkt ohne Verlauf oder einen Verlauf ohne Bezugspunkt.  Ein dritter Punkt betrifft die Bauform.  Jeder Kanal hat ein eigenes Objektiv, und die Objektive sehen das Motiv aus leicht verschiedenen Blickwinkeln.  Die Bänder werden deshalb deckungsgleich gemacht, bevor sie miteinander verrechnet werden.  Die RedEdge-P nutzt dafür einen panchromatischen Kanal mit 5,1 Megapixeln und globalem Verschluss, der mit allen Bändern ausgerichtet ist.  Er bezieht die Bänder aufeinander und schärft nach.  Die Kamera nimmt vier oder fünf Bilder gleichzeitig auf und überlagert sie pixelgenau.  Ein rollender Verschluss wäre hier ein systematischer Fehler in jedem Indexwert.  Eine weitere Kennzahl ist die radiometrische Auflösung, also die Bittiefe, und je höher sie ist, desto kleinere Energieunterschiede unterscheidet der Sensor.  Ein Sensor mit 12 Bit unterscheidet 4.096 Stufen, ein Sensor mit 8 Bit 256 Stufen.  Eine Indexkarte aus einem Bild mit 8 Bit hat den größten Teil der Messinformation vor Beginn der Rechnung verloren.  Kurz zusammengefasst: Multispektrale Rohwerte sind erst mit Kalibrierpanel und Sonnenlichtsensor zwischen Flügen vergleichbar, und dazu gehören ausgerichtete Bänder und genug Bittiefe.  Ein Wärmebildsensor für Drohnen ist in der Regel ein ungekühltes Mikrobolometer.  Jedes Pixel ist ein winziger Widerstand, der sich unter Infrarotstrahlung erwärmt, und die Elektronik liest seine Widerstandsänderung aus.  Es arbeitet ohne Photonenzählung und ohne Kühlung auf Stickstofftemperatur, und es braucht keinen Kompressor, und dadurch ist die Bauform leicht genug für eine Drohne.  Ein verbreiteter Kern ist der Boson von Teledyne FLIR, einem US-Hersteller von Wärmebildtechnik.  Er hat 640 mal 512 oder 320 mal 256 Pixel bei 12 Mikrometern Pixelgröße und arbeitet zwischen 8 und 14 Mikrometern.  Seine Bildrate beträgt 60 Hertz oder 9 Hertz, und die Leistungsaufnahme beginnt bei 600 Milliwatt.  Der Nachfolger Boson+ hat dieselbe Auflösung bei besserer Empfindlichkeit.  Das Doppelmodul Hadron 640 mit Sichtkamera wiegt 56 Gramm und nimmt dauerhaft 1,8 Watt auf.  Es kombiniert den Wärmebildkern mit 640 mal 512 Pixeln mit einer Sichtkamera mit 64 Megapixeln und gibt beide Bilder mit 60 Hertz aus, bei 32 Grad horizontalem Bildwinkel.  Beim Wärmebild ist das Gewicht für die Nutzlastplanung selten das Problem, denn 56 Gramm trägt jede brauchbare Drohne.  Die Aufgaben liegen beim zweiten Datenstrom, bei der Optik aus Germanium und bei der Messgenauigkeit.  Der Boson ist mit 60 Hertz und mit 9 Hertz erhältlich, und die Variante mit 9 Hertz hat einen ausfuhrrechtlichen Grund.  Die US-Regierung erlaubt den Export von Wärmebildkameras mit weniger als 9 Bildern je Sekunde ohne Lizenz.  Kameras ab 30 Bildern je Sekunde sind exportkontrolliert und verlangen je nach Modell eine Ausfuhrgenehmigung des US-Handels- oder Außenministeriums.  Im Flug wird daraus eine technische Frage.  Bei 9 Hertz liegen 111 Millisekunden zwischen zwei Bildern, und eine Drohne mit 10 Metern je Sekunde legt dabei 1,11 Meter zurück.  Bei der Bodenauflösung von 4,48 Zentimetern sind das rund 25 Pixel Versatz zwischen zwei Bildern, bei 60 Hertz sind es 3,7 Pixel.  Beim Mosaik aus Wärmebildern und beim Verfolgen einer bewegten Wärmequelle zeigt sich dieser Unterschied.  Beim Betrachten eines Dachs aus dem Schwebeflug spielt er keine Rolle.  Kurz zusammengefasst: Ein Mikrobolometer misst Wärmestrahlung über die Erwärmung winziger Widerstände und ist leicht.  Die Bildrate von 9 Hertz hat einen ausfuhrrechtlichen Grund und wirkt sich im Flug aus.  Für die Bildqualität einer Wärmebildkamera ist die rauschäquivalente Temperaturdifferenz maßgeblich, kurz NETD nach dem englischen Noise Equivalent Temperature Difference.  Sie gibt an, wie groß ein Temperaturunterschied sein muss, damit er sich vom Eigenrauschen des Sensors abhebt, und wird in Millikelvin angegeben.  Den Boson gibt es in drei Empfindlichkeitsklassen mit höchstens 40, 50 und 60 Millikelvin, und der Boson+ erreicht 20 und 30 Millikelvin.  Die Nutzlast Zenmuse H30T liegt mit höchstens 50 Millikelvin bei Blendenzahl 1,0 im mittleren Feld und hat 1280 mal 1024 Pixel.  Je nach Verstärkungsstufe misst sie von minus 20 bis 150 Grad Celsius oder von 0 bis 600 Grad Celsius.  Die NETD hängt von der Öffnung des Objektivs ab, und eine Kamera mit lichtschwächerer Optik erreicht denselben Sensorwert nicht.  Zwei NETD-Angaben lassen sich deshalb vergleichen, wenn die Blende dabeisteht, und ohne Blende ist die Angabe unvollständig.  Ungekühlte Mikrobolometer driften mit ihrer eigenen Temperatur und kalibrieren sich deshalb in Abständen gegen eine gleichmäßige Referenzfläche.  Diese Korrektur heißt Flat-Field-Korrektur, und dabei bietet ein Verschluss jedem Detektorelement eine Quelle gleichmäßiger Temperatur.  Solange der Verschluss im Sichtfeld steht, friert das Bild ein, bis der Vorgang abgeschlossen ist.  Dazu kommt ein leises Klicken, und das Ganze dauert etwa eine halbe Sekunde.  Direkt nach dem Einschalten liegen diese Vorgänge am dichtesten, und beim Modul Tau2 desselben Herstellers gibt es zwei feste Verschlussvorgänge.  Der erste kommt innerhalb von 2 Sekunden nach dem Start, der zweite innerhalb von 6 Sekunden nach dem ersten.  Danach löst die Kamera nach Zeit und Temperaturänderung aus.  Für die Überprüfung der Messgenauigkeit verlangt der Hersteller 30 Minuten Stabilisierungszeit.  In den ersten Minuten nach dem Einschalten liefert eine Wärmebildnutzlast die schlechtesten Messwerte, und jeder Kalibriervorgang unterbricht die Aufnahme kurz.  Für eine lückenlose Bildfolge für ein Mosaik plant man deshalb einen Vorlauf ein, bevor die Drohne startet.  Kurz zusammengefasst: Die NETD beschreibt die Empfindlichkeit und ist nur mit Blendenzahl vergleichbar.  Der Kalibrierverschluss friert das Bild kurz ein, und die Kamera braucht Vorlauf.  Eine radiometrische Wärmebildkamera misst Strahlung und rechnet daraus eine Temperatur, unter Annahmen, die der Bediener setzt.  Die erste dieser Annahmen ist der Emissionsgrad.  Er liegt zwischen 0 und 1 und beschreibt die abgestrahlte Leistung einer realen Oberfläche im Verhältnis zu einem idealen Strahler.  Eine Tabelle von Optris, einem deutschen Hersteller berührungsloser Thermometer, zeigt die Spanne zwischen Materialien.  Poliertes Aluminium liegt bei 50 bis 100 Grad Celsius zwischen 0,04 und 0,06, stark oxidiertes Aluminium zwischen 0,2 und 0,3.  Oxidierter Stahl kommt bei 100 Grad Celsius auf 0,74, weißer Lack auf 0,91 bis 0,95 und matter schwarzer Lack auf 0,96 bis 0,98.  Menschliche Haut liegt bei 0,98 und destilliertes Wasser bei 0,96, und zwischen blanker und oxidierter Fläche desselben Metalls liegt ein Faktor von rund fünf.  Ein Objekt mit einem Emissionsgrad von 48 Prozent strahlt halb so viel Wärmestrahlung ab wie ein Objekt mit 96 Prozent.  Oberflächen mit niedrigem Emissionsgrad reflektieren mehr Wärmestrahlung aus ihrer Umgebung, und deshalb muss die Hintergrundtemperatur bekannt sein.  Die Folge eines falschen Emissionsgrads lässt sich ausrechnen, etwa für eine blank polierte Aluminiumfläche mit 0,05 und 60 Grad Celsius in einer Umgebung von 20 Grad Celsius.  Die Kamera steht auf 0,95, dem Voreinstellwert für Lack.  Nach dem Stefan-Boltzmann-Gesetz setzt sich die ankommende Strahlung aus Eigenanteil und reflektiertem Anteil zusammen.  Nach der angezeigten Temperatur aufgelöst ergeben sich 22,5 Grad Celsius, ein Fehler von 37,5 Kelvin.  Die 60 Grad heiße Fläche erscheint kaum wärmer als die Luft.  Die Rechnung ist vereinfacht, als Graukörper ohne Anteil der Atmosphäre.  Für stark oxidiertes Aluminium mit 0,30 ergibt sie einen Fehler von 25,6 Kelvin.  Für oxidierten Stahl mit 0,74 sind es 7,6 Kelvin, und auch dieser Fall liegt weit außerhalb der Genauigkeit im Datenblatt.  In der Werkstatt klebt man eine Oberfläche mit bekanntem, hohem Emissionsgrad auf die blanke Stelle, und aus der Luft gibt es diesen Ausweg nicht.  Für Messgeräte unter Laborbedingungen nennt der Hersteller Teledyne FLIR plus minus 2 Grad Celsius im Bereich von minus 20 bis 100 Grad Celsius.  Von 100 bis 650 Grad Celsius sind es plus minus 2 Prozent.  Der Emissionsgrad des Ziels steht dabei an erster Stelle der zu bestimmenden Objektparameter.  Diese Genauigkeit gilt also unter der Bedingung, dass der Bediener die Oberfläche kennt.  Für Drohnenkameras nennt der Hersteller den größeren Wert aus plus minus 5 Grad Celsius oder 5 Prozent, mit oft besseren Werten in der Bildmitte.  Das radiometrische Hadron 640R misst von null bis 100 Grad Celsius mit etwa plus minus fünf Grad Celsius.  Fünf Kelvin sind die Ausgangslage bei korrekt gesetztem Emissionsgrad, und Fehler im Feld kommen dazu.  Große Entfernungen und atmosphärische Trübungen beeinflussen die empfangene Wärmestrahlung.  Die dritte Grenze ist geometrisch, denn ein einzelnes Pixel reicht für eine Temperaturmessung nicht aus.  Das Verhältnis von Entfernung zu kleinstem messbarem Objekt heißt Spot-Size-Verhältnis und beruht auf dem Blickwinkel eines einzelnen Pixels, englisch Instantaneous Field of View.  Wegen optischer Dispersion liefert Strahlung aus einer sehr kleinen Fläche einem Detektorelement zu wenig Energie für einen korrekten Wert.  Der Hersteller rät deshalb zu einer heißen Fläche von mindestens 3 mal 3 Pixeln.  Für die Überprüfung der Kalibrierung verlangt er ein Feld von 6 mal 6 Pixeln.  Digitalzoom verbessert die Genauigkeit nicht.  Für die Beispielkamera ergeben 4,48 Zentimeter Bodenauflösung aus 50 Metern, mal drei genommen, 13,4 Zentimeter.  Eine 5 Zentimeter breite, überhitzte Kabelklemme auf einem Flachdach ist aus dieser Höhe im Bild sichtbar und trotzdem nicht messbar.  Ihr Pixelwert mischt Klemme und kaltes Dach, und der angezeigte Wert liegt ohne Warnung zu niedrig.  Für eine Messung fliegt man tiefer oder nutzt eine längere Brennweite.  Kurz zusammengefasst: Die Wärmebildkamera rechnet Strahlung mit einem gesetzten Emissionsgrad in Temperatur um.  Für einen Messwert braucht das Objekt mindestens drei mal drei Pixel.  Alle vier Systeme sind Nutzlast.  Jedes Gramm wird über den Antriebsstrang mehrfach bezahlt, und der Schwerpunkt ist meist die härtere Grenze als das Gewicht.  Das Doppelmodul Hadron 640 wiegt 56 Gramm, die P1 mit Aufhängung rund 800 Gramm und die H30T mit Aufhängung 920 Gramm.  Der Livox Avia wiegt als Sensor allein 498 Gramm, die RedEdge-P flugfertig 503,7 Gramm und die L2 als vollständiges System 905 Gramm.  Eine Leistungsaufnahme nennen das Hadron mit 1,8 Watt und die RedEdge-P mit 5,5 Watt in Bereitschaft, 7 Watt im Mittel und 10 Watt in der Spitze.  Für die Komplettnutzlasten fehlt diese Angabe in den Datenblättern.  Für einen Eigenbau wird sie gebraucht, und wo sie fehlt, wird sie erfragt oder gemessen.  Der zweite Punkt ist die Flugzeit, und hier geht es um die Abdeckung.  Die RedEdge-P deckt aus 120 Metern einen Streifen von 111,9 Metern ab.  Mit 70 Prozent Querüberdeckung, wie sie für die Bandregistrierung üblich ist, bleiben 33,6 Meter effektive Bahnbreite.  Ein quadratisches Feld von 100 Hektar, also 1.000 mal 1.000 Metern, braucht damit 30 Bahnen und 30 Kilometer Flugstrecke.  Bei den vom Hersteller genannten 17 Metern je Sekunde ergibt das rund 29 Minuten reine Bahnzeit, ohne Wenden sowie An- und Abflug.  Diese Zeit fliegt die Plattform samt Nutzlast mit einer Akkuladung, und eine Drohne mit mehreren Rotoren fliegt die Bahnen meist langsamer.  Die Grenze liegt bei der Flächenleistung.  Der dritte Punkt ist die Schnittstelle.  Eine Vermessungskamera wird ausgelöst, und die Auslösung wird protokolliert, damit sich das Bild nachträglich verorten lässt.  ArduPilot, die verbreitete quelloffene Autopilot-Software, löst über einen Servoausgang oder einen Relais- oder Schaltpin aus und protokolliert bei jeder Auslösung eine Meldung.  Geht der Blitzschuh-Ausgang der Kamera an einen Eingang des Autopiloten und ist der Rückmeldepin eingestellt, entstehen Meldungen im Moment der Aufnahme.  Zwischen Auslösung und Aufnahme liegt bei 15 Metern je Sekunde schnell ein halber Meter Positionsfehler.  Jede Nutzlast belegt Anschlüsse am Autopiloten.  ArduPilot erlaubt seit Version 4.5, bis zu drei serielle Anschlüsse über den Datenbus Controller Area Network, kurz CAN, nachzurüsten.  Für Kamera, Entfernungsmesser, Kameraaufhängung und zweiten Satellitenempfänger gleichzeitig ist diese Technik kaum zu umgehen.  Der vierte Punkt ist rechtlich, gilt für alle vier Systeme und betrifft die Regeln der Europäischen Agentur für Flugsicherheit, kurz EASA, zur Registrierung.  Auch die kleinsten Klassen werden registriert, sobald eine Kamera oder ein Sensor an Bord ist und die Drohne kein Spielzeug ist.  Jeder der vier Sensoren erfüllt diese Bedingung.  Die Klassengrenzen liegen bei 250 Gramm für C0, 900 Gramm für C1, 4 Kilogramm für C2 und 25 Kilogramm für C3 und C4.  Eine LiDAR-Nutzlast mit 905 Gramm wiegt allein mehr als das gesamte Startgewicht der Klasse C1.  Kurz zusammengefasst: Gewicht, Leistungsaufnahme, Flächenleistung, protokollierte Auslösung und Registrierung gehören zur Nutzlast dazu.  Eine Rangliste der vier Systeme gibt es nicht, weil sie verschiedene Dinge tun, und der Weg beginnt mit der Frage, die beantwortet werden soll.  Wie etwas aussieht, wie groß es ist und wie das Gelände geformt ist, beantwortet eine Farbkamera mit RTK.  Sie braucht Textur und Tageslicht und sieht unter Vegetation nichts.  Wo es wärmer ist als anderswo, zeigt eine radiometrische Wärmebildkamera.  Der Emissionsgrad bestimmt das Ergebnis, und die Messfläche braucht mindestens drei mal drei Pixel.  Wie hoch der Boden unter dem Bewuchs liegt, misst ein LiDAR mit RTK und IMU, dessen Genauigkeit aus der Lagebestimmung kommt.  Wie es einer Pflanze im Vergleich zur Vorwoche geht, zeigt eine Multispektralkamera mit Sonnenlichtsensor und Panel.  Ohne Kalibrierung ist sie nicht vergleichbar, und die Flächenleistung ist begrenzt.  An einer selbstgebauten Drohne mit 13 Zoll trägt die Farbkamera ohne Kompromiss.  Mit globalem oder mechanischem Verschluss, gedämpft aufgehängt und mit protokollierter Auslösung liefert sie bei offenem Gelände Ergebnisse in derselben Genauigkeitsklasse wie teurere Verfahren.  Das Wärmebild ist die zweite realistische Nutzlast.  Ein Doppelmodul mit 56 Gramm und 1,8 Watt lässt sich an jeder tragfähigen Drohne unterbringen.  Der Aufwand liegt beim zweiten Datenstrom, beim Germaniumfenster und in der Sorgfalt bei der Messung.  Wer Temperaturen berichtet, kennt und dokumentiert den Emissionsgrad der Oberfläche.  Ohne diese Angabe können Werte um zweistellige Kelvinbeträge falsch sein.  LiDAR und Multispektral sind in dieser Klasse vom Gewicht her tragbar, denn der Livox Avia wiegt 498 Gramm, die RedEdge-P 503,7 Gramm.  Dazu gehören hochgenaues GNSS mit Bodenstation, Zeitsynchronisation zwischen Sensor und Lagedaten, Speicher für Hunderte Millionen Punkte, Kalibrierpanel und Auswertekette.  Diese Kette ist der Kaufgegenstand, und deshalb werden diese Systeme als fertige Nutzlasten für fertige Plattformen verkauft.  Wer sie an einem Eigenbau betreibt, baut ein Vermessungssystem, also ein machbares Projekt, das sich von einer Drohne mit Kamera unterscheidet.  Kurz zusammengefasst: Die Frage bestimmt den Sensor.  An einer selbstgebauten Drohne tragen Farbkamera und Wärmebild, LiDAR und Multispektral verlangen ein Vermessungssystem.  Bei allen vier Systemen beschreibt die Zahl auf dem Datenblatt den Sensor, und das Ergebnis hängt an weiteren Größen.  Die Flughöhe bestimmt die Bodenauflösung, der Emissionsgrad die Temperatur, die Lagebestimmung die Punktgenauigkeit und die Kalibrierung die Vergleichbarkeit.  Diese vier Größen stehen in keinem Prospekt.  Dieses Video erklärt, was die Sensoren messen, und Stabilisierung, Aufhängung, Bildübertragung und Auswertesoftware sind nicht Teil davon.  Nicht vorgelesen sind die Tabellen, die Quellenliste und einige Datenblattdetails.  Sie stehen im Ratgeber, der Link ist in der Beschreibung.  Schreib gern in die Kommentare, welche Frage deine Drohne beantworten soll und welcher Sensor dafür an ihr hängt."
+}
+    </script>
+<!-- video:ende kamera -->
+
+
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="../ratgeber.html">All guides</a>
+        <a href="../ratgeber.html#teilelisten">Parts lists</a>
+        <a href="../index.html#neuigkeiten">News</a>
+        <a href="../aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="../service-aufbau.html">Assembly and custom builds</a>
+        <a href="../service-reparatur.html">Repair</a>
+        <a href="../service-beratung.html">Technical consulting</a>
+        <a href="../service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="../impressum.html">Legal notice</a>
+        <a href="../datenschutz.html">Privacy</a>
+        <a href="../nutzungsbedingungen.html">Terms of use</a>
+        <a href="../ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

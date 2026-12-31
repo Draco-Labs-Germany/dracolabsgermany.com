@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the thrust comes from: FPV motor guide | Draco Labs</title>
+<meta name="description" content="Motor guide for FPV and long-range copters: stator size, KV, torque and grams per watt, explained clearly. With independent test stand data.">
+<meta name="keywords" content="FPV motor guide, brushless motor drone, KV rating explained, stator size 2207, 13 inch long-range motor, T-Motor MN4012, grams per watt, motor efficiency">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-motoren.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where the thrust comes from: brushless motors for FPV copters">
+<meta property="og:description" content="Stator size, KV, torque and efficiency in grams per watt: how to understand and choose motors for FPV and long-range copters. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-motoren.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/motoren-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where the thrust comes from: brushless motors for FPV copters">
+<meta name="twitter:description" content="Stator size, KV, torque and grams per watt: understanding and choosing motors. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/motoren-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Where the thrust comes from: brushless motors for FPV and long-range copters",
+  "description": "Motor guide for FPV and long-range copters: stator size, KV, torque and efficiency in grams per watt, with independent test stand data and a market overview.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/motoren-hook.jpg",
+  "datePublished": "2026-08-13",
+  "dateModified": "2026-10-19",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-motoren.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Where the thrust comes from",
+      "item": "https://dracolabsgermany.com/en/ratgeber-motoren.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="../leistungen.html">Services</a>
+      <a href="../ratgeber.html">Guides</a>
+      <a href="../ratgeber.html#teilelisten">Parts lists</a>
+      <a href="../index.html#neuigkeiten">News</a>
+      <a href="../aktionen.html">Deals</a>
+      <a href="../index.html#ueber">About</a>
+      <a href="../index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-motoren.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">Where the thrust comes from</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Where the thrust comes from</h1>
+    <p class="teaser">Brushless motors for FPV and long-range copters: what stator size and KV really mean, why large propellers want to turn slowly and how to recognise quality before you buy.</p>
+    <p class="meta">Guide · Propulsion &amp; efficiency · Reading time approx. 21 min · Updated: August 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/motoren-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. How a brushless motor works</a></li>
+        <li><a href="#k2">2. The numbers on the motor: the stator size</a></li>
+        <li><a href="#k3">3. Understanding KV: rotational speed, voltage, torque</a></li>
+        <li><a href="#k4">4. Efficiency: grams per watt buys flight time</a></li>
+        <li><a href="#k5">5. The test stand does not lie: manufacturer figure versus measurement</a></li>
+        <li><a href="#k6">6. Quality in detail: winding, magnets, bearings</a></li>
+        <li><a href="#k7">7. How a motor is made: a look at series production</a></li>
+        <li><a href="#k8">8. Choosing a motor by build size</a></li>
+        <li><a href="#k9">9. Care and practice</a></li>
+        <li><a href="#k10">10. Frequently asked questions</a></li>
+        <li><a href="#k11">11. What this means for your next build</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>The <strong>motor size has to match the propeller</strong> and the <strong>KV has to match
+      the battery voltage</strong>: large long-range props need large stators and low KV.  You do not
+      buy flight time with maximum thrust but with <strong>efficiency in grams per watt</strong>, and
+      that is highest at half throttle: a well-designed copter hovers far below the
+      full load of its motors.  Do not rely on manufacturer figures: independent measurements
+      show KV deviations of up to 10&nbsp;per cent and almost 10&nbsp;percentage points of
+      difference in efficiency between motors of the same class.  For heavy builds:
+      <strong>single-core winding</strong>, it tolerates heat considerably better.</p>
+    </div>
+
+    <p>We have already written detailed guides on the
+    <a href="../ratgeber-carbon-frame.html">frame</a>, the
+    <a href="../ratgeber-akku-13-zoll.html">battery</a> and the
+    <a href="../ratgeber-funk-kommunikation.html">radio link</a>.
+    Now it is the turn of the component that turns current into propulsion: the motor.
+    Hardly any component is bought so much on gut feeling and brand names, yet the
+    four motors decide how long your copter flies, how much it carries and how it
+    feels.  This guide explains, independently of any manufacturer, how a brushless motor works,
+    what the numbers on the label mean and how to recognise a good motor before you have
+    bought it.</p>
+    <p><strong>What this article does not cover:</strong> propellers and the
+    FC/ESC stack.  Both are topics of their own with their own physics: propellers are covered in the
+    <a href="../ratgeber-propeller.html">propeller guide</a>, the stack will get its own
+    (in progress).  This one is about the motor itself: construction, key figures, selection and quality.</p>
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
+    source.  Where we have calculated instead of measured, it says so explicitly.  In case
+    we have made a mistake, feel free to contact us at any time.</p>
+    <p class="muted klein"><strong>Transparency:</strong> Some product links in
+    this article are affiliate links and are marked as (Ad).  If you buy through them, we receive
+    a small commission; the price does not change for you.  We only recommend what we
+    can justify on technical grounds, and the justification is always in the text.</p>
+
+    <h2 id="k1">1. How a brushless motor works</h2>
+<!-- bild:start motoren-aussenlaeufer -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-aussenlaeufer.jpg" alt="Diagram: cross-section of an outrunner with the fixed stator inside and the rotating magnet bell outside"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The construction in one picture: the stator sits inside, the bell with the magnets rotates outside.  All diagrams in this guide are stills from our two-part knowledge video series.</figcaption>
+    </figure>
+<!-- bild:ende motoren-aussenlaeufer -->
+    <p>Almost all multicopter motors are so-called outrunners.  Inside sits the
+    <strong>stator</strong>: a stack of thin, layered electrical steel laminations with teeth, around which
+    copper wire is wound.  Outside rotates the <strong>bell</strong> (the rotor): an
+    aluminium cup with permanent magnets glued to its inner side, held by a steel ring,
+    the flux ring.  The stator is fixed, the bell with the propeller rotates around
+    it.</p>
+    <p>“Brushless” means: there are no carbon brushes that transfer the current mechanically to a rotating
+    coil.  Instead, the ESC (electronic speed controller) switches the current electronically through the
+    three winding phases of the stator and thereby creates a rotating magnetic field, which the magnets
+    of the bell follow.<sup><a href="#q12">12</a></sup>  It is exactly this absence of brushes that makes
+    the design so efficient and durable: nothing rubs, nothing sparks, and apart from the bearings
+    nothing wears in normal operation.<sup><a href="#q12">12</a></sup>  The motor itself is
+    a purely passive component made of steel, copper and magnets; the timing is handled entirely by the
+    ESC.  That is why motor and ESC always have to be considered together in the design.</p>
+    <p>How many teeth and magnets a motor has is described by the configuration: a
+    typical 5 inch motor is a <strong>12N14P</strong>, twelve stator teeth and fourteen
+    magnets.<sup><a href="#q1">1</a></sup>  Large navigation motors go higher: the T-Motor
+    MN4012, for example, is an 18N24P.<sup><a href="#q3">3</a></sup>  More poles run more quietly and
+    more smoothly, which is exactly right for large, slowly turning props.<sup><a href="#q1">1</a></sup>
+    The combinations are no coincidence: 12N14P, for example, combines a high winding factor with
+    very low cogging torque, the perceptible “notching” when turning by
+    hand.<sup><a href="#q17">17</a></sup></p>
+
+    <h2 id="k2">2. The numbers on the motor: the stator size</h2>
+<!-- bild:start motoren-statormass -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-statormass.jpg" alt="Diagram: bar comparison of the stator volume of 2207 and 4012, factor 5.7"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Four digits, one volume: from the 2207 to the 4012 the stator grows by a factor of 5.7.  More iron and more copper means more torque.</figcaption>
+    </figure>
+<!-- bild:ende motoren-statormass -->
+    <p>Motor sizes follow the scheme “width times height”: the first two digits are the
+    stator diameter in millimetres, the last two the stator height.  A 2207 therefore has
+    a stator with a diameter of 22&nbsp;mm and a height of 7&nbsp;mm.<sup><a href="#q1">1</a></sup>
+    A 4012 correspondingly has a diameter of 40&nbsp;mm and a height of 12&nbsp;mm.<sup><a href="#q3">3</a></sup>
+    That sounds like a small step but is a huge one: the stator volume grows with
+    the square of the diameter, the 4012 has around 5.7 times the stator volume of a 2207
+    (calculated from the nominal dimensions, not measured).  More volume means more iron and more
+    copper, and therefore more torque.</p>
+    <p>The shape makes a difference too.  Wide, flat stators cool well and carry
+    large bearings, but are somewhat more sluggish because of the higher rotational inertia.  Tall, narrow
+    stators respond faster.<sup><a href="#q1">1</a></sup>  Independent measurements across
+    dozens of motors show the same picture: tall, narrow stators with strong magnets
+    deliver the best responsiveness per gram.<sup><a href="#q7">7</a></sup>  And an honest
+    caveat belongs here: the stator size alone does not determine performance, two
+    “2207” motors from different manufacturers can be worlds apart, because magnets, air gap and winding
+    count at least as much.<sup><a href="#q6">6</a></sup></p>
+
+    <h2 id="k3">3. Understanding KV: rotational speed, voltage, torque</h2>
+<!-- bild:start motoren-kv-drehmoment -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-kv-drehmoment.jpg" alt="Diagram: torque per ampere at 400 KV versus 1750 KV, factor of four"
+        width="1200" height="675" loading="lazy">
+      <figcaption>KV is the gear ratio of the drive: at 400&nbsp;KV every ampere carries around four times as much torque as at 1750&nbsp;KV.</figcaption>
+    </figure>
+<!-- bild:ende motoren-kv-drehmoment -->
+    <p>The KV number states how many revolutions per minute the motor makes per volt, unloaded
+    and without a propeller.<sup><a href="#q1">1</a></sup>  A motor with 400&nbsp;KV on a
+    6S battery (22.2&nbsp;V nominal) therefore turns at around 8,900 revolutions per minute with no load (calculated,
+    not measured).  Under load things look different: with a 15 inch propeller the same
+    motor only reaches 6,300 revolutions at full throttle.<sup><a href="#q3">3</a></sup>  A
+    5 inch motor with 1750&nbsp;KV turns at just under 39,000 revolutions with no load on the same battery (calculated).
+    The KV is therefore something like the gear ratio of the drive: high KV means high rotational speed,
+    low KV means high torque.</p>
+    <p>Behind this is a fixed physical relationship: the torque constant of a
+    motor is inversely proportional to its KV.  As a rule of thumb, a motor delivers about
+    8.3 divided by its KV in newton metres per ampere.<sup><a href="#q2">2</a></sup>  The
+    400 KV motor therefore produces a good four times the torque of the 1750 KV motor per ampere
+    (calculated).  The important point: the KV only defines how much torque is produced per ampere.
+    How much torque a motor can build up in total is determined by magnets, air gap and
+    stator size; a larger stator with the same KV delivers more torque and draws
+    correspondingly more current for it.<sup><a href="#q13">13</a></sup>  This is exactly why large
+    propellers need low KV: a 13 or 15 inch prop is a large airscrew with a lot of
+    drag.  A high-revving motor would have to draw absurd currents to keep it at
+    speed.</p>
+    <p>The second half of the equation is the battery voltage: KV times voltage gives the
+    no-load speed.  The same motor turns a third faster on 8S (29.6&nbsp;V) than on 6S
+    (calculated); why higher voltage additionally relieves cables and ESC is explained in the
+    <a href="../ratgeber-akku-13-zoll.html">battery guide</a>.  KV, cell count and prop size therefore
+    always form a trio: if you change one of the three, the others have to follow.</p>
+    <p>What happens when the trio does not fit together is shown very clearly by independent test stand
+    measurements.  A motor with too high a KV for its prop runs “out of
+    torque” at high throttle: current consumption explodes and efficiency collapses exactly where a
+    long-range copter works continuously.<sup><a href="#q4">4</a></sup>  And a motor that is too
+    small cannot drive a large prop efficiently at all, no matter how good it is: in
+    a large test, all 1804 motors on a prop that was too large collapsed in efficiency at higher
+    power.<sup><a href="#q7">7</a></sup>  The opposite direction is
+    more forgiving: a KV that is slightly too low costs maximum thrust, but keeps the current under control
+    and helps efficiency.<sup><a href="#q4">4</a></sup></p>
+
+    <h2 id="k4">4. Efficiency: grams per watt buys flight time</h2>
+<!-- bild:start motoren-grammwatt -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-grammwatt.jpg" alt="Diagram: data sheet values of the MN4012 with 9.48 grams per watt at half throttle versus 6.59 at full throttle"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The same motor, the same propeller: at 50% throttle it delivers 9.48&nbsp;g/W, at full throttle only 6.59.  Flight time is made at partial load.</figcaption>
+    </figure>
+<!-- bild:ende motoren-grammwatt -->
+    <p>The most important figure for long range is not maximum thrust but efficiency:
+    how many grams of thrust does the drive deliver per watt of electrical power?<sup><a href="#q1">1</a></sup>
+    This number is in every good motor data sheet, and it has a property you have to
+    know: <strong>it is highest at partial load.</strong></p>
+    <p>An example from the official data sheet of the T-Motor MN4012 KV400, measured at
+    22.2&nbsp;V with a 15×5 carbon prop: at half throttle the motor delivers 1,010&nbsp;g of thrust from
+    106.6&nbsp;W, i.e. 9.48&nbsp;g/W.  At full throttle it is 2,370&nbsp;g from 359.6&nbsp;W, only
+    6.59&nbsp;g/W.<sup><a href="#q3">3</a></sup>  At half throttle the same motor therefore gets
+    around 44&nbsp;per cent more thrust out of every watt (calculated from the data sheet values).  The
+    consequence for the design: choose motors so that the copter works well below half throttle in hover and
+    cruise flight.  A 3 kg copter needs 750&nbsp;g of
+    thrust per motor (calculated); on the 15×5 combination above that is comfortably below the
+    half-throttle mark.  “Oversized” is not a flaw in a long-range drive, it is the
+    goal.</p>
+    <p>The second lever is the prop size: on the same motor, partial-load efficiency rises with
+    the propeller.  The data sheet shows 9.01&nbsp;g/W at half throttle with 13×4.4, 9.33&nbsp;g/W
+    with 14×4.8 and 9.48&nbsp;g/W with 15×5; the KV340 variant even achieves
+    11.08&nbsp;g/W with a 16×5.4.<sup><a href="#q3">3</a></sup>  Large, slowly turning props are simply
+    the most efficient way to move air.  The limits are set by frame, weight and the
+    mission profile, not by the motor.</p>
+    <p>How far this principle carries when you think it through consistently was shown by the
+    <a href="../artikel-darpa-lift-challenge.html">DARPA Lift Challenge 2026</a>: there
+    a classic helicopter with a single large rotor won against a whole field
+    of multicopters, for exactly this reason.</p>
+    <p>Important when reading such numbers: what is measured is always the system.  The overall efficiency
+    is the product of propeller efficiency and motor efficiency, and in practice even
+    the ESC is included in the measurement.  Two components that are efficient on their own can therefore
+    be inefficient as a combination if they do not match, and every measured value applies
+    only to exactly one load point of throttle position and prop.<sup><a href="#q14">14</a></sup>
+    Data sheets are therefore only compared at the same voltage, the same prop and the same
+    throttle position.</p>
+    <p>And the third lever is the choice of motor itself: in an independent comparison test of
+    eleven 9 inch motors the measured drive efficiency at 600&nbsp;W was between 72.5 and
+    just under 82&nbsp;per cent.<sup><a href="#q4">4</a></sup>  Almost 10&nbsp;percentage points of difference
+    from the motor alone, with an otherwise identical setup.  Calculated over a long-range flight,
+    that is a difference of several minutes of flight time.</p>
+
+    <h2 id="k5">5. The test stand does not lie: manufacturer figure versus measurement</h2>
+<!-- bild:start motoren-istkv -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-istkv.jpg" alt="Diagram: printed KV values crossed out, next to them the actual values measured on the test stand"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The print is a claim, not a measurement: the actual KV regularly deviates by up to ten per cent.</figcaption>
+    </figure>
+<!-- bild:ende motoren-istkv -->
+    <p>Motors are best bought on the basis of independent measurements, not data sheet superlatives.
+    The reference for this is the test stand work of Chris Rosser (AOS RC): every motor goes through
+    the same course there, consisting of KV measurement (rotational speed at 10&nbsp;V, without prop), thrust ramp at
+    stabilised voltage, response test with throttle steps and a flywheel test that measures
+    torque across the speed range, run on commercial test stands from
+    Tyto Robotics.<sup><a href="#q4">4</a></sup><sup><a href="#q5">5</a></sup></p>
+    <p>The sobering thing about these measurements: <strong>the printed KV is wrong surprisingly
+    often.</strong>  A 7 inch motor sold as 1300&nbsp;KV actually measured about
+    1150&nbsp;KV<sup><a href="#q5">5</a></sup>, two 9 inch motors declared as 1100&nbsp;KV
+    were below 1000<sup><a href="#q4">4</a></sup>, and a small racing motor missed its
+    rating by a full 500&nbsp;KV.<sup><a href="#q7">7</a></sup>  Deviations of around 10&nbsp;per cent
+    are not unusual.  This is not always fraud, an actual KV that is too low even improves
+    efficiency, but it costs maximum thrust, and it shifts the matching of prop and
+    cell count.<sup><a href="#q4">4</a></sup>  If you want to compare, compare measured
+    values.</p>
+    <p>Two more lessons from hundreds of test stand runs.  First: heavy motors almost automatically
+    do well in raw values, “it is easy to build a better motor by
+    making it heavier”.<sup><a href="#q4">4</a></sup>  Serious comparisons therefore normalise
+    by weight.  Second: the torque measured in the flywheel test at 10,000
+    revolutions reliably predicts how direct a motor feels on the stick; between
+    the best and the weakest 7 inch motor the figures were 0.275 versus
+    0.15&nbsp;newton metres.<sup><a href="#q5">5</a></sup></p>
+    <p>That good motor design is no accident is shown by an experiment from the same workshop:
+    for the AOS Supernova, a motor of the 2207 class was optimised by simulation with more than 20,000
+    calculated design variants.  The result achieved 1,980&nbsp;g of maximum thrust
+    compared with 1,680&nbsp;g for the class average, i.e. around 18&nbsp;per cent more, with
+    4.6&nbsp;per cent better efficiency at the same time and practically identical weight, among
+    other things through a considerably thicker steel flux ring.<sup><a href="#q6">6</a></sup>  Thrust
+    and efficiency are therefore not a necessary contradiction, good magnetic design raises
+    both.</p>
+    <p>And the price?  Says little.  In the 9 inch comparison the least expensive motor in the test field
+    was also one of the best, with more than 80&nbsp;per cent efficiency at 600&nbsp;W.<sup><a href="#q4">4</a></sup></p>
+
+    <h2 id="k6">6. Quality in detail: winding, magnets, bearings</h2>
+<!-- bild:start motoren-wicklung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-wicklung.jpg" alt="Diagram: single-core winding with one thick wire versus multi-core with several thin wires"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Two ways to the same number of turns: one thick wire per tooth tolerates continuous load better than several thin ones in parallel.</figcaption>
+    </figure>
+<!-- bild:ende motoren-wicklung -->
+    <p>How do you recognise a robust motor if you do not have a test stand lab?  By a few
+    design features that manufacturers usually document.</p>
+    <p><strong>The winding: the number of turns makes the KV.</strong>  That the same motor exists as a
+    KV340, KV400 and KV480 variant is almost never down to the lamination stack but to the
+    winding: more turns per tooth lower the KV and increase the torque per ampere;
+    fewer turns raise the KV and leave room for thicker wire with less
+    resistance.<sup><a href="#q16">16</a></sup>  The resistance is no minor matter: the
+    heat loss in the winding grows with the square of the current (copper loss equals
+    current² times resistance<sup><a href="#q16">16</a></sup>), which is why the internal resistance
+    is in every good data sheet (for the MN4012: 75&nbsp;mΩ<sup><a href="#q3">3</a></sup>).  How
+    much copper fits into the stator at all is described by the fill factor: round wire never packs
+    perfectly, insulation needs space, and by machine about
+    55 to 75&nbsp;per cent is achievable depending on the process.<sup><a href="#q17">17</a></sup>  This is exactly where good
+    manufacturing separates from mediocre manufacturing: better winding equipment simply gets more copper into
+    the same stator (<a href="#k7">chapter&nbsp;7</a>).</p>
+    <p><strong>One thick wire or many thin ones.</strong>  For the same number of turns there are
+    two designs: one thick wire per tooth (single-core) or several thin ones in parallel
+    (multi-core).  Parallel strands are easier to wind and use the space in the slot
+    well.<sup><a href="#q16">16</a></sup>  For heavy copters that run continuously under load,
+    single-core is nevertheless the clearly more robust choice: multi-strand windings with their
+    thinner insulation overheat considerably faster and are more likely to burn out.<sup><a href="#q4">4</a></sup>
+    High-quality motors additionally use temperature-resistant winding enamel; on the Supernova,
+    for example, it is specified up to 260&nbsp;°C.<sup><a href="#q6">6</a></sup></p>
+    <p><strong>Star or delta.</strong>  The three winding phases can be connected in two
+    ways: in star (all three ends on a common point) or in delta
+    (end to start, in a ring).  The same winding has 1.73 times the KV in delta compared with the
+    star variant; a star motor with 920&nbsp;KV would measure around 1,590&nbsp;KV
+    as a delta.<sup><a href="#q17">17</a></sup>  As a buyer you do not choose this yourself, but it
+    explains why the KV alone says nothing about the quality of a motor: it is a
+    design decision made up of number of turns and connection, not a quality feature.</p>
+    <p><strong>The magnets.</strong>  The grade (N50, N52, N54) describes the strength of the
+    magnet material; curved magnets reduce the air gap to the winding and improve
+    torque and efficiency.<sup><a href="#q1">1</a></sup>  Important for operation: heat
+    is the enemy of the magnets.  Neodymium magnets of the standard N grades are only specified up to about
+    80&nbsp;°C; even below that they temporarily lose 5 to
+    10&nbsp;per cent of their strength (a hot motor is also magnetically weaker), and above
+    that the loss becomes permanent.  Temperature-resistant variants carry letter suffixes,
+    SH material, for example, is stable up to 150&nbsp;°C.<sup><a href="#q15">15</a></sup></p>
+    <p><strong>The flux ring.</strong>  The steel ring that holds the magnets in the bell
+    also closes the magnetic circuit.  A thicker ring improves the magnetic performance
+    and makes the bell more crash-resistant, because steel does not dent as easily as
+    aluminium.<sup><a href="#q6">6</a></sup></p>
+    <p><strong>The bearings.</strong>  Japanese brand bearings (NSK, NMB, EZO) are regarded as the reference;
+    the 9×4&nbsp;mm size is common as a compromise between smooth running and durability.<sup><a href="#q1">1</a></sup>
+    Bearings are wear parts: a motor that scrapes or whistles after a crash usually
+    only needs new bearings, not a replacement.</p>
+    <p><strong>Bell and shaft.</strong>  One-piece machined bells (unibell) made of
+    7075 aluminium survive crashes better than two-piece designs.<sup><a href="#q1">1</a></sup>
+    On large motors the prop mounting also deserves a look: the 13 inch class
+    mounts props with screws directly on the bell, and the bolt pattern has to match the prop.</p>
+
+    <h2 id="k7">7. How a motor is made: a look at series production</h2>
+<!-- bild:start motoren-fertigung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-fertigung.jpg" alt="Diagram: timeline with young European motor manufacturing compared with 20 to 25 years of experience in China"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The lead is in the processes, not in the machines: 20 to 25 years of series production experience cannot be bought.</figcaption>
+    </figure>
+<!-- bild:ende motoren-fertigung -->
+    <p>A brushless motor looks simple: copper, steel, magnets.  Why manufacturing
+    is nevertheless an art is shown by a detailed interview with the CEO of EUMOTORS, one
+    of the first manufacturers to build drone motors in series outside China, with plants in
+    Kraków and Miami and a target capacity of 100,000 motors per
+    month.<sup><a href="#q8">8</a></sup></p>
+    <p>Three points from it are instructive for buyers.  First: the performance limits of a motor
+    are set by material and manufacturing, not by the idea.  Better winding equipment simply gets
+    more copper into the stator, and whoever stamps their own stator laminations can adapt the geometry to
+    the application instead of fitting catalogue parts.<sup><a href="#q8">8</a></sup>
+    Second: quality means repeatability.  Ten perfect samples prove nothing, only
+    tens of thousands of motors of the same quality make a series product.<sup><a href="#q8">8</a></sup>
+    Third: China's lead in experience is 20 to 25 years, and it lies in
+    countless small process details.  If you want European manufacturing, you can now get it,
+    but it is young.<sup><a href="#q8">8</a></sup></p>
+    <p>For our consulting the EUMOTORS catalogue has become a fixed tool: 42 motors
+    from 3 to 36 inch, with complete data sheets.<sup><a href="#q9">9</a></sup>  The
+    counterparts to the 13 inch class of this guide there are the FPV 3607 (400&nbsp;KV, 13 inch props)
+    and the 4014 series.<sup><a href="#q9">9</a></sup></p>
+
+    <h2 id="k8">8. Choosing a motor by build size</h2>
+<!-- bild:start motoren-wahltafel -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-wahltafel.jpg" alt="Diagram: table of stator classes and KV ranges from 5 inch freestyle to 15 inch cinelifter"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The starting point for choosing a motor: 13&nbsp;inch means 4012 to 4320 with 400 to 420&nbsp;KV.  The specific choice depends on propeller, battery and take-off weight.</figcaption>
+    </figure>
+<!-- bild:ende motoren-wahltafel -->
+    <p>As a rough starting point (the specific choice always depends on prop, battery and take-off
+    weight):</p>
+    <div data-nosnippet>
+<table>
+      <thead>
+        <tr><th>Copter</th><th>Stator class</th><th>Typical KV (6S)</th><th>Examples</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>5 inch freestyle</td>
+          <td>2206–2306</td>
+          <td>1600–2000</td>
+          <td>AOS Supernova, EMAX ECO II 2207</td>
+        </tr>
+        <tr>
+          <td>7 inch long-range</td>
+          <td>2806.5–2807</td>
+          <td>1300–1500</td>
+          <td>GEPRC SpeedX 2806.5, EMAX ECO II 2807</td>
+        </tr>
+        <tr>
+          <td>9–10 inch long-range</td>
+          <td>2812–3115</td>
+          <td>900–1100</td>
+          <td>Axisflying AE3115, XNOVA 2812, EMAX Pro 2810</td>
+        </tr>
+        <tr>
+          <td>13 inch long-range / heavy-lift</td>
+          <td>4012–4320</td>
+          <td>400–420</td>
+          <td>T-Motor MN4012, Axisflying AZ4320, EUMOTORS FPV 3607</td>
+        </tr>
+        <tr>
+          <td>15 inch+ cinelifter</td>
+          <td>4014–F418</td>
+          <td>320–410</td>
+          <td>EUMOTORS 4014, T-Motor MN4014</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+    <p>For the 9/10 inch class we rely, in our
+    <a href="../ratgeber-teileliste-10-zoll.html">10 inch build parts list</a>, on the
+    <strong>Axisflying AE3115</strong> with 900&nbsp;KV, which the manufacturer approves for 3S to 6S
+    and positions for long-range and heavy-lift builds from 8 to 10
+    inch.<sup><a href="#q10">10</a></sup>  In the independent 9 inch measurement the
+    XNOVA 2812 also convinced as the efficiency winner with the torque for 9.5 and 10 inch props;
+    its low actual KV keeps the current in check under load.<sup><a href="#q4">4</a></sup></p>
+    <p>For the 13 inch class our own build flies the <strong>T-Motor MN4012 KV400</strong>
+    (Navigator series) on 6S with 14 inch props: 155&nbsp;g in weight, approved for 4S to 8S, specified by the
+    manufacturer for props up to 16 inch and with the efficiency values from
+    <a href="#k4">chapter&nbsp;4</a>.<sup><a href="#q3">3</a></sup>  The alternative from the
+    FPV world is the 4320 class, for example the Axisflying AZ4320 with 420&nbsp;KV, according to the manufacturer
+    for 6S to 8S and a good 6&nbsp;kg of peak thrust per motor.<sup><a href="#q11">11</a></sup>
+    Both options, together with frame, battery and stack, are in the
+    <a href="../ratgeber-teileliste-13-build-1.html">13 inch build parts list</a>.</p>
+    <p>The KV number has to match the cell count of your battery.  For a calculated cross-check
+    of the complete drive made up of motor, prop, battery and take-off weight, the online calculator
+    <a href="https://www.ecalc.ch/xcoptercalc.php" rel="noopener" target="_blank">eCalc</a>
+    has become established; or we work it out in the
+    <a href="https://shop.dracolabsgermany.com/products/beratung-custombuild" target="_blank" rel="noopener">custom build consultation</a>
+    for your build.</p>
+    <p class="abstand">
+      <a href="https://www.axisflying.com/products/az3115-3-6s-brushless-motor" rel="noopener" target="_blank">➜ View Axisflying AE3115 900KV at Axisflying</a><br>
+      <a href="https://collabs.shop/huexzp" rel="sponsored noopener" target="_blank">➜ View DarwinFPV 3115 motor (Ad)</a><br>
+      <a href="https://store.tmotor.com/goods-345-MN4012+KV400.html" rel="noopener" target="_blank">➜ View T-Motor MN4012 KV400 in the T-Motor store</a><br>
+      <a href="https://collabs.shop/eoovhg" rel="sponsored noopener" target="_blank">➜ View DarwinFPV 4320 motor (Ad)</a><br>
+      <a href="https://www.axisflying.com/products/4320-brushless-motors-for-13-inch" rel="noopener" target="_blank">➜ View Axisflying AZ4320 420KV (13 inch) at Axisflying</a>
+    </p>
+
+    <h2 id="k9">9. Care and practice</h2>
+<!-- bild:start motoren-temperatur -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/motoren-temperatur.jpg" alt="Diagram: thermometer with the operating range of the MN4012 at 47 to 60 degrees and the 80 degree limit of the standard magnet grades"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The hand test after the flight: 47 to 60&nbsp;°C is normal, from 80&nbsp;°C it becomes critical for standard magnets.</figcaption>
+    </figure>
+<!-- bild:ende motoren-temperatur -->
+    <p><strong>Keep an eye on temperature.</strong>  The data sheet reference: after ten minutes
+    of continuous full throttle the MN4012 reaches 47 to
+    60&nbsp;°C depending on prop and KV variant<sup><a href="#q3">3</a></sup>, with plenty of margin to the 80 °C limit of the
+    standard magnet grades (<a href="#k6">chapter&nbsp;6</a>).
+    A motor that you no longer want to touch after landing is running outside its
+    comfort zone: reduce the prop size, lower the weight or reconsider the KV choice, because
+    sustained heat ages magnets and winding insulation.<sup><a href="#q1">1</a></sup></p>
+    <p><strong>After a crash.</strong>  Turn the bell by hand: scraping or whistling points to
+    bearing damage, noticeable notching combined with a wobble points to a bent shaft or
+    loosened magnets.  On most motors the bearings can be replaced individually, which is
+    considerably less expensive than a new motor.</p>
+    <p><strong>Mounting.</strong>  5 inch motors with a prop nut come with CW and
+    CCW threads; this does not refer to the direction of rotation of the motor but to the thread direction
+    of the nut, so that it tightens in flight instead of coming loose.<sup><a href="#q1">1</a></sup>
+    The large classes from about 9 inch upwards mount their props with screws on the bell; here
+    the matching bolt pattern and the correct screw length matter, so that nothing protrudes into the
+    winding.  When buying a motor, also pay attention to the prop mount: T-mount, 5 mm shaft and
+    screw mounting are not compatible with each other.<sup><a href="#q7">7</a></sup></p>
+
+    <h2 id="k10">10. Frequently asked questions</h2>
+    <p><strong>Can I take a higher KV to get more thrust?</strong><br>
+    Only within narrow limits.  More KV means more rotational speed, but less torque per ampere;
+    on a large prop the motor then runs out of torque at high throttle, draws massively
+    more current and loses efficiency.<sup><a href="#q4">4</a></sup>  In this class you get more thrust
+    from a larger stator or a larger prop, not from the KV.</p>
+    <p><strong>Are expensive motors automatically better?</strong><br>
+    No.  In independent measurements the least expensive motor in a 9 inch test field was also
+    one of the best.<sup><a href="#q4">4</a></sup>  What counts are measured values, not the
+    price, and not the printed KV either, which can be measurably off.<sup><a href="#q5">5</a></sup></p>
+    <p><strong>Do all four motors have to be identical?</strong><br>
+    Yes, and ideally from the same batch.  Even normal production spread shifts
+    KV and torque slightly; mixed motors force the flight controller into constant
+    corrections and cost efficiency.  If a motor dies, you replace it with the identical
+    model.</p>
+    <p><strong>How do I recognise a motor suitable for long range in the data sheet?</strong><br>
+    By the efficiency at partial load (g/W at 50&nbsp;per cent throttle), not by maximum thrust.  In addition,
+    single-core winding for continuous load<sup><a href="#q4">4</a></sup> and a KV that fits
+    your cell count and prop size (<a href="#k3">chapter&nbsp;3</a>).</p>
+    <p><strong>How long does a brushless motor last?</strong><br>
+    The mechanical wear parts are the bearings, everything else ages mainly through heat
+    and crashes.<sup><a href="#q1">1</a></sup>  If you keep temperatures within limits
+    (<a href="#k9">chapter&nbsp;9</a>) and replace bearings when needed, you will in practice fly a set of motors
+    across several frames.</p>
+
+    <h2 id="k11">11. What this means for your next build</h2>
+    <ul>
+      <li><strong>First the prop, then the motor, then the KV.</strong>  The prop size determines
+      the stator class, the cell count determines the KV.  The three form a trio that you
+      change together or not at all.</li>
+      <li><strong>Flight time is in the data sheet at partial load.</strong>  Compare g/W at
+      50&nbsp;per cent throttle, not maximum thrust; design the drive so that the copter
+      hovers below half throttle.</li>
+      <li><strong>Trust measurements, not labels.</strong>  Actual KV deviates by up to
+      10&nbsp;per cent from the print, and between motors of the same class there are up to
+      10 percentage points of efficiency.  Independent test stand tests are the best
+      buying advice.</li>
+      <li><strong>For heavy builds: single-core winding.</strong>  One thick wire per tooth
+      tolerates continuous load and heat considerably better than many thin ones.</li>
+      <li><strong>For us, 13 inch means: 4012 class with 400&nbsp;KV on 6S.</strong>  With that,
+      a 3 kg copter hovers deep in the efficient partial-load range and still has
+      thrust in reserve.</li>
+      <li><strong>Motors are wear parts with replaceable bearings.</strong>  Replace scraping
+      bearings instead of throwing motors away, and the temperature after landing is your
+      most honest sensor.</li>
+    </ul>
+
+    <p class="abstand">We build long-range copters from 10 inch upwards and advise,
+    independently of any manufacturer, on motors, props and overall design.  If you are unsure
+    which combination suits your project, talk to us before you order.</p>
+    <p class="abstand">
+      <a href="../ratgeber-teileliste-13-build-1.html">➜ Related: 13 inch build parts list</a><br>
+      <a href="../ratgeber-teileliste-10-zoll.html">➜ Related: 10 inch build parts list</a><br><br>
+      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+    </p>
+
+    <p class="muted klein abstand-gross">
+      This guide does not replace an individual technical review.  All information is provided without
+      guarantee.  Where we have calculated instead of measured, it says so explicitly.  All
+      sources were accessed and checked in August 2026.
+    </p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">Oscar Liang, “How to Choose FPV Drone Motors”.  Stator size nomenclature,
+        stator geometry, KV definition, magnet grades (N50/N52/N54), 12N14P, winding types,
+        bearings (NSK/NMB/EZO, 9×4 mm), unibell/7075, CW/CCW threads, temperature and magnet ageing:
+        <a href="https://oscarliang.com/motors/" rel="noopener" target="_blank">oscarliang.com/motors</a></li>
+      <li id="q2">Things in Motion, “How to estimate the torque of a BLDC (PMSM) electric motor
+        using only its Kv and current draw”.  Torque ≈ 8.3 × current / KV (N·m, A, RPM/V):
+        <a href="https://things-in-motion.blogspot.com/2018/12/how-to-estimate-torque-of-bldc-pmsm.html" rel="noopener" target="_blank">things-in-motion.blogspot.com</a></li>
+      <li id="q3">T-Motor, product page and data sheet MN4012 KV400 (Navigator series).
+        Stator 40×12 mm, 18N24P, 155 g, 4–8S, props up to 16 inch, measurement series at 22.2 V
+        (13×4.4 / 14×4.8 / 15×5 / 16×5.4, 50–100% throttle, thrust, power, g/W, temperature
+        after 10 min full throttle):
+        <a href="https://store.tmotor.com/goods-345-MN4012+KV400.html" rel="noopener" target="_blank">store.tmotor.com: MN4012 KV400</a></li>
+      <li id="q4">Chris Rosser, “Testing 9&quot; FPV motors with a brand NEW Thrust Test Stand!”
+        (March 2025).  Test stand methodology, measured vs. printed KV (up to ~10% deviation),
+        efficiency range 72.5–82% at 600 W, weight normalisation, single- vs. multi-core winding,
+        XNOVA 2812 and value-for-money findings:
+        <a href="https://www.youtube.com/watch?v=TA0odTlAL1M" rel="noopener" target="_blank">youtube.com/watch?v=TA0odTlAL1M</a></li>
+      <li id="q5">Chris Rosser, “7 inch motor testing: Second Batch and Full Comparison”
+        (December 2023).  KV measurement method, actual KV deviation (1300 → ~1150 KV),
+        flywheel torque 0.275 vs. 0.15 N·m at 10,000 RPM:
+        <a href="https://www.youtube.com/watch?v=GAydIsxsKAQ" rel="noopener" target="_blank">youtube.com/watch?v=GAydIsxsKAQ</a></li>
+      <li id="q6">Chris Rosser, “How I OPTIMISED the 5&quot; FPV Motor with SCIENCE: AOS
+        Supernova 2207” (September 2023).  Simulation with &gt;20,000 design variants, +18%
+        thrust at +4.6% efficiency, thick steel flux ring, 260 °C winding enamel, Japanese
+        bearings, limits of the stator size as a key figure:
+        <a href="https://www.youtube.com/watch?v=WO1D0krt24E" rel="noopener" target="_blank">youtube.com/watch?v=WO1D0krt24E</a></li>
+      <li id="q7">Chris Rosser, “My biggest motor test yet!: The best motors for Ultralights,
+        Cinewhoops and Freestyle!” (May 2024).  More than 30 motors, efficiency collapse of motors
+        that are too small on a prop that is too large, KV outliers of up to 500 KV, stator shape and responsiveness,
+        prop mounts (T-mount/shaft):
+        <a href="https://www.youtube.com/watch?v=ZKCDh8TzwiM" rel="noopener" target="_blank">youtube.com/watch?v=ZKCDh8TzwiM</a></li>
+      <li id="q8">Chris Rosser, “How to Make 100,000 Drone Motors in Europe: Interview with
+        EUMOTORS CEO” (August 2026).  Series production in Kraków and Miami, in-house
+        stator stamping, in-house automation, copper fill factor, quality as
+        repeatability, 20–25 years of lead in experience in China:
+        <a href="https://www.youtube.com/watch?v=V8HoVHcb-_A" rel="noopener" target="_blank">youtube.com/watch?v=V8HoVHcb-_A</a></li>
+      <li id="q9">EUMOTORS, product catalogue 2026-1.  42 motors from FPV 1505 to KG45 with
+        KV, weight, LiPo range, prop recommendation and thrust; among others FPV 3607 (400 KV, 13 inch)
+        and the 4014 series:
+        <a href="https://www.eumotors.eu" rel="noopener" target="_blank">eumotors.eu</a></li>
+      <li id="q10">Axisflying, product page AE3115.  900 KV, 3–6S, positioned for
+        8–10 inch long-range and heavy-lift builds:
+        <a href="https://www.axisflying.com/products/az3115-3-6s-brushless-motor" rel="noopener" target="_blank">axisflying.com: AE3115</a></li>
+      <li id="q11">Axisflying, product page AZ4320.  420 KV, 6–8S, a good 6 kg of peak thrust per
+        motor, designed for 13 inch props:
+        <a href="https://www.axisflying.com/products/4320-brushless-motors-for-13-inch" rel="noopener" target="_blank">axisflying.com: AZ4320</a></li>
+      <li id="q12">Renesas, “Brushless DC Motors, Part 1: An Introduction” (Engineer School).
+        Permanent magnet rotor, fixed windings, rotation through electronically controlled
+        coil currents, elimination of brushes/commutator as a source of wear and sparks:
+        <a href="https://www.renesas.com/en/support/engineer-school/brushless-dc-motor-01-overview" rel="noopener" target="_blank">renesas.com: Brushless DC Motor Overview</a></li>
+      <li id="q13">Mini Quad Test Bench, “Brushless Motors and Torque”.  Torque per ampere
+        as a function of KV; the achievable total torque depends on magnet strength, air gap
+        and stator size, a larger stator of the same KV draws more current for its additional
+        torque:
+        <a href="https://www.miniquadtestbench.com/motors-and-torque.html" rel="noopener" target="_blank">miniquadtestbench.com: Motors and Torque</a></li>
+      <li id="q14">Tyto Robotics, “How to Measure Brushless Motor and Propeller Efficiency”.
+        System efficiency as the product of propeller efficiency (g/W mechanical) and
+        motor efficiency, the ESC is included in the measurement, measured values apply per load point,
+        poorly paired components make even good individual parts inefficient:
+        <a href="https://www.tytorobotics.com/blogs/articles/how-to-measure-brushless-motor-and-propeller-efficiency" rel="noopener" target="_blank">tytorobotics.com: Motor and Propeller Efficiency</a></li>
+      <li id="q15">K&amp;J Magnetics, “Temperature and Neodymium Magnets” and
+        specification table.  Standard N grades up to 80 °C, M/H/SH/UH/EH up to
+        100/120/150/180/200 °C, reversible losses of 5–10% under heat, irreversible
+        losses above the maximum operating temperature:
+        <a href="https://www.kjmagnetics.com/blog/temperature-and-neodymium-magnets" rel="noopener" target="_blank">kjmagnetics.com: Temperature and Neodymium Magnets</a></li>
+      <li id="q16">RCexplained, “All about RC Brushless Motor Windings”.  Number of turns vs. KV
+        (more turns = lower KV, more torque per ampere), copper loss =
+        current² × winding resistance, parallel strands as a winding aid, delta KV ≈
+        star KV × 1.732:
+        <a href="https://www.radiocontrolinfo.com/about-rc-brushless-motor-windings/" rel="noopener" target="_blank">radiocontrolinfo.com: Brushless Motor Windings</a></li>
+      <li id="q17">rftools.io, “BLDC Winding Calculator: How to Choose Turns, Wire Gauge, and
+        Winding Patterns”.  Fill factors by winding process (hand 35–55%, machine 55–70%,
+        needle winder 60–75%), star 920 KV becomes approx. 1,593 KV as delta, 12N14P with
+        winding factor 0.933 and very low cogging torque:
+        <a href="https://rftools.io/blog/bldc-winding-turns-wire-gauge-patterns/" rel="noopener" target="_blank">rftools.io: BLDC Winding</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>19 October 2026</strong> · Propeller guide linked</li>
+      <li><strong>5 September 2026</strong> · Knowledge videos reissued: self-contained blocks, new voice</li>
+      <li><strong>16 August 2026</strong> · 15 inch build 1 parts list linked, series name of the MN4012 corrected (Navigator instead of Antigravity)</li>
+      <li><strong>14 August 2026</strong> · Reference to the DARPA Lift Challenge article added in the efficiency chapter</li>
+      <li><strong>14 August 2026</strong> · Nine diagrams from the knowledge video series added</li>
+      <li><strong>13 August 2026</strong> · Published</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start motoren_verstehen -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">Where the thrust comes from: stator size, KV and the number that makes your flight time.  The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/RZOYKj8mI74" title="Where the thrust comes from" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Where the thrust comes from",
+  "description": "Stator size, KV and the number that makes your flight time",
+  "thumbnailUrl": "https://i.ytimg.com/vi/RZOYKj8mI74/maxresdefault.jpg",
+  "uploadDate": "2026-09-04T18:00:00+02:00",
+  "duration": "PT10M30S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/RZOYKj8mI74",
+  "contentUrl": "https://www.youtube.com/watch?v=RZOYKj8mI74",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um die vier Motoren deiner Drohne.  Danach weißt du, welche Zahl im Datenblatt deine Flugzeit macht.  Zwei Motoren, dasselbe Datenblatt.  Der eine liefert 2.370 Gramm Schub, der andere 1.010.  Der schwächere fliegt länger — und zwar deutlich.  Beide Zahlen stehen im selben Dokument, sogar in derselben Tabelle.  Es ist derselbe Motor.  Wie kann ein Motor gleichzeitig der stärkere und der sparsamere sein?  Denk an ein Auto.  Bei Tempo 100 kommt es weit, bei Tempo 180 säuft es fast das Doppelte.  Niemand kauft ein Auto nach der Höchstgeschwindigkeit und fährt damit dann Langstrecke.  Beim Motor macht das trotzdem fast jeder.  Im Laden steht eine einzige Zahl groß daneben: der maximale Schub.  Das ist die Zahl bei Vollgas.  Und Vollgas fliegst du nie länger als ein paar Sekunden.  Deine Drohne schwebt.  Sie hängt bei vielleicht 40 Prozent Gas in der Luft, minutenlang.  Genau dort entscheidet sich, wie lange sie oben bleibt — und über diesen Betriebspunkt sagt der Maximalschub nichts.  Fast alle Multicopter-Motoren sind sogenannte Außenläufer.  Innen sitzt der Stator: ein Paket aus dünnen, gestapelten Elektroblechen mit Zähnen, um die Kupferdraht gewickelt ist.  Außen dreht sich die Glocke: ein Aluminiumtopf, an dessen Innenseite Permanentmagnete kleben, gehalten von einem Stahlring.  Der Stator steht fest — die Glocke mit dem Propeller dreht sich um ihn herum.  Brushless heißt: Es gibt keine Kohlebürsten, die den Strom mechanisch auf eine drehende Spule übertragen.  Stattdessen schaltet der Regler den Strom elektronisch durch die drei Wicklungsstränge des Stators und erzeugt so ein rotierendes Magnetfeld, dem die Magnete der Glocke folgen.  Genau dieser Verzicht auf Bürsten macht die Bauart so effizient und langlebig: Nichts schleift, nichts funkt, und außer den Lagern nutzt sich im Normalbetrieb nichts ab.  Der Motor selbst ist ein rein passives Bauteil aus Blech, Kupfer und Magneten — deshalb gehören Motor und Regler bei der Auslegung immer zusammen gedacht.  Wie viele Zähne und Magnete ein Motor hat, beschreibt die Konfigurationsangabe.  Ein typischer 5-Zoll-Motor ist ein 12N14P: zwölf Statorzähne und vierzehn Magnete.  Große Navigationsmotoren gehen höher — der T-Motor MN4012 etwa ist ein 18N24P.  Mehr Pole laufen ruhiger und runder, was bei großen, langsam drehenden Propellern genau das Richtige ist.  Motorgrößen folgen dem Schema Breite mal Höhe: Die ersten beiden Ziffern sind der Statordurchmesser in Millimetern, die letzten beiden die Statorhöhe.  Ein 2207 hat also einen Stator mit 22 Millimetern Durchmesser und 7 Millimetern Höhe, ein 4012 entsprechend 40 mal 12.  Das klingt nach einem kleinen Schritt, ist aber ein gewaltiger: Das Statorvolumen wächst mit dem Quadrat des Durchmessers.  Der 4012 hat rund das 5,7-Fache des Statorvolumens eines 2207 — gerechnet aus den Nennmaßen, nicht gemessen.  Mehr Volumen heißt mehr Eisen und mehr Kupfer, also mehr Drehmoment.  Auch die Form macht einen Unterschied: Breite, flache Statoren kühlen gut und tragen große Lager, sind aber etwas träger; hohe, schmale Statoren reagieren schneller.  Und eine ehrliche Einschränkung gehört dazu: Das Statormaß allein bestimmt die Performance nicht — zwischen zwei 2207 verschiedener Hersteller können Welten liegen, weil Magnete, Luftspalt und Wicklung mindestens genauso zählen.  Die KV-Zahl gibt an, wie viele Umdrehungen pro Minute der Motor je Volt macht — unbelastet und ohne Propeller.  Ein Motor mit 400 KV an einem 6S-Akku dreht also leer rund 8.900 Umdrehungen pro Minute, gerechnet, nicht gemessen.  Unter Last sieht das anders aus: Mit einem 15-Zoll-Propeller kommt derselbe Motor bei Vollgas nur noch auf 6.300 Umdrehungen.  Die KV ist so etwas wie die Übersetzung des Antriebs: Hohe KV heißt hohe Drehzahl, niedrige KV heißt hohes Drehmoment.  Dahinter steckt ein fester physikalischer Zusammenhang — als Faustformel liefert ein Motor etwa 8,3 geteilt durch seine KV an Newtonmetern je Ampere.  Ein 400-KV-Motor erzeugt also je Ampere gut das Vierfache des Drehmoments eines 1750-KV-Motors, gerechnet.  Genau deshalb brauchen große Propeller niedrige KV: Ein 13- oder 15-Zoll-Propeller ist eine große Luftschraube mit viel Widerstand.  Ein hochdrehender Motor müsste absurde Ströme ziehen, um sie auf Drehzahl zu halten.  Die zweite Hälfte der Gleichung ist die Akkuspannung: KV mal Spannung ergibt die Leerlaufdrehzahl, und derselbe Motor dreht an 8S ein Drittel schneller als an 6S, gerechnet.  KV, Zellenzahl und Propgröße bilden darum immer ein Trio: Ändert man eine der drei Größen, müssen die anderen mitziehen.  Was passiert, wenn das Trio nicht zusammenpasst, zeigen unabhängige Prüfstandsmessungen sehr deutlich.  Ein Motor mit zu hoher KV für seinen Propeller läuft bei hohem Gas aus dem Drehmoment: Der Stromverbrauch explodiert, und die Effizienz bricht genau dort ein, wo eine Long-Range-Drohne dauerhaft arbeitet.  Die umgekehrte Richtung ist gutmütiger: Etwas zu niedrige KV kostet Maximalschub, hält aber den Strom unter Kontrolle.  Die wichtigste Kennzahl für Long Range ist nicht der Maximalschub, sondern die Effizienz: Wie viel Gramm Schub liefert der Antrieb je Watt elektrischer Leistung? Diese Zahl steht in jedem guten Motordatenblatt — und sie hat eine Eigenschaft, die man kennen muss: Sie ist bei Teillast am höchsten.  Ein Beispiel aus dem offiziellen Datenblatt des T-Motor MN4012 mit 400 KV, gemessen mit einem 15-mal-5-Carbon-Propeller: Bei halbem Gas liefert der Motor 1.010 Gramm Schub aus knapp 107 Watt — das sind 9,48 Gramm pro Watt.  Bei Vollgas sind es 2.370 Gramm aus 360 Watt, nur noch 6,59.  Bei halbem Gas holt derselbe Motor also rund 44 Prozent mehr Schub aus jedem Watt, gerechnet aus den Datenblattwerten.  Die Konsequenz für die Auslegung: Motoren so wählen, dass die Drohne im Schwebe- und Reiseflug deutlich unter halbem Gas arbeitet.  Eine 3-Kilo-Drohne braucht je Motor 750 Gramm Schub, gerechnet — auf der 15-Zoll-Kombination von eben liegt das komfortabel unterhalb der Halbgas-Marke.  Überdimensioniert ist beim Long-Range-Antrieb kein Mangel, sondern das Ziel.  Der zweite Hebel ist die Prop-Größe: Am selben Motor steigt die Teillast-Effizienz mit dem Propeller — von 9,01 Gramm pro Watt mit 13 Zoll über 9,33 mit 14 und 9,48 mit 15; die 340-KV-Variante schafft mit 16 Zoll sogar über 11.  Große, langsam drehende Propeller sind schlicht die effizienteste Art, Luft zu bewegen.  Wichtig beim Lesen solcher Zahlen: Gemessen wird immer das System aus Propeller, Motor und Regler, und jeder Messwert gilt nur für genau einen Lastpunkt.  Datenblätter vergleicht man deshalb nur bei gleicher Spannung, gleichem Propeller und gleicher Gasstellung.  Und der dritte Hebel ist die Motorwahl selbst.  In einem unabhängigen Vergleichstest von elf 9-Zoll-Motoren lag die gemessene Antriebseffizienz bei 600 Watt zwischen 72,5 und knapp 82 Prozent — fast zehn Prozentpunkte Unterschied allein durch den Motor, bei ansonsten identischem Aufbau.  Auf einen Long-Range-Flug gerechnet ist das der Unterschied von mehreren Minuten Flugzeit.  Was heißt das für deinen nächsten Build? Erst der Propeller, dann der Motor, dann die KV.  Die Propgröße bestimmt die Statorklasse, die Zellenzahl bestimmt die KV — die drei bilden ein Trio, das man gemeinsam ändert oder gar nicht.  Und leg den Antrieb so aus, dass deine Drohne deutlich unter halbem Gas schwebt.  Vergleiche Gramm pro Watt bei 50 Prozent Gas, nicht den Maximalschub.  Überdimensioniert ist beim Long-Range-Antrieb kein Mangel.  Es ist das Ziel.  Die vollständigen Datenblattzahlen und alle Quellen stehen im Ratgeber, Link in der Beschreibung.  Bei wie viel Prozent Gas schwebt deine Drohne? Wenn du es nicht weißt — genau das ist die Zahl, die deine Flugzeit macht.  Schreib sie in die Kommentare."
+}
+    </script>
+<!-- video:ende motoren_verstehen -->
+
+<!-- video:start motoren_kaufen -->
+    <p class="muted">What the test stand reveals: how to recognise a good motor before you buy it.  The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/gSYDee4IfVs" title="What the test stand reveals" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "What the test stand reveals",
+  "description": "How to recognise a good motor before you buy it",
+  "thumbnailUrl": "https://i.ytimg.com/vi/gSYDee4IfVs/maxresdefault.jpg",
+  "uploadDate": "2026-09-05T18:00:00+02:00",
+  "duration": "PT11M16S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/gSYDee4IfVs",
+  "contentUrl": "https://www.youtube.com/watch?v=gSYDee4IfVs",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es darum, wie du einen guten Motor erkennst.  Danach weißt du, worauf du vor dem Kauf wirklich schaust.  Auf dem Motor steht 1300 KV — 1300 Umdrehungen je Volt.  Gemessen sind es 1150.  Der Hersteller lügt dabei nicht einmal, und die Abweichung macht den Motor sogar sparsamer.  Trotzdem passt jetzt dein Propeller nicht mehr zu deinem Akku.  Wie prüfst du das, bevor du bestellst?  Denk an ein Hemd in Größe L.  Bei der einen Marke sitzt es eng, bei der nächsten hängt es an dir herunter.  Auf beiden Etiketten steht dasselbe.  Du kaufst trotzdem nach dem Etikett, weil du nichts anderes hast — außer du ziehst es vorher an.  Beim Motor gibt es etwas anderes.  Es gibt Leute, die jeden Motor anprobieren, bevor du ihn kaufst: auf einem Prüfstand, jeder Motor derselbe Parcours, jede Zahl gemessen statt gedruckt.  Und diese Messwerte stehen öffentlich im Netz.  Was dort steht, deckt sich erstaunlich oft nicht mit dem, was auf dem Motor steht.  Motoren kauft man am besten nach unabhängigen Messungen, nicht nach Datenblatt-Superlativen.  Die Referenz dafür sind die Prüfstandstests von Chris Rosser: Jeder Motor durchläuft dort denselben Parcours aus KV-Messung, Schubrampe an stabilisierter Spannung, Reaktionstest mit Gassprüngen und einem Schwungrad-Test, der das Drehmoment über den Drehzahlbereich misst — gefahren auf kommerziellen Messprüfständen.  Das Ernüchternde an diesen Messungen: Die aufgedruckte KV, die Umdrehungen je Volt, stimmt erstaunlich oft nicht.  Ein als 1300 KV verkaufter 7-Zoll-Motor maß real etwa 1150, zwei als 1100 deklarierte 9-Zoll-Motoren lagen unter 1000, und ein kleiner Racing-Motor verfehlte sein Rating um volle 500 KV.  Abweichungen um zehn Prozent sind keine Seltenheit.  Das ist nicht immer Betrug — zu niedrige Ist-KV verbessert sogar die Effizienz.  Aber sie kostet Maximalschub, und sie verschiebt die Abstimmung von Propeller und Zellenzahl.  Wer vergleichen will, vergleicht gemessene Werte.  Zwei weitere Lehren aus hunderten Prüfstandsläufen.  Erstens: Schwere Motoren schneiden in Rohwerten fast automatisch gut ab — seriöse Vergleiche normieren deshalb auf das Gewicht.  Zweitens: Das im Schwungrad-Test gemessene Drehmoment sagt zuverlässig voraus, wie direkt sich ein Motor am Stick anfühlt; zwischen dem besten und dem schwächsten 7-Zoll-Motor lagen dabei 0,275 gegen 0,15 Newtonmeter.  Dass gutes Motordesign kein Zufall ist, zeigt ein Experiment aus derselben Werkstatt: Für einen Motor der 2207er-Klasse wurden per Simulation über 20.000 Design-Varianten durchgerechnet.  Das Ergebnis schaffte 1.980 Gramm Maximalschub gegenüber 1.680 im Klassendurchschnitt — rund 18 Prozent mehr — bei 4,6 Prozent besserer Effizienz und praktisch identischem Gewicht.  Schub und Effizienz sind also kein zwingender Widerspruch: Gutes magnetisches Design hebt beides.  Und der Preis? Sagt wenig.  Im 9-Zoll-Vergleich war der günstigste Motor des Testfelds zugleich einer der besten — mit über 80 Prozent Effizienz bei 600 Watt.  Woran erkennt man einen robusten Motor, wenn man kein Prüfstand-Labor hat? An ein paar Konstruktionsmerkmalen, die Hersteller in der Regel dokumentieren.  Das erste ist die Wicklung: Dass derselbe Motor mit 340, 400 und 480 KV existiert, liegt fast nie am Blechpaket, sondern an der Windungszahl.  Mehr Windungen je Zahn senken die KV und erhöhen das Drehmoment je Ampere; weniger Windungen heben die KV und lassen Platz für dickeren Draht mit weniger Widerstand.  Der Widerstand ist keine Nebensache: Die Verlustwärme in der Wicklung wächst mit dem Quadrat des Stroms.  Deshalb steht der Innenwiderstand in jedem guten Datenblatt — beim MN4012 sind es 75 Milliohm.  Und wie viel Kupfer überhaupt in den Stator passt, beschreibt der Füllgrad: Maschinell erreichbar sind je nach Verfahren etwa 55 bis 75 Prozent.  Genau hier trennt sich gute von mittelmäßiger Fertigung.  Für dieselbe Windungszahl gibt es zwei Bauweisen: ein dicker Draht je Zahn — Single-Core — oder mehrere dünne parallel.  Parallel-Stränge lassen sich leichter wickeln.  Für schwere Drohnen, die dauerhaft unter Last laufen, ist trotzdem Single-Core die klar robustere Wahl: Mehrsträngige Wicklungen mit ihrer dünneren Isolierung überhitzen deutlich schneller und brennen eher durch.  Hochwertige Motoren verwenden zusätzlich temperaturfesten Wicklungslack, spezifiziert bis 260 Grad.  Die drei Wicklungsstränge lassen sich auf zwei Arten verschalten: im Stern oder im Dreieck.  Dieselbe Wicklung hat im Dreieck die 1,73-fache KV der Stern-Variante.  Als Käufer wählt man das nicht selbst — aber es erklärt, warum die KV allein nichts über die Güte eines Motors sagt: Sie ist eine Auslegungsentscheidung, kein Qualitätsmerkmal.  Bei den Magneten beschreibt die Güteklasse — N 50, N 52, N 54 — die Stärke des Materials; gebogene Magnete verkleinern den Luftspalt und verbessern Drehmoment und Wirkungsgrad.  Wichtig für den Betrieb: Hitze ist der Feind der Magnete.  Standard-Güten sind nur bis etwa 80 Grad spezifiziert — schon unterhalb davon verlieren sie vorübergehend fünf bis zehn Prozent Stärke, und oberhalb wird der Verlust dauerhaft.  Temperaturfeste Varianten wie S-H-Material sind bis 150 Grad stabil.  Dazu kommen drei Details.  Der Stahlring, der die Magnete in der Glocke hält, schließt zugleich den Magnetkreis — ein dickerer Ring verbessert die Performance und macht die Glocke crashfester.  Japanische Markenlager gelten als Referenz, und Lager sind Verschleißteile: Ein Motor, der nach einem Crash kratzt oder pfeift, braucht meist nur neue Lager.  Und einteilig gefräste Glocken aus hartem Aluminium überstehen Stürze besser als zweiteilige Konstruktionen.  Ein Brushless-Motor sieht simpel aus: Kupfer, Blech, Magnete.  Warum die Fertigung trotzdem eine Kunst ist, zeigt ein ausführliches Interview mit dem Chef von EUMOTORS — einem der ersten Hersteller, der Drohnenmotoren in Serie außerhalb Chinas baut, mit Werken in Krakau und Miami und einer Zielkapazität von 100.000 Motoren pro Monat.  Zwei Punkte daraus sind für Käufer lehrreich.  Erstens: Die Leistungsgrenzen eines Motors setzen Material und Fertigung, nicht die Idee — besseres Wickel-Equipment bringt schlicht mehr Kupfer in den Stator, und wer seine Statorbleche selbst stanzt, kann die Geometrie an die Anwendung anpassen.  Zweitens: Qualität heißt Wiederholbarkeit.  Zehn perfekte Muster beweisen nichts; erst zehntausende Motoren in gleicher Qualität machen ein Serienprodukt.  Und drittens: Der Erfahrungsvorsprung Chinas liegt bei 20 bis 25 Jahren, und er steckt in unzähligen kleinen Prozessdetails.  Wer europäische Fertigung will, bekommt sie inzwischen — aber sie ist jung.  Für unsere Beratung ist der Katalog des Herstellers inzwischen ein festes Werkzeug: 42 Motoren von 3 bis 36 Zoll, mit vollständigen Datenblättern.  Temperatur im Blick behalten.  Die Datenblatt-Referenz: Der MN4012 erreicht nach zehn Minuten Dauervollgas je nach Propeller und KV-Variante 47 bis 60 Grad — mit reichlich Abstand zur 80-Grad-Grenze der Standard-Magnetgüten.  Ein Motor, den man nach der Landung nicht mehr anfassen mag, läuft außerhalb seines Wohlfühlbereichs: Propeller verkleinern, Gewicht senken oder die KV-Wahl überdenken, denn dauerhafte Hitze altert Magnete und Wicklungsisolierung.  Nach dem Crash: Glocke von Hand drehen.  Kratzen oder Pfeifen deutet auf Lagerschaden, spürbares Rasten in Verbindung mit einem Schlag auf eine verbogene Welle oder gelöste Magnete.  Lager lassen sich bei den meisten Motoren einzeln tauschen — das ist deutlich günstiger als ein neuer Motor.  Bei der Montage: 5-Zoll-Motoren mit Propeller-Mutter gibt es mit zwei Gewinderichtungen, damit sich die Mutter im Flug festzieht statt zu lösen.  Die großen Klassen ab etwa neun Zoll montieren ihre Propeller mit Schrauben auf der Glocke — hier zählt das passende Lochbild und die richtige Schraubenlänge, damit nichts in die Wicklung ragt.  Und beim Motorkauf auf die Propeller-Aufnahme achten: T-Mount, 5-Millimeter-Welle und Schraubmontage sind nicht untereinander kompatibel.  Was heißt das für deinen nächsten Build? 13 Zoll heißt bei uns 4012er-Klasse mit 400 KV auf 6S.  Die vollständige Tabelle für alle Größen steht im Ratgeber, Link unten.  Ob alle vier Motoren identisch sein müssen und wie lange sie halten: steht dort als Frage und Antwort.  Hier bleibt der Teil, den du vor dem Kauf brauchst.  Für schwere Builds gilt: Single-Core-Wicklung, Temperatur im Blick, und kratzende Lager tauschen, statt Motoren wegzuwerfen.  Traue Messungen, nicht Etiketten — und deiner Hand nach der Landung mehr als beiden.  Wie warm sind deine Motoren nach zehn Minuten? Und hast du danach schon mal Lager getauscht statt Motoren? Schreib es in die Kommentare."
+}
+    </script>
+<!-- video:ende motoren_kaufen -->
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="../ratgeber.html">All guides</a>
+        <a href="../ratgeber.html#teilelisten">Parts lists</a>
+        <a href="../index.html#neuigkeiten">News</a>
+        <a href="../aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="../service-aufbau.html">Assembly and custom builds</a>
+        <a href="../service-reparatur.html">Repair</a>
+        <a href="../service-beratung.html">Technical consulting</a>
+        <a href="../service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="../impressum.html">Legal notice</a>
+        <a href="../datenschutz.html">Privacy</a>
+        <a href="../nutzungsbedingungen.html">Terms of use</a>
+        <a href="../ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight thousand decisions per second: flight controller guide | Draco Labs</title>
+<meta name="description" content="Flight controller guide for FPV copters: gyro, loop rate, filter chain, PID and mounting explained clearly. Every number with a source.">
+<meta name="keywords" content="flight controller guide, FPV flight controller, gyro noise density, Betaflight filters explained, RPM filter, PID controller drone, loop rate 8k, blackbox, vibration damping">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-flight-controller.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Eight thousand decisions per second: the flight controller">
+<meta property="og:description" content="Why the filter chain matters more than the processor, what a loop rate really means and why mounting beats any better gyro. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-flight-controller.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/flight-controller-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eight thousand decisions per second: the flight controller">
+<meta name="twitter:description" content="Gyro, loop rate, filters, PID and mounting: understanding and choosing the flight controller. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/flight-controller-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Eight thousand decisions per second: the flight controller",
+  "description": "Flight controller guide for FPV copters: gyro and noise density, loop rate and sampling, filter chain, PID controller, connections and mounting, explained using datasheets and firmware documentation.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/flight-controller-hook.jpg",
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-11-21",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-flight-controller.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Eight thousand decisions per second",
+      "item": "https://dracolabsgermany.com/en/ratgeber-flight-controller.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="../leistungen.html">Services</a>
+      <a href="../ratgeber.html">Guides</a>
+      <a href="../ratgeber.html#teilelisten">Parts lists</a>
+      <a href="../index.html#neuigkeiten">News</a>
+      <a href="../aktionen.html">Deals</a>
+      <a href="../index.html#ueber">About</a>
+      <a href="../index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-flight-controller.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">Eight thousand decisions per second</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Eight thousand decisions per second</h1>
+    <p class="teaser">The flight controller is the
+    only component on the copter that moves nothing and still decides everything. What really
+    happens on this board, which datasheet figure counts and which one only looks good.</p>
+    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 25 min · Updated: November 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/flight-controller-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. What a flight controller really does</a></li>
+        <li><a href="#k2">2. The gyro is the heart</a></li>
+        <li><a href="#k3">3. The numbers on the IMU datasheet</a></li>
+        <li><a href="#k4">4. The processor that is used for advertising</a></li>
+        <li><a href="#k5">5. Loop rate and sampling</a></li>
+        <li><a href="#k6">6. Filters: the real lever</a></li>
+        <li><a href="#k7">7. The PID controller</a></li>
+        <li><a href="#k8">8. The connections where things really get stuck</a></li>
+        <li><a href="#k9">9. Installation: where most points are given away</a></li>
+        <li><a href="#k10">10. How we choose</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>A multicopter cannot fly without closed-loop control, and the flight
+      controller is that control. Thousands of times per second it compares how fast the
+      copter is rotating with what the pilot demands, and distributes the difference to the
+      motors. The <strong>most important component is the gyro</strong>, the
+      <strong>most important setting is the filter chain</strong>, and the
+      <strong>biggest lever is the mounting</strong>. The processor that is used for
+      advertising comes far behind. Every filter buys calm with delay: a
+      simple low-pass at 100&nbsp;hertz costs around one millisecond, a steeper one around
+      two. That is exactly why a filter that hits only the one disturbing frequency beats any
+      blanket soft-focus filter. And the best flight controller is useless if it is
+      mounted incorrectly: no software can calculate away the vibration that the gyro
+      sees.</p>
+    </div>
+
+    <p>We have written separate guides on the <a href="../ratgeber-carbon-frame.html">frame</a>, the
+    <a href="../ratgeber-akku-13-zoll.html">battery</a>, the
+    <a href="../ratgeber-funk-kommunikation.html">radio link</a>, the
+    <a href="../ratgeber-videouebertragung.html">video transmission</a>, the
+    <a href="../ratgeber-motoren.html">motors</a> and the
+    <a href="../ratgeber-propeller.html">propellers</a>. What
+    was missing so far is the component that ties all these parts together into an aircraft. A
+    frame carries, a motor turns, a propeller pushes. The flight controller decides which of
+    them does how much and when. Take it out and what remains is not a slower copter,
+    but no copter at all.</p>
+
+    <p><strong>What this article does not cover:</strong> the speed controller, that is, the ESC (electronic speed controller). How it
+    turns a DC voltage into a rotating field, what distinguishes the DShot protocols and how
+    the RPM feedback comes about technically is covered in our
+    <a href="../ratgeber-esc.html">ESC guide</a>. This article is about the other half of the same
+    matter: what the flight controller does with that reported rotational speed. Also
+    not covered: everything that an <strong>autopilot</strong> brings in addition, namely
+    state estimation, sensor redundancy, the Pixhawk standard, failsafes and the EU rules of the
+    open category. That follows in a separate autopilot guide,
+    which starts exactly where this one ends. And also not: the radio link up to the
+    receiver, which is covered in the <a href="../ratgeber-funk-kommunikation.html">radio guide</a>, and
+    the damping of a camera payload, which is covered in the
+    <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a>. This text is
+    also not a tuning manual: it explains what the controllers and filters do, not in
+    which order you adjust them.</p>
+
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a
+    verifiable source. Where we have calculated instead of measured, this is stated
+    explicitly. In case we have made a mistake, feel free to contact us at any time.</p>
+    <p class="muted klein"><strong>Transparency:</strong> Some product links in
+    this article are affiliate links and marked as (Ad). If you buy through them, we receive
+    a small commission, and the price does not change for you. We only recommend what we
+    can justify on technical grounds, and the justification is always in the text.</p>
+
+
+    <h2 id="k1">1. What a flight controller really does</h2>
+    <!-- bild:start flight-controller-regelkreis -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/flight-controller-regelkreis.jpg" alt="Render: a closed ring with arrows, with stick, sensor, computer and motor placed on it, with a German caption in the image that reads „Ein geschlossener Kreis“"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Without continuous correction a multicopter tips over within a fraction of a second. The flight controller measures, compares and corrects in a closed loop. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende flight-controller-regelkreis -->
+
+    <p>You can let go of a fixed-wing aircraft. Designed properly, it keeps flying straight
+    ahead, because its shape pulls it back into its flight attitude. A multicopter cannot do that.
+    Four propellers pushing upwards and a mass hanging underneath make a
+    structure that amplifies every disturbance by itself instead of compensating for it. Without
+    continuous correction it tips over within a fraction of a second.</p>
+
+    <p>This correction is the flight controller's only task, and it is a
+    closed circle (technical term: control loop). It has four stations. First, the
+    <strong>setpoint</strong>: what the pilot demands via the stick, in the simplest case a
+    rotation rate around the longitudinal axis. Second, the <strong>actual value</strong>: what the gyro
+    really measures. Third, the <strong>error</strong> between the two. And fourth,
+    the <strong>control output</strong>: by how much each individual motor has to turn faster or
+    slower so that the error becomes smaller. Then the loop starts again. With a
+    typical FPV setting it runs eight thousand times per second<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>What this loop contains depends on the flight mode. In pure aerobatic mode
+    (technical term: acro) there is exactly this one loop, and it controls rotation rates. A
+    single sensor, the gyro, is enough for that, which is why a racing quad flies perfectly well without GPS and without
+    an altimeter. As soon as the copter is supposed to hold its attitude by itself or even fly to a position,
+    further loops are added that enclose the first one from the outside, and with them further sensors.
+    That is the subject of the upcoming autopilot guide. This article
+    stays with the innermost loop, because it is the same in both worlds.</p>
+
+    <p>Let us keep one thing in mind for the whole article: the flight controller is not a computer that
+    plans flight manoeuvres. It is a controller that keeps an error small. Everything that follows
+    serves this one task: bringing the error to zero quickly, cleanly and without
+    ringing.</p>
+
+    <h2 id="k2">2. The gyro is the heart</h2>
+    <!-- bild:start flight-controller-imu -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/flight-controller-imu.jpg" alt="Render: a sensor chip on a circuit board with the three rotation axes X, Y and Z, with a German caption in the image that reads „Trägheitsmesseinheit · IMU“"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The rotation rate sensor and the acceleration sensor for all three axes together form the inertial measurement unit, IMU for short. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende flight-controller-imu -->
+
+    <p>The actual value in the control loop comes from a component that is smaller than a grain of rice. A
+    MEMS gyro (the abbreviation stands for microelectromechanical system) contains a tiny
+    vibrating mass made of silicon. When the component rotates, a fictitious force deflects this mass
+    sideways, and the electronics measure the deflection as a change in capacitance. This becomes
+    a rotation rate in degrees per second. Exactly this number is the actual value that the controller
+    needs.</p>
+
+    <p>Almost always the same package also holds an accelerometer, likewise three-axis. The two
+    together are called an inertial measurement unit (technical term: IMU, from inertial measurement unit). The
+    division of labour is strict: <strong>the gyro controls, the accelerometer
+    orients</strong>. The gyro is fast and low-noise, but drifts away over minutes,
+    because a rotation rate has to be summed up to obtain an angle from it. The
+    accelerometer does not drift, because it sees gravitational acceleration as a fixed reference,
+    but in return it is sensitive to every movement and every vibration. The firmware blends
+    the two so that the gyro carries the short time scales and the accelerometer the long ones.
+    For flight performance in aerobatics, almost only the gyro counts.</p>
+
+    <p>You should know two limits of the gyro. The first is the <strong>measurement range</strong>.
+    The ICM-42688-P that is common in FPV controllers can be set to ranges from ±15.6 to
+    ±2,000&nbsp;degrees per second<sup><a href="#q20">20</a></sup>. Two thousand degrees per
+    second sounds like a lot, but it is only 5.6&nbsp;revolutions per second (our
+    calculation). Anyone flying a fast roll flip gets closer to this limit than they think.
+    If it is exceeded, the gyro no longer reports the truth but its
+    end stop, and the controller regulates towards a number that does not exist. Newer components
+    therefore widen the range: the ICM-45686, which sits on current
+    Pixhawk boards, goes up to ±4,000&nbsp;degrees per second<sup><a href="#q21">21</a></sup>.</p>
+
+    <p>The second limit concerns the accelerometer and is called <strong>overdrive</strong>
+    (technical term: clipping). In every flight ArduPilot counts how often an accelerometer
+    reaches its maximum value of 16&nbsp;g<sup><a href="#q9">9</a></sup>. 16&nbsp;g is around
+    157&nbsp;metres per second squared (our calculation). If the vibration reaches this value,
+    the measured value is cut off, and what flows into the attitude estimate after that is fantasy.
+    Individual counts from a hard landing are not critical, constantly rising counts are a
+    serious problem<sup><a href="#q9">9</a></sup>.</p>
+
+    <p>The same rule follows from both limits: a sensor that runs into saturation cannot
+    be rescued afterwards by any software. Filters clear away noise. They do not clear away a
+    clipped measured value.</p>
+
+    <h2 id="k3">3. The numbers on the IMU datasheet</h2>
+
+    <p>Anyone who wants to compare two gyros finds a figure with a strange
+    unit in the datasheet: <strong>noise density</strong>, given in millidegrees per second per root hertz. The
+    root in the denominator looks awkward, but has a simple reason. The noise of a
+    sensor is spread across the frequency range. How much noise arrives in the end therefore
+    depends on how wide the window is through which you look. If you double the
+    bandwidth, the noise does not double, but grows by a factor of root two.
+    The noise density is the value that is independent of the bandwidth.</p>
+
+    <p>In practice this means: you multiply the noise density by the root of the bandwidth
+    and get the noise that the controller actually sees. For the three components that are
+    fitted in flight controllers today, this looks as follows in a 500&nbsp;hertz wide window
+    (our calculation from the datasheet values):</p>
+
+    <div data-nosnippet>
+<table>
+      <tr><th>Component</th><th>Noise density</th><th>Noise in 500&nbsp;Hz</th><th>Gyro measurement range</th></tr>
+      <tr><td>TDK ICM-42688-P<sup><a href="#q20">20</a></sup></td><td>2.8&nbsp;mdps/√Hz</td><td>0.063&nbsp;°/s</td><td>up to ±2,000&nbsp;°/s</td></tr>
+      <tr><td>TDK ICM-45686<sup><a href="#q21">21</a></sup></td><td>3.8&nbsp;mdps/√Hz</td><td>0.085&nbsp;°/s</td><td>up to ±4,000&nbsp;°/s</td></tr>
+      <tr><td>Bosch BMI270<sup><a href="#q22">22</a></sup></td><td>7.0&nbsp;mdps/√Hz</td><td>0.157&nbsp;°/s</td><td>up to ±2,000&nbsp;°/s</td></tr>
+    </table>
+</div>
+
+    <p>Between the best and the worst value in this table lies a factor of 2.5 (our
+    calculation). That is measurable, and it is still not the reason why a copter flies well or
+    badly. The vibration that a running drive train sends into the board is
+    orders of magnitude above the sensor's own noise. The gyro is not the loudest
+    component in the system, but the microphone that records the volume of all the others. Anyone who
+    buys a better gyro and leaves the mounting unchanged has paid for nothing.</p>
+
+    <p>More interesting than the noise density is therefore what else the datasheet reveals.
+    The ICM-45686 states a <strong>temperature drift</strong> of ±0.005&nbsp;degrees per second per
+    degree Celsius<sup><a href="#q21">21</a></sup>. If the copter cools down by twenty degrees
+    in a climb, the gyro's zero point therefore shifts by a tenth of a degree per second (our calculation).
+    For a racing quad that is irrelevant, for a copter that is supposed to hold a
+    position for twenty minutes it is not. That is exactly why the gyros on serious autopilots
+    sit on a heated board.</p>
+
+    <p>The second look goes to the <strong>interface</strong>. The ICM-42688-P communicates either
+    via I²C at 1&nbsp;megahertz or via SPI at 24&nbsp;megahertz<sup><a href="#q20">20</a></sup>.
+    This is not a detail: with eight thousand queries per second and several registers per query,
+    the slower bus is simply not fast enough. A gyro connected via I²C
+    does not belong in the control loop of a flight controller. With finished boards you do not
+    have to check this, because no serious manufacturer does it differently. Anyone designing
+    their own has to check it.</p>
+
+    <p>And finally the power consumption, which shows where development is heading: the older
+    ICM-42688-P draws 0.88&nbsp;milliamperes in low-noise six-axis mode<sup><a href="#q20">20</a></sup>,
+    the newer ICM-45686 only 0.42<sup><a href="#q21">21</a></sup>, so less than half
+    (our calculation). On a copter with hundreds of watts of drive power this is
+    irrelevant. It is a good example of a datasheet figure that is decisive for the maker of a
+    mobile phone and meaningless for us.</p>
+
+    <h2 id="k4">4. The processor that is used for advertising</h2>
+
+    <p>Every product page shows the letter-and-number combination of the microcontroller, and
+    forums argue about it as they do about motor power. The three classic families from the
+    chip maker STMicroelectronics do indeed differ clearly:</p>
+
+    <div data-nosnippet>
+<table>
+      <tr><th>Family</th><th>Example</th><th>Clock</th><th>Flash</th><th>RAM</th></tr>
+      <tr><td>F4</td><td>STM32F405<sup><a href="#q23">23</a></sup></td><td>168&nbsp;MHz</td><td>1&nbsp;MB</td><td>not stated</td></tr>
+      <tr><td>F7</td><td>STM32F765<sup><a href="#q19">19</a></sup></td><td>216&nbsp;MHz</td><td>2&nbsp;MB</td><td>512&nbsp;KB</td></tr>
+      <tr><td>H7</td><td>STM32H753<sup><a href="#q18">18</a></sup></td><td>480&nbsp;MHz</td><td>2&nbsp;MB</td><td>1&nbsp;MB</td></tr>
+    </table>
+</div>
+
+    <p>From the F7 to the H7 the clock speed slightly more than doubles, more precisely by a factor of 2.2 (our calculation),
+    and the RAM doubles exactly. The question is what for.</p>
+
+    <p>The control loop itself does not need this performance. A PID controller on three axes is
+    a few dozen calculation steps, and even eight thousand times per second that is no
+    challenge for an F4. The processor runs short in three other places.</p>
+
+    <p><strong>First, at the filters.</strong> Every notch filter costs computing time, and modern
+    filter chains place many of them side by side. ArduPilot works it out in its
+    documentation: anyone who has three harmonics filtered on an octocopter runs
+    8&nbsp;×&nbsp;3&nbsp;=&nbsp;24 notch filters at the same time. And it warns explicitly: anyone who
+    activates too many of them has no computing cycles left, with unpredictable
+    consequences<sup><a href="#q8">8</a></sup>. This is not a theoretical warning: according to the documentation, ArduPilot's fast
+    rate loop runs cleanly on H7 autopilots, while
+    F4 systems may not be able to sustain the increased load<sup><a href="#q14">14</a></sup>.</p>
+
+    <p><strong>Second, at the flash memory.</strong> In its hardware list ArduPilot states
+    soberly that most F4 boards do not contain all features because of the flash
+    limit. Anyone who needs a particular feature has to have a tailored firmware built
+    from which other things have been removed<sup><a href="#q15">15</a></sup>. INAV has drawn the
+    consequence and ended support for the small F411 after version&nbsp;7.1.2<sup><a href="#q23">23</a></sup>. Betaflight still builds firmware for it,
+    but no longer accepts new boards with the F411 because of too few connections and too little
+    flash<sup><a href="#q25">25</a></sup>. So here the processor does not limit the
+    speed but the range of features.</p>
+
+    <p>In addition, the field has broadened. For boards with many connections or more than
+    four motor outputs Betaflight recommends the H743, for small and inexpensive boards, besides the
+    STM32G4, also the AT32F435 from the Chinese manufacturer Artery and the RP2350 from Raspberry
+    Pi<sup><a href="#q25">25</a></sup>. F4 and F7 remain fine for simple boards with four
+    motor outputs<sup><a href="#q25">25</a></sup>.</p>
+
+    <p><strong>Third, at the number of connections.</strong> We come to this in detail in chapter&nbsp;8:
+    it depends on the package of the microcontroller and not on its clock speed, but
+    when upgrading it most often becomes the actual reason for a change.</p>
+
+    <p>So anyone who talks about processors on the flight controller is mostly talking about the wrong
+    number. The large autopilots take this to the extreme: they place a
+    second processor, twenty times slower, alongside the fast H7 and entrust their
+    safety to that one of all things. Why this is not a contradiction is explained in the
+    autopilot guide.</p>
+
+    <h2 id="k5">5. Loop rate and sampling</h2>
+    <!-- bild:start flight-controller-looprate -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/flight-controller-looprate.jpg" alt="Render: a disc divided into segments with an arrow running around it, with a German caption in the image that reads „Loop-Rate: 8k · 4k“"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The loop rate says how often per second the control loop is run through completely. At 8&nbsp;kilohertz the controller has 125&nbsp;microseconds per pass. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende flight-controller-looprate -->
+
+    <p>The second big advertising figure is the loop rate, usually given as “8k” or “4k”. It
+    says how often per second the control loop is run through completely. Betaflight offers
+    8&nbsp;kilohertz, 4&nbsp;kilohertz and 2&nbsp;kilohertz<sup><a href="#q3">3</a></sup>. Converted
+    into time, the controller thus has 125, 250 or 500&nbsp;microseconds per pass
+    available (our calculation).</p>
+
+    <p>A look over the fence shows that this number says less than it promises.
+    ArduPilot controls on Pixhawk hardware at a twentieth of this rate, and
+    survey copters fly more calmly with it than most racing quads. How this fits together
+    is explained in the autopilot guide. Here the
+    conclusion is enough: the loop rate alone says little about flight quality.</p>
+
+    <p>Why it still matters is explained by the <strong>sampling theorem</strong>. A
+    digital system can only capture oscillations cleanly whose frequency is below half of
+    its sampling rate. Everything above that is not simply ignored, but appears as a
+    false, lower frequency in the signal (technical term: aliasing) and can then no longer be
+    distinguished from a real movement.</p>
+
+    <p>Let us work this through for a real copter. For the fundamental frequency of the
+    motors ArduPilot states around 200&nbsp;hertz for smaller copters and around 100&nbsp;hertz for larger
+    machines<sup><a href="#q13">13</a></sup>. But the disturbing energy does not sit only on
+    this fundamental frequency, but also on its multiples. Filtering three harmonics is considered
+    usual<sup><a href="#q8">8</a></sup>. With a fundamental frequency of 200&nbsp;hertz the range
+    to be captured thus extends to 600&nbsp;hertz (our calculation). An 8-kilohertz system can
+    represent frequencies up to 4,000&nbsp;hertz and therefore has 6.7 times the headroom (our
+    calculation), and that is comfortable.</p>
+
+    <p>One separation that cannot be seen from the outside is important here: filtering does not
+    necessarily happen at the rate of the control loop. In the Betaflight world the second
+    gyro low-pass works at the speed of the gyro loop and not at that of the
+    PID loop. If you switch it off at a 4&nbsp;kilohertz PID rate, a simple
+    two-point average steps in automatically<sup><a href="#q3">3</a></sup>. At 2&nbsp;kilohertz
+    a 500-hertz low-pass is, according to the documentation, simply indispensable<sup><a href="#q4">4</a></sup>.
+    Anyone who lowers the loop rate to save computing time therefore has to filter harder at the same time and
+    buys back the saved computing time with delay.</p>
+
+    <p>One last, underestimated point: the loop rate has to match the motor protocol.
+    Betaflight recommends DShot300 for 4-kilohertz loops and DShot600 for
+    8-kilohertz loops<sup><a href="#q3">3</a></sup>, so that every pass can actually get its command
+    out. And the documentation points to a trap that you cannot see anywhere. An
+    error of one per cent in the loop time shifts the RPM-tracked notch filters by
+    one per cent against the frequency they are supposed to hit<sup><a href="#q3">3</a></sup>. An
+    overclocked board that does not run quite cleanly therefore measurably filters off target.</p>
+
+    <h2 id="k6">6. Filters: the real lever</h2>
+    <!-- bild:start flight-controller-filter -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/flight-controller-filter.jpg" alt="Render: two offset curve bands as a low-pass, next to them the cards „PT1 · 100 Hz“, „≈ 1 ms“ and „45° Phase“"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Every filter buys calm with delay: a simple low-pass at 100&nbsp;hertz costs around one millisecond. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende flight-controller-filter -->
+
+    <p>This is the core of this article. If you remember one thing from ten chapters,
+    make it this one.</p>
+
+    <p>The gyro measures everything that moves the board. It does not distinguish between the
+    rotation that the pilot commanded and the trembling that a slightly unbalanced propeller
+    produces. Both arrive at the controller as the same sequence of numbers. The controller in turn, more precisely
+    its D term, reacts particularly sensitively to fast changes and therefore amplifies the
+    trembling instead of ignoring it. In the end the vibration lands as high-frequency
+    jitter on the motors, which heat up and in the worst case burn out. Betaflight
+    puts it bluntly: a D term that is too high can burn the
+    motors<sup><a href="#q1">1</a></sup>, and PX4 describes the same relationship with
+    twitching motors that get hot<sup><a href="#q17">17</a></sup>.</p>
+
+    <p>The task of the filters is to remove this disturbance before the controller sees it. The
+    price for that is always the same: <strong>delay</strong>.</p>
+
+    <h3>What a filter costs</h3>
+
+    <p>A filter works by combining the current measured value with past ones. In doing so
+    it inevitably looks into the past, and its output lags behind its input.
+    The Betaflight documentation gives concrete numbers for this. A simple first-order
+    low-pass (technical term: PT1) delays by around one
+    millisecond at a cutoff frequency of 100&nbsp;hertz and shifts the phase at the cutoff frequency by 45&nbsp;degrees. A steeper
+    second-order filter (technical term: biquad) delays by around two
+    milliseconds at the same cutoff frequency and shifts the phase by 90&nbsp;degrees<sup><a href="#q6">6</a></sup>. In return it
+    rolls off twice as steeply beyond the cutoff frequency, namely at 12 instead of 6&nbsp;decibels per
+    octave<sup><a href="#q6">6</a></sup>. Since version&nbsp;2026.6 Betaflight computes this
+    filter type internally in a different, more economical way and calls the setting SVF instead of BIQUAD.
+    According to the project this changes nothing in the filter behaviour<sup><a href="#q26">26</a></sup>. In newer
+    versions graduated variants are added:
+    a PT2 delays around 60&nbsp;per cent more than a PT1, a PT3 twice as
+    much<sup><a href="#q4">4</a></sup>.</p>
+
+    <p>One millisecond sounds harmless, so let us put it into proportion. At a loop rate of
+    8&nbsp;kilohertz, 125&nbsp;microseconds is one pass. One millisecond of filter delay
+    therefore corresponds to eight complete passes of the control loop (our calculation). The controller
+    calculates eight times with data that is already out of date. Let us take a rotation rate of
+    500&nbsp;degrees per second, which is usual in aerobatics. Then the actual attitude at the end of this
+    millisecond is half a degree off the measured one (our calculation). With the
+    biquad it is a whole degree.</p>
+
+    <p>This is the reason why the discussion about loop rates mostly misses the point. The
+    difference between 4 and 8&nbsp;kilohertz is 125&nbsp;microseconds. The difference
+    between a well set and a badly set filter is a multiple of that.</p>
+
+    <h3>The four tools</h3>
+
+    <p>The whole development of recent years follows from this calculation. You want as little
+    low-pass as possible and instead filters that hit only exactly the disturbing frequency.
+    The Betaflight documentation says exactly that: the combination of a notch filter and a
+    low-pass set high delays less than a low-pass
+    alone<sup><a href="#q6">6</a></sup>. Four tools are available.</p>
+
+    <p><strong>The low-pass</strong> lets everything below a cutoff frequency through and attenuates
+    everything above it. In its beginner recommendation Betaflight sets it to 100&nbsp;hertz for
+    the gyro and 110&nbsp;hertz for the D term<sup><a href="#q1">1</a></sup>. With a
+    rough build you go lower, to 80 or 50&nbsp;hertz, and buy the calm with more
+    delay<sup><a href="#q1">1</a></sup>.</p>
+
+    <p><strong>The dynamic low-pass</strong> shifts this cutoff frequency with the throttle. The
+    reasoning behind it is simple: at low throttle the motor turns slowly, the disturbance frequency is
+    low, so the filter has to reach low. At high throttle the disturbance frequency is high, and the
+    filter may retreat, which saves delay. Betaflight introduced this with
+    version&nbsp;4.0 and recommends as the upper value 450 to 500&nbsp;hertz for a
+    five-inch copter, 600 to 650 for smaller and 300 to 350 for large
+    copters<sup><a href="#q5">5</a></sup>. In version&nbsp;4.1 the first gyro low-pass worked
+    dynamically between 200 and 500&nbsp;hertz, the second fixed at 250&nbsp;hertz. For the D term
+    it was 70 to 170 dynamic and 150 fixed<sup><a href="#q2">2</a></sup>.</p>
+
+    <p><strong>The dynamic notch filter</strong> goes one step further. Instead of attenuating
+    broadly, it uses frequency analysis to find the strongest disturbance in the signal and places a narrow
+    notch exactly on it. Betaflight allows up to five such notches per axis, with two or
+    three usually being enough<sup><a href="#q4">4</a></sup>. The narrowness of the notch is controlled by the
+    quality factor&nbsp;Q, and values around 300 to 450 are considered suitable for
+    freestyle<sup><a href="#q4">4</a></sup>. ArduPilot offers the same under the name In-Flight FFT
+    as one of several operating modes of its harmonic
+    notch filter<sup><a href="#q8">8</a></sup>.</p>
+
+    <p><strong>The RPM filter</strong> is the cleanest solution, because it does not search but
+    knows. For this, every ESC reports back the actual rotational speed of its motor. The flight
+    controller then places the notch without detour exactly where the disturbance arises, and makes
+    it follow the throttle in real time. ArduPilot knows several routes to the same number for this: an
+    external RPM sensor, the telemetry of the ESC, an estimate from the throttle position or
+    the frequency analysis mentioned above<sup><a href="#q8">8</a></sup><sup><a href="#q11">11</a></sup><sup><a href="#q12">12</a></sup>.</p>
+
+    <p><em>This is where the boundary to the next guide runs.</em> How this rotational speed technically
+    comes back, that is, bidirectional DShot and the telemetry of the ESC, belongs to the ESC.
+    ArduPilot names the four DShot speeds from 150 to 1,200&nbsp;kilobaud and identifies
+    bidirectional DShot as a property of certain
+    ESCs<sup><a href="#q16">16</a></sup>, and everything else on this belongs in the <a href="../ratgeber-esc.html">ESC guide</a>. Here we
+    are only interested in what the filter does with the number once it has arrived.</p>
+
+    <h3>What the filter does with the rotational speed</h3>
+
+    <p>It places notches. And not one per motor, but one per motor <em>and</em>
+    harmonic <em>and</em> axis. ArduPilot works this out itself in its documentation: an
+    octocopter with three harmonics results in 24&nbsp;notch filters<sup><a href="#q8">8</a></sup>.
+    Notches up to sixteen times the fundamental frequency are possible, but three are considered the
+    safe range<sup><a href="#q8">8</a></sup>. The bandwidth of each notch is usually
+    set to half the centre frequency<sup><a href="#q11">11</a></sup>. If you track
+    individual motors separately, ArduPilot recommends a ratio of four instead of two in order to
+    reduce the phase shift<sup><a href="#q12">12</a></sup>.</p>
+
+    <p>At low rotational speed this stops working, because the disturbance frequency is then so
+    low that the notch would filter out the real flight movement as well. Betaflight therefore fades the
+    RPM filter in only from 80&nbsp;hertz and uses a transition range of
+    50&nbsp;hertz for this<sup><a href="#q4">4</a></sup>. 80&nbsp;hertz corresponds to 4,800&nbsp;revolutions
+    per minute (our calculation). A higher value of 100&nbsp;hertz, which the
+    documentation gives for more powerful builds<sup><a href="#q4">4</a></sup>, corresponds to
+    6,000&nbsp;revolutions (our calculation). ArduPilot solves the same problem with a lower
+    frequency limit that the filter does not go below<sup><a href="#q11">11</a></sup><sup><a href="#q12">12</a></sup>.</p>
+
+    <p>When the RPM filter is running, the task of the dynamic notch filter changes: it no longer has to
+    search for the motor disturbance, but only to clean up what is left. Betaflight
+    therefore recommends setting it narrower and sharper, with a width of 0 instead of 8
+    per cent and a quality factor of 250 instead of 120<sup><a href="#q2">2</a></sup><sup><a href="#q3">3</a></sup>.
+    You should not switch it off.</p>
+
+    <p>Because the interplay quickly becomes confusing, ArduPilot has built in a way to make
+    the disturbance visible in the first place. The batch sampling of the IMU logs the
+    sensor data before and after the filter. This lets you see afterwards what the filter hit
+    and what it did not<sup><a href="#q13">13</a></sup>. As an example the documentation
+    shows a five-inch copter without a notch filter with a clear peak at
+    180&nbsp;hertz and a smaller second harmonic<sup><a href="#q13">13</a></sup>.
+    Filter work that is based on measurement instead of trial and error is the only kind that is
+    worthwhile.</p>
+
+    <h2 id="k7">7. The PID controller</h2>
+
+    <p>Behind the filters sits the actual controller. It is named after its three
+    terms, which have meanwhile been joined by a fourth.</p>
+
+    <p><strong>P for proportional.</strong> This term reacts to the current error:
+    the larger it is, the harder the term pushes against it. Betaflight describes it as the
+    adjustment for how tightly the machine follows the sticks, and gives 46
+    to 50 for roll and pitch as the starting value<sup><a href="#q1">1</a></sup>. Too much P produces fast
+    oscillations.</p>
+
+    <p><strong>I for integral.</strong> This term sums up the error over time
+    and thus works against everything that pushes permanently: crosswind, a lopsided payload,
+    a slightly warped arm. If it is too small, the copter slides “as if on ice”. If it is too
+    large, it feels stiff<sup><a href="#q1">1</a></sup>. Starting value in Betaflight:
+    45 to 50<sup><a href="#q1">1</a></sup>.</p>
+
+    <p><strong>D for derivative.</strong> This term does not react to the error
+    but to its rate of change, and so brakes the movement before it overshoots
+    the target. It is the damping of the system and the reason why
+    chapter&nbsp;6 is so long. It amplifies every bit of noise in the signal many times over and is
+    the only term that can destroy motors<sup><a href="#q1">1</a></sup>. Starting value
+    25 to 27 for roll and pitch, zero for yaw<sup><a href="#q1">1</a></sup>. A low-pass set
+    low on the D term is not optional.</p>
+
+    <p><strong>Feedforward.</strong> The three classic terms have a
+    common weakness: they only act once an error has already arisen.
+    Feedforward instead looks at the stick movement itself and sends a
+    suitable command to the motors as soon as the stick is deflected, without waiting for the error. It is
+    only active during stick movements, cannot, according to the documentation, trigger an oscillation
+    regardless of its size, and also works on the yaw axis, which needs no
+    D<sup><a href="#q1">1</a></sup>. Default value 100<sup><a href="#q1">1</a></sup>.
+    Too much of it leads to overshoot at the start of a flip<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>Two additions that often cause confusion in practice also belong here. The
+    first is the throttle-dependent reduction of the controller terms (technical term: TPA), which in Betaflight
+    takes effect from a throttle point of 25&nbsp;per cent<sup><a href="#q1">1</a></sup>: at high throttle
+    the motors react more strongly, so the controller may act more gently. The second is
+    air mode (technical term: Airmode). It prevents the controller from losing control when the throttle is
+    fully closed, by raising the total thrust instead of allowing negative motor
+    commands. PX4 rightly points out that a strongly oscillating copter can
+    climb unintentionally as a result<sup><a href="#q17">17</a></sup>.</p>
+
+    <h2 id="k8">8. The connections where things really get stuck</h2>
+
+    <p>When upgrading, it is rarely the computing power that fails. It is the connections, and
+    mostly the serial ones (technical term: UART). Let us work it through on a widespread
+    board. The SpeedyBee F405&nbsp;V4, which was widespread for a long time and which the manufacturer no longer
+    offers, has six UARTs, of which one is permanently assigned to the
+    Bluetooth connection and one permanently to the ESC
+    telemetry<sup><a href="#q24">24</a></sup>. Four remain free (our calculation).</p>
+
+    <p>Four sounds like enough until you list what wants a UART. These are the
+    receiver of the radio link, the video transmitter for its remote control, a GPS module, possibly a
+    telemetry link to the ground, possibly the control line of a camera. Anyone who wants all
+    of that is over budget before connecting the first sensor. That is
+    the most common real reason to replace a board.</p>
+
+    <p>The other connections are divided between two tasks. The <strong>I²C bus</strong>
+    takes slow sensors, typically the barometric pressure sensor and the magnetic field sensor.
+    For the gyro it is too slow, as shown in chapter&nbsp;3. And the
+    <strong>motor outputs</strong> carry the throttle protocol, usually one of the four
+    DShot speeds from 150 to 1,200&nbsp;kilobaud<sup><a href="#q16">16</a></sup>.</p>
+
+    <p>The way out of the UART shortage is to replace the individual lines with a
+    shared bus, and that is exactly what the large autopilots do with CAN. On
+    FPV boards you almost never find it. How it works and what it saves is explained
+    in the autopilot guide.</p>
+
+    <h3>The blackbox</h3>
+
+    <p>One connection deserves special attention, because it is often overlooked when buying and
+    later is the most important one: the storage for the flight log. Betaflight records
+    around thirty state variables there, on average 28&nbsp;bytes per record, at a typical
+    sampling rate of 900&nbsp;hertz, which gives about 25,000&nbsp;bytes per
+    second<sup><a href="#q7">7</a></sup>. The cross-check confirms this: 28&nbsp;bytes times
+    900&nbsp;records is 25,200&nbsp;bytes per second (our calculation).</p>
+
+    <p>The SpeedyBee mentioned takes a microSD card of up to 4&nbsp;gigabytes for
+    this<sup><a href="#q24">24</a></sup>. At this data rate that is enough for around
+    47&nbsp;hours of recording (our calculation), so for more flights than the batteries of one
+    summer can deliver. The difference from a board with soldered-on flash memory is
+    therefore not theoretical. There it is over after a few minutes, and exactly the flight in which
+    the problem occurred is then not recorded.</p>
+
+    <p>What the log contains is the reason for all the effort. Every record
+    carries the running number of the control pass and a timestamp in
+    microseconds<sup><a href="#q7">7</a></sup>, plus stick positions, gyro values,
+    intermediate results of the controller and motor commands<sup><a href="#q7">7</a></sup>. This makes
+    it possible after a crash to trace whether the receiver failed, whether the controller
+    oscillated or whether a motor could no longer keep up. Without a log, all that is left is
+    guessing.</p>
+
+    <h3>The power supply</h3>
+
+    <p>The flight controller also supplies the small consumers on board. The SpeedyBee mentioned
+    delivers 5&nbsp;volts at 3&nbsp;amperes, 9&nbsp;volts at 3&nbsp;amperes, plus 3.3&nbsp;volts at
+    500&nbsp;milliamperes and 4.5&nbsp;volts at 1&nbsp;ampere, with an input range of three
+    to six cells<sup><a href="#q24">24</a></sup>. The 5-volt rail thus provides
+    15&nbsp;watts (our calculation), the 9-volt rail 27&nbsp;watts (our calculation).
+    The second rail is not a luxury: analogue video transmitters run considerably cleaner
+    on 9&nbsp;volts, and anyone who runs them on 5&nbsp;volts brings interference into the picture.</p>
+
+    <p>What these rails do not have is a current limit per connection. A short circuit
+    at one connector takes the whole board with it here. Autopilots do this differently: they
+    limit the current per connection group<sup><a href="#q18">18</a></sup>.</p>
+
+    <h2 id="k9">9. Installation: where most points are given away</h2>
+    <!-- bild:start flight-controller-montage -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/flight-controller-montage.jpg" alt="Render: a populated circuit board on four grey dampers above a carbon fibre plate, with a German caption in the image that reads „Die Montage“"
+        width="1200" height="675" loading="lazy">
+      <figcaption>How much the board moves is decided by the mounting. ArduPilot recommends squares of foam or gel at the corners of the board. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende flight-controller-montage -->
+
+    <p>A chapter about adhesive tape after eight chapters about electronics seems like a step down. It
+    is the opposite. The gyro measures what moves the board, and how much the board
+    moves is decided by the mounting.</p>
+
+    <p>ArduPilot gives clear limits. Vibration values below 30&nbsp;metres per second
+    squared are normally harmless, above 60 there are almost always problems with
+    position or altitude hold<sup><a href="#q9">9</a></sup>. What is measured is the
+    standard deviation of the accelerometer, separately for the three
+    axes<sup><a href="#q9">9</a></sup>. Converted into multiples of gravitational acceleration, that
+    is 3.1&nbsp;g as the upper limit of what is harmless and 6.1&nbsp;g as the value at which things
+    almost certainly go wrong (our calculation). The distance to the clipping limit of
+    16&nbsp;g from chapter&nbsp;2 is thus, at the limit of 30, a good five times the
+    standard deviation (our calculation). That explains why clipping already occurs
+    long before the mean value looks worrying.</p>
+
+    <p>It is revealing that ArduPilot infers the cause from the distribution across the axes.
+    If X and Y are raised together, this points to motor bearings or a propeller imbalance. If only
+    one of the two axes is raised, the cause is the fastening of the flight controller. If Z is
+    raised, the propeller tracking is off or the motor has vertical
+    play<sup><a href="#q9">9</a></sup>. This allows a cause to be narrowed down without
+    taking the copter apart.</p>
+
+    <p>For the damping itself ArduPilot gives concrete recommendations: squares of one to two
+    centimetres made of foam or gel at the corners of the board, alternatively a suspension on
+    nylon O-rings<sup><a href="#q10">10</a></sup>. The decisive point is a statement that contradicts
+    gut feeling: the board does not need a range of movement that is larger than
+    the amplitude of the vibration. The suspension must therefore remain short-coupled so that
+    the sensor does not tilt relative to the airframe<sup><a href="#q10">10</a></sup>. Softer is
+    not better. Anyone who packs the flight controller in cotton wool ends up measuring the movement of the
+    cotton wool.</p>
+
+    <p>The same relationship applies to the camera and weighs even more heavily there, because
+    additional mass hangs on the damping. And the cause itself, that is, the imbalance of the
+    propeller and the blade passing frequency, is covered in the
+    <a href="../ratgeber-propeller.html">propeller guide</a>. The order of work is
+    therefore given: first balance, then mount, then filter. Anyone who reverses this order
+    filters away problems they need not have had, and pays for it with
+    delay.</p>
+
+    <p>Two practical points to finish. First, the <strong>orientation</strong>: almost every
+    firmware allows the board to be installed rotated, but the setting has to be correct, otherwise
+    the copter controls on the wrong axis. Second, the <strong>temperature</strong>: the
+    temperature drift of the gyro mentioned in chapter&nbsp;3 cannot be turned off on the FPV board,
+    but it can on the autopilot, whose sensor board is heated and additionally mechanically decoupled.
+    With a serious payload that is not an accessory but part of the design.</p>
+
+    <h2 id="k10">10. How we choose</h2>
+
+    <p>From everything above follows an order that has proven itself for us.</p>
+
+    <p><strong>First, the firmware.</strong> It decides the range of features and thus
+    the memory required. Freestyle and racing means Betaflight, and the question hardly
+    arises: the entire filter development described in chapter&nbsp;6 comes from this environment.
+    A copter that is supposed to fly a route means INAV, which emerged from Betaflight
+    and adds waypoint missions, return to home as well as position and altitude hold
+    to it<sup><a href="#q23">23</a></sup>. A copter that carries a payload over other people's land
+    or carries out a survey means ArduPilot or PX4 and then also needs different
+    hardware. That is the subject of the upcoming
+    autopilot guide.</p>
+
+    <p><strong>Second, the connections.</strong> Count what needs a UART and add
+    two. This calculation, not the processor clock speed, decides whether the board still fits in two
+    years.</p>
+
+    <p><strong>Third, the storage for the log.</strong> An SD card instead of a
+    soldered-on flash chip. The first crash pays back the extra cost.</p>
+
+    <p><strong>Fourth, the processor.</strong> F4 is enough for Betaflight on a five-inch copter.
+    You take an H7 if ArduPilot or PX4 are to run<sup><a href="#q15">15</a></sup>, if
+    many notch filters work at the same time<sup><a href="#q8">8</a></sup> or if the fast
+    rate loop is to be used<sup><a href="#q14">14</a></sup>. For everything else it is
+    a reserve you have paid for.</p>
+
+    <p><strong>Fifth, the gyro.</strong> Honestly: take what is fitted. The
+    ICM-42688-P is practically standard on FPV boards, Betaflight explicitly recommends it to
+    manufacturers<sup><a href="#q25">25</a></sup>, and at 2.8&nbsp;millidegrees per second per
+    root hertz it is good enough<sup><a href="#q20">20</a></sup>. The BMI270, by contrast, is no longer recommended by
+    Betaflight for new boards, because its gyro is not
+    calibrated<sup><a href="#q25">25</a></sup>. The difference between two
+    gyros disappears behind the difference between two mountings.</p>
+
+    <p>You can find boards that fit this order at our partner FPV24. We fit the OddityRC
+    H743 ourselves. It and the Kakute H7 have an SD card for the log, the
+    others store on a soldered-on chip.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/oddityrc/oddityrc-h743-fc-flight-controller?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View OddityRC H743 (H743, microSD slot, CAN bus, fitted in our own build) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/holybro/holybro-kakute-h7-flight-controller-mit-bluetooth-barometer?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View Holybro Kakute H7 (H743, ICM-42688-P, microSD slot) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/sequre/sequre-h743-v2-4-8s-dual-bec-x8-flight-controller-fc?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View Sequre H743 V2 (H743, ICM-42688-P, for 4 to 8 cells) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/geprc/geprc-f405-hd-v3-fc-flight-controller-fpv?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View GEPRC F405 HD V3 (F405, ICM-42688-P, inexpensive entry point) at FPV24 (Ad)</a><br>
+      <a href="https://www.fpv24.com/de/diatone/diatone-mamba-mk5-f435-ai-fpv-fc-flight-controller?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View Diatone Mamba MK5 F435 (AT32F435, ICM-42688-P) at FPV24 (Ad)</a>
+    </p>
+
+    <h3>What this means for our builds</h3>
+
+    <p>For the 10-inch build and for freestyle five-inch copters this order means: Betaflight,
+    F4 or F7, SD card instead of soldered-on flash, enough UARTs for receiver and video transmitter. All
+    the time saved goes into the mounting and the filter chain. A more expensive gyro
+    or a faster processor would not appear anywhere on this list.</p>
+
+    <p>For the 13-inch long-range build the answer is different, because GPS, compass and
+    power measurement are added there and the copter flies over other people's land. We take this calculation
+    to its conclusion in the autopilot guide.</p>
+
+    <p>And one last point that is in no product description: the flight controller is
+    the only component on the copter that you can still question after the crash. Anyone who reads out the
+    log instead of swapping parts finds the cause. Anyone who swaps parts
+    finds it again next time.</p>
+
+    <p>If you are unsure which combination of firmware and board suits your project,
+    talk to us before you order.</p>
+
+    <p class="abstand">
+      <a href="../ratgeber-motoren.html">➜ Related: the motor guide</a><br>
+      <a href="../ratgeber-propeller.html">➜ Related: the propeller guide</a><br>
+      <a href="../ratgeber-funk-kommunikation.html">➜ Related: radio and communication</a><br>
+      <a href="../ratgeber-teileliste-13-build-1.html">➜ Related: parts list for the 13-inch build</a><br><br>
+      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+    </p>
+
+    <p class="muted klein abstand-gross">
+      This guide does not replace an individual technical assessment. All information is provided without
+      guarantee. Where we have calculated instead of measured, this is stated explicitly. All
+      sources were retrieved and checked in November 2026.
+    </p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">Betaflight, “PID Tuning Guide”. Effect of P, I, D and feedforward,
+        starting values 46 to 50 (P), 45 to 50 (I), 25 to 27 (D) for roll and pitch, D on yaw
+        zero, feedforward 100 and its property of not being able to trigger an oscillation; gyro
+        and PID loop 8 kHz, gyro low-pass 100 Hz, D low-pass 110 Hz, values for rough
+        builds, ranges of the dynamic notch filter, TPA breakpoint at 25 per cent throttle,
+        warning that D set too high can burn the motors:
+        <a href="https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide" rel="noopener" target="_blank">betaflight.com, PID Tuning Guide</a></li>
+      <li id="q2">Betaflight, “Betaflight 4.1 Tuning Notes”. Double PT1 low-passes, gyro low-pass 1
+        dynamic 200 to 500 Hz and low-pass 2 fixed 250 Hz, D low-pass 1 dynamic 70 to 170 Hz
+        and low-pass 2 fixed 150 Hz, dynamic notch filter with width 8 and quality factor 120 without
+        RPM filter versus width 0 and quality factor 250 with RPM filter, statement that a PT1 at
+        the same cutoff frequency delays less than a biquad:
+        <a href="https://betaflight.com/docs/wiki/tuning/4-1-Tuning-Notes" rel="noopener" target="_blank">betaflight.com, 4.1 Tuning Notes</a></li>
+      <li id="q3">Betaflight, “Betaflight 4.2 Tuning Notes”. Loop rates 8k, 4k and 2k,
+        assignment of DShot300 to 4k and DShot600 to 8k, recommendation of RPM-based filtering,
+        settings of the dynamic notch filter with and without RPM filter, upper limit of the
+        dynamic notch filter of 600 Hz, gyro low-pass 2 at gyro loop speed with
+        automatic two-point averaging at 4k, note that one per cent error in the
+        loop time shifts the notch filters by one per cent:
+        <a href="https://betaflight.com/docs/wiki/tuning/4-2-Tuning-Notes" rel="noopener" target="_blank">betaflight.com, 4.2 Tuning Notes</a></li>
+      <li id="q4">Betaflight, “Betaflight 4.3 Tuning Notes”. Up to five notches per axis with
+        usually two to three needed, quality factor 300 to 450 for freestyle, fade-in of the
+        RPM filter from 80 Hz with a 50 Hz transition range and 100 Hz as a performance-oriented
+        alternative, necessity of a 500-Hz low-pass with 2k loops, PT2 around 60 per cent
+        and PT3 around 100 per cent more delay than PT1:
+        <a href="https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes" rel="noopener" target="_blank">betaflight.com, 4.3 Tuning Notes</a></li>
+      <li id="q5">Betaflight, “Betaflight 4.0 Tuning Notes”. Introduction of the dynamic
+        low-pass, recommended upper cutoff frequencies of 450 to 500 Hz for five-inch copters, 600 to
+        650 Hz for 3-inch and 4-inch copters and 300 to 350 Hz for larger copters, reasoning for the
+        lower delay at high rotational speed, roll-off slope of the biquad:
+        <a href="https://betaflight.com/docs/wiki/tuning/4-0-Tuning-Notes" rel="noopener" target="_blank">betaflight.com, 4.0 Tuning Notes</a></li>
+      <li id="q6">Betaflight, “Gyro and Dterm Filtering Recommendations 3.1”. Delay of a
+        PT1 of around 1 ms at a 100 Hz cutoff frequency and phase shift of 45 degrees, delay
+        of a biquad of around 2 ms and phase shift of 90 degrees, roll-off slope 6 versus
+        12 decibels per octave, statement that a notch filter plus a high low-pass delays
+        less than a low-pass alone:
+        <a href="https://betaflight.com/docs/wiki/guides/archive/Gyro-And-Dterm-Filtering-Recommendations-3-1" rel="noopener" target="_blank">betaflight.com, Gyro and Dterm Filtering 3.1</a></li>
+      <li id="q7">Betaflight, “Blackbox Internals”. Around 30 recorded state variables at
+        an average of 28 bytes per record and a 900 Hz sampling rate, resulting in around 25,000 bytes per
+        second, frame types I, P, G, H, S and E, mandatory fields loop counter and timestamp in
+        microseconds, adjustable logging fractions:
+        <a href="https://betaflight.com/docs/development/Blackbox-Internals" rel="noopener" target="_blank">betaflight.com, Blackbox Internals</a></li>
+      <li id="q8">ArduPilot, “Managing Gyro Noise with the Dynamic Harmonic Notch Filters”.
+        Operating modes of the harmonic notch filter (static, throttle-based, RPM sensor,
+        ESC telemetry, in-flight frequency analysis), notches up to sixteen times the
+        fundamental frequency, three harmonics as the safe range, worked example of an octocopter with
+        8 × 3 = 24 notch filters, warning against using up the computing cycles:
+        <a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" rel="noopener" target="_blank">ardupilot.org, Dynamic Harmonic Notch Filters</a></li>
+      <li id="q9">ArduPilot, “Measuring Vibration”. Limits of 30 m/s² as normally
+        harmless and 60 m/s² as almost always problematic, definition of VibeX, VibeY and
+        VibeZ as the standard deviation of the accelerometer, clipping counter on
+        reaching 16 g, assignment of raised axes to bearing damage, propeller imbalance,
+        fastening or propeller tracking:
+        <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" rel="noopener" target="_blank">ardupilot.org, Measuring Vibration</a></li>
+      <li id="q10">ArduPilot, “Vibration Damping”. Damping methods with foam or
+        gel squares of 1 to 2 cm at the corners, suspension on nylon O-rings, principle that
+        the board needs no larger range of movement than the vibration amplitude and
+        that the suspension must remain short-coupled:
+        <a href="https://ardupilot.org/copter/docs/common-vibration-damping.html" rel="noopener" target="_blank">ardupilot.org, Vibration Damping</a></li>
+      <li id="q11">ArduPilot, “RPM Sensor based Notch”. Operating modes 2 and 5 of the harmonic
+        notch filter, reference value when the reported rotational speed deviates, lower frequency limit of the
+        filter, bandwidth as half the centre frequency:
+        <a href="https://ardupilot.org/copter/docs/common-rpm-based-notch.html" rel="noopener" target="_blank">ardupilot.org, RPM Sensor based Notch</a></li>
+      <li id="q12">ArduPilot, “Throttle Based Notch”. Estimate of the disturbance frequency from the
+        throttle position with the hover thrust as the reference point, formula for the reference value,
+        tracking below hover throttle, ratio of frequency to bandwidth of 4:1
+        instead of 2:1 when tracking individual motors to reduce the phase shift:
+        <a href="https://ardupilot.org/copter/docs/common-throttle-based-notch.html" rel="noopener" target="_blank">ardupilot.org, Throttle Based Notch</a></li>
+      <li id="q13">ArduPilot, “Measuring Vibration with IMU Batch Sampler”. Default
+        sampling of the sensor backend at 1 kHz and adjustability to 2 to the power of N kHz,
+        logging of the sensor data before and after the filter, example of a five-inch copter with a
+        disturbance peak at 180 Hz and a weaker second harmonic, typical motor fundamental frequencies
+        of around 200 Hz for small and around 100 Hz for large copters, statement that
+        vibration above 100 Hz causes attitude and position problems:
+        <a href="https://ardupilot.org/copter/docs/common-imu-batchsampling.html" rel="noopener" target="_blank">ardupilot.org, IMU Batch Sampler</a></li>
+      <li id="q14">ArduPilot, “Aggressive Rate Loop Tuning”. Main loop for example at 400 Hz,
+        corresponding to 2.5 ms, fast rate loop up to 4 kHz in its own thread,
+        gyro sampling rate via INS_GYRO_RATE, recommendations for filter cutoff frequencies, statement
+        of the higher computing load and that F4 systems may not be able to sustain it,
+        whereas H7 autopilots can:
+        <a href="https://ardupilot.org/copter/docs/high-loop-rate-tuning.html" rel="noopener" target="_blank">ardupilot.org, Aggressive Rate Loop Tuning</a></li>
+      <li id="q15">ArduPilot, “Autopilot Hardware Options”. Statement that most
+        F4 boards do not contain all features because of the flash limit and that a
+        tailored firmware has to be built for this, list of the selection criteria for an
+        autopilot (sensor redundancy, outputs, serial interfaces, external buses, analogue
+        inputs and outputs, built-in features, size, price):
+        <a href="https://ardupilot.org/copter/docs/common-autopilots.html" rel="noopener" target="_blank">ardupilot.org, Autopilot Hardware Options</a></li>
+      <li id="q16">ArduPilot, “DShot ESCs”. The four speeds DShot150, 300, 600 and
+        1200 with 150 to 1,200 kilobaud and their recommended uses, bidirectional DShot as a
+        property of certain ESCs, restrictions on the motor outputs on boards with an
+        input-output processor:
+        <a href="https://ardupilot.org/copter/docs/common-dshot-escs.html" rel="noopener" target="_blank">ardupilot.org, DShot ESCs</a></li>
+      <li id="q17">PX4, “Multicopter PID Tuning Guide”. Typical value ranges of the rate controller
+        of 0.01 to 0.04 for P and D and 0.5 to 8 for I depending on the size of the aircraft, twitching
+        motors that get hot as a consequence of a D term that is too high, procedure in steps of 20
+        to 30 per cent and 5 to 10 per cent for fine-tuning, effect of air mode and note
+        on unintended climbing with strong oscillations:
+        <a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter.html" rel="noopener" target="_blank">docs.px4.io, Multicopter PID Tuning Guide</a></li>
+      <li id="q18">PX4 and Holybro, “Pixhawk 6X”. STM32H753 with 480 MHz, 2 MB flash and 1 MB RAM,
+        input-output processor STM32F100 with 24 MHz and 8 KB memory, three ICM-45686 and two
+        barometric pressure sensors ICP20100 and BMP388, triply separated sensor domains with their own
+        buses and their own power supply, heated and mechanically decoupled sensor board,
+        current limit of 1.5 amperes per connection group, four serial interfaces, two
+        CAN buses and 100-megabit Ethernet:
+        <a href="https://docs.px4.io/main/en/flight_controller/pixhawk6x.html" rel="noopener" target="_blank">docs.px4.io, Pixhawk 6X</a></li>
+      <li id="q19">PX4 and Holybro, “Pixhawk 4”. STM32F765 with 216 MHz, 2 MB flash and 512 KB RAM,
+        input-output processor STM32F100 with 24 MHz, sensors ICM-20689 and BMI055 or
+        ICM-20602, magnetic field sensor IST8310 and barometric pressure sensor MS5611, five serial
+        interfaces, weight 15.8 grams at 44 by 84 millimetres:
+        <a href="https://docs.px4.io/main/en/flight_controller/pixhawk4.html" rel="noopener" target="_blank">docs.px4.io, Pixhawk 4</a></li>
+      <li id="q20">TDK InvenSense, “ICM-42688-P”. Noise density of the gyro of 2.8 mdps/√Hz and
+        of the accelerometer of 70 µg/√Hz, gyro measurement ranges from ±15.6 to ±2,000 degrees
+        per second, acceleration ranges from ±2 to ±16 g, interfaces with 24 MHz SPI,
+        1 MHz I²C and 12.5 MHz I3C, current consumption 0.88 mA in low-noise six-axis mode,
+        package 2.50 by 3.00 by 0.91 millimetres:
+        <a href="https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/" rel="noopener" target="_blank">invensense.tdk.com, ICM-42688-P</a></li>
+      <li id="q21">TDK InvenSense, “ICM-45686”. Noise density of the gyro of 3.8 mdps/√Hz,
+        measurement range up to ±4,000 degrees per second and ±32 g, current consumption 0.42 mA in low-noise
+        six-axis mode, temperature drift of ±0.005 degrees per second per degree Celsius for the gyro,
+        BalancedGyro design:
+        <a href="https://invensense.tdk.com/products/motion-tracking/6-axis/icm-45686/" rel="noopener" target="_blank">invensense.tdk.com, ICM-45686</a></li>
+      <li id="q22">Bosch Sensortec, “BMI270”. Gyro measurement ranges from ±125 to ±2,000 degrees per
+        second, noise density 0.007 degrees per second per root hertz, output data rate of the
+        gyro from 25 Hz to 6.4 kHz, interfaces SPI and I²C, package 2.5 by 3.0 by
+        0.8 millimetres, current consumption 685 microamperes:
+        <a href="https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi270/" rel="noopener" target="_blank">bosch-sensortec.com, BMI270</a></li>
+      <li id="q23">INAV, “INAV Wiki”. Supported vehicle types from fixed-wing aircraft through
+        multicopters to land and water vehicles, navigation features with
+        waypoint missions, return to home as well as position and altitude hold, supported
+        processors from STM32F405 with 168 MHz and 1 MB flash to STM32H743 with 480 MHz and 2 MB
+        flash, end of F411 support after version 7.1.2:
+        <a href="https://github.com/iNavFlight/inav/wiki" rel="noopener" target="_blank">github.com, INAV Wiki</a></li>
+      <li id="q24">SpeedyBee, “SpeedyBee F405 V4 BLS 55A 30x30 FC &amp; ESC Stack”. Processor
+        STM32F405, gyro ICM-42688-P, built-in barometric pressure sensor, microSD slot for cards
+        up to 4 gigabytes, six UARTs with permanently assigned Bluetooth and telemetry connections,
+        voltage rails 5 V/3 A, 9 V/3 A, 3.3 V/500 mA and 4.5 V/1 A, input range 3S to 6S,
+        hole pattern 30.5 by 30.5 millimetres, weight 10.5 grams, according to the manufacturer's page no longer
+        available in November 2026 (“Discontinued”):
+        <a href="https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/" rel="noopener" target="_blank">speedybee.com, F405 V4 Stack</a></li>
+      <li id="q25">Betaflight, “Manufacturer Design Guidelines”. Recommendation of the ICM-42688-P,
+        BMI270 not recommended because its gyro is not calibrated, F411 no longer accepted for new
+        boards, F4 and F7 for simple boards with four motor outputs, H743 for
+        many connections, STM32G4, AT32F435 and RP2350 for small and inexpensive boards:
+        <a href="https://betaflight.com/docs/development/manufacturer/manufacturer-design-guidelines" rel="noopener" target="_blank">betaflight.com, Manufacturer Design Guidelines</a></li>
+      <li id="q26">Betaflight, “Betaflight 2026.6 Release Notes”. Replacement of the biquad filters in the
+        gyro, PID, RPM and notch filter paths by State Variable Filters (SVF), setting is called
+        SVF instead of BIQUAD, filter behaviour unchanged:
+        <a href="https://betaflight.com/docs/wiki/release/Betaflight-2026-6-Release-Notes" rel="noopener" target="_blank">betaflight.com, 2026.6 Release Notes</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>21 November 2026</strong> · Knowledge video series added</li>
+      <li><strong>20 November 2026</strong> · Reference to the newly published payload guide linked</li>
+      <li><strong>20 November 2026</strong> · References to the newly published ESC guide linked</li>
+      <li><strong>20 November 2026</strong> · Product links to suitable flight controllers at FPV24 added (Ad)</li>
+      <li><strong>20 November 2026</strong> · First published</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start fc -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">Eight thousand decisions per second: understanding flight controllers: gyro, controller, filters, mounting. The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/5jlMfpTrTu0" title="Eight thousand decisions per second" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Eight thousand decisions per second",
+  "description": "Understanding flight controllers: gyro, controller, filters, mounting",
+  "thumbnailUrl": "https://i.ytimg.com/vi/5jlMfpTrTu0/maxresdefault.jpg",
+  "uploadDate": "2026-11-25T18:00:00+01:00",
+  "duration": "PT10M",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/5jlMfpTrTu0",
+  "contentUrl": "https://www.youtube.com/watch?v=5jlMfpTrTu0",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  Heute geht es um die Flugsteuerung deiner Drohne und um ihr Datenblatt.  Auf der Produktseite einer Flugsteuerung steht meist zuerst der Prozessor.  Die Familie F4 taktet mit 168 Megahertz, die Familie H7 mit 480 Megahertz.  Für die Ruhe der Drohne in der Luft hat diese Zahl wenig Gewicht.  Mehr Einfluss hat die Montage der Platine, also ein paar Quadrate aus Schaumstoff oder Gel unter ihren Ecken.  Ein richtig ausgelegtes Starrflügelflugzeug fliegt nach dem Loslassen der Steuerung geradeaus weiter, weil seine Form es in die Fluglage zurückzieht.  Eine Drohne mit mehreren Propellern hat diese Eigenschaft nicht und braucht deshalb eine fortlaufende Korrektur.  Ihre vier Propeller drücken nach oben, und die Masse hängt darunter.  Diese Anordnung vergrößert jede Störung von selbst, und ohne Korrektur kippt die Drohne innerhalb eines Sekundenbruchteils.  Rahmen, Motoren und Propeller führen aus, was die Flugsteuerung vorgibt, und sie legt fest, welcher Motor wann wie schnell dreht.  Kurz zusammengefasst: Eine Drohne ist ohne Regelung nicht flugfähig, und die Flugsteuerung ist diese Regelung.  Diese fortlaufende Korrektur ist die Aufgabe der Flugsteuerung, und sie läuft in einem geschlossenen Kreis.  Das Fachwort dafür ist Regelkreis, und die erste seiner vier Stationen ist der Sollwert, also die Drehrate, die der Pilot über den Knüppel verlangt.  Die zweite Station ist der Istwert, den der Kreisel misst, und die dritte ist die Abweichung zwischen beiden Werten.  Die vierte Station ist die Stellgröße, also wie viel schneller oder langsamer jeder Motor drehen muss, damit die Abweichung kleiner wird.  Danach beginnt der Kreis von vorn, und bei einer typischen FPV-Einstellung läuft er achttausend Mal je Sekunde.  Was in diesem Kreis steckt, hängt vom Flugmodus ab.  Im reinen Kunstflugmodus, dem Acro-Modus, gibt es diesen einen Kreis, und er regelt Drehraten.  Dafür genügt ein Sensor, der Kreisel, und eine Renndrohne fliegt deshalb ohne GPS und ohne Höhenmesser.  Soll die Drohne selbst die Lage halten oder eine Position anfliegen, kommen weitere Kreise mit weiteren Sensoren dazu.  Diese Kreise umschließen den ersten von außen, und der innerste Kreis, um den es hier geht, ist in beiden Fällen derselbe.  Die Flugsteuerung plant also keine Flugmanöver.  Sie ist ein Regler und bringt die Abweichung möglichst schnell und ohne Nachschwingen auf null.  Kurz zusammengefasst: Die Flugsteuerung vergleicht tausende Male je Sekunde Soll und Ist und verteilt die Differenz auf die Motoren.  Im Kunstflug reicht dafür der Kreisel als Sensor.  Der Istwert im Regelkreis kommt von einem Bauteil, das kleiner ist als ein Reiskorn.  Ein mikroelektromechanischer Kreisel enthält eine winzige schwingende Masse aus Silizium, die eine Scheinkraft seitlich auslenkt, sobald sich das Bauteil dreht.  Die Elektronik misst die Auslenkung als Kapazitätsänderung und berechnet daraus eine Drehrate in Grad je Sekunde, den Istwert für den Regler.  Im selben Gehäuse sitzt fast immer ein dreiachsiger Beschleunigungsmesser, und beide zusammen heißen Trägheitsmesseinheit, englisch inertial measurement unit, kurz IMU.  Der Kreisel liefert die Werte für die Regelung.  Er ist schnell und rauscharm und driftet über Minuten, weil ein Winkel durch Aufsummieren der Drehrate entsteht.  Der Beschleunigungsmesser liefert die Orientierung.  Er driftet nicht, weil er die Erdbeschleunigung als festen Bezug hat, reagiert aber auf jede Bewegung und Vibration.  Die Firmware mischt beide Signale, und dabei deckt der Kreisel die kurzen Zeiträume ab und der Beschleunigungsmesser die langen.  Im Kunstflug ist für die Flugleistung vor allem der Kreisel maßgeblich.  Für den Kreisel gelten zwei Grenzen, und die erste ist sein Messbereich, der sich auf diesen Platinen einstellen lässt.  Beim üblichen Kreisel ICM-42688-P reichen die Messbereiche von plus minus 15,6 bis plus minus 2.000 Grad je Sekunde.  Zweitausend Grad je Sekunde entsprechen 5,6 Umdrehungen in der Sekunde, und ein schneller Rollflip kommt in die Nähe dieser Grenze.  Oberhalb der Grenze meldet der Kreisel seinen Endanschlag statt der echten Drehrate, und der Regler arbeitet dann mit einem falschen Wert.  Neuere Bauteile haben deshalb einen größeren Messbereich, und die ICM-45686 auf aktuellen Pixhawk-Platinen misst bis plus minus 4.000 Grad je Sekunde.  Die zweite Grenze betrifft den Beschleunigungsmesser und heißt Übersteuerung, englisch Clipping.  Dabei wird der Messwert abgeschnitten, sobald die Vibration den Maximalwert erreicht.  Der Maximalwert liegt beim Sechzehnfachen der Erdbeschleunigung, rund 157 Meter je Sekunde im Quadrat, und oberhalb davon rechnet die Lagebestimmung mit falschen Daten.  Die Firmware ArduPilot zählt in jedem Flug, wie oft ein Beschleunigungsmesser diesen Maximalwert erreicht.  Einzelne Zählerstände nach einer harten Landung sind unkritisch, ständig steigende Zählerstände zeigen dagegen ein Problem an.  Für beide Grenzen gilt, dass sich ein Sensor in der Sättigung nachträglich durch keine Software retten lässt.  Auch Filter stellen einen abgeschnittenen Messwert nicht wieder her.  Kurz zusammengefasst: Der Kreisel liefert den Istwert und der Beschleunigungsmesser die Orientierung, und Messwerte jenseits des Messbereichs sind verloren.  Zum Vergleich zweier Kreisel nennt das Datenblatt die Rauschdichte in Millgrad je Sekunde je Wurzel Hertz.  Die Wurzel im Nenner hat einen einfachen Grund, denn das Rauschen eines Sensors verteilt sich über den Frequenzbereich.  Wie viel davon ankommt, hängt von der Breite des Fensters ab, durch das man hinschaut.  Bei doppelter Bandbreite wächst das Rauschen um den Faktor Wurzel zwei, und die Rauschdichte ist der Wert, der von der Bandbreite unabhängig ist.  Multipliziert man die Rauschdichte mit der Wurzel aus der Bandbreite, erhält man das Rauschen, das beim Regler ankommt.  Für die drei Kreisel, die heute in Flugsteuerungen verbaut werden, ergeben sich in einem 500 Hertz breiten Fenster folgende Werte.  Die ICM-42688-P von TDK hat eine Rauschdichte von 2,8 Millgrad je Sekunde je Wurzel Hertz, und im Fenster bleiben 0,063 Grad je Sekunde Rauschen.  Die ICM-45686, ebenfalls von TDK, hat 3,8 Millgrad je Sekunde je Wurzel Hertz und damit 0,085 Grad je Sekunde Rauschen.  Der BMI270 von Bosch liegt bei 7,0 Millgrad je Sekunde je Wurzel Hertz und 0,157 Grad je Sekunde Rauschen.  Zwischen dem besten und dem schlechtesten dieser Werte liegt der Faktor 2,5.  Dieser Unterschied ist messbar und hat wenig Einfluss darauf, wie ruhig eine Drohne fliegt.  Die Vibration, die ein laufender Antrieb in die Platine leitet, liegt um Größenordnungen über dem Eigenrauschen des Sensors.  Der Kreisel nimmt diese Vibration auf wie ein Mikrofon, und ein besserer Kreisel ändert deshalb wenig, solange die Montage gleich bleibt.  Weitere Angaben im Datenblatt betreffen die Temperatur, und die ICM-45686 nennt eine Temperaturdrift von plus minus 0,005 Grad je Sekunde je Grad Celsius.  Kühlt die Drohne im Steigflug um zwanzig Grad ab, wandert der Nullpunkt des Kreisels um ein Zehntel Grad je Sekunde.  Bei einer Renndrohne spielt diese Drift keine Rolle, bei einer Drohne, die zwanzig Minuten lang eine Position halten soll, wirkt sie sich aus.  Auf Autopiloten für solche Aufgaben sitzen die Kreisel deshalb auf einer beheizten Platine.  Ein weiterer Punkt im Datenblatt ist die Anbindung.  Die ICM-42688-P spricht wahlweise über den Bus I²C mit 1 Megahertz oder über den Bus, der SPI genannt wird, mit 24 Megahertz.  Bei achttausend Abfragen je Sekunde und mehreren Registern je Abfrage ist der Bus I²C zu langsam.  Ein Kreisel, der über I²C angebunden ist, eignet sich auf einer Flugsteuerung deshalb nicht für die Regelung.  Kurz zusammengefasst: Die Kreisel unterscheiden sich im Rauschen um den Faktor 2,5.  Die Vibration des Antriebs liegt um Größenordnungen darüber, und der Kreisel gehört an den schnellen Bus SPI.  Der Kreisel liefert den Istwert, und der Regler bestimmt, was die Flugsteuerung aus der Abweichung macht.  Er heißt PID-Regler nach seinen drei Anteilen, und inzwischen ist ein vierter Anteil dazugekommen.  Der Anteil P steht für proportional und reagiert auf die aktuelle Abweichung, und je größer sie ist, desto stärker wirkt er dagegen.  Die Firmware Betaflight, verbreitet bei Freestyle und Rennen, beschreibt P als die Stellschraube dafür, wie eng die Drohne den Knüppeln folgt.  Als Ausgangswert nennt Betaflight 46 bis 50 für Roll und Nick, und zu viel P erzeugt schnelle Schwingungen.  Der Anteil I steht für integral und summiert die Abweichung über die Zeit auf, etwa durch Seitenwind, eine schiefe Nutzlast oder einen leicht verzogenen Arm.  Ist er zu klein, rutscht die Drohne wie auf Eis, und ist er zu groß, fühlt sie sich steif an.  Der Ausgangswert bei Betaflight liegt bei 45 bis 50.  Der Anteil D steht für differenzierend und reagiert auf die Änderungsgeschwindigkeit der Abweichung.  So bremst er die Bewegung, bevor sie über das Ziel hinausschießt, und ist damit die Dämpfung des Systems.  Gleichzeitig verstärkt er Rauschen im Signal um ein Vielfaches und kann Motoren zerstören.  Der Ausgangswert liegt bei 25 bis 27 für Roll und Nick und bei null für Gier.  Vor dem D-Anteil sitzt deshalb ein tief angesetzter Tiefpass, also ein Filter, der alles unterhalb einer Grenzfrequenz durchlässt und alles darüber dämpft.  Der vierte Anteil heißt Feedforward, die Vorsteuerung, denn die drei klassischen Anteile werden tätig, wenn eine Abweichung entstanden ist.  Die Vorsteuerung wertet die Knüppelbewegung selbst aus und schickt beim Auslenken einen passenden Befehl an die Motoren, ohne auf eine Abweichung zu warten.  Sie ist nur während Knüppelbewegungen aktiv und kann laut Dokumentation unabhängig von ihrer Größe keine Schwingung auslösen.  Sie arbeitet auch auf der Gierachse, die kein D braucht, ihr Standardwert ist 100, und zu viel davon führt zu Überschwingen am Anfang eines Flips.  Zum Regler gehören zwei Zusätze, und der erste ist die gasabhängige Absenkung der Regleranteile, kurz TPA.  Sie greift bei Betaflight ab einem Gaspunkt von 25 Prozent, weil die Motoren bei viel Gas kräftiger reagieren und der Regler dann schwächer eingreifen kann.  Der zweite Zusatz ist der Luftmodus, englisch Airmode, der verhindert, dass der Regler bei geschlossenem Gas die Kontrolle verliert.  Dazu hebt er den Gesamtschub an, statt negative Motorbefehle zu erlauben.  Die Firmware PX4 weist darauf hin, dass eine stark schwingende Drohne dadurch ungewollt steigen kann.  Kurz zusammengefasst: P wirkt gegen die Abweichung, I gegen dauerhafte Störungen, und D dämpft die Bewegung und verstärkt dabei Rauschen.  Die Vorsteuerung wirkt beim Knüppelausschlag.  Auf jeder Produktseite einer Flugsteuerung steht die Typenbezeichnung des Mikrocontrollers, also des Prozessors der Platine.  Der Chiphersteller STMicroelectronics bietet dafür drei klassische Familien an, die sich in Takt und Speicher unterscheiden.  Die Familie F4 taktet mit 168 Megahertz und hat 1 Megabyte Flash-Speicher, zum Arbeitsspeicher nennt die Übersicht keine Angabe.  Die Familie F7 taktet mit 216 Megahertz und hat 2 Megabyte Flash und 512 Kilobyte Arbeitsspeicher.  Die Familie H7 taktet mit 480 Megahertz und hat ebenfalls 2 Megabyte Flash sowie 1 Megabyte Arbeitsspeicher.  Vom F7 zum H7 steigt der Takt um den Faktor 2,2, und der Arbeitsspeicher verdoppelt sich.  Der Regelkreis selbst braucht diese Leistung nicht, denn ein PID-Regler auf drei Achsen besteht aus ein paar Dutzend Rechenschritten.  Auch bei achttausend Durchläufen je Sekunde bewältigt ein F4 diese Rechnung, und knapp wird der Prozessor an drei anderen Stellen.  Die erste Stelle sind die Filter, denn jeder Kerbfilter, also ein Filter mit einer schmalen Kerbe auf einer einzelnen Störfrequenz, kostet Rechenzeit.  Moderne Filterketten legen viele davon nebeneinander.  ArduPilot rechnet vor, dass eine Drohne mit acht Motoren und drei gefilterten Oberwellen 24 Kerbfilter gleichzeitig betreibt.  Oberwellen sind die Vielfachen der Grundfrequenz eines Motors, und bei zu vielen aktiven Kerbfiltern bleiben laut Dokumentation keine Rechenzyklen übrig, mit unvorhersehbaren Folgen.  Die schnelle Ratenschleife von ArduPilot läuft auf H7-Autopiloten sauber, F4-Systeme halten die erhöhte Last dagegen möglicherweise nicht durch.  Die zweite Stelle ist der Flash-Speicher, denn laut der Hardwareliste von ArduPilot enthalten die meisten F4-Platinen wegen der Flash-Grenze nicht alle Funktionen.  Wer eine bestimmte Funktion braucht, lässt sich eine passgenaue Firmware bauen, aus der anderes entfernt wurde.  So begrenzt der Prozessor hier den Funktionsumfang.  Für Platinen mit vielen Anschlüssen oder mehr als vier Motorausgängen empfiehlt Betaflight den H743, für einfache Platinen mit vier Motorausgängen bleiben F4 und F7 geeignet.  Die dritte Stelle ist die Zahl der Anschlüsse, die vom Gehäuse des Mikrocontrollers abhängt, unabhängig vom Takt.  Beim Aufrüsten ist die Zahl der Anschlüsse der häufigste Grund für einen Wechsel der Platine.  Kurz zusammengefasst: Der Regelkreis selbst braucht keinen schnellen Prozessor.  Knapp wird es bei vielen Kerbfiltern, beim Flash-Speicher und bei den Anschlüssen.  Die zweite Werbezahl ist die Loop-Rate, also die Schleifenrate, meist als 8k oder 4k angegeben.  Sie gibt an, wie oft je Sekunde der Regelkreis vollständig durchlaufen wird, und Betaflight bietet 8 Kilohertz, 4 Kilohertz und 2 Kilohertz an.  Dem Regler stehen damit 125, 250 oder 500 Mikrosekunden je Durchlauf zur Verfügung.  ArduPilot regelt auf Pixhawk-Hardware mit einem Zwanzigstel dieser Rate, und Vermessungsdrohnen fliegen damit ruhiger als die meisten Renndrohnen.  Die Loop-Rate allein sagt also wenig über die Flugqualität.  Für die Loop-Rate gilt das Abtasttheorem, nach dem ein digitales System Schwingungen sauber erfasst, deren Frequenz unter der Hälfte seiner Abtastrate liegt.  Schwingungen oberhalb dieser Grenze erscheinen als falsche, niedrigere Frequenz im Signal, Fachwort Aliasing, und lassen sich nicht mehr von einer echten Bewegung unterscheiden.  ArduPilot nennt für die Grundfrequenz der Motoren rund 200 Hertz bei kleineren Drohnen und rund 100 Hertz bei größeren.  Störende Energie liegt auch auf den Oberwellen, und drei davon zu filtern gilt als üblich.  Bei 200 Hertz Grundfrequenz reicht der Bereich damit bis 600 Hertz.  Ein System mit 8 Kilohertz stellt Frequenzen bis 4.000 Hertz dar und hat damit den 6,7-fachen Spielraum.  Der Filtertakt kann vom Takt der Regelung abweichen, und bei Betaflight arbeitet der zweite Tiefpass des Kreisels im Takt der Kreiselabfrage.  Bei 2 Kilohertz ist laut Dokumentation ein Tiefpass bei 500 Hertz unverzichtbar.  Wer die Loop-Rate senkt, um Rechenzeit zu sparen, muss also stärker filtern und erhält dafür mehr Verzögerung.  Die Loop-Rate muss außerdem zum Motorprotokoll passen.  Betaflight empfiehlt DShot300 zu Schleifen mit 4 Kilohertz und DShot600 zu Schleifen mit 8 Kilohertz, damit jeder Durchlauf seinen Befehl abgeben kann.  Laut Dokumentation versetzt ein Fehler von einem Prozent in der Schleifenzeit die drehzahlgeführten Kerbfilter um ein Prozent gegen ihre Zielfrequenz.  Eine übertaktete Platine, die nicht sauber läuft, filtert deshalb messbar neben der Störfrequenz.  Kurz zusammengefasst: Die Loop-Rate sagt allein wenig über die Flugqualität.  Sie muss aber die Oberwellen der Motoren sauber erfassen und zum Motorprotokoll passen.  Der Kreisel der Flugsteuerung misst alles, was die Platine bewegt, auch das Zittern eines leicht unwuchtigen Propellers.  Die befohlene Drehung des Piloten und dieses Zittern kommen als dieselbe Zahlenfolge im Regler an, und der D-Anteil verstärkt das Zittern.  Die Vibration landet als hochfrequentes Zappeln auf den Motoren, die sich erwärmen und im schlimmsten Fall durchbrennen.  Betaflight schreibt, dass ein zu hoher D-Anteil die Motoren verbrennen kann, und PX4 beschreibt denselben Zusammenhang mit zuckenden, heiß werdenden Motoren.  Filter sollen diese Störung entfernen, bevor der Regler sie sieht, und sie verursachen dabei Verzögerung.  Ein Filter verrechnet den aktuellen Messwert mit vergangenen Werten, und sein Ausgang hinkt deshalb dem Eingang hinterher.  Laut Betaflight verzögert ein einfacher Tiefpass erster Ordnung, Fachwort PT1, bei einer Grenzfrequenz von 100 Hertz um rund eine Millisekunde.  An der Grenzfrequenz dreht er die Phase um 45 Grad.  Ein steilerer Filter zweiter Ordnung, Fachwort Biquad, verzögert bei derselben Grenzfrequenz um rund zwei Millisekunden und dreht die Phase um 90 Grad.  Dafür fällt er oberhalb der Grenzfrequenz mit 12 statt 6 Dezibel je Oktave ab, also doppelt so steil.  Seit Version 2026.6 rechnet Betaflight diesen Filtertyp intern auf eine sparsamere Art, und am Filterverhalten ändert das laut Projekt nichts.  In neueren Versionen gibt es abgestufte Varianten, bei denen ein PT2 rund 60 Prozent mehr verzögert als ein PT1 und ein PT3 doppelt so viel.  Bei einer Loop-Rate von 8 Kilohertz dauert ein Durchlauf des Regelkreises 125 Mikrosekunden, und eine Millisekunde Filterverzögerung entspricht damit acht Durchläufen.  Der Regler rechnet in diesen acht Durchläufen mit veralteten Daten.  Bei einer im Kunstflug üblichen Drehrate von 500 Grad je Sekunde liegt die Lage am Ende dieser Millisekunde ein halbes Grad neben der gemessenen, beim Biquad ein Grad.  Der Unterschied zwischen 4 und 8 Kilohertz Loop-Rate beträgt 125 Mikrosekunden.  Der Unterschied zwischen einem gut und einem schlecht gesetzten Filter beträgt ein Vielfaches davon.  Kurz zusammengefasst: Jeder Filter verringert das Zittern und erzeugt dabei Verzögerung.  Ein einfacher Tiefpass bei 100 Hertz kostet rund eine Millisekunde, ein steilerer rund zwei.  Aus diesen Zahlen folgt die Entwicklung der letzten Jahre, mit möglichst wenig Tiefpass und mit Filtern, die gezielt die störende Frequenz treffen.  Laut Betaflight-Dokumentation verzögert ein Kerbfilter zusammen mit einem hoch angesetzten Tiefpass weniger als ein Tiefpass allein.  Für diese Aufgabe stehen vier Werkzeuge zur Verfügung, der Tiefpass, der dynamische Tiefpass, der dynamische Kerbfilter und der Drehzahlfilter.  Der Tiefpass lässt alles unterhalb einer Grenzfrequenz durch und dämpft alles darüber.  Betaflight setzt ihn in seiner Einsteigerempfehlung auf 100 Hertz für den Kreisel und 110 Hertz für den D-Anteil.  Bei einem unruhigen Aufbau setzt man ihn tiefer, auf 80 oder 50 Hertz, und erhält mehr Ruhe bei mehr Verzögerung.  Der dynamische Tiefpass verschiebt die Grenzfrequenz mit dem Gas.  Bei wenig Gas dreht der Motor langsam, die Störfrequenz ist niedrig, und der Filter muss tief greifen.  Bei viel Gas ist die Störfrequenz hoch, und der Filter kann sich zurückziehen, was Verzögerung spart.  Betaflight führte den dynamischen Tiefpass mit Version 4.0 ein und empfiehlt als oberen Wert 450 bis 500 Hertz für einen Fünfzöller.  Für kleinere Drohnen sind es 600 bis 650 Hertz, für große Drohnen 300 bis 350 Hertz.  Der dynamische Kerbfilter sucht per Frequenzanalyse die stärkste Störung im Signal und legt eine schmale Kerbe auf diese Frequenz.  Betaflight erlaubt bis zu fünf solcher Kerben je Achse, und in der Regel genügen zwei oder drei.  Die Schmalheit der Kerbe steuert die Güte Q, und für Freestyle gelten Werte um 300 bis 450 als passend.  Der Drehzahlfilter, nach dem englischen Kürzel für Umdrehungen pro Minute RPM-Filter genannt, arbeitet mit der Drehzahl, die jeder Motorregler zurückmeldet.  Die Flugsteuerung legt die Kerbe auf die Frequenz, an der die Störung entsteht, und führt sie dem Gas in Echtzeit nach.  ArduPilot bezieht die Drehzahl über einen externen Drehzahlsensor, die Telemetrie des Motorreglers, eine Schätzung aus der Gasstellung oder die Frequenzanalyse.  Die Rückmeldung der Drehzahl über das bidirektionale DShot ist Aufgabe des Motorreglers, und die Flugsteuerung verarbeitet die Zahl im Filter, sobald sie angekommen ist.  Kurz zusammengefasst: Es gibt den Tiefpass, den dynamischen Tiefpass, den dynamischen Kerbfilter und den Drehzahlfilter.  Je gezielter ein Filter die störende Frequenz trifft, desto weniger Tiefpass ist nötig.  Der Drehzahlfilter legt eine Kerbe je Motor, je Oberwelle und je Achse, und daraus ergeben sich die 24 Kerbfilter der Drohne mit acht Motoren.  Möglich sind Kerben bis zum Sechzehnfachen der Grundfrequenz, und als sicherer Bereich gelten drei Oberwellen.  Bei niedriger Drehzahl liegt die Störfrequenz so tief, dass die Kerbe die echte Flugbewegung mitfiltern würde.  Betaflight blendet den Drehzahlfilter deshalb ab 80 Hertz ein und nutzt dafür einen Übergangsbereich von 50 Hertz.  Diese 80 Hertz entsprechen 4.800 Umdrehungen je Minute, und der höhere Wert von 100 Hertz für leistungsstärkere Aufbauten entspricht 6.000 Umdrehungen je Minute.  ArduPilot löst dasselbe Problem über eine untere Frequenzgrenze, die der Filter nicht unterschreitet.  Läuft der Drehzahlfilter, ändert sich die Aufgabe des dynamischen Kerbfilters, der dann aufräumt, was von der Motorstörung übrig bleibt.  Betaflight empfiehlt deshalb, ihn schmaler und schärfer einzustellen, mit einer Breite von 0 statt 8 Prozent und einer Güte von 250 statt 120.  Er bleibt dabei eingeschaltet.  ArduPilot hat einen Weg eingebaut, die Störung sichtbar zu machen, und die Stapelabtastung der IMU protokolliert dafür die Sensordaten vor und nach dem Filter.  So sieht man im Nachhinein, was der Filter getroffen hat und was nicht.  Die Dokumentation zeigt als Beispiel einen Fünfzöller ohne Kerbfilter mit einer Spitze bei 180 Hertz und einer kleineren zweiten Oberwelle.  Auf dieser Grundlage lassen sich Filter nach Messung einstellen statt durch Probieren.  Kurz zusammengefasst: Der Drehzahlfilter legt je Motor, Oberwelle und Achse eine Kerbe und führt sie mit dem Gas nach.  Unter 80 Hertz blendet er sich aus, und was er trifft, zeigt die Messung.  Dieses Kapitel behandelt die Montage, denn der Kreisel misst, was die Platine bewegt, und wie stark sich die Platine bewegt, hängt von der Montage ab.  ArduPilot nennt Grenzwerte für die Vibration, und Werte unter 30 Meter je Sekunde im Quadrat sind normalerweise unbedenklich.  Oberhalb von 60 Meter je Sekunde im Quadrat gibt es fast immer Probleme mit der Positions- oder Höhenhaltung.  Gemessen wird die Standardabweichung des Beschleunigungsmessers, getrennt nach den drei Achsen.  In Vielfachen der Erdbeschleunigung liegt die obere Grenze des Unbedenklichen beim 3,1-Fachen und die Problemgrenze beim 6,1-Fachen.  Bis zur Übersteuerungsgrenze beim Sechzehnfachen der Erdbeschleunigung bleibt beim Grenzwert von 30 Meter je Sekunde im Quadrat gut das Fünffache der Standardabweichung.  Übersteuerungen treten deshalb auf, lange bevor der Mittelwert bedenklich aussieht.  ArduPilot schließt aus der Verteilung auf die Achsen auf die Ursache, und sind X und Y gemeinsam erhöht, deutet das auf Motorlager oder eine Propellerunwucht.  Ist eine der beiden Achsen allein erhöht, liegt es an der Befestigung der Flugsteuerung.  Ist Z erhöht, stimmt die Propellerspur nicht, oder der Motor hat Spiel in der Höhe.  So lässt sich eine Ursache eingrenzen, ohne die Drohne zu zerlegen.  Für die Dämpfung empfiehlt ArduPilot Quadrate von einem bis zwei Zentimetern aus Schaumstoff oder Gel an den Ecken der Platine.  Eine Alternative ist eine Aufhängung an Nylon-O-Ringen, und die Platine braucht dabei keinen Bewegungsspielraum, der größer ist als die Amplitude der Vibration.  Die Aufhängung bleibt deshalb kurz gekoppelt, damit der Sensor nicht gegen die Zelle der Drohne verkippt.  Eine weichere Aufhängung ist nicht besser, denn eine Flugsteuerung, die in Watte liegt, misst die Bewegung der Watte.  Die Ursache der Vibration liegt in der Unwucht des Propellers und in der Blattfolgefrequenz, und daraus ergibt sich die Reihenfolge Auswuchten, Montieren, Filtern.  Bei umgekehrter Reihenfolge filtert man Störungen weg, die durch Auswuchten und Montage vermeidbar wären, und erhält dafür mehr Verzögerung.  Zum Einbau gehören zwei praktische Punkte, und der erste ist die Ausrichtung, denn fast jede Firmware erlaubt es, die Platine gedreht einzubauen.  Die Einstellung muss zum Einbau passen, sonst regelt die Drohne auf der falschen Achse.  Der zweite Punkt ist die Temperatur, denn an einer FPV-Platine lässt sich die Temperaturdrift des Kreisels nicht abstellen.  Am Autopiloten ist die Sensorplatine beheizt und zusätzlich mechanisch entkoppelt, und bei einer Drohne mit Nutzlast gehört das zur Auslegung.  Kurz zusammengefasst: Vibration, die der Kreisel sieht, kann keine Software wegrechnen.  Die Montage hat deshalb mehr Einfluss auf die Ruhe der Drohne als der Prozessor.  Beim Aufrüsten fehlen meist Anschlüsse und seltener Rechenleistung, und knapp werden in der Regel die seriellen Schnittstellen, kurz UART.  Ein Beispiel ist der lange verbreitete SpeedyBee F405 V4, den der Hersteller inzwischen nicht mehr anbietet.  Er hat sechs serielle Anschlüsse, von denen einer fest für die Bluetooth-Verbindung und einer für die Telemetrie der Motorregler belegt ist, sodass vier frei bleiben.  Einen seriellen Anschluss brauchen der Empfänger der Funkstrecke, der Videosender für seine Fernsteuerung und ein GPS-Modul.  Dazu kommen gegebenenfalls eine Telemetrieverbindung zum Boden und die Steuerleitung einer Kamera.  Damit sind die freien Anschlüsse belegt, bevor ein weiterer Sensor dazukommt, und das ist der häufigste Grund, eine Platine zu tauschen.  Die anderen Anschlüsse haben zwei Aufgaben, und der I²C-Bus nimmt langsame Sensoren auf, typischerweise den Luftdrucksensor und den Magnetfeldsensor.  Für den Kreisel ist er zu langsam.  Die Motorausgänge tragen das Gasprotokoll, üblicherweise eine der vier Geschwindigkeiten von DShot zwischen 150 und 1.200 Kilobaud.  Ein weiterer Anschluss ist der Speicher für die Flugaufzeichnung, die Blackbox, der beim Kauf oft übersehen wird.  Betaflight schreibt dort rund dreißig Zustandsgrößen mit, im Mittel 28 Byte je Datensatz bei einer typischen Abtastrate von 900 Hertz.  Das ergibt 25.200 Byte, also etwa 25.000 Byte je Sekunde.  Der SpeedyBee nimmt eine microSD-Karte bis 4 Gigabyte auf, und bei dieser Datenrate reicht sie für rund 47 Stunden Aufzeichnung.  Das sind mehr Flüge, als die Akkus eines Sommers hergeben.  Eine Platine mit fest verlötetem Flash-Speicher ist nach wenigen Minuten voll, und der Flug, in dem ein Problem auftrat, ist dann möglicherweise nicht aufgezeichnet.  Jeder Datensatz trägt die laufende Nummer des Regeldurchlaufs und einen Zeitstempel in Mikrosekunden.  Dazu kommen Knüppelstellungen, Kreiselwerte, Zwischenergebnisse des Reglers und die Befehle an die Motoren.  Damit lässt sich nach einem Absturz nachvollziehen, ob der Empfänger ausgefallen ist, ob der Regler geschwungen hat oder ob ein Motor nicht mitgekommen ist.  Ohne Aufzeichnung bleibt die Ursache offen.  Kurz zusammengefasst: Knapp werden zuerst die seriellen Anschlüsse.  Eine Speicherkarte hält die Flugaufzeichnung für viele Stunden, ein verlöteter Flash-Speicher für Minuten.  Aus diesen Kapiteln ergibt sich eine Reihenfolge für die Auswahl in fünf Schritten.  Der erste Schritt ist die Firmware, denn sie bestimmt den Funktionsumfang und damit den nötigen Speicher.  Für Freestyle und Rennen heißt die Firmware Betaflight, und die Filterentwicklung aus diesem Video stammt aus diesem Umfeld.  Für eine Drohne, die eine Strecke abfliegen soll, heißt sie INAV und ist aus Betaflight hervorgegangen.  INAV ergänzt Betaflight um Wegpunktmissionen, die Rückkehr zum Startpunkt sowie Positions- und Höhenhaltung.  Für eine Drohne, die eine Nutzlast über fremdem Grund trägt oder eine Vermessung durchführt, sind es ArduPilot oder PX4, und dazu gehört andere Hardware.  Der zweite Schritt sind die Anschlüsse.  Man zählt die Geräte, die einen seriellen Anschluss brauchen, und rechnet zwei hinzu, damit die Platine auch in zwei Jahren noch passt.  Der dritte Schritt ist der Speicher für die Aufzeichnung, also ein Steckplatz für eine Speicherkarte statt eines verlöteten Flash-Bausteins.  Nach dem ersten Absturz steht dann die Aufzeichnung zur Verfügung.  Der vierte Schritt ist der Prozessor, und für Betaflight an einem Fünfzöller reicht ein F4.  Einen H7 nimmt man für ArduPilot oder PX4, für viele gleichzeitige Kerbfilter oder für die schnelle Ratenschleife.  In anderen Fällen bleibt seine Leistung als Reserve ungenutzt.  Der fünfte Schritt ist der Kreisel, und hier genügt, was verbaut ist.  Die ICM-42688-P ist auf FPV-Platinen praktisch Standard, und Betaflight empfiehlt sie den Herstellern ausdrücklich.  Mit 2,8 Millgrad je Sekunde je Wurzel Hertz ist ihr Rauschen ausreichend gering.  Den BMI270 empfiehlt Betaflight für neue Platinen nicht mehr, weil sein Kreisel nicht kalibriert ist.  Der Unterschied zwischen zwei Kreiseln ist kleiner als der Unterschied zwischen zwei Montagen.  Für einen Freestyle-Fünfzöller und eine Drohne mit zehn Zoll ergibt die Reihenfolge Betaflight, F4 oder F7, eine Speicherkarte statt verlötetem Flash und genug serielle Anschlüsse für Empfänger und Videosender.  Die gesparte Zeit fließt in die Montage und die Filterkette, und ein teurerer Kreisel oder ein schnellerer Prozessor gehört nicht zu dieser Liste.  Kommen GPS, Kompass und Leistungsmessung dazu und fliegt die Drohne über fremdem Grund, fällt die Auswahl anders aus.  Passende Flugsteuerungen führt der deutsche Fachhändler FPV24, mit dem Draco Labs als Partner zusammenarbeitet.  Kurz zusammengefasst: Firmware, Anschlüsse, Speicher, Prozessor und Kreisel, in dieser Reihenfolge, und was dabei gespart wird, gehört in Montage und Filter.  Der Prozessor, mit dem auf der Produktseite geworben wird, steht in dieser Reihenfolge weit hinten.  Vorn stehen der Kreisel, die Filterkette und die Montage, und jeder Filter erzeugt Verzögerung.  Nach einem Absturz lässt sich die Aufzeichnung der Flugsteuerung auslesen, und sie zeigt die Ursache, bevor Teile getauscht werden.  Dieses Video erklärt, was Regler und Filter tun, und ist keine Anleitung zur Abstimmung in einer bestimmten Reihenfolge.  Nicht vorgelesen sind die Quellen, die Produktliste, die Stromversorgung der Platine und einige Chipdetails.  Sie stehen im Ratgeber, der Link ist in der Beschreibung.  Schreib gern in die Kommentare, welche Vibrationswerte die Aufzeichnung deiner Drohne auf den drei Achsen zeigt und welche Dämpfung unter deiner Platine sitzt."
+}
+    </script>
+<!-- video:ende fc -->
+
+
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="../ratgeber.html">All guides</a>
+        <a href="../ratgeber.html#teilelisten">Parts lists</a>
+        <a href="../index.html#neuigkeiten">News</a>
+        <a href="../aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="../service-aufbau.html">Assembly and custom builds</a>
+        <a href="../service-reparatur.html">Repair</a>
+        <a href="../service-beratung.html">Technical consulting</a>
+        <a href="../service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="../impressum.html">Legal notice</a>
+        <a href="../datenschutz.html">Privacy</a>
+        <a href="../nutzungsbedingungen.html">Terms of use</a>
+        <a href="../ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
