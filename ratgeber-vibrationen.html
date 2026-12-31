@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibrationen finden: Was die Frequenz verrät — Vibrations-Ratgeber | Draco Labs</title>
+<meta name="description" content="Vibrationen am Multicopter messen, die Ursache aus dem Spektrum ablesen und abstellen: Propeller, Motorlager, Rahmen, Schrauben, Dämpfung. Jede Zahl mit Quelle.">
+<meta name="keywords" content="Drohne Vibration, Copter vibriert, Vibration messen ArduPilot, Blackbox Spektrum, Propeller auswuchten, Motorlager Drohne, Flight Controller Dämpfung, Rahmenresonanz, Clipping Beschleunigungssensor">
+<meta name="robots" content="noindex, nofollow">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vibrationen finden: Was die Frequenz verrät">
+<meta property="og:description" content="Vibrationen am Multicopter messen, die Ursache aus dem Spektrum ablesen und abstellen: Propeller, Motorlager, Rahmen, Schrauben, Dämpfung. Jede Zahl mit Quelle.">
+<meta property="og:url" content="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/vibrationen-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vibrationen finden: Was die Frequenz verrät">
+<meta name="twitter:description" content="Vibrationen am Multicopter messen, die Ursache aus dem Spektrum ablesen und abstellen: Propeller, Motorlager, Rahmen, Schrauben, Dämpfung. Jede Zahl mit Quelle.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/vibrationen-hook.jpg">
+
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Vibrationen finden: Was die Frequenz verrät",
+  "description": "Vibrationen am Multicopter messen, die Ursache aus dem Spektrum ablesen und abstellen: Propeller, Motorlager, Rahmen, Schrauben, Dämpfung. Jede Zahl mit Quelle.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/vibrationen-hook.jpg",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/ratgeber-vibrationen.html",
+  "inLanguage": "de-DE"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Vibrationen finden: Was die Frequenz verrät",
+      "item": "https://dracolabsgermany.com/ratgeber-vibrationen.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
+      <a href="index.html#neuigkeiten">Neuigkeiten</a>
+      <a href="aktionen.html">Aktionen</a>
+      <a href="index.html#ueber">Über uns</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Vibrationen finden: Was die Frequenz verrät</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Vibrationen finden: Was die Frequenz verrät</h1>
+    <p class="teaser">Eine Drohne, die vibriert, sagt dir meist selbst, was ihr fehlt.  Die Antwort steht im Log, man muss sie nur lesen können.</p>
+    <p class="meta">Ratgeber · Elektronik &amp; Steuerung · Lesezeit ca. 19 Min · Stand: Dezember 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/vibrationen-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Was Vibration anrichtet</a></li>
+        <li><a href="#k2">2. Zwei Messwerte, die du schon hast</a></li>
+        <li><a href="#k3">3. Jede Quelle hat ihre Frequenz</a></li>
+        <li><a href="#k4">4. So zeichnest du richtig auf</a></li>
+        <li><a href="#k5">5. Das Spektrum lesen: wandert es mit?</a></li>
+        <li><a href="#k6">6. Die Achse als zweiter Hinweis</a></li>
+        <li><a href="#k7">7. Propeller: die erste Verdächtige</a></li>
+        <li><a href="#k8">8. Motor und Lager</a></li>
+        <li><a href="#k9">9. Rahmen: wenn ein Arm mitsingt</a></li>
+        <li><a href="#k10">10. Schrauben und alles, was lose ist</a></li>
+        <li><a href="#k11">11. Dämpfen: weicher ist nicht besser</a></li>
+        <li><a href="#k12">12. Was Filter können und was nicht</a></li>
+        <li><a href="#k13">13. Der Ablauf in der richtigen Reihenfolge</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Vibration ist kein Schönheitsfehler: Sie täuscht die Sensoren, heizt die Motoren und kann einen
+      Copter ungewollt steigen lassen.  Du musst sie aber nicht erraten, denn <strong>der Flight Controller
+      misst sie bei jedem Flug mit</strong>.  Entscheidend ist die Frequenz: Was <strong>mit der Drehzahl
+      wandert</strong>, kommt vom Antrieb.  Was <strong>immer an derselben Stelle</strong> steht, ist ein Teil
+      des Rahmens oder etwas Loses.  Abgestellt wird in fester Reihenfolge: erst befestigen, dann Propeller
+      und Motoren in Ordnung bringen, dann den Rahmen, danach dämpfen.  <strong>Filter kommen zuletzt</strong>,
+      und manche Störung kann kein Filter entfernen.</p>
+    </div>
+
+    <p>In den Ratgebern zum <a href="ratgeber-propeller.html#k10">Propeller</a>, zum
+    <a href="ratgeber-flight-controller.html#k9">Flight Controller</a> und zur
+    <a href="ratgeber-nutzlast-gimbal.html#k4">Nutzlast</a> taucht das Thema jeweils in einem Kapitel auf.
+    Dieser Artikel verbindet sie zu einer Fehlersuche: messen, die Ursache ablesen, abstellen, nachmessen.</p>
+
+    <p><strong>Was dieser Artikel nicht behandelt:</strong> die Einstellung von Filtern und Reglerwerten
+    (PID).  Das ist ein eigenes Thema und setzt voraus, dass die Drohne mechanisch in Ordnung ist.  Wie
+    Filter arbeiten und was sie kosten, steht im
+    <a href="ratgeber-flight-controller.html#k6">Flight-Controller-Ratgeber, Kapitel 6</a>.</p>
+
+    <p><strong>Hinweis:</strong> Jede Zahl in diesem Text hat eine Fußnote, die auf eine nachprüfbare
+    Quelle zeigt.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich dabei.  Für den Fall, dass
+    wir einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
+
+    <h2 id="k1">1. Was Vibration anrichtet</h2>
+<!-- bild:start vibrationen-folgen -->
+<!-- bild:ende vibrationen-folgen -->
+    <p>Ein Multicopter hält sich nur in der Luft, weil Sensoren viele Male je Sekunde melden, wie er sich bewegt.  Der Kreisel misst die Drehung, der Beschleunigungssensor die Beschleunigung, und beide sitzen auf dem Flight Controller, also auf der Steuerplatine.  Deshalb messen sie auch jedes Zittern dieser Platine mit.</p>
+    <p>Beim Beschleunigungssensor trifft es zuerst die Höhe und die Position.  Die Flugsoftware ArduPilot, die vor allem auf Autopiloten für Vermessung und Nutzlast läuft, verrechnet seine Werte mit Luftdruck und GPS zu einer Schätzung, wo der Copter ist.  Starke Vibration verfälscht diese Schätzung, und alle Flugmodi, die Höhe oder Position halten sollen, werden schlecht<sup><a href="#q1">1</a></sup>.  Im schweren Fall läuft der Sensor in seine Messgrenze, sodass die Software die Steigrate nicht mehr richtig berechnen und der Copter mit Vollgas nach oben steigen kann<sup><a href="#q2">2</a></sup>.</p>
+    <p>Beim Kreisel trifft es die Motoren.  Der Regler besteht aus drei Anteilen, und der D-Anteil reagiert auf schnelle Änderungen.  Die Dokumentation von Betaflight, der verbreiteten Flugsoftware für FPV-Drohnen, spricht davon, dass er hochfrequente Vibration um das Zehn- bis Hundertfache verstärkt<sup><a href="#q3">3</a></sup>.  Dieses verstärkte Zittern geht als Befehl an die Motoren, die dabei heiß werden und durchbrennen können<sup><a href="#q3">3</a></sup>.</p>
+    <p>Dazu kommen Folgen, die man selten mit Vibration verbindet.  PX4, ein weiteres großes Autopilotprojekt, nennt kürzere Flugzeit, schnelleren Verschleiß und eine Drohne, die sich nicht straff einstellen lässt.  Im Extremfall verliert die Drohne ihre Positionsschätzung und fliegt davon<sup><a href="#q4">4</a></sup>.</p>
+    <p>Ein wackelndes Kamerabild ist also nur das sichtbare Zeichen.  Wer erst dann sucht, wenn das Bild zittert, sucht spät.</p>
+
+    <h2 id="k2">2. Zwei Messwerte, die du schon hast</h2>
+<!-- bild:start vibrationen-messwerte -->
+<!-- bild:ende vibrationen-messwerte -->
+    <p>ArduPilot rechnet die Vibration während des Fluges aus und schreibt sie ins Log, also in die Flugaufzeichnung.  Dafür entfernt die Software zuerst die langsame Bewegung des Copters und bildet dann die Standardabweichung der Beschleunigung, getrennt für alle drei Achsen<sup><a href="#q1">1</a></sup>.  Die Standardabweichung sagt, wie stark die Werte um ihren Mittelwert streuen, und heraus kommt ein Wert in Metern je Sekunde zum Quadrat (m/s²).</p>
+    <table>
+      <tr><th>Vibrationswert</th><th>Bedeutung laut ArduPilot</th></tr>
+      <tr><td>unter 15&nbsp;m/s², Spitzen bis 30</td><td>übliches Bild eines gesunden Copters<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>unter 30&nbsp;m/s²</td><td>normalerweise in Ordnung<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>über 30&nbsp;m/s²</td><td>Probleme sind möglich<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>über 60&nbsp;m/s²</td><td>fast immer Probleme beim Halten von Höhe und Position<sup><a href="#q1">1</a></sup></td></tr>
+    </table>
+    <p>Der zweite Wert ist ein Zähler, und er steigt jedes Mal, wenn ein Beschleunigungssensor an seine Grenze von 16&nbsp;g stößt, also an das 16-Fache der Erdbeschleunigung.  Man nennt das Übersteuern (Fachwort: Clipping).  Im Idealfall steht der Zähler nach dem Flug auf null.  Werte unter 100 gelten als vertretbar, vor allem nach harten Landungen, eine stetig steigende Zahl zeigt dagegen ein ernstes Problem<sup><a href="#q1">1</a></sup>.</p>
+    <p><strong>Sieh dir diesen Zähler zuerst an.</strong>  ArduPilot empfiehlt genau diese Reihenfolge<sup><a href="#q1">1</a></sup>, und sie ist leicht zu begründen: Ein übersteuerter Sensor liefert keine Messwerte mehr, die man auswerten könnte.</p>
+    <p>Betaflight kennt keine solche Tabelle, dort arbeitest du mit dem Kreiselsignal und seinem Frequenzbild, um das es in den nächsten Kapiteln geht.  Die Grenzwerte oben gelten für die Auswertung von ArduPilot, und als Schwelle solltest du sie nicht auf andere Software übertragen.</p>
+
+    <h2 id="k3">3. Jede Quelle hat ihre Frequenz</h2>
+<!-- bild:start vibrationen-frequenzen -->
+<!-- bild:ende vibrationen-frequenzen -->
+    <p>Der Vibrationswert sagt, <em>ob</em> etwas nicht stimmt.  Woher es kommt, verrät erst die Frequenz, also die Zahl der Schwingungen je Sekunde in Hertz (Hz).  Zwei Frequenzen kannst du selbst ausrechnen, bevor du das erste Log öffnest.</p>
+    <p><strong>Die Drehfrequenz.</strong>  Teile die Drehzahl je Minute durch 60, mehr ist nicht nötig.  Nehmen wir einen angenommenen Copter mit 13-Zoll-Propellern, der im Schwebeflug 5.000&nbsp;Umdrehungen je Minute dreht: Seine Drehfrequenz liegt bei rund 83&nbsp;Hz (unsere Rechnung).  Mit dieser Frequenz rüttelt alles, was einmal je Umdrehung passiert, vor allem eine Unwucht.</p>
+    <p><strong>Die Blattfolgefrequenz.</strong>  Multipliziere die Drehfrequenz mit der Zahl der Blätter: Bei zwei Blättern sind das in unserem Beispiel rund 167&nbsp;Hz, bei drei Blättern 250&nbsp;Hz (unsere Rechnung).  Sie entsteht, weil jedes Blatt beim Überstreichen des Auslegers einen Stoß erzeugt.  ArduPilot nennt die Spitze bei dieser Frequenz ein häufiges Merkmal der Auswertung<sup><a href="#q5">5</a></sup>.</p>
+    <p>Zur Einordnung zwei Werte aus der Praxis: Die Motorfrequenz liegt laut ArduPilot bei kleineren Coptern oft um 200&nbsp;Hz und bei großen um 100&nbsp;Hz<sup><a href="#q5">5</a></sup>.  Große Propeller drehen langsamer, deshalb liegt ihre Störung tiefer, und das ist kein Vorteil, denn je tiefer die Störung liegt, desto näher rückt sie an die Bewegungen heran, die der Regler zum Fliegen braucht.</p>
+    <p>Zu beiden Frequenzen gehören Vielfache, die Oberwellen.  Ein Kerbfilter, der der Motordrehzahl folgt, deckt bei Betaflight in der Voreinstellung die ersten drei davon ab<sup><a href="#q6">6</a></sup>.</p>
+    <p>Alles, was nicht zu diesen Zahlen passt, kommt aus einer anderen Quelle.  Genau darin liegt der Wert der kleinen Rechnung: Du weißt vorher, wo der Antrieb stehen <em>muss</em>, und erkennst den Rest als Fremdkörper.</p>
+
+    <h2 id="k4">4. So zeichnest du richtig auf</h2>
+<!-- bild:start vibrationen-aufzeichnen -->
+<!-- bild:ende vibrationen-aufzeichnen -->
+    <p>Für ein Frequenzbild muss der Flight Controller schnell genug mitschreiben.  Die Grenze ist hart: Eine Auswertung zeigt keine Frequenz oberhalb der halben Abtastrate<sup><a href="#q5">5</a></sup>.  Wer 1.000-mal je Sekunde aufzeichnet, sieht also höchstens bis 500&nbsp;Hz.</p>
+    <p><strong>Betaflight.</strong>  Die Aufzeichnung heißt Blackbox.  Für eine genaue Auswertung empfiehlt die Dokumentation 2&nbsp;Kilohertz, für den allgemeinen Gebrauch reicht 1&nbsp;Kilohertz.  Bei der niedrigsten Rate erkennst du grobe Fehler, aber keine Vibration mehr<sup><a href="#q7">7</a></sup>.  Mit 2&nbsp;Kilohertz werden Schwingungen bis 1&nbsp;Kilohertz sichtbar<sup><a href="#q8">8</a></sup>.  Das Spektrum zeigt der Blackbox Explorer, das Auswerteprogramm von Betaflight, wahlweise auch über der Gasstellung<sup><a href="#q8">8</a></sup>.</p>
+    <p><strong>ArduPilot.</strong>  Ab Firmware 4.5 lassen sich auf Autopiloten mit H7-Prozessor die Rohdaten des Sensors direkt mitschreiben<sup><a href="#q9">9</a></sup>.  Auf anderen Geräten sammelt der sogenannte Batch Sampler kurze Pakete schneller Messungen<sup><a href="#q5">5</a></sup>.  Beide Logs liest das Webwerkzeug Filter Review und zeichnet daraus das Spektrum vor und nach den Filtern<sup><a href="#q10">10</a></sup>.</p>
+    <p><strong>PX4.</strong>  Hier lädst du das Log in den Webdienst Flight Review.  Einen Teil der Diagramme bekommst du nur, wenn vorher das schnelle Aufzeichnungsprofil eingeschaltet war<sup><a href="#q4">4</a></sup>.</p>
+    <h3>Der Testflug</h3>
+    <p>Ein sanfter Schwebeflug reicht nicht.  ArduPilot verlangt für die Vibrationswerte einen normalen Flug von einigen Minuten<sup><a href="#q1">1</a></sup> und für die Rohdaten mindestens 30&nbsp;Sekunden mit normalen Manövern<sup><a href="#q9">9</a></sup>.  Fliege zusätzlich einen Abschnitt, in dem du das Gas langsam vom Schweben bis zur höheren Leistung steigerst.  Er macht im nächsten Kapitel den Unterschied zwischen Raten und Ablesen.</p>
+    <p>Vergleiche später nur Logs, die ungefähr gleich lang sind.  Im Blackbox Explorer sieht ein langes Log allein wegen seiner Länge unruhiger aus als ein kurzes<sup><a href="#q8">8</a></sup>.  Und schalte die schnelle Aufzeichnung danach wieder ab, denn sie erzeugt sehr große Dateien<sup><a href="#q9">9</a></sup>.</p>
+
+    <h2 id="k5">5. Das Spektrum lesen: wandert es mit?</h2>
+<!-- bild:start vibrationen-spektrum -->
+<!-- bild:ende vibrationen-spektrum -->
+    <p>Ein Spektrum zeigt auf der waagerechten Achse die Frequenz und nach oben die Stärke.  Jede Spitze ist eine Schwingung.  Die wichtigste Frage an jede Spitze lautet: <strong>Wandert sie, wenn du mehr Gas gibst?</strong></p>
+    <p><strong>Sie wandert mit.</strong>  Dann hängt sie an der Drehzahl und kommt von Propeller oder Motor.  Liegt sie bei der Drehfrequenz, denke zuerst an Unwucht.  Liegt sie bei der Blattfolgefrequenz, ist es überwiegend der Luftstoß der Blätter über dem Ausleger.</p>
+    <p><strong>Sie bleibt stehen.</strong>  Dann schwingt ein Bauteil mit seiner eigenen Frequenz.  Betaflight beschreibt Resonanzen von Rahmen oder Propeller als kräftige Linien mit fester Frequenz<sup><a href="#q6">6</a></sup>.  In der Darstellung über der Gasstellung ist der Unterschied besonders gut zu sehen: Der Antrieb zieht schräge Linien, eine Resonanz eine senkrechte oder waagerechte, je nachdem, wie das Programm die Achsen legt.</p>
+    <p><strong>Es ist gar keine Spitze, sondern ein breiter Teppich.</strong>  Raue Lager, Wind und Verwirbelung erzeugen kein sauberes Einzelsignal.  Betaflight nennt genau diese drei als Rest, den ein Drehzahlfilter nicht entfernt<sup><a href="#q6">6</a></sup>.</p>
+    <p>Ein gutes Beispiel liefert PX4.  Dort zeigt ein Log eine einzelne Spitze nahe 50&nbsp;Hz, und die Ursache war ein loses Landegestell<sup><a href="#q4">4</a></sup>.  Die Frequenz lag so tief, dass der voreingestellte Filter bei 80&nbsp;Hz sie nicht erfasst hätte<sup><a href="#q4">4</a></sup>.  Eine Schraube war hier die richtige Antwort, kein Parameter.</p>
+    <table>
+      <tr><th>Was du siehst</th><th>Wahrscheinliche Ursache</th><th>Weiter bei</th></tr>
+      <tr><td>Spitze bei der Drehfrequenz, wandert mit dem Gas</td><td>Unwucht von Propeller oder Motor, krummer Adapter</td><td>Kapitel&nbsp;7 und&nbsp;8</td></tr>
+      <tr><td>Spitze bei Drehfrequenz mal Blattzahl, wandert mit</td><td>Blätter streichen über die Ausleger</td><td>Kapitel&nbsp;7</td></tr>
+      <tr><td>Spitze mit fester Frequenz</td><td>Resonanz von Arm, Rahmen oder Anbauteil</td><td>Kapitel&nbsp;9 und&nbsp;10</td></tr>
+      <tr><td>Wandernde Spitze wird an einer Stelle plötzlich stark</td><td>Antrieb trifft die Eigenfrequenz eines Bauteils</td><td>Kapitel&nbsp;9</td></tr>
+      <tr><td>Breites Rauschen ohne klare Spitze</td><td>raue Lager, Wind, Verwirbelung</td><td>Kapitel&nbsp;8</td></tr>
+    </table>
+    <h3>Ein Beispiel von vorn bis hinten</h3>
+    <p>Nehmen wir an, das Log unseres 13-Zoll-Copters zeigt drei Spitzen: bei 83, 120 und 167&nbsp;Hz.  Gerechnet haben wir vorher 83&nbsp;Hz für die Drehfrequenz und 167&nbsp;Hz für die Blattfolge.  Zwei der drei Spitzen gehören also zum Antrieb, während die dritte zu keiner der beiden Zahlen passt.</p>
+    <p>Im Abschnitt mit steigendem Gas verschieben sich die erste und die letzte Spitze gemeinsam nach oben.  Die mittlere bleibt bei 120&nbsp;Hz stehen und wird besonders stark, sobald die Drehfrequenz dort ankommt.  Das geschieht bei 7.200&nbsp;Umdrehungen je Minute (unsere Rechnung).  Damit ist der Fall klar: Irgendein Bauteil hat seine Eigenfrequenz bei 120&nbsp;Hz, und der Antrieb trifft sie beim Steigen.</p>
+    <p>Gesucht wird jetzt kein Propeller, sondern ein Arm, ein Mast oder ein Halter.  Du klopfst die Teile der Reihe nach ab, ziehst nach, was locker ist, und fliegst denselben Test noch einmal.</p>
+    <p>Die Tabelle ist eine Suchhilfe, kein Urteil.  PX4 weist ausdrücklich darauf hin, dass sich eine Quelle oder die Mischung mehrerer Quellen oft nicht allein aus dem Log bestimmen lässt<sup><a href="#q4">4</a></sup>.  Dann hilft nur, den Copter in die Hand zu nehmen.</p>
+
+    <h2 id="k6">6. Die Achse als zweiter Hinweis</h2>
+<!-- bild:start vibrationen-achsen -->
+<!-- bild:ende vibrationen-achsen -->
+    <p>ArduPilot gibt die Vibration für drei Achsen aus: X nach vorn, Y zur Seite, Z nach oben.  Schon das Verhältnis der drei Werte grenzt die Suche ein, ganz ohne Spektrum.</p>
+    <ul>
+      <li><strong>X und Y sind beide hoch:</strong> Motorlager oder Unwucht am Propeller, möglicherweise auch eine insgesamt zu schwache Dämpfung<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Nur X oder nur Y ist hoch:</strong> die Befestigung des Flight Controllers.  Vielleicht schlägt ein Kabel gegen die Platine oder hält sie fest<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Z ist hoch:</strong> ein verbogenes Blatt, sodass die Blätter nicht in derselben Ebene laufen, oder ein Motor mit Spiel in der Höhe<sup><a href="#q1">1</a></sup>.</li>
+    </ul>
+    <p>Die Logik dahinter: Eine Unwucht zieht in der Drehebene nach außen und läuft mit um, deshalb trifft sie X und Y gleichermaßen.  Ein verbogenes Blatt erzeugt dagegen auf einer Seite mehr Schub, und Schub wirkt nach oben.</p>
+    <p>Achte auch darauf, <em>wann</em> die Werte steigen.  Ist der Schwebeflug ruhig und wird es erst mit der Fluggeschwindigkeit schlimmer, vermutet ArduPilot eine aerodynamische Ursache an der Zelle<sup><a href="#q1">1</a></sup>.  Das kann zum Beispiel eine Abdeckung sein, die im Fahrtwind flattert.</p>
+
+    <h2 id="k7">7. Propeller: die erste Verdächtige</h2>
+<!-- bild:start vibrationen-propeller -->
+<!-- bild:ende vibrationen-propeller -->
+    <p>Warum schon ein kleiner Schaden so viel ausmacht, zeigt die Formel der Unwuchtkraft.  Sie ist das Produkt aus der überschüssigen Masse, ihrem Abstand zur Drehachse und dem Quadrat der Winkelgeschwindigkeit<sup><a href="#q11">11</a></sup>.  Das Quadrat ist der entscheidende Teil: Doppelte Drehzahl bedeutet vierfache Kraft.</p>
+    <p>Rechnen wir unser Beispiel durch.  Fehlt an der Spitze eines 13-Zoll-Blattes ein Zehntelgramm, wirkt bei 5.000&nbsp;Umdrehungen je Minute eine umlaufende Kraft von rund 4,5&nbsp;Newton (unsere Rechnung).  Das entspricht dem Gewicht von etwa 460&nbsp;Gramm, das 83-mal je Sekunde im Kreis am Ausleger zerrt.  Bei doppelter Drehzahl wären es 18&nbsp;Newton (unsere Rechnung).</p>
+    <p>Dass das keine Theorie ist, haben Forscher der University of California in Berkeley gemessen.  Sie schnitten bei drei Multicoptern jeweils einem Propeller ein Stück der Spitze ab, beim größeren Propellertyp rund 40&nbsp;Milligramm.  Beim kleinsten Copter stieg der Ausschlag des Beschleunigungssensors durch den Schaden auf etwa das Dreifache<sup><a href="#q11">11</a></sup>.  Allein aus diesen Daten ließ sich sogar bestimmen, <em>welcher</em> Propeller beschädigt war<sup><a href="#q11">11</a></sup>.</p>
+    <h3>Was die größte Quelle ist, hängt vom Zustand ab</h3>
+    <p>Hier sind sich die Quellen nicht einig.  ArduPilot nennt als normalerweise größte Quelle die Blätter, die über die Ausleger streichen<sup><a href="#q12">12</a></sup>.  Eine Untersuchung an einem Versuchs-Tricopter nennt den ungleich verteilten Propeller und empfiehlt, erst den Propeller allein und danach die ganze Antriebseinheit zu wuchten<sup><a href="#q13">13</a></sup>.  Beides passt zusammen, wenn man die Fälle trennt: Den Luftstoß gibt es auch am perfekten Propeller, die Unwucht kommt bei einem fehlerhaften dazu.</p>
+    <h3>Prüfen und wuchten</h3>
+    <ol>
+      <li><strong>Ansehen und abtasten.</strong>  Eine Kerbe, ein Riss oder eine weiße Stelle bedeutet: austauschen, nicht wuchten.</li>
+      <li><strong>Tauschen statt grübeln.</strong>  Ein neuer Satz Propeller ist der schnellste Test überhaupt.  Verschwindet die Spitze danach im Log, ist die Suche schon beendet.</li>
+      <li><strong>Statisch wuchten.</strong>  Der US-Hersteller APC lässt über das gespritzte Loch auf der Rückseite der Nabe prüfen, weil die gebohrte Seite nicht immer gerade ist.  Abgetragen wird an der Spitze des schwereren Blattes, bei Elektroantrieben geht auch ein Streifen Klebeband auf dem leichteren<sup><a href="#q14">14</a></sup>.</li>
+      <li><strong>Sitz prüfen.</strong>  Der Propeller muss mittig sitzen.  Bei APC zentriert allein der Adapterring, die Bohrung selbst soll dafür Übermaß haben<sup><a href="#q14">14</a></sup>.  Adapter müssen laut ArduPilot konzentrisch und sehr gerade sein<sup><a href="#q12">12</a></sup>.</li>
+    </ol>
+    <p>Wuchte nie an einem laufenden Propeller und bleibe beim Probelauf aus der Drehebene.  APC rät, jederzeit mit dem Versagen eines Propellers zu rechnen, besonders bei Vollgas am Boden<sup><a href="#q15">15</a></sup>.</p>
+    <p>Gegen den Luftstoß über dem Ausleger hilft Wuchten nicht.  Ihn gibt es auch bei einwandfreien Teilen, und verändern lässt er sich nur durch die Konstruktion.  Mehr zur Wahl des Propellers steht im <a href="ratgeber-propeller.html">Propeller-Ratgeber</a>.</p>
+
+    <h2 id="k8">8. Motor und Lager</h2>
+<!-- bild:start vibrationen-motor -->
+<!-- bild:ende vibrationen-motor -->
+    <p>Bleibt die Spitze nach dem Propellertausch, ist der Motor an der Reihe.  Er trägt zwar deutlich weniger zur Vibration bei als der Propeller<sup><a href="#q13">13</a></sup>, lässt sich aber ohne Propeller schnell und gründlich prüfen.</p>
+    <p><strong>Von Hand.</strong>  Nimm den Akku ab und drehe jede Glocke langsam mit den Fingern: Sie soll zwischen den Rastpunkten der Magnete weich laufen und nicht kratzen.  Danach versuchst du, sie zu kippen und nach oben zu ziehen.  Spiel nach oben ist genau der Fehler, den ArduPilot hinter hohen Werten auf der Z-Achse vermutet<sup><a href="#q1">1</a></sup>.  Der Vergleich mit den anderen Motoren sagt mehr als jeder Einzeleindruck.</p>
+    <p><strong>Nach Gehör.</strong>  Lasse die Motoren ohne Propeller einzeln laufen.  Laut ArduPilot sollen sie ruhig laufen, verschlissene oder kreischende Lager gehören ersetzt<sup><a href="#q12">12</a></sup>.</p>
+    <h3>Lager altern auch im Stehen</h3>
+    <p>Ein Lager kann Schaden nehmen, ohne sich zu drehen.  Der japanische Lagerhersteller NSK beschreibt Mulden in der Laufbahn, die durch Vibration eines stillstehenden Lagers entstehen, zum Beispiel beim Transport, und die schlechte Schmierung begünstigt (Fachwort: False Brinelling)<sup><a href="#q16">16</a></sup>.  Für den Copter heißt das: Eine lange Autofahrt auf hartem Untergrund ist keine Erholung für die Motoren, und eine Kiste mit weicher Einlage kostet wenig.</p>
+    <h3>Den Motor selbst wuchten</h3>
+    <p>Bei günstigen oder großen Motoren kann sich das lohnen.  ArduPilot beschreibt einen Weg ohne Messgerät: Du befestigst <em>ohne Propeller</em> einen kleinen Kabelbinder an der Motorglocke, schneidest das Ende ab und lässt den Motor laufen.  Dann drehst du den Kabelbinder schrittweise weiter, bis die Vibration am kleinsten ist.  An die Stelle des Verschlusses kommt am Ende ein kleiner Punkt Heißkleber<sup><a href="#q12">12</a></sup>.</p>
+    <p>Trage dabei eine Schutzbrille, denn ein Kabelbinder, der sich bei hoher Drehzahl löst, fliegt mit großer Wucht davon.</p>
+
+    <h2 id="k9">9. Rahmen: wenn ein Arm mitsingt</h2>
+<!-- bild:start vibrationen-rahmen -->
+<!-- bild:ende vibrationen-rahmen -->
+    <p>Jedes Bauteil hat eine Frequenz, mit der es von selbst schwingt, wenn man es anstößt: seine Eigenfrequenz.  Trifft der Antrieb genau diese Frequenz, schaukelt sich die Schwingung auf (Fachwort: Resonanz), und eine kleine Unwucht genügt für einen großen Ausschlag.</p>
+    <p>Ein Ausleger ist mechanisch ein Balken, der auf einer Seite fest eingespannt ist und am anderen Ende eine Masse trägt, den Motor.  Für diesen Fall gibt es eine einfache Näherungsformel<sup><a href="#q17">17</a></sup>.  Vier Größen stehen darin: die Steifigkeit des Werkstoffs, die Form des Querschnitts, die Masse am Ende und die Länge.  Drei Folgerungen genügen für die Praxis:</p>
+    <ul>
+      <li><strong>Länge wirkt am stärksten.</strong>  Ein um zehn Prozent kürzerer Arm schwingt rund 17&nbsp;Prozent höher (unsere Rechnung).</li>
+      <li><strong>Schwere Motoren ziehen die Frequenz nach unten.</strong>  Verdoppelt sich die Masse am Ende, sinkt sie um rund 29&nbsp;Prozent (unsere Rechnung).</li>
+      <li><strong>Mehr Steifigkeit hebt sie an.</strong>  Betaflight beschreibt dasselbe: Ein steiferer Arm verschiebt die Resonanz nach oben und schwächt sie zugleich ab, schwerere Motoren senken und verstärken sie<sup><a href="#q18">18</a></sup>.</li>
+    </ul>
+    <p>Das Ziel ist, die Eigenfrequenz des Arms von der Drehfrequenz im Schwebeflug fernzuhalten, denn dort verbringt der Copter die meiste Zeit.  Die Formel rechnet allerdings mit einer völlig starren Einspannung.  In Wirklichkeit gibt jede Klemmung und jede Schraube ein wenig nach, und die echte Frequenz liegt deshalb tiefer als die gerechnete.</p>
+    <p>ArduPilot fasst die Anforderungen knapp zusammen: Biegsame Rahmen und vor allem biegsame Arme sind eine große Ursache ungleichmäßiger Vibration.  Arme aus Aluminium oder Carbon biegen und verdrehen sich weniger.  Die Verbindungen vom Motor zum Arm und vom Arm zur Mitte müssen fest sein, was bei Rohren aus Carbon manchmal ein Problem ist<sup><a href="#q12">12</a></sup>.</p>
+    <h3>So prüfst du es am eigenen Copter</h3>
+    <ol>
+      <li>Halte die Mitte fest und versuche, jeden Arm zu biegen und zu verdrehen.  Der Arm, der mehr nachgibt als die anderen, ist verdächtig.</li>
+      <li>Schnippe jeden Arm am Motor an und höre hin, denn vier gleiche Arme klingen gleich.  Ein dumpfer Ton spricht für einen Riss oder eine lose Klemmung.</li>
+      <li>Suche bei Carbon nach hellen Stellen und aufgefächerten Kanten, denn dort haben sich die Lagen voneinander gelöst.</li>
+    </ol>
+    <p>Worauf es bei Platten und Rohren ankommt, erklärt der <a href="ratgeber-carbon-frame.html">Carbon-Ratgeber</a>.</p>
+
+    <h2 id="k10">10. Schrauben und alles, was lose ist</h2>
+<!-- bild:start vibrationen-schrauben -->
+<!-- bild:ende vibrationen-schrauben -->
+    <p>Auf der Liste von PX4 steht an erster Stelle, noch vor dem Wuchten, alles fest zu verschrauben: Landegestell, GPS-Mast und jedes andere Anbauteil<sup><a href="#q19">19</a></sup>.  Ein loses Teil schwingt nicht nur selbst, es schlägt auch gegen den Rahmen und regt damit andere Frequenzen an.</p>
+    <p>Warum lösen sich Schrauben überhaupt?  Die häufigste Ursache ist nicht das Rütteln an sich, sondern ein seitliches Gleiten zwischen Schraubenkopf und Bauteil.  Solange dort nichts rutscht, löst sich die Schraube auch unter starker Vibration nicht<sup><a href="#q20">20</a></sup>.  Verhindert wird das Rutschen durch genügend Klemmkraft.</p>
+    <p>Daraus folgen drei Regeln, von denen eine viele überrascht:</p>
+    <ul>
+      <li><strong>Federringe weglassen.</strong>  Versuche haben gezeigt, dass gewöhnliche Federringe das Losdrehen eher fördern als verhindern<sup><a href="#q20">20</a></sup>.</li>
+      <li><strong>Schraubensicherung verwenden.</strong>  Klebstoff im Gewinde bietet laut derselben Quelle den größten Widerstand gegen das Losdrehen<sup><a href="#q20">20</a></sup>.  Ein Beispiel ist das mittelfeste Loctite&nbsp;243, das sich mit normalem Werkzeug wieder lösen lässt<sup><a href="#q21">21</a></sup>.  Die Festigkeitswerte im Datenblatt gelten nach 24&nbsp;Stunden bei 23&nbsp;Grad Celsius<sup><a href="#q21">21</a></sup>, also nicht erst kurz vor dem Start auftragen.</li>
+      <li><strong>Nicht an Kunststoff.</strong>  Der Hersteller rät bei Kunststoffen ab, weil vor allem Thermoplaste Spannungsrisse bekommen können<sup><a href="#q21">21</a></sup>.  Zu dieser Gruppe gehören die meisten gedruckten Teile.  Dort kommt stattdessen eine Mutter mit Kunststoffeinsatz infrage, die über Reibung klemmt<sup><a href="#q20">20</a></sup>.</li>
+    </ul>
+    <p>Sicherung ersetzt aber keine Klemmkraft.  Selbst ein vollständig verklebtes Gewinde hilft nicht, wenn sich die Verbindung unter Last bewegt<sup><a href="#q20">20</a></sup>.  Ein Farbstrich über Schraubenkopf und Bauteil zeigt dir vor jedem Flug mit einem Blick, ob sich etwas gedreht hat.</p>
+
+    <h2 id="k11">11. Dämpfen: weicher ist nicht besser</h2>
+<!-- bild:start vibrationen-daempfung -->
+<!-- bild:ende vibrationen-daempfung -->
+    <p>Erst wenn die Quellen in Ordnung sind, lohnt die Dämpfung des Flight Controllers.  Eine weiche Lagerung ist eine Feder mit einer Masse darauf, und dieses Paar hat wieder eine Eigenfrequenz.  Drei Bereiche sind zu unterscheiden<sup><a href="#q22">22</a></sup>:</p>
+    <ul>
+      <li>Liegt die Störung <strong>unter dem 1,41-Fachen</strong> der Eigenfrequenz, <strong>verstärkt</strong> die Lagerung sie.</li>
+      <li>Genau beim 1,41-Fachen kommt sie unverändert durch.</li>
+      <li>Erst <strong>darüber</strong> wird sie kleiner, und wirksam ist die Isolierung bei einem deutlich größeren Verhältnis.</li>
+    </ul>
+    <p>Für unser Beispiel mit 83&nbsp;Hz bedeutet das: Die Lagerung muss unterhalb von 59&nbsp;Hz schwingen, damit sie überhaupt hilft (unsere Rechnung).  Liegt sie bei einem Viertel der Störfrequenz, also bei rund 21&nbsp;Hz, kommen rechnerisch nur noch etwa 7&nbsp;Prozent an (unsere Rechnung für eine Feder ohne Dämpfung).  Große Copter mit langsamen Propellern sind deshalb schwerer zu entkoppeln als kleine.</p>
+    <p>Beliebig weich geht es trotzdem nicht, denn eine weiche Lagerung wirkt wie ein Filter und verzögert das Signal<sup><a href="#q23">23</a></sup>.  Und die Platine soll sich nicht weiter bewegen können, als die Vibration ausschlägt<sup><a href="#q12">12</a></sup>, sonst misst der Sensor die Bewegung der Aufhängung statt der des Copters.</p>
+    <h3>Vier Fehler, die eine gute Dämpfung zunichtemachen</h3>
+    <ul>
+      <li><strong>Zu wenig Masse.</strong>  Fertige Dämpfer aus dem Handel sind laut ArduPilot meist für das Fünf- bis Zehnfache dessen gebaut, was ein üblicher Autopilot wiegt<sup><a href="#q12">12</a></sup>, und unter einer leichten Platine bleiben sie deshalb beinahe starr.  Abhilfe schafft eine gemeinsame Trägerplatte mit dem Empfänger, weil mehr Masse leichter zu dämpfen ist<sup><a href="#q12">12</a></sup>.</li>
+      <li><strong>Steife Kabel.</strong>  Ein straffes Kabel überträgt die Schwingung an der Dämpfung vorbei.  ArduPilot empfiehlt hochflexible Leitungen mit Zugentlastung und so wenige wie möglich<sup><a href="#q12">12</a></sup>.</li>
+      <li><strong>Festgezurrt.</strong>  Ein Klettband, das die Platine fest niederdrückt, hebt die Wirkung der Polster auf<sup><a href="#q12">12</a></sup>.</li>
+      <li><strong>Schraube berührt die Bohrung.</strong>  Bei Gummipuffern in den Ecken muss sich die Platine in alle Richtungen frei bewegen lassen, sonst geht die Vibration direkt über die Schrauben<sup><a href="#q18">18</a></sup>.</li>
+    </ul>
+    <p>Bewährt haben sich Quadrate von ein bis zwei Zentimetern aus Schaumstoff oder Gel an den vier Ecken<sup><a href="#q12">12</a></sup>.  Bei Gel zählt die Temperatur: Für das Produkt Moon Gel nennt ArduPilot Ausfälle oberhalb von 100&nbsp;Grad Fahrenheit, das sind rund 38&nbsp;Grad Celsius<sup><a href="#q12">12</a></sup>.  Unter einer dunklen Haube in der Sonne ist das schnell erreicht.</p>
+    <p>Ehrlich bleibt dabei: Wie stark ein bestimmter Puffer dämpft, weiß man vorher kaum.  Der Autor der Betaflight-Seite schreibt offen, dass belastbare Messdaten dazu fehlen<sup><a href="#q18">18</a></sup>.  Darum gehört nach jeder Änderung ein neuer Messflug dazu.</p>
+
+    <h2 id="k12">12. Was Filter können und was nicht</h2>
+<!-- bild:start vibrationen-filter -->
+<!-- bild:ende vibrationen-filter -->
+    <p>Moderne Flugsoftware entfernt einen großen Teil des Motorrauschens rechnerisch.  Meldet der Motorregler (ESC) die Drehzahl zurück, legt Betaflight schmale Kerbfilter genau auf die Störfrequenzen.  Die Motoren bleiben kühler, und selbst leicht verbogene Propeller stören weniger<sup><a href="#q6">6</a></sup>.</p>
+    <p>Das verleitet dazu, die Mechanik zu überspringen, aber drei Gründe sprechen dagegen.</p>
+    <p><strong>Erstens bleibt die Kraft.</strong>  Ein Filter reinigt das Signal, nicht den Copter.  Lager, Schrauben und Lötstellen werden weiter belastet, nur sieht es im Log besser aus.</p>
+    <p><strong>Zweitens kostet jeder Filter Zeit.</strong>  Er verzögert das Signal, der Regler reagiert dadurch später, und wie viel das ausmacht, haben wir im <a href="ratgeber-flight-controller.html#k6">Flight-Controller-Ratgeber</a> vorgerechnet.</p>
+    <p><strong>Drittens gibt es Störungen, die kein Filter erreicht.</strong>  Schwingt etwas schneller als die halbe Abtastrate, erscheint es im Signal an einer falschen, tieferen Stelle (Fachwort: Aliasing).  ArduPilot nennt als Beispiel einen Drei-Zoll-Copter, dessen Motoren bei Vollgas 600&nbsp;Hz erreichen, bei einer Abtastung mit 1&nbsp;Kilohertz<sup><a href="#q5">5</a></sup>.  Solche gespiegelten Störungen müssen an der Quelle beseitigt werden, durch bessere Befestigung oder einen steiferen Rahmen<sup><a href="#q24">24</a></sup>.  Ein typisches Zeichen ist ein Copter, der sich zur Seite neigt, obwohl du waagerecht steuerst<sup><a href="#q1">1</a></sup>.</p>
+    <p>PX4 bezeichnet die Anpassung der Filter deshalb als letzte Maßnahme: Es sei besser, die Quelle der Vibration zu verringern, als sie in der Software herauszurechnen<sup><a href="#q19">19</a></sup>.</p>
+
+    <h2 id="k13">13. Der Ablauf in der richtigen Reihenfolge</h2>
+<!-- bild:start vibrationen-ablauf -->
+<!-- bild:ende vibrationen-ablauf -->
+    <p>Zum Schluss alles als Arbeitsliste.  Ändere immer nur <strong>eine</strong> Sache und fliege danach denselben Testflug noch einmal, denn wer drei Dinge gleichzeitig tauscht, weiß hinterher nicht, was geholfen hat.</p>
+    <ol>
+      <li><strong>Ausgangslage festhalten.</strong>  Testflug mit schneller Aufzeichnung, Log sichern.  Notiere Vibrationswerte, Zähler und die Frequenz jeder Spitze.</li>
+      <li><strong>Drehfrequenz ausrechnen.</strong>  Drehzahl durch 60, dazu das Ergebnis mal Blattzahl.  Damit teilst du die Spitzen in Antrieb und Rest.</li>
+      <li><strong>Alles festziehen.</strong>  Landegestell, Masten, Arme, Motoren, Akkuhalter, Kabel.</li>
+      <li><strong>Neue Propeller aufsetzen.</strong>  Bleibt die Spitze, sind die alten rehabilitiert.</li>
+      <li><strong>Motoren einzeln prüfen.</strong>  Ohne Propeller: Lauf, Geräusch, Spiel.</li>
+      <li><strong>Rahmen prüfen.</strong>  Arme biegen, anschnippen, auf Risse und gelöste Lagen ansehen.</li>
+      <li><strong>Dämpfung prüfen.</strong>  Bewegt sich die Platine frei?  Liegt ein Kabel an?</li>
+      <li><strong>Erst jetzt an die Filter.</strong></li>
+    </ol>
+    <p>Hebe das Log eines guten Fluges als Vergleichsgrundlage auf, denn Kurven desselben Copters lassen sich direkt miteinander vergleichen<sup><a href="#q4">4</a></sup>.  Steigt der Wert über Wochen langsam an, kündigt sich ein Lager oder ein loses Teil an, lange bevor etwas bricht.</p>
+    <p><strong>Wann du nicht mehr fliegen solltest:</strong> Der Zähler für Übersteuerung steigt während des Fluges stetig.  Oder die Werte liegen über 60&nbsp;m/s².  Oder ein Motor ist nach kurzem Flug zu heiß zum Anfassen<sup><a href="#q3">3</a></sup>.  PX4 zeigt Beispiele extremer Vibration mit dem klaren Hinweis, so nicht zu fliegen<sup><a href="#q4">4</a></sup>.</p>
+    <p>Welche Bauteile zusammenpassen, zeigen die Teilelisten für den <a href="ratgeber-teileliste-10-zoll.html">10-Zöller</a> und den <a href="ratgeber-teileliste-13-build-1.html">13-Zöller</a>.  Und wenn du mit einem Log nicht weiterkommst, schreib uns über <a href="index.html#kontakt">das Kontaktformular</a>.</p>
+
+    <p class="muted klein abstand-gross">Dieser Ratgeber ersetzt keine individuelle technische
+    Prüfung.  Alle Angaben ohne Gewähr.  Wo wir gerechnet statt gemessen haben, steht es
+    ausdrücklich dabei.  Alle Quellen wurden im Dezember 2026 abgerufen und geprüft.</p>
+
+    <h2>Quellenangaben</h2>
+    <ol class="muted quellen">
+      <li id="q1">ArduPilot, „Measuring Vibration“.  Grenzwerte 30 und 60 m/s², übliche Werte unter 15 mit Spitzen bis 30, Berechnung der Vibe-Werte als Standardabweichung, Übersteuerungszähler bei 16 g, Deutung der Achsen, schiefe Lageschätzung durch Spiegelfrequenzen:
+        <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" rel="noopener" target="_blank">ardupilot.org, Measuring Vibration</a></li>
+      <li id="q2">ArduPilot, „Vibration Failsafe“.  Übersättigung der Beschleunigungssensoren oberhalb von 60 m/s², mögliches Steigen mit Vollgas, Umschalten der Höhenregelung:
+        <a href="https://ardupilot.org/copter/docs/vibration-failsafe.html" rel="noopener" target="_blank">ardupilot.org, Vibration Failsafe</a></li>
+      <li id="q3">Betaflight, „PID Tuning Guide“.  Der D-Anteil verstärkt hochfrequente Vibration um das Zehn- bis Hundertfache, heiße Motoren als Folge:
+        <a href="https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide" rel="noopener" target="_blank">betaflight.com, PID Tuning Guide</a></li>
+      <li id="q4">PX4, „Log Analysis using Flight Review“.  Folgen hoher Vibration, Beispiel eines losen Landegestells mit einer Spitze nahe 50 Hz, Blattfolgefrequenz eines DJI F450 um 100 Hz, Faustregel zur Beschleunigungskurve im Schwebeflug, Ursachen oft nicht allein aus dem Log erkennbar:
+        <a href="https://docs.px4.io/main/en/log/flight_review" rel="noopener" target="_blank">docs.px4.io, Flight Review</a></li>
+      <li id="q5">ArduPilot, „Measuring Vibration with IMU Batch Sampler“.  Frequenzanalyse aus dem Log, Spitze bei der Blattfolgefrequenz, Grenze bei der halben Abtastrate, Beispiel Fünfzöller mit 180 Hz, typische Motorfrequenzen 200 und 100 Hz, Testflug von mindestens einer Minute:
+        <a href="https://ardupilot.org/copter/docs/common-imu-batchsampling.html" rel="noopener" target="_blank">ardupilot.org, IMU Batch Sampler</a></li>
+      <li id="q6">Betaflight, „DShot RPM Filtering“.  Kerbfilter auf die gemeldete Motordrehzahl, Restrauschen aus Lagern, Wind und Verwirbelung bleibt, Rahmen- und Propellerresonanzen als Linien mit fester Frequenz, Voraussetzungen für schwache Filterung:
+        <a href="https://betaflight.com/docs/wiki/guides/current/DSHOT-RPM-Filtering" rel="noopener" target="_blank">betaflight.com, DShot RPM Filtering</a></li>
+      <li id="q7">Betaflight, „Black Box logging and usage“.  Aufgezeichnete Größen, empfohlene Aufzeichnungsrate von 2 kHz für genaue Auswertung, zu niedrige Raten zeigen Vibration nicht:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Black-Box-logging-and-usage" rel="noopener" target="_blank">betaflight.com, Black Box logging</a></li>
+      <li id="q8">Oscar Liang, „Blackbox“.  Spektrumansicht im Blackbox Explorer, Darstellung Frequenz über Gas, 2 kHz Aufzeichnung für Vibration bis 1 kHz, Vergleich nur zwischen gleich langen Logs:
+        <a href="https://oscarliang.com/blackbox/" rel="noopener" target="_blank">oscarliang.com/blackbox</a></li>
+      <li id="q9">ArduPilot, „Raw IMU Logging for FFT Analysis“.  Rohdatenaufzeichnung ab Firmware 4.5 auf H7-Autopiloten, Testflug von mindestens 30 Sekunden mit normalen Manövern, sehr große Logs:
+        <a href="https://ardupilot.org/copter/docs/common-raw-imu-logging.html" rel="noopener" target="_blank">ardupilot.org, Raw IMU Logging</a></li>
+      <li id="q10">ArduPilot, „Filter Review Tool“.  Webwerkzeug, das aus einem Log das Störspektrum vor und nach den Filtern zeichnet:
+        <a href="https://firmware.ardupilot.org/Tools/WebTools/FilterReview/" rel="noopener" target="_blank">firmware.ardupilot.org, Filter Review</a></li>
+      <li id="q11">B. Ghalamchi, Z. Jia, M. W. Mueller, „Real-time vibration-based propeller fault diagnosis for multicopters“, University of California, Berkeley.  Unwuchtkraft als Produkt aus Masse, Abstand und Quadrat der Winkelgeschwindigkeit, Versuche an drei Multicoptern mit einem beschädigten Propeller, rund dreifacher Ausschlag am kleinsten Copter:
+        <a href="https://hiperlab.berkeley.edu/wp-content/uploads/2019/10/2019-Real-time-vibration-based-propeller-fault-diagnosis-for-multicopters.pdf" rel="noopener" target="_blank">hiperlab.berkeley.edu (PDF)</a></li>
+      <li id="q12">ArduPilot, „Vibration Damping“.  Blätter über den Auslegern als größte Quelle, Armflex, Anforderungen an Lager, Adapter und Propeller, Auswuchten des Motors mit Kabelbinder, Schaumstoff- und Gelquadrate, Abstimmung auf die Masse, bewegliche Kabel, Hitzegrenze von Moon Gel:
+        <a href="https://ardupilot.org/copter/docs/common-vibration-damping.html" rel="noopener" target="_blank">ardupilot.org, Vibration Damping</a></li>
+      <li id="q13">V. Popardovský u. a., „Tricopter Vibration Analysis“, Diagnostyka 22 (3), 2021, Zusammenfassung.  Propeller als größte Vibrationsquelle der Antriebseinheit, Motor mit deutlich kleinerem Anteil, erst statisch, dann dynamisch wuchten:
+        <a href="https://doi.org/10.29354/diag/141314" rel="noopener" target="_blank">doi.org/10.29354/diag/141314</a></li>
+      <li id="q14">APC Propellers, „Technical Support Advisories“.  Prüfung der Wucht über das gespritzte Loch der Nabenrückseite, Materialabtrag an der Spitze des schweren Blattes, Klebeband am leichten Blatt, Zentrierung über den Adapterring:
+        <a href="https://www.apcprop.com/technical-information/technical-support-advisories/" rel="noopener" target="_blank">apcprop.com, Technical Support Advisories</a></li>
+      <li id="q15">APC Propellers, „Safety Concerns“.  Propeller können jederzeit versagen, Aufenthalt in der Drehebene vermeiden, Vibration als zusätzliche Belastung des Blattes:
+        <a href="https://www.apcprop.com/technical-information/safety-concerns/" rel="noopener" target="_blank">apcprop.com, Safety Concerns</a></li>
+      <li id="q16">NSK, „False Brinelling“.  Mulden in der Laufbahn durch Vibration eines stillstehenden Lagers, etwa beim Transport, und durch schlechte Schmierung:
+        <a href="https://www.nsk.com/eu-en/tools-resources/troubleshooting/damage-by-type/false-brinelling/" rel="noopener" target="_blank">nsk.com, False Brinelling</a></li>
+      <li id="q17">The Engineering ToolBox, „Structures: Vibration Frequency“.  Eigenfrequenz eines einseitig eingespannten Balkens mit Masse am Ende:
+        <a href="https://www.engineeringtoolbox.com/structures-vibration-frequency-d_1989.html" rel="noopener" target="_blank">engineeringtoolbox.com</a></li>
+      <li id="q18">Betaflight, „Soft Mounting and Noise Reduction“, Abschnitt „Damping Theory“.  Dämpfer verhalten sich wie Federn und erzeugen selbst eine Resonanz, Einfluss der Masse, Armresonanz, freie Beweglichkeit der Platine, fehlende Messdaten zu realen Dämpfern:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Soft-Mounting-and-Noise-Reduction" rel="noopener" target="_blank">betaflight.com, Soft Mounting</a></li>
+      <li id="q19">PX4, „Vibration Isolation“.  Reihenfolge der Abhilfe: alles befestigen, Propeller wuchten, gute Bauteile, Isolierung, Softwarefilter als letzte Maßnahme:
+        <a href="https://docs.px4.io/main/en/assembly/vibration_isolation" rel="noopener" target="_blank">docs.px4.io, Vibration Isolation</a></li>
+      <li id="q20">Bolt Science, „Self-Loosening of Bolts and Nuts“.  Seitliches Gleiten als häufigste Ursache des Losdrehens, Bedeutung der Klemmkraft, Federringe nicht empfohlen, chemische Sicherung mit dem größten Widerstand:
+        <a href="https://www.boltscience.com/pages/vibloose.htm" rel="noopener" target="_blank">boltscience.com</a></li>
+      <li id="q21">Henkel, Technisches Datenblatt LOCTITE 243, April 2025.  Mittelfeste Schraubensicherung für Metallgewinde, lösbar mit Handwerkzeug, Prüfwerte nach 24 Stunden bei 23 °C, nicht für Kunststoffe empfohlen:
+        <a href="https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf" rel="noopener" target="_blank">datasheets.tdx.henkel.com (PDF)</a></li>
+      <li id="q22">Embry-Riddle Aeronautical University, „Vibration isolation“ (Kursmaterial, bereitgestellt von der Purdue University).  Verstärkung unterhalb und Minderung oberhalb des 1,41-Fachen der Eigenfrequenz, geringe Dämpfung für wirksame Isolierung:
+        <a href="https://www.purdue.edu/freeform/ervibrations/chapter-v-animations/vibration-isolation/" rel="noopener" target="_blank">purdue.edu, Vibration isolation</a></li>
+      <li id="q23">PX4, „MC Filter Tuning &amp; Control Latency“.  Weiche Rahmen und weiche Lagerung erhöhen die Verzögerung im Regelkreis, Blattfolgefrequenz als N-te Oberwelle eines N-Blatt-Propellers:
+        <a href="https://docs.px4.io/main/en/config_mc/filter_tuning" rel="noopener" target="_blank">docs.px4.io, Filter Tuning</a></li>
+      <li id="q24">ArduPilot, „Managing Gyro Noise with the Dynamic Harmonic Notch Filters“.  Gespiegelte Frequenzen lassen sich nicht filtern und müssen an der Quelle beseitigt werden, Kerbfilter auf Drehfrequenz und Oberwellen, statische Kerben gegen Rahmenresonanzen:
+        <a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" rel="noopener" target="_blank">ardupilot.org, Dynamic Harmonic Notch Filters</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Änderungshistorie</h2>
+    <ul class="muted historie">
+      <li><strong>31.12.2026</strong> · Erstveröffentlichung</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- partner:start -->
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="assets/ratgeber/flight-controller-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Achttausend Entscheidungen pro Sekunde“, darüber das
+             Rendering eines Flight-Controller-Stacks aus zwei Platinen mit
+             Gummitüllen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI GENERATED“
+             im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Flugcontroller: Achttausend Entscheidungen pro Sekunde</div>
+          <div class="rg-teaser">Der Flight Controller von Kreisel bis Montage: warum die Filterkette wichtiger ist als
+          der Prozessor und was eine Loop-Rate wirklich bedeutet.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 25 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-autopilot.html">
+        <img src="assets/ratgeber/autopilot-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Drei Kreisel, die einander misstrauen“, darüber das
+             Rendering eines GPS- und Kompassmoduls auf Carbon-Mast, per Kabel mit
+             einem Autopiloten verbunden.  Mit KI erstellt, Label „AI GENERATED“ im
+             Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Autopilot: Drei Kreisel, die einander misstrauen</div>
+          <div class="rg-teaser">Was ein Autopilot kann und ein FPV-Board nicht: Zustandsschätzung, Redundanz,
+          Pixhawk-Standard und die Regeln der offenen Kategorie.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 16 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="assets/ratgeber/videouebertragung-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Analog oder digital?“, darüber das Rendering einer
+             digitalen Video-Lufteinheit, Kameramodul mit Flachbandkabel zum Sender
+             mit Kühlrippen und zwei Antennen, in cyanfarbenem Licht.  Mit KI
+             erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Videoübertragung: Was dein Copter dir zeigt</div>
+          <div class="rg-teaser">Die Videoübertragung von analog bis DJI O4, Walksnail und HDZero: was Latenz wirklich
+          bedeutet, was in Deutschland erlaubt ist und wie du Reichweite legal
+          verlängerst.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 25 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
