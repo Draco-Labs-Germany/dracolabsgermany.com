@@ -557,3 +557,6 @@ main.legal .artikel-bild img.hoch-360 { width: auto; height: 360px; }
 main.legal .artikel-bild img.schmal { max-width: 420px; }
 main.legal .artikel-bild video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-gross); }
 main.legal .rg-karussell .artikel-bild figcaption { max-width: 22rem; }
+
+/* Hinweise, die es nur in einer Uebersetzung gibt (content/glossar-de-en.md) */
+.hero .uebersetzung { margin-top: var(--a3); color: var(--muted); }
