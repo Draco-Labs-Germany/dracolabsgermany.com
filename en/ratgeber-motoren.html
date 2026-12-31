@@ -6,10 +6,15 @@
 <title>Where the thrust comes from: FPV motor guide | Draco Labs</title>
 <meta name="description" content="Motor guide for FPV and long-range copters: stator size, KV, torque and grams per watt, explained clearly. With independent test stand data.">
 <meta name="keywords" content="FPV motor guide, brushless motor drone, KV rating explained, stator size 2207, 13 inch long-range motor, T-Motor MN4012, grams per watt, motor efficiency">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-motoren.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-motoren.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-motoren.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-motoren.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-motoren.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,12 +112,12 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">Where the thrust comes from</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">Where the thrust comes from</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>Where the thrust comes from</h1>
     <p class="teaser">Brushless motors for FPV and long-range copters: what stator size and KV really mean, why large propellers want to turn slowly and how to recognise quality before you buy.</p>
-    <p class="meta">Guide · Propulsion &amp; efficiency · Reading time approx. 21 min · Updated: August 2026</p>
+    <p class="meta">Guide · Propulsion &amp; efficiency · Reading time approx. 21 min · Updated: October 2026</p>
     <!-- aufmacher:start -->
     <figure class="aufmacher"><img src="../assets/ratgeber/motoren-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
     <!-- aufmacher:ende -->
@@ -151,9 +156,9 @@
     </div>
 
     <p>We have already written detailed guides on the
-    <a href="../ratgeber-carbon-frame.html">frame</a>, the
-    <a href="../ratgeber-akku-13-zoll.html">battery</a> and the
-    <a href="../ratgeber-funk-kommunikation.html">radio link</a>.
+    <a href="ratgeber-carbon-frame.html">frame</a>, the
+    <a href="ratgeber-akku-13-zoll.html">battery</a> and the
+    <a href="ratgeber-funk-kommunikation.html">radio link</a>.
     Now it is the turn of the component that turns current into propulsion: the motor.
     Hardly any component is bought so much on gut feeling and brand names, yet the
     four motors decide how long your copter flies, how much it carries and how it
@@ -162,7 +167,7 @@
     bought it.</p>
     <p><strong>What this article does not cover:</strong> propellers and the
     FC/ESC stack.  Both are topics of their own with their own physics: propellers are covered in the
-    <a href="../ratgeber-propeller.html">propeller guide</a>, the stack will get its own
+    <a href="ratgeber-propeller.html">propeller guide</a>, the stack will get its own
     (in progress).  This one is about the motor itself: construction, key figures, selection and quality.</p>
     <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
     source.  Where we have calculated instead of measured, it says so explicitly.  In case
@@ -258,7 +263,7 @@
     <p>The second half of the equation is the battery voltage: KV times voltage gives the
     no-load speed.  The same motor turns a third faster on 8S (29.6&nbsp;V) than on 6S
     (calculated); why higher voltage additionally relieves cables and ESC is explained in the
-    <a href="../ratgeber-akku-13-zoll.html">battery guide</a>.  KV, cell count and prop size therefore
+    <a href="ratgeber-akku-13-zoll.html">battery guide</a>.  KV, cell count and prop size therefore
     always form a trio: if you change one of the three, the others have to follow.</p>
     <p>What happens when the trio does not fit together is shown very clearly by independent test stand
     measurements.  A motor with too high a KV for its prop runs “out of
@@ -299,7 +304,7 @@
     the most efficient way to move air.  The limits are set by frame, weight and the
     mission profile, not by the motor.</p>
     <p>How far this principle carries when you think it through consistently was shown by the
-    <a href="../artikel-darpa-lift-challenge.html">DARPA Lift Challenge 2026</a>: there
+    <a href="artikel-darpa-lift-challenge.html">DARPA Lift Challenge 2026</a>: there
     a classic helicopter with a single large rotor won against a whole field
     of multicopters, for exactly this reason.</p>
     <p>Important when reading such numbers: what is measured is always the system.  The overall efficiency
@@ -492,7 +497,7 @@
     </table>
 </div>
     <p>For the 9/10 inch class we rely, in our
-    <a href="../ratgeber-teileliste-10-zoll.html">10 inch build parts list</a>, on the
+    <a href="ratgeber-teileliste-10-zoll.html">10 inch build parts list</a>, on the
     <strong>Axisflying AE3115</strong> with 900&nbsp;KV, which the manufacturer approves for 3S to 6S
     and positions for long-range and heavy-lift builds from 8 to 10
     inch.<sup><a href="#q10">10</a></sup>  In the independent 9 inch measurement the
@@ -505,7 +510,7 @@
     FPV world is the 4320 class, for example the Axisflying AZ4320 with 420&nbsp;KV, according to the manufacturer
     for 6S to 8S and a good 6&nbsp;kg of peak thrust per motor.<sup><a href="#q11">11</a></sup>
     Both options, together with frame, battery and stack, are in the
-    <a href="../ratgeber-teileliste-13-build-1.html">13 inch build parts list</a>.</p>
+    <a href="ratgeber-teileliste-13-build-1.html">13 inch build parts list</a>.</p>
     <p>The KV number has to match the cell count of your battery.  For a calculated cross-check
     of the complete drive made up of motor, prop, battery and take-off weight, the online calculator
     <a href="https://www.ecalc.ch/xcoptercalc.php" rel="noopener" target="_blank">eCalc</a>
@@ -598,9 +603,9 @@
     independently of any manufacturer, on motors, props and overall design.  If you are unsure
     which combination suits your project, talk to us before you order.</p>
     <p class="abstand">
-      <a href="../ratgeber-teileliste-13-build-1.html">➜ Related: 13 inch build parts list</a><br>
-      <a href="../ratgeber-teileliste-10-zoll.html">➜ Related: 10 inch build parts list</a><br><br>
-      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+      <a href="ratgeber-teileliste-13-build-1.html">➜ Related: 13 inch build parts list</a><br>
+      <a href="ratgeber-teileliste-10-zoll.html">➜ Related: 10 inch build parts list</a><br><br>
+      <a href="index.html#kontakt">➜ Request personal advice on your build</a>
     </p>
 
     <p class="muted klein abstand-gross">
@@ -804,7 +809,43 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-propeller.html">
+        <img src="../assets/ratgeber/propeller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The cheapest thrust in the world</div>
+          <div class="rg-teaser">Propellers cost a few euros and still decide how long your copter flies, how loud it is
+          and how it feels. Here you learn what diameter, pitch and blade count mean and
+          which number is worth changing.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-akku-13-zoll.html">
+        <img src="../assets/ratgeber/akku-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">You and your battery</div>
+          <div class="rg-teaser">The right LiPo or Li-Ion battery for 13-inch long-range and heavy-lift copters,
+          explained clearly.</div>
+          <div class="rg-meta">Guide · Reading time approx. 6 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -832,24 +873,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

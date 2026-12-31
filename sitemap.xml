@@ -1,144 +1,386 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dracolabsgermany.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/aktionen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/aktionen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/aktionen.html"/>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/artikel-darpa-lift-challenge.html</loc>
-    <lastmod>2026-08-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-darpa-lift-challenge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-darpa-lift-challenge.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/artikel-exportbeschraenkungen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-exportbeschraenkungen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-exportbeschraenkungen.html"/>
     <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ki-info.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ki-info.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ki-info.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/leistungen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/leistungen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/leistungen.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-akku-13-zoll.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-akku-13-zoll.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-akku-13-zoll.html"/>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-c5-remote-id.html</loc>
-    <lastmod>2026-09-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-c5-remote-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-carbon-frame.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-carbon-frame.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-carbon-frame.html"/>
     <lastmod>2026-08-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-esc.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-esc.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-esc.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-flight-controller.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-flight-controller.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-flight-controller.html"/>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-funk-kommunikation.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-funk-kommunikation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html"/>
     <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-kamerasysteme.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-kamerasysteme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html"/>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-ladegeraet-8s.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-ladegeraet-8s.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html"/>
     <lastmod>2026-08-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-motoren.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-motoren.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-motoren.html"/>
     <lastmod>2026-10-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-nutzlast-gimbal.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-nutzlast-gimbal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html"/>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-propeller.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-propeller.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-propeller.html"/>
     <lastmod>2026-10-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-teileliste-10-zoll.html</loc>
-    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-teileliste-10-zoll.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-teileliste-10-zoll.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-teileliste-13-build-1.html</loc>
-    <lastmod>2026-10-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-teileliste-13-build-1.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-teileliste-13-build-1.html"/>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber-videouebertragung.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-videouebertragung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-videouebertragung.html"/>
     <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/ratgeber.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/service-aufbau.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-aufbau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-aufbau.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/service-beratung.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-beratung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-beratung.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/service-prototyping.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-prototyping.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-prototyping.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://dracolabsgermany.com/service-reparatur.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-reparatur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-reparatur.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/aktionen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/aktionen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/aktionen.html"/>
+    <lastmod>2026-11-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/artikel-darpa-lift-challenge.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-darpa-lift-challenge.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-darpa-lift-challenge.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/artikel-exportbeschraenkungen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-exportbeschraenkungen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-exportbeschraenkungen.html"/>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ki-info.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ki-info.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ki-info.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/leistungen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/leistungen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/leistungen.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-akku-13-zoll.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-akku-13-zoll.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-akku-13-zoll.html"/>
+    <lastmod>2026-08-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-c5-remote-id.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-carbon-frame.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-carbon-frame.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-carbon-frame.html"/>
+    <lastmod>2026-08-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-esc.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-esc.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-esc.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-flight-controller.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-flight-controller.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-flight-controller.html"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-funk-kommunikation.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html"/>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-kamerasysteme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-ladegeraet-8s.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html"/>
+    <lastmod>2026-08-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-motoren.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-motoren.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-motoren.html"/>
+    <lastmod>2026-10-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-nutzlast-gimbal.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html"/>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-propeller.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-propeller.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-propeller.html"/>
+    <lastmod>2026-10-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-teileliste-10-zoll.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-teileliste-10-zoll.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-teileliste-10-zoll.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-teileliste-13-build-1.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-teileliste-13-build-1.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-teileliste-13-build-1.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-videouebertragung.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-videouebertragung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-videouebertragung.html"/>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/service-aufbau.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-aufbau.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-aufbau.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/service-beratung.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-beratung.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-beratung.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/service-prototyping.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-prototyping.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-prototyping.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/service-reparatur.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/service-reparatur.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/service-reparatur.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

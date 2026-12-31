@@ -6,10 +6,15 @@
 <title>What the camera really measures: camera systems guide | Draco Labs</title>
 <meta name="description" content="RGB, thermal imaging, LiDAR and multispectral compared: what each sensor physically measures, which datasheet figure holds up and which one promises nothing.">
 <meta name="keywords" content="drone camera systems, thermal imaging camera drone, LiDAR drone, multispectral camera agriculture, NDVI drone, ground sample distance GSD, emissivity thermography, microbolometer">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-kamerasysteme.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-kamerasysteme.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-kamerasysteme.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-kamerasysteme.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,7 +112,7 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">What the camera really measures</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">What the camera really measures</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>What the camera really measures</h1>
@@ -146,22 +151,22 @@
       <p><strong>The four systems do not measure the same thing at different levels of quality, they measure different things.</strong> RGB and multispectral measure <strong>reflected sunlight</strong>, the thermal imaging camera measures the object's <strong>own emitted radiation</strong>, LiDAR measures the <strong>time of flight of its own light pulse</strong>. The first three are passive, the fourth is active and therefore works at night.<sup><a href="#q1">1</a></sup> <strong>With each of the four, the result is decided by something that does not sit in the sensor.</strong> A 640×512 thermal imaging camera with a 32° field of view resolves around 4.5&nbsp;cm per pixel from 50&nbsp;m. It can only <em>measure</em> reliably on objects from about 13&nbsp;cm upwards, though, because a temperature measurement needs three by three pixels (our calculation). A bare polished aluminium surface at 60&nbsp;°C reads <strong>22.5&nbsp;°C</strong> on the same camera if the emissivity is set incorrectly (our calculation). A LiDAR that measures to within 2&nbsp;cm delivers 5&nbsp;cm system accuracy, because the rest comes from determining the position and attitude of the drone.<sup><a href="#q20">20</a></sup> And a multispectral camera without a sunlight sensor and calibration panel delivers images that <strong>cannot be compared between two flights</strong>.<sup><a href="#q29">29</a></sup></p>
     </div>
 
-    <p>The <a href="../ratgeber-nutzlast-gimbal.html">guide to payload and gimbal</a> covers the
+    <p>The <a href="ratgeber-nutzlast-gimbal.html">guide to payload and gimbal</a> covers the
     mounting. It deals with what a gram of payload costs in hover power, where the
     centre of gravity becomes the harder limit and when a fixed mount delivers the better image. It
     announces the choice of camera itself as a separate topic. This is that article. It does not cover
     <em>how</em> a sensor is mounted, but <em>what</em> it measures. Transmission and recording
-    are covered in the <a href="../ratgeber-videouebertragung.html">guide to video transmission</a>. How much
-    flight time a heavy payload costs is in the <a href="../ratgeber-akku-13-zoll.html">battery guide</a>.
+    are covered in the <a href="ratgeber-videouebertragung.html">guide to video transmission</a>. How much
+    flight time a heavy payload costs is in the <a href="ratgeber-akku-13-zoll.html">battery guide</a>.
     Satellite-based positioning, without which chapter&nbsp;9 does not work, is covered
-    in the <a href="../ratgeber-funk-kommunikation.html">guide to radio and GPS</a>.</p>
+    in the <a href="ratgeber-funk-kommunikation.html">guide to radio and GPS</a>.</p>
 
     <p><strong>What this article does not cover:</strong> stabilisation, damping and gimbal
-    are covered in full in the <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a>. The
+    are covered in full in the <a href="ratgeber-nutzlast-gimbal.html">payload guide</a>. The
     processing software is left out: the article says which data are produced, not how to
     classify point clouds or compute orthomosaics. FPV cameras for visual flying have
     different key figures and are covered in the
-    <a href="../ratgeber-videouebertragung.html">video transmission guide</a>. Hyperspectral
+    <a href="ratgeber-videouebertragung.html">video transmission guide</a>. Hyperspectral
     sensing appears only in one paragraph, to draw the line. For self-built 13&nbsp;inch copters
     it is not a realistic payload.</p>
 
@@ -849,7 +854,7 @@
 
     <h2 id="k13">13. What all this means for the drone</h2>
     <p>Now to bring it together. All four systems are payload, and the rules
-    from the <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a> apply to that. Every gram is paid for several times over via
+    from the <a href="ratgeber-nutzlast-gimbal.html">payload guide</a> apply to that. Every gram is paid for several times over via
     the drivetrain, and the centre of gravity is usually the harder limit than
     the weight. Here are the sourced key values side by side:</p>
 
@@ -909,7 +914,7 @@
     C4 below 25&nbsp;kg”.<sup><a href="#q32">32</a></sup> A LiDAR payload weighing 905&nbsp;g
     on its own already uses up more than the entire take-off weight of class&nbsp;C1. How that affects
     operating categories and distances is covered in the
-    <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a>.</p>
+    <a href="ratgeber-nutzlast-gimbal.html">payload guide</a>.</p>
 
     <h2 id="k14">14. The decision path</h2>
     <p>There is no ranking at the end, because the four systems do not do the same thing. The path
@@ -955,9 +960,9 @@
     brochure.</p>
 
     <p>Which camera suits which build depends on the question that is to be
-    answered. The <a href="../ratgeber-teileliste-13-build-1.html">13-inch parts list</a> shows what is available in
+    answered. The <a href="ratgeber-teileliste-13-build-1.html">13-inch parts list</a> shows what is available in
     load capacity and installation space. If you are unsure which sensor actually answers your
-    question, write to us via <a href="../index.html#kontakt">the contact section</a>.
+    question, write to us via <a href="index.html#kontakt">the contact section</a>.
     Half an hour of conversation costs less than a payload that measures the wrong quantity.</p>
 
     <p class="muted klein">This guide does not replace an individual technical
@@ -1120,7 +1125,43 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="../assets/ratgeber/nutzlast-gimbal-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the copter can carry</div>
+          <div class="rg-teaser">Payload, sensors and image stabilisation: what a gimbal costs, why the third axis is the
+          most expensive one and when a fixed mount with good damping delivers the
+          better image.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-carbon-frame.html">
+        <img src="../assets/ratgeber/carbon-frame-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">From crude oil to FPV frame</div>
+          <div class="rg-teaser">How a crude oil product becomes a carbon fibre, how plates and tubes are made from it,
+          and how you can tell whether your frame is good material.</div>
+          <div class="rg-meta">Guide · Reading time approx. 18 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -1148,24 +1189,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

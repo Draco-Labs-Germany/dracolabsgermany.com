@@ -6,10 +6,15 @@
 <title>Eight thousand decisions per second: flight controller guide | Draco Labs</title>
 <meta name="description" content="Flight controller guide for FPV copters: gyro, loop rate, filter chain, PID and mounting explained clearly. Every number with a source.">
 <meta name="keywords" content="flight controller guide, FPV flight controller, gyro noise density, Betaflight filters explained, RPM filter, PID controller drone, loop rate 8k, blackbox, vibration damping">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-flight-controller.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-flight-controller.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-flight-controller.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-flight-controller.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-flight-controller.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,7 +112,7 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">Eight thousand decisions per second</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">Eight thousand decisions per second</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>Eight thousand decisions per second</h1>
@@ -155,12 +160,12 @@
       sees.</p>
     </div>
 
-    <p>We have written separate guides on the <a href="../ratgeber-carbon-frame.html">frame</a>, the
-    <a href="../ratgeber-akku-13-zoll.html">battery</a>, the
-    <a href="../ratgeber-funk-kommunikation.html">radio link</a>, the
-    <a href="../ratgeber-videouebertragung.html">video transmission</a>, the
-    <a href="../ratgeber-motoren.html">motors</a> and the
-    <a href="../ratgeber-propeller.html">propellers</a>. What
+    <p>We have written separate guides on the <a href="ratgeber-carbon-frame.html">frame</a>, the
+    <a href="ratgeber-akku-13-zoll.html">battery</a>, the
+    <a href="ratgeber-funk-kommunikation.html">radio link</a>, the
+    <a href="ratgeber-videouebertragung.html">video transmission</a>, the
+    <a href="ratgeber-motoren.html">motors</a> and the
+    <a href="ratgeber-propeller.html">propellers</a>. What
     was missing so far is the component that ties all these parts together into an aircraft. A
     frame carries, a motor turns, a propeller pushes. The flight controller decides which of
     them does how much and when. Take it out and what remains is not a slower copter,
@@ -169,15 +174,15 @@
     <p><strong>What this article does not cover:</strong> the speed controller, that is, the ESC (electronic speed controller). How it
     turns a DC voltage into a rotating field, what distinguishes the DShot protocols and how
     the RPM feedback comes about technically is covered in our
-    <a href="../ratgeber-esc.html">ESC guide</a>. This article is about the other half of the same
+    <a href="ratgeber-esc.html">ESC guide</a>. This article is about the other half of the same
     matter: what the flight controller does with that reported rotational speed. Also
     not covered: everything that an <strong>autopilot</strong> brings in addition, namely
     state estimation, sensor redundancy, the Pixhawk standard, failsafes and the EU rules of the
     open category. That follows in a separate autopilot guide,
     which starts exactly where this one ends. And also not: the radio link up to the
-    receiver, which is covered in the <a href="../ratgeber-funk-kommunikation.html">radio guide</a>, and
+    receiver, which is covered in the <a href="ratgeber-funk-kommunikation.html">radio guide</a>, and
     the damping of a camera payload, which is covered in the
-    <a href="../ratgeber-nutzlast-gimbal.html">payload guide</a>. This text is
+    <a href="ratgeber-nutzlast-gimbal.html">payload guide</a>. This text is
     also not a tuning manual: it explains what the controllers and filters do, not in
     which order you adjust them.</p>
 
@@ -536,7 +541,7 @@
     comes back, that is, bidirectional DShot and the telemetry of the ESC, belongs to the ESC.
     ArduPilot names the four DShot speeds from 150 to 1,200&nbsp;kilobaud and identifies
     bidirectional DShot as a property of certain
-    ESCs<sup><a href="#q16">16</a></sup>, and everything else on this belongs in the <a href="../ratgeber-esc.html">ESC guide</a>. Here we
+    ESCs<sup><a href="#q16">16</a></sup>, and everything else on this belongs in the <a href="ratgeber-esc.html">ESC guide</a>. Here we
     are only interested in what the filter does with the number once it has arrived.</p>
 
     <h3>What the filter does with the rotational speed</h3>
@@ -724,7 +729,7 @@
     <p>The same relationship applies to the camera and weighs even more heavily there, because
     additional mass hangs on the damping. And the cause itself, that is, the imbalance of the
     propeller and the blade passing frequency, is covered in the
-    <a href="../ratgeber-propeller.html">propeller guide</a>. The order of work is
+    <a href="ratgeber-propeller.html">propeller guide</a>. The order of work is
     therefore given: first balance, then mount, then filter. Anyone who reverses this order
     filters away problems they need not have had, and pays for it with
     delay.</p>
@@ -802,11 +807,11 @@
     talk to us before you order.</p>
 
     <p class="abstand">
-      <a href="../ratgeber-motoren.html">➜ Related: the motor guide</a><br>
-      <a href="../ratgeber-propeller.html">➜ Related: the propeller guide</a><br>
-      <a href="../ratgeber-funk-kommunikation.html">➜ Related: radio and communication</a><br>
-      <a href="../ratgeber-teileliste-13-build-1.html">➜ Related: parts list for the 13-inch build</a><br><br>
-      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+      <a href="ratgeber-motoren.html">➜ Related: the motor guide</a><br>
+      <a href="ratgeber-propeller.html">➜ Related: the propeller guide</a><br>
+      <a href="ratgeber-funk-kommunikation.html">➜ Related: radio and communication</a><br>
+      <a href="ratgeber-teileliste-13-build-1.html">➜ Related: parts list for the 13-inch build</a><br><br>
+      <a href="index.html#kontakt">➜ Request personal advice on your build</a>
     </p>
 
     <p class="muted klein abstand-gross">
@@ -1058,7 +1063,44 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="../assets/ratgeber/videouebertragung-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What your copter shows you</div>
+          <div class="rg-teaser">The video link from analogue to digital: DJI O4, Walksnail Avatar and HDZero compared,
+          what latency and bitrate really mean, how to extend range legally and what the
+          legal situation in Germany allows.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-funk-kommunikation.html">
+        <img src="../assets/ratgeber/funk-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">How you talk to your copter</div>
+          <div class="rg-teaser">What really happens between your thumbs and the motors: the RC link from ExpressLRS to
+          Crossfire, the numbers RSSI and LQ, the GPS principle and the antenna as the
+          most important component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 20 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the camera really measures</div>
+          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
+          measured quantities. And four datasheet figures that promise something other
+          than what most people read into them.</div>
+          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -1086,24 +1128,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

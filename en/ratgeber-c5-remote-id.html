@@ -6,10 +6,15 @@
 <title>The label decides, not the drone: C5 and Remote ID guide | Draco Labs</title>
 <meta name="description" content="Class C5 and Remote ID as the regulations word them: what Part 16 requires, when the accessories kit applies, who has to broadcast and what the standard does not cover. Every obligation with its reference.">
 <meta name="keywords" content="C5 drone, class C5 requirements, Remote ID EU, direct remote identification, STS-01, accessories kit C3 to C5, EN 4709-002, UAS operator registration number">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-c5-remote-id.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-c5-remote-id.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -39,7 +44,7 @@
   "description": "Guide to class C5 and direct remote identification: requirements from Part 16 of Regulation (EU) 2019/945, accessories kit for C3, standard scenario STS-01, broadcast obligations per class, data fields and radio methods, conformity assessment and the restricted harmonised standard.",
   "image": "https://dracolabsgermany.com/assets/ratgeber/c5-remote-id-hook.jpg",
   "datePublished": "2026-09-06",
-  "dateModified": "2026-09-06",
+  "dateModified": "2026-12-31",
   "author": { "@type": "Organization", "name": "Draco Labs Germany" },
   "publisher": {
     "@type": "Organization",
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-c5-remote-id.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,14 +112,14 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">The label decides, not the drone</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">The label decides, not the drone</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>The label decides, not the drone</h1>
     <p class="teaser">C5 and direct
     remote identification are usually mentioned together and mean two different things. What
     the regulations actually require, point by point.</p>
-    <p class="meta">Guide &middot; Law &amp; operation &middot; Reading time approx. 19 min &middot; Updated: September 2026</p>
+    <p class="meta">Guide &middot; Law &amp; operation &middot; Reading time approx. 19 min &middot; Updated: December 2026</p>
     <!-- aufmacher:start -->
     <figure class="aufmacher"><img src="../assets/ratgeber/c5-remote-id-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
     <!-- aufmacher:ende -->
@@ -166,9 +171,9 @@
     return function and flight termination, are covered in the
     <a href="../ratgeber-autopilot.html">autopilot guide</a>. The serial connection and the
     CAN bus through which a remote identification module is connected are covered in the
-    <a href="../ratgeber-flight-controller.html">flight controller guide</a>. The 2.4 gigahertz band,
+    <a href="ratgeber-flight-controller.html">flight controller guide</a>. The 2.4 gigahertz band,
     which control and remote identification share, is covered in the
-    <a href="../ratgeber-funk-kommunikation.html">radio guide</a>.</p>
+    <a href="ratgeber-funk-kommunikation.html">radio guide</a>.</p>
 
     <p><strong>What this article does not cover:</strong> the open category in its full
     breadth and the proof of competency for remote pilots. Nor does it cover UAS geographical zones,
@@ -336,7 +341,7 @@
 
     <p>STS-02 sets additional conditions for visibility and procedure. The flight visibility in the operational area
     must be more than 5 kilometres<sup><a href="#q3">3</a></sup>. During launch and
-    when the link is re-established, the remote pilot must keep visual contact with the
+    recovery of the unmanned aircraft, the remote pilot must keep visual contact with the
     aircraft<sup><a href="#q3">3</a></sup>. Without airspace observers the device must follow a pre-programmed
     flight path beyond visual line of sight<sup><a href="#q3">3</a></sup>. This matches
     the technical requirement from Part 17: the trajectory must be programmable, and the device
@@ -661,9 +666,9 @@
     present<sup><a href="#q7">7</a></sup>.</p>
 
     <p>Which components a copter needs for this is set out in our parts lists, for example in the
-    <a href="../ratgeber-teileliste-13-build-1.html">parts list for the thirteen-inch build</a>. If you are
+    <a href="ratgeber-teileliste-13-build-1.html">parts list for the thirteen-inch build</a>. If you are
     unsure which category a planned operation falls into, you can get in touch with us through
-    <a href="../index.html#kontakt">our contact page</a>. Binding information on
+    <a href="index.html#kontakt">our contact page</a>. Binding information on
     classification, however, is given by the competent authority, not by us.</p>
 
     <p class="muted klein">This guide does not replace an individual technical
@@ -782,6 +787,7 @@
 <!-- historie:start -->
     <h2>Change history</h2>
     <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Chapter 4: STS-02 requires visual contact during launch and recovery of the unmanned aircraft</li>
       <li><strong>06 September 2026</strong> &middot; First published</li>
     </ul>
 <!-- historie:ende -->
@@ -836,7 +842,44 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the camera really measures</div>
+          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
+          measured quantities. And four datasheet figures that promise something other
+          than what most people read into them.</div>
+          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="../assets/ratgeber/nutzlast-gimbal-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the copter can carry</div>
+          <div class="rg-teaser">Payload, sensors and image stabilisation: what a gimbal costs, why the third axis is the
+          most expensive one and when a fixed mount with good damping delivers the
+          better image.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -864,24 +907,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

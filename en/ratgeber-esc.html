@@ -6,10 +6,15 @@
 <title>The muscle between battery and motor: ESC guide | Draco Labs</title>
 <meta name="description" content="ESC guide for multicopters: commutation, MOSFETs, capacitors, DShot and bidirectional RPM feedback explained clearly. Every number with a source.">
 <meta name="keywords" content="ESC guide, drone ESC, DShot explained, bidirectional DShot, BLHeli_S Bluejay AM32, ESC ampere continuous current, MOSFET losses, ESC capacitor, eRPM pole pairs">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-esc.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-esc.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-esc.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-esc.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -39,7 +44,7 @@
   "description": "ESC guide for multicopters: six switching states and back-EMF, MOSFET losses and heat, capacitors and voltage spikes, DShot and bidirectional RPM feedback, explained using datasheets and firmware documentation.",
   "image": "https://dracolabsgermany.com/assets/ratgeber/esc-hook.jpg",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-11-21",
+  "dateModified": "2026-12-31",
   "author": { "@type": "Organization", "name": "Draco Labs Germany" },
   "publisher": {
     "@type": "Organization",
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-esc.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,14 +112,14 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">The muscle between battery and motor</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">The muscle between battery and motor</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>The muscle between battery and motor</h1>
     <p class="teaser">An ESC (electronic speed controller) carries an
     ampere figure, and almost every piece of buying advice online consists of comparing that
     figure with another one. It is the least informative specification on the whole component.</p>
-    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 32 min · Updated: November 2026</p>
+    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 32 min · Updated: December 2026</p>
     <!-- aufmacher:start -->
     <figure class="aufmacher"><img src="../assets/ratgeber/esc-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
     <!-- aufmacher:ende -->
@@ -159,11 +164,11 @@
       rotational speed on which the filter chain of the flight controller depends.</p>
     </div>
 
-    <p>We have written separate guides on the <a href="../ratgeber-carbon-frame.html">frame</a>, the
-    <a href="../ratgeber-akku-13-zoll.html">battery</a>, the
-    <a href="../ratgeber-motoren.html">motors</a>, the
-    <a href="../ratgeber-propeller.html">propellers</a> and the
-    <a href="../ratgeber-flight-controller.html">flight controller</a>.
+    <p>We have written separate guides on the <a href="ratgeber-carbon-frame.html">frame</a>, the
+    <a href="ratgeber-akku-13-zoll.html">battery</a>, the
+    <a href="ratgeber-motoren.html">motors</a>, the
+    <a href="ratgeber-propeller.html">propellers</a> and the
+    <a href="ratgeber-flight-controller.html">flight controller</a>.
     Between the last two there is a gap, and in that gap sits the
     component that holds the entire power of the battery in its hand. The flight controller
     calculates how fast a motor should turn. The motor turns. In between is a piece of
@@ -172,11 +177,11 @@
 
     <p><strong>What this article does not cover:</strong> the filter chain. What the flight
     controller does with the reported rotational speed is described in the
-    <a href="../ratgeber-flight-controller.html#k6">flight controller guide, chapter 6</a>.
+    <a href="ratgeber-flight-controller.html#k6">flight controller guide, chapter 6</a>.
     Here the text ends at the number that leaves the ESC. Also not covered: the
     motor itself, whose KV rating, stator size and efficiency are in the
-    <a href="../ratgeber-motoren.html">motor guide</a>, and the battery, whose cell count
-    and internal resistance are in the <a href="../ratgeber-akku-13-zoll.html">battery guide</a>. This
+    <a href="ratgeber-motoren.html">motor guide</a>, and the battery, whose cell count
+    and internal resistance are in the <a href="ratgeber-akku-13-zoll.html">battery guide</a>. This
     text is also neither a tuning manual nor a repair course: it explains what the
     settings do and what the fault patterns mean, not the order in which you apply the
     soldering iron.</p>
@@ -656,7 +661,7 @@
     DShot150. For 48-megahertz ESCs the manual recommends DShot300, because the gain in
     speed from DShot600 is offset by the loss of signal-to-noise
     margin<sup><a href="#q3">3</a></sup>. BLHeli_32 supports any rate up to at least
-    DShot1200<sup><a href="#q4">4</a></sup>. ArduPilot recommends DShot300 for most
+    DShot1200<sup><a href="#q4">4</a></sup>. ArduPilot recommends DShot600 for most
     aircraft and DShot150 explicitly for larger machines with long
     signal leads<sup><a href="#q14">14</a></sup>. Betaflight ties the recommendation to the
     control loop: DShot300 with a 4-kilohertz loop because of the better reliability, DShot600 with
@@ -680,7 +685,7 @@
 <!-- bild:ende esc-bidshot -->
 
     <p>This is where the border to the
-    <a href="../ratgeber-flight-controller.html#k6">flight controller guide</a> lies, and this is
+    <a href="ratgeber-flight-controller.html#k6">flight controller guide</a> lies, and this is
     the reason why this component has become more important in recent years than its
     ampere figure.</p>
 
@@ -764,7 +769,7 @@
     <h3>Where this article stops</h3>
 
     <p>What the flight controller does with the number is described in the
-    <a href="../ratgeber-flight-controller.html#k6">flight controller guide, chapter 6</a>. It
+    <a href="ratgeber-flight-controller.html#k6">flight controller guide, chapter 6</a>. It
     places notch filters exactly on the frequency at which the motor causes interference, and makes them follow the throttle in
     real time. As further benefits Betaflight names twelve dynamic filters on a
     quadcopter, an RPM limit for racing classes and the logging of the rotational speed for
@@ -912,7 +917,7 @@
     manufacturers build on. For the catalogue values KDE requires an airflow of at least 5&nbsp;miles per
     hour<sup><a href="#q24">24</a></sup>. How well the heat leaves the arm depends on the
     material. What carbon fibre can and cannot do here is covered in the
-    <a href="../ratgeber-carbon-frame.html">frame guide</a>.</p>
+    <a href="ratgeber-carbon-frame.html">frame guide</a>.</p>
 
     <p>In weight the designs are closer together than you might think: the KDE individual ESC
     weighs 24&nbsp;grams bare and 50&nbsp;grams with cables and
@@ -967,7 +972,7 @@
     hundred times. Too high a value can burn the motors, and every increase should be followed by
     a short test flight with a subsequent check for hot motors<sup><a href="#q32">32</a></sup>.
     The relationship is described in detail in the
-    <a href="../ratgeber-flight-controller.html#k6">flight controller guide</a>.
+    <a href="ratgeber-flight-controller.html#k6">flight controller guide</a>.
     An ESC can only carry out what it is told.</p>
 
     <p><strong>The RPM feedback drops out sporadically.</strong> For the
@@ -1038,8 +1043,8 @@
     It does not need the current. We chose it because it fits the same mounting pattern as
     our flight controller and because twelve cells more than cover the 37&nbsp;volts of a full 8S battery including
     margin. Complete example shopping lists are in our
-    parts lists for the <a href="../ratgeber-teileliste-10-zoll.html">10-inch copter</a> and the
-    <a href="../ratgeber-teileliste-13-build-1.html">13-inch copter</a>.</p>
+    parts lists for the <a href="ratgeber-teileliste-10-zoll.html">10-inch copter</a> and the
+    <a href="ratgeber-teileliste-13-build-1.html">13-inch copter</a>.</p>
 
     <p>You can find ESCs of this class at our partner FPV24. All three are 4-in-1 with the
     30.5-millimetre mounting pattern. The two 8S ESCs are sufficient for 6S, anyone who flies 8S needs, by
@@ -1051,7 +1056,7 @@
     </p>
 
     <p>And if you are unsure whether your build fits together: write to us via
-    <a href="../index.html#kontakt">the contact form</a>. We would rather check the calculation once beforehand
+    <a href="index.html#kontakt">the contact form</a>. We would rather check the calculation once beforehand
     than inspect a burnt channel afterwards.</p>
 
     <p class="muted klein">This guide does not replace an individual technical
@@ -1276,6 +1281,7 @@
 <!-- historie:start -->
     <h2>Change history</h2>
     <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Chapter 8: ArduPilot recommendation corrected to DShot600 (as in source 14)</li>
       <li><strong>21 November 2026</strong> · Explainer video series added</li>
       <li><strong>20 November 2026</strong> · First published</li>
     </ul>
@@ -1359,7 +1365,43 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-propeller.html">
+        <img src="../assets/ratgeber/propeller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The cheapest thrust in the world</div>
+          <div class="rg-teaser">Propellers cost a few euros and still decide how long your copter flies, how loud it is
+          and how it feels. Here you learn what diameter, pitch and blade count mean and
+          which number is worth changing.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-motoren.html">
+        <img src="../assets/ratgeber/motoren-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Where the thrust comes from</div>
+          <div class="rg-teaser">Brushless motors for FPV and long-range copters: what stator size and KV really mean,
+          why large propellers want to turn slowly and how to recognise quality before
+          you buy.</div>
+          <div class="rg-meta">Guide · Reading time approx. 21 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-akku-13-zoll.html">
+        <img src="../assets/ratgeber/akku-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">You and your battery</div>
+          <div class="rg-teaser">The right LiPo or Li-Ion battery for 13-inch long-range and heavy-lift copters,
+          explained clearly.</div>
+          <div class="rg-meta">Guide · Reading time approx. 6 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -1387,24 +1429,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

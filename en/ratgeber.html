@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guides &amp; knowledge: multicopter technology explained | Draco Labs</title>
 <meta name="description" content="All guides and parts lists from Draco Labs Germany: propulsion, batteries, flight control, radio, video, frames, payload and regulation for long-range and heavy-lift multicopters.">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber.html">
 <meta property="og:type" content="website">
@@ -25,20 +25,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html" aria-current="page">Guides</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html" aria-current="page">Guides</a>
       <a href="#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -51,8 +51,192 @@
     <p class="teaser">Technical knowledge about long-range and heavy-lift multicopters, explained clearly.  In our guides every number has a source, and where we do not know something, we say so.</p>
     <nav class="filter" id="alle" aria-label="Topics">
       <a href="#alle">All</a>
+      <a href="#antrieb">Propulsion &amp; energy</a>
+      <a href="#steuerung">Control, radio &amp; video</a>
+      <a href="#rahmen">Frame, payload &amp; sensors</a>
+      <a href="#recht">Law &amp; operation</a>
+      <a href="#teilelisten">Parts lists</a>
     </nav>
-
+    <section class="rubrik" id="antrieb">
+      <h2>Propulsion &amp; energy</h2>
+      <p>From the battery to the blade tip: what creates thrust and what it costs.</p>
+      <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-propeller.html">
+        <img src="../assets/ratgeber/propeller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The cheapest thrust in the world</div>
+          <div class="rg-teaser">Propellers cost a few euros and still decide how long your copter flies, how loud it is
+          and how it feels. Here you learn what diameter, pitch and blade count mean and
+          which number is worth changing.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-motoren.html">
+        <img src="../assets/ratgeber/motoren-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Where the thrust comes from</div>
+          <div class="rg-teaser">Brushless motors for FPV and long-range copters: what stator size and KV really mean,
+          why large propellers want to turn slowly and how to recognise quality before
+          you buy.</div>
+          <div class="rg-meta">Guide · Reading time approx. 21 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-akku-13-zoll.html">
+        <img src="../assets/ratgeber/akku-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">You and your battery</div>
+          <div class="rg-teaser">The right LiPo or Li-Ion battery for 13-inch long-range and heavy-lift copters,
+          explained clearly.</div>
+          <div class="rg-meta">Guide · Reading time approx. 6 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-ladegeraet-8s.html">
+        <img src="../assets/ratgeber/ladegeraet-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The battery and its charger</div>
+          <div class="rg-teaser">The right charger for 6S/8S LiPo batteries in long-range and heavy-lift copters,
+          explained clearly.</div>
+          <div class="rg-meta">Guide · Reading time approx. 9 min</div>
+        </div>
+      </a>
+      </div>
+    </section>
+    <section class="rubrik" id="steuerung">
+      <h2>Control, radio &amp; video</h2>
+      <p>What keeps the copter stable and how you stay connected to it.</p>
+      <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="../assets/ratgeber/flight-controller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Eight thousand decisions per second</div>
+          <div class="rg-teaser">The flight controller is the only component on the copter that moves nothing and still
+          decides everything. What really happens on this board, which datasheet figure
+          counts and which one only looks good.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="../assets/ratgeber/videouebertragung-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What your copter shows you</div>
+          <div class="rg-teaser">The video link from analogue to digital: DJI O4, Walksnail Avatar and HDZero compared,
+          what latency and bitrate really mean, how to extend range legally and what the
+          legal situation in Germany allows.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-funk-kommunikation.html">
+        <img src="../assets/ratgeber/funk-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">How you talk to your copter</div>
+          <div class="rg-teaser">What really happens between your thumbs and the motors: the RC link from ExpressLRS to
+          Crossfire, the numbers RSSI and LQ, the GPS principle and the antenna as the
+          most important component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 20 min</div>
+        </div>
+      </a>
+      </div>
+    </section>
+    <section class="rubrik" id="rahmen">
+      <h2>Frame, payload &amp; sensors</h2>
+      <p>The structure and what it carries.</p>
+      <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the camera really measures</div>
+          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
+          measured quantities. And four datasheet figures that promise something other
+          than what most people read into them.</div>
+          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="../assets/ratgeber/nutzlast-gimbal-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the copter can carry</div>
+          <div class="rg-teaser">Payload, sensors and image stabilisation: what a gimbal costs, why the third axis is the
+          most expensive one and when a fixed mount with good damping delivers the
+          better image.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-carbon-frame.html">
+        <img src="../assets/ratgeber/carbon-frame-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">From crude oil to FPV frame</div>
+          <div class="rg-teaser">How a crude oil product becomes a carbon fibre, how plates and tubes are made from it,
+          and how you can tell whether your frame is good material.</div>
+          <div class="rg-meta">Guide · Reading time approx. 18 min</div>
+        </div>
+      </a>
+      </div>
+    </section>
+    <section class="rubrik" id="recht">
+      <h2>Law &amp; operation</h2>
+      <p>What the rules require, in their own words.</p>
+      <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-c5-remote-id.html">
+        <img src="../assets/ratgeber/c5-remote-id-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The label decides, not the drone</div>
+          <div class="rg-teaser">C5 and direct remote identification are usually mentioned together and mean two
+          different things. What the regulations actually require, point by point.</div>
+          <div class="rg-meta">Guide · Reading time approx. 19 min</div>
+        </div>
+      </a>
+      </div>
+    </section>
+    <section class="rubrik" id="teilelisten">
+      <h2>Parts lists</h2>
+      <p>The components from the guides as concrete shopping lists with direct sources.</p>
+      <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-teileliste-10-zoll.html">
+        <img src="../assets/ratgeber/teileliste-10-zoll-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Parts list: 10-inch build (6S)</div>
+          <div class="rg-teaser">The compact long-range build based on the Axisflying MANTA10 Lite: frame, motors, stack,
+          battery, charger, radio and video transmission with direct sources. The larger
+          sister project is in the parts list for the 13-inch build.</div>
+          <div class="rg-meta">Parts list · Reading time approx. 8 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-teileliste-13-build-1.html">
+        <img src="../assets/ratgeber/teileliste-13-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Parts list: 13-inch build (6S - 8S)</div>
+          <div class="rg-teaser">The 13-inch long-range build on 6S to 8S: frame, motors, props, stack, battery, charger,
+          radio and video transmission with direct purchase sources. For something more
+          compact, see the parts list for the 10-inch build.</div>
+          <div class="rg-meta">Parts list · Reading time approx. 8 min</div>
+        </div>
+      </a>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -78,22 +262,22 @@
         <h2>Knowledge</h2>
         <a href="ratgeber.html">All guides</a>
         <a href="ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

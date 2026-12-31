@@ -6,10 +6,15 @@
 <title>How you talk to your copter: radio, GPS and antennas | Draco Labs</title>
 <meta name="description" content="How an RC link really works: ExpressLRS, Crossfire and Tracer compared, what RSSI and LQ mean and why the antenna decides everything.">
 <meta name="keywords" content="ExpressLRS ELRS, TBS Crossfire, TBS Tracer, RC link FPV, diversity receiver, CRSF protocol, GPS drone M10, Pixhawk Holybro, FPV antenna dipole, 868 MHz 2.4 GHz, LQ RSSI">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-funk-kommunikation.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-funk-kommunikation.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-funk-kommunikation.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-funk-kommunikation.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,12 +112,12 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">How you talk to your copter</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">How you talk to your copter</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>How you talk to your copter</h1>
     <p class="teaser">What really happens between your thumbs and the motors: the RC link from ExpressLRS to Crossfire, the numbers RSSI and LQ, the GPS principle and the antenna as the most important component.</p>
-    <p class="meta">Guide · Radio technology &amp; navigation · Reading time approx. 20 min · Updated: July 2026</p>
+    <p class="meta">Guide · Radio technology &amp; navigation · Reading time approx. 20 min · Updated: August 2026</p>
     <!-- aufmacher:start -->
     <figure class="aufmacher"><img src="../assets/ratgeber/funk-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
     <!-- aufmacher:ende -->
@@ -164,7 +169,7 @@
     its position by satellite and why in the end it is almost always the antenna that decides.</p>
     <p><strong>What this article does not cover:</strong> video transmission. Analogue, DJI,
     HDZero and Walksnail are a topic of their own with their own physics and have their
-    <a href="../ratgeber-videouebertragung.html">own guide</a>. This one is about the
+    <a href="ratgeber-videouebertragung.html">own guide</a>. This one is about the
     control (the RC link), the feedback from the copter (the telemetry) and
     satellite navigation (GPS).</p>
     <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
@@ -455,7 +460,7 @@
 <!-- bild:ende funk-diversity -->
     <p>Every antenna has blind angles (<a href="#k13">chapter&nbsp;13</a>), and on a copter its own
     frame is added as an obstacle: carbon shields radio like sheet metal, which we have documented in detail in the
-    <a href="../ratgeber-carbon-frame.html">carbon guide</a>. In certain
+    <a href="ratgeber-carbon-frame.html">carbon guide</a>. In certain
     flight attitudes, then, either the null of the antenna points at the pilot, or the frame is
     simply in the way. The answer to this is called diversity, and it comes in two very
     different stages.<sup><a href="#q10">10</a></sup></p>
@@ -532,7 +537,7 @@
     guarantees a minimum received power on the ground of just
     -128.5&nbsp;dBm.<sup><a href="#q18">18</a></sup> That is orders of magnitude quieter than anything
     your RC link processes. That is why what we derived in the
-    <a href="../ratgeber-carbon-frame.html">carbon guide</a> applies without compromise: <strong>a
+    <a href="ratgeber-carbon-frame.html">carbon guide</a> applies without compromise: <strong>a
     GPS receiver belongs on a mast above the frame</strong>, not between two
     carbon plates. The frame shields like sheet metal, and a signal at the limit of audibility
     forgives no shielding.</p>
@@ -644,9 +649,9 @@
     vertically up or down, because the transmitter antenna is held upright too). The
     circularly polarised mushroom antennas common in FPV video play hardly any part in the RC
     link; they belong to the video topic and therefore in the
-    <a href="../ratgeber-videouebertragung.html">follow-up article</a>.</p>
+    <a href="ratgeber-videouebertragung.html">follow-up article</a>.</p>
     <p>That leaves the mounting, and here the knowledge from the
-    <a href="../ratgeber-carbon-frame.html">carbon guide</a> pays off: to radio, the frame is
+    <a href="ratgeber-carbon-frame.html">carbon guide</a> pays off: to radio, the frame is
     sheet metal. Antennas belong with their radiating end clear of the frame's shadow, not
     stretched along the arm and not laid between the plates. Cable-tie tubes on the
     standoffs that lead the antenna ends out of the frame at an angle upwards or downwards are the
@@ -688,8 +693,8 @@
     your project, talk to us before you order.</p>
     <p class="abstand">
       <a href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">➜ Frames and components from 13 inch upwards in the shop</a><br>
-      <a href="../ratgeber-carbon-frame.html">➜ Related: From crude oil to FPV frame (why carbon behaves like sheet metal to radio)</a><br><br>
-      <a href="../index.html#kontakt">➜ Request personal advice on your build</a>
+      <a href="ratgeber-carbon-frame.html">➜ Related: From crude oil to FPV frame (why carbon behaves like sheet metal to radio)</a><br><br>
+      <a href="index.html#kontakt">➜ Request personal advice on your build</a>
     </p>
 
     <p class="muted klein abstand-gross">
@@ -931,7 +936,44 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="../assets/ratgeber/flight-controller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Eight thousand decisions per second</div>
+          <div class="rg-teaser">The flight controller is the only component on the copter that moves nothing and still
+          decides everything. What really happens on this board, which datasheet figure
+          counts and which one only looks good.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="../assets/ratgeber/videouebertragung-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What your copter shows you</div>
+          <div class="rg-teaser">The video link from analogue to digital: DJI O4, Walksnail Avatar and HDZero compared,
+          what latency and bitrate really mean, how to extend range legally and what the
+          legal situation in Germany allows.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the camera really measures</div>
+          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
+          measured quantities. And four datasheet figures that promise something other
+          than what most people read into them.</div>
+          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -959,24 +1001,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">

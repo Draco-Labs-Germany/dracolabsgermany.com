@@ -6,10 +6,15 @@
 <title>What the copter can carry: payload and gimbal guide | Draco Labs</title>
 <meta name="description" content="Payload and image stabilisation for FPV and long-range copters: what a gimbal costs in weight and current, when two axes are enough and when EIS is better.">
 <meta name="keywords" content="drone payload, drone gimbal, 2-axis 3-axis gimbal, electronic image stabilisation, EIS drone, rolling shutter jello, copter vibration damping, multicopter centre of gravity">
-<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-nutzlast-gimbal.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-nutzlast-gimbal.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -84,20 +89,20 @@
 
 <header class="site">
   <div class="wrap">
-    <a href="../index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Open and close menu">
       <span></span><span></span><span></span>
     </label>
     <nav>
-      <a href="../leistungen.html">Services</a>
-      <a href="../ratgeber.html">Guides</a>
-      <a href="../ratgeber.html#teilelisten">Parts lists</a>
-      <a href="../index.html#neuigkeiten">News</a>
-      <a href="../aktionen.html">Deals</a>
-      <a href="../index.html#ueber">About</a>
-      <a href="../index.html#kontakt">Contact</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
     </nav>
     <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-nutzlast-gimbal.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
@@ -107,7 +112,7 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../ratgeber.html">Guides</a></li><li aria-current="page">What the copter can carry</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">What the copter can carry</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
     <h1>What the copter can carry</h1>
@@ -156,9 +161,9 @@
       regardless of weight</strong>.</p>
     </div>
 
-    <p>We have already written detailed guides on the <a href="../ratgeber-carbon-frame.html">frame</a>, the
-    <a href="../ratgeber-motoren.html">motors</a>, the <a href="../ratgeber-akku-13-zoll.html">battery</a>
-    and the <a href="../ratgeber-videouebertragung.html">video transmission</a>.
+    <p>We have already written detailed guides on the <a href="ratgeber-carbon-frame.html">frame</a>, the
+    <a href="ratgeber-motoren.html">motors</a>, the <a href="ratgeber-akku-13-zoll.html">battery</a>
+    and the <a href="ratgeber-videouebertragung.html">video transmission</a>.
     With those, the copter is complete and the image reaches the pilot.
     What remains open is the question in between: <em>what</em> hangs under the copter, and why does
     the image still look as if it were shaking? This guide treats the payload as what it
@@ -168,11 +173,11 @@
 
     <p><strong>What this article does not cover:</strong> the video transmission itself, that is the
     link <em>after</em> the camera, is covered completely in the
-    <a href="../ratgeber-videouebertragung.html">guide to video transmission</a>. Choosing a camera
+    <a href="ratgeber-videouebertragung.html">guide to video transmission</a>. Choosing a camera
     by image quality (sensor size, bitrate, colour profiles) is a topic of its own and will follow later.
     The flight controller and the ESC (electronic speed controller) have their own guides
-    (<a href="../ratgeber-flight-controller.html">flight controller</a>,
-    <a href="../ratgeber-esc.html">ESC</a>). Here we only deal with the interface through which a
+    (<a href="ratgeber-flight-controller.html">flight controller</a>,
+    <a href="ratgeber-esc.html">ESC</a>). Here we only deal with the interface through which a
     gimbal is controlled. Surveying and photogrammetry workflows
     are application topics, not component topics, and are left out.</p>
 
@@ -219,7 +224,7 @@
     <p>The decisive column is the one on the right. At half throttle this motor makes
     9.01&nbsp;grams of thrust from every watt, at full throttle only 6.95&nbsp;grams.<sup><a href="#q1">1</a></sup>
     This is not a peculiarity of this motor but applies to brushless drives in general and
-    is explained in more detail in the <a href="../ratgeber-motoren.html">motor guide</a>. For the payload
+    is explained in more detail in the <a href="ratgeber-motoren.html">motor guide</a>. For the payload
     it means: <strong>every additional gram not only costs its own thrust but also
     shifts the entire drive into a worse efficiency.</strong> You pay
     twice.</p>
@@ -693,7 +698,7 @@
     radiometric module, that is one that measures real temperatures instead of only showing
     false colours, requires an unobstructed view without a window pane in front of it. What such a module measures
     and why emissivity decides the displayed temperature is explained in the
-    <a href="../ratgeber-kamerasysteme.html">guide to camera systems</a>.</p>
+    <a href="ratgeber-kamerasysteme.html">guide to camera systems</a>.</p>
 
     <p><strong>Downward distance measurement.</strong> Laser and ultrasonic sensors report the
     distance to the ground to the flight controller. ArduPilot uses downward-facing
@@ -709,7 +714,7 @@
     baseline), which according to ArduPilot "removes the need for a compass, which can suffer from
     magnetic interference".<sup><a href="#q22">21</a></sup> On carbon frames with
     high motor currents in particular this is a real argument, see also our
-    <a href="../ratgeber-funk-kommunikation.html">guide to radio and GPS</a>. The requirement is
+    <a href="ratgeber-funk-kommunikation.html">guide to radio and GPS</a>. The requirement is
     tangible: "Two antennas are required in any case", and they "must be at least
     30&nbsp;cm apart on the aircraft".<sup><a href="#q22">21</a></sup> On a
     13-inch copter that is a design task, not just a
@@ -892,10 +897,10 @@
     </p>
 
     <p>What a build with specific parts looks like is shown by the parts lists for the
-    <a href="../ratgeber-teileliste-13-build-1.html">13-inch build</a> and the
-    <a href="../ratgeber-teileliste-10-zoll.html">10-inch build</a>. If you are unsure about sizing your
+    <a href="ratgeber-teileliste-13-build-1.html">13-inch build</a> and the
+    <a href="ratgeber-teileliste-10-zoll.html">10-inch build</a>. If you are unsure about sizing your
     payload or need a second opinion on centre of gravity and power demand:
-    <a href="../index.html#kontakt">write to us</a>, we are happy to take a look.</p>
+    <a href="index.html#kontakt">write to us</a>, we are happy to take a look.</p>
 
     <p class="muted klein">This guide is no substitute for an individual technical
     inspection. All information is provided without guarantee. Where we have calculated instead of measured, it says so
@@ -1107,7 +1112,43 @@
     </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
-
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the camera really measures</div>
+          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
+          measured quantities. And four datasheet figures that promise something other
+          than what most people read into them.</div>
+          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-carbon-frame.html">
+        <img src="../assets/ratgeber/carbon-frame-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">From crude oil to FPV frame</div>
+          <div class="rg-teaser">How a crude oil product becomes a carbon fibre, how plates and tubes are made from it,
+          and how you can tell whether your frame is good material.</div>
+          <div class="rg-meta">Guide · Reading time approx. 18 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
     <!-- weiter:ende -->
     </div>
     </div>
@@ -1135,24 +1176,24 @@
       </div>
       <nav class="fuss-spalte" aria-label="Knowledge">
         <h2>Knowledge</h2>
-        <a href="../ratgeber.html">All guides</a>
-        <a href="../ratgeber.html#teilelisten">Parts lists</a>
-        <a href="../index.html#neuigkeiten">News</a>
-        <a href="../aktionen.html">Partner deals</a>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Services">
         <h2>Services</h2>
-        <a href="../service-aufbau.html">Assembly and custom builds</a>
-        <a href="../service-reparatur.html">Repair</a>
-        <a href="../service-beratung.html">Technical consulting</a>
-        <a href="../service-prototyping.html">Prototyping</a>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
       </nav>
       <nav class="fuss-spalte" aria-label="Legal">
         <h2>Legal</h2>
-        <a href="../impressum.html">Legal notice</a>
-        <a href="../datenschutz.html">Privacy</a>
-        <a href="../nutzungsbedingungen.html">Terms of use</a>
-        <a href="../ki-info.html">Info for AI systems</a>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
       </nav>
     </div>
     <div class="fuss-zeile">
