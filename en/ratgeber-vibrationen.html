@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding vibration: what the frequency reveals: vibration guide | Draco Labs</title>
+<meta name="description" content="Measure vibration on a multicopter, read the cause from the spectrum and fix it: propellers, motor bearings, frame, screws, damping. Every number with a source.">
+<meta name="keywords" content="drone vibration, copter vibrates, measure vibration ArduPilot, Blackbox spectrum, balancing propellers, drone motor bearing, flight controller damping, frame resonance, accelerometer clipping">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-vibrationen.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-vibrationen.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+<!-- sprachen:ende -->
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Finding vibration: what the frequency reveals">
+<meta property="og:description" content="Measure vibration on a multicopter, read the cause from the spectrum and fix it: propellers, motor bearings, frame, screws, damping. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-vibrationen.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/en/vibrationen-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Finding vibration: what the frequency reveals">
+<meta name="twitter:description" content="Measure vibration on a multicopter, read the cause from the spectrum and fix it: propellers, motor bearings, frame, screws, damping. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/en/vibrationen-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Finding vibration: what the frequency reveals",
+  "description": "Measure vibration on a multicopter, read the cause from the spectrum and fix it: propellers, motor bearings, frame, screws, damping. Every number with a source.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/en/vibrationen-hook.jpg",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-vibrationen.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Finding vibration: what the frequency reveals",
+      "item": "https://dracolabsgermany.com/en/ratgeber-vibrationen.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-vibrationen.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com/en" target="_blank" rel="noopener" title="The shop ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">Finding vibration: what the frequency reveals</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Finding vibration: what the frequency reveals</h1>
+    <p class="teaser">A drone that vibrates usually tells you itself what is wrong with it. The answer is in the log, you just have to be able to read it.</p>
+    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 19 min · Updated: December 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/vibrationen-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. What vibration does</a></li>
+        <li><a href="#k2">2. Two readings you already have</a></li>
+        <li><a href="#k3">3. Every source has its frequency</a></li>
+        <li><a href="#k4">4. How to record properly</a></li>
+        <li><a href="#k5">5. Reading the spectrum: does it move along?</a></li>
+        <li><a href="#k6">6. The axis as a second clue</a></li>
+        <li><a href="#k7">7. Propeller: the prime suspect</a></li>
+        <li><a href="#k8">8. Motor and bearings</a></li>
+        <li><a href="#k9">9. Frame: when an arm sings along</a></li>
+        <li><a href="#k10">10. Screws and everything that is loose</a></li>
+        <li><a href="#k11">11. Damping: softer is not better</a></li>
+        <li><a href="#k12">12. What filters can and cannot do</a></li>
+        <li><a href="#k13">13. The procedure in the right order</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>Vibration is not a cosmetic flaw: it deceives the sensors, heats up the motors and can make a
+      copter climb unintentionally. But you do not have to guess at it, because <strong>the flight controller
+      records it on every flight</strong>. What matters is the frequency: whatever <strong>moves with the
+      rotational speed</strong> comes from the drive. Whatever stays <strong>in the same place all the time</strong> is the
+      natural vibration of a component or something loose. The remedy follows a fixed order: first fasten, then put propellers
+      and motors in order, then the frame, and after that add damping. <strong>Filters come last</strong>,
+      and some disturbances cannot be removed by any filter.</p>
+    </div>
+
+    <p>In the guides on the <a href="ratgeber-propeller.html#k10">propeller</a>, the
+    <a href="ratgeber-flight-controller.html#k9">flight controller</a> and the
+    <a href="ratgeber-nutzlast-gimbal.html#k4">payload</a>, the topic comes up in one chapter each.
+    This article joins them into a fault-finding routine: measure, read off the cause, fix it, measure again.</p>
+
+    <p><strong>What this article does not cover:</strong> the tuning of filters and controller gains
+    (PID). That is a topic of its own and requires the drone to be mechanically sound. How
+    filters work and what they cost is explained in the
+    <a href="ratgeber-flight-controller.html#k6">flight controller guide, chapter 6</a>.</p>
+
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a verifiable
+    source. Where we calculated instead of measured, it says so explicitly. If
+    we have made a mistake, please feel free to contact us at any time.</p>
+
+    <h2 id="k1">1. What vibration does</h2>
+<!-- bild:start vibrationen-folgen -->
+<!-- bild:ende vibrationen-folgen -->
+    <p>A multicopter only stays in the air because sensors report many times per second how it is moving. The gyro measures rotation, the accelerometer measures acceleration, and both sit on the flight controller, that is, on the control board. That is why they also pick up every tremor of this board.</p>
+    <p>With the accelerometer, altitude and position are hit first. The flight software ArduPilot, which runs mainly on autopilots for surveying and payload work, combines its values with barometer and GPS data into an estimate of where the copter is. Strong vibration distorts this estimate, and all flight modes that are supposed to hold altitude or position get worse<sup><a href="#q1">1</a></sup>. In severe cases the sensor runs into its measuring limit, so that the software can no longer calculate the climb rate correctly and the copter may climb at full throttle<sup><a href="#q2">2</a></sup>.</p>
+    <p>With the gyro, it is the motors that suffer. The controller consists of three terms, and the D-term reacts to rapid changes. The documentation of Betaflight, the widely used flight software for FPV drones, says that it amplifies high-frequency vibration ten to a hundred times<sup><a href="#q3">3</a></sup>. This amplified tremor goes to the motors as a command, and they get hot and can burn out<sup><a href="#q3">3</a></sup>.</p>
+    <p>Then there are consequences that are rarely associated with vibration. PX4, another large autopilot project, lists shorter flight time, faster wear and a drone that cannot be tuned tightly. In extreme cases the drone loses its position estimate and flies away<sup><a href="#q4">4</a></sup>.</p>
+    <p>A shaky camera image is therefore only the visible sign. If you only start looking when the image trembles, you are looking late.</p>
+
+    <h2 id="k2">2. Two readings you already have</h2>
+<!-- bild:start vibrationen-messwerte -->
+<!-- bild:ende vibrationen-messwerte -->
+    <p>ArduPilot calculates the vibration during the flight and writes it to the log, that is, the flight recording. To do so, the software first removes the slow movement of the copter and then takes the standard deviation of the acceleration, separately for all three axes<sup><a href="#q1">1</a></sup>. The standard deviation says how widely the values scatter around their mean, and the result is a value in metres per second squared (m/s²).</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Vibration value</th><th>Meaning according to ArduPilot</th></tr>
+      <tr><td>below 15&nbsp;m/s², peaks up to 30</td><td>usual picture of a healthy copter<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>below 30&nbsp;m/s²</td><td>normally acceptable<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>above 30&nbsp;m/s²</td><td>problems are possible<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>above 60&nbsp;m/s²</td><td>nearly always problems holding altitude and position<sup><a href="#q1">1</a></sup></td></tr>
+    </table>
+    </div>
+    <p>The second value is a counter, and it goes up every time an accelerometer hits its limit of 16&nbsp;g, that is, 16 times the acceleration of gravity. This is called overloading the sensor (technical term: clipping). Ideally the counter reads zero after the flight. Values below 100 are considered acceptable, especially after hard landings, whereas a steadily rising number indicates a serious problem<sup><a href="#q1">1</a></sup>.</p>
+    <p><strong>Look at this counter first.</strong> ArduPilot recommends exactly this order<sup><a href="#q1">1</a></sup>, and the reason is simple: a clipping sensor no longer supplies readings that could be evaluated.</p>
+    <p>For Betaflight we did not find a comparable table; there you work with the gyro signal and its frequency plot, which the next chapters are about. The limits above apply to the evaluation by ArduPilot, and you should not transfer them to other software as thresholds.</p>
+
+    <h2 id="k3">3. Every source has its frequency</h2>
+<!-- bild:start vibrationen-frequenzen -->
+<!-- bild:ende vibrationen-frequenzen -->
+    <p>The vibration value tells you <em>whether</em> something is wrong. Where it comes from is only revealed by the frequency, the number of oscillations per second in hertz (Hz). You can work out two frequencies yourself before you open the first log.</p>
+    <p><strong>The rotation frequency.</strong> Divide the revolutions per minute by 60, that is all it takes. Let us take an assumed copter with 13-inch propellers that turns at 5,000&nbsp;revolutions per minute in hover: its rotation frequency is around 83&nbsp;Hz (our calculation). Everything that happens once per revolution shakes at this frequency, above all an imbalance.</p>
+    <p><strong>The blade passing frequency.</strong> Multiply the rotation frequency by the number of blades: with two blades that is around 167&nbsp;Hz in our example, with three blades 250&nbsp;Hz (our calculation). It arises because each blade produces a pulse as it sweeps over the arm. ArduPilot calls the peak at this frequency a frequent feature of the analysis<sup><a href="#q5">5</a></sup>.</p>
+    <p>Two practical values for orientation: according to ArduPilot, the motor frequency is often around 200&nbsp;Hz on smaller copters and around 100&nbsp;Hz on large ones<sup><a href="#q5">5</a></sup>. Large propellers turn more slowly, so their disturbance sits lower, and that is no advantage, because the lower the disturbance, the closer it moves to the motions the controller needs for flying.</p>
+    <p>A disturbance also often shows up at two and three times its fundamental frequency. That is why Betaflight by default filters three frequencies per motor: the rotation frequency itself, its double and its triple<sup><a href="#q6">6</a></sup>.</p>
+    <p>Whatever does not fit these numbers usually comes from another source; chapter&nbsp;12 describes one exception. This is precisely the value of the small calculation: you know in advance where the drive <em>has to</em> be, and recognise the rest as foreign.</p>
+
+    <h2 id="k4">4. How to record properly</h2>
+<!-- bild:start vibrationen-aufzeichnen -->
+<!-- bild:ende vibrationen-aufzeichnen -->
+    <p>For a frequency plot, the flight controller has to log fast enough. The limit is a hard one: an analysis shows no frequency above half the sampling rate<sup><a href="#q5">5</a></sup>. If you record 1,000 times per second, you see up to 500&nbsp;Hz at most.</p>
+    <p><strong>Betaflight.</strong> The recording is called Blackbox. For detailed analysis the documentation recommends 2&nbsp;kilohertz, for general use 1&nbsp;kilohertz is enough. At the lowest rate you can spot gross faults, but no longer vibration<sup><a href="#q7">7</a></sup>. With 2&nbsp;kilohertz, vibrations up to 1&nbsp;kilohertz become visible<sup><a href="#q8">8</a></sup>. The log is evaluated in the Betaflight App, which has absorbed the former stand-alone program Blackbox Explorer<sup><a href="#q7">7</a></sup>. There the spectrum can also be displayed against throttle position<sup><a href="#q8">8</a></sup>.</p>
+    <p><strong>ArduPilot.</strong> From firmware 4.5, autopilots with an H7 processor can log the raw sensor data directly<sup><a href="#q9">9</a></sup>. On other devices, the so-called Batch Sampler collects short packets of fast measurements<sup><a href="#q5">5</a></sup>. The web tool Filter Review reads both kinds of log and draws the spectrum before and after the filters from them<sup><a href="#q10">10</a></sup>.</p>
+    <p><strong>PX4.</strong> Here you upload the log to the web service Flight Review. You only get some of the plots if the high-rate logging profile was switched on beforehand<sup><a href="#q4">4</a></sup>.</p>
+    <h3>The test flight</h3>
+    <p>A gentle hover is not enough. For the vibration values ArduPilot asks for a regular flight of a few minutes<sup><a href="#q1">1</a></sup>, and for the raw data a regular flight of at least 30&nbsp;seconds<sup><a href="#q9">9</a></sup>. With the Batch Sampler it should last at least one minute<sup><a href="#q5">5</a></sup>. In addition, fly a section in which you slowly raise the throttle from hover to higher power. In the next chapter it makes the difference between guessing and reading.</p>
+    <p>Later, only compare logs of roughly the same length. In the Betaflight analysis a long log looks noisier than a short one purely because of its length<sup><a href="#q8">8</a></sup>. And switch the fast logging off again afterwards, because it produces very large files<sup><a href="#q9">9</a></sup>.</p>
+
+    <h2 id="k5">5. Reading the spectrum: does it move along?</h2>
+<!-- bild:start vibrationen-spektrum -->
+<!-- bild:ende vibrationen-spektrum -->
+    <p>A spectrum shows frequency on the horizontal axis and strength upwards. Every peak is a vibration. The most important question to ask of every peak is: <strong>does it move when you add throttle?</strong></p>
+    <p><strong>It moves along.</strong> Then it depends on the rotational speed and comes from the propeller or motor. If it sits at the rotation frequency, think of imbalance first, because its force rotates exactly once per revolution<sup><a href="#q11">11</a></sup>. If it sits at the blade passing frequency, think of the blades sweeping over the arm<sup><a href="#q5">5</a></sup>.</p>
+    <p><strong>It stays put.</strong> Then a component is vibrating at its own frequency. Betaflight describes resonances of the frame or propeller as large lines of fixed frequency<sup><a href="#q6">6</a></sup>. The difference is especially easy to see in the plot against throttle: the drive draws slanted lines, a resonance a vertical or horizontal one, depending on how the program arranges the axes.</p>
+    <p><strong>It is not a peak at all but a broad carpet.</strong> Rough bearings, wind and turbulence do not produce a clean single signal. Betaflight names exactly these three as the remainder that an RPM filter does not remove<sup><a href="#q6">6</a></sup>.</p>
+    <p>PX4 provides a good example. There, a log shows a single peak close to 50&nbsp;Hz, and the cause was a loose landing gear<sup><a href="#q4">4</a></sup>. The frequency was so low that the default filter at 80&nbsp;Hz would not have caught it<sup><a href="#q4">4</a></sup>. The cure for a loose component is tightening it, not a parameter.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>What you see</th><th>Probable cause</th><th>Continue with</th></tr>
+      <tr><td>Peak at the rotation frequency, moves with throttle</td><td>Imbalance of propeller or motor, bent adapter</td><td>Chapters&nbsp;7 and&nbsp;8</td></tr>
+      <tr><td>Peak at rotation frequency times blade count, moves along</td><td>Blades sweeping over the arms</td><td>Chapter&nbsp;7</td></tr>
+      <tr><td>Peak at a fixed frequency</td><td>Resonance of arm, frame or attachment, more rarely of the propeller itself</td><td>Chapters&nbsp;9 and&nbsp;10</td></tr>
+      <tr><td>A moving peak suddenly becomes strong at one point</td><td>Drive hits the natural frequency of a component</td><td>Chapter&nbsp;9</td></tr>
+      <tr><td>Broad noise without a clear peak</td><td>rough bearings, wind, turbulence</td><td>Chapter&nbsp;8</td></tr>
+    </table>
+    </div>
+    <h3>An example from start to finish</h3>
+    <p>Let us assume the log of the assumed 13-inch copter shows three peaks: at 83, 120 and 167&nbsp;Hz. Beforehand we calculated 83&nbsp;Hz for the rotation frequency and 167&nbsp;Hz for the blade passing frequency. Two of the three peaks therefore belong to the drive, while the third matches neither number.</p>
+    <p>In the section with rising throttle, the first and the last peak shift upwards together. The middle one stays at 120&nbsp;Hz and becomes especially strong as soon as the rotation frequency arrives there. That happens at 7,200&nbsp;revolutions per minute (our calculation). The case is clear: some component has its natural frequency at 120&nbsp;Hz, and the drive hits it in the climb.</p>
+    <p>The search now goes first to an arm, a mast or a bracket, and only then to a propeller that vibrates by itself. You tap the parts one after the other, tighten what is loose and fly the same test again.</p>
+    <p>The table is a search aid, not a verdict. PX4 expressly points out that a source, or the combination of several sources, often cannot be identified from the log alone<sup><a href="#q4">4</a></sup>. Then the only thing that helps is to pick up the copter.</p>
+
+    <h2 id="k6">6. The axis as a second clue</h2>
+<!-- bild:start vibrationen-achsen -->
+<!-- bild:ende vibrationen-achsen -->
+    <p>ArduPilot reports the vibration for three axes: X in the direction of flight, Y to the side, Z along the vertical axis. The ratio of the three values alone narrows down the search, entirely without a spectrum.</p>
+    <ul>
+      <li><strong>X and Y are both high:</strong> motor bearing or propeller imbalance, possibly also damping that is too weak overall<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Only X or only Y is high:</strong> the mounting of the flight controller. Perhaps a cable is knocking against the board or holding it in place<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Z is high:</strong> a bent blade, so that the blades do not run in the same plane, or a motor with vertical play<sup><a href="#q1">1</a></sup>.</li>
+    </ul>
+    <p>The logic behind it: an imbalance pulls outwards in the plane of rotation and rotates with it, so it affects X and Y equally. A bent blade, in contrast, produces more thrust on one side, and thrust acts upwards.</p>
+    <p>Also note <em>when</em> the values rise. If the hover is calm and things only get worse with airspeed, ArduPilot suspects an aerodynamic cause on the airframe<sup><a href="#q1">1</a></sup>. That may be a cover fluttering in the airflow, for example.</p>
+
+    <h2 id="k7">7. Propeller: the prime suspect</h2>
+<!-- bild:start vibrationen-propeller -->
+<!-- bild:ende vibrationen-propeller -->
+    <p>The formula for the imbalance force shows why even slight damage matters so much. It is the product of the excess mass, its distance from the axis of rotation and the square of the angular velocity<sup><a href="#q11">11</a></sup>. The square is the decisive part: twice the rotational speed means four times the force.</p>
+    <p>Let us work through our example. If a tenth of a gram is missing at the tip of a 13-inch blade, a rotating force of around 4.5&nbsp;newtons acts at 5,000&nbsp;revolutions per minute (our calculation). That corresponds to the weight of about 460&nbsp;grams, tugging at the arm in a circle 83 times per second. At twice the rotational speed it would be 18&nbsp;newtons (our calculation).</p>
+    <p>Researchers at the University of California, Berkeley have measured that this is no mere theory. On three multicopters they cut a piece off the tip of one propeller each, around 40&nbsp;milligrams on the larger propeller type. On the smallest copter, the damage increased the amplitude of the accelerometer to roughly three times its value<sup><a href="#q11">11</a></sup>. Together with the commands to the motors, it was even possible to determine <em>which</em> propeller was damaged<sup><a href="#q11">11</a></sup>.</p>
+    <h3>The largest source depends on the condition</h3>
+    <p>The sources disagree here. ArduPilot names the blades sweeping over the arms as normally the largest source<sup><a href="#q12">12</a></sup>. A study on an experimental tricopter names the unevenly distributed mass of the propeller and recommends balancing first the propeller alone and then the whole drive unit<sup><a href="#q13">13</a></sup>. The two fit together once you separate the cases: the air pulse exists even with a perfect propeller, the imbalance is added with a faulty one.</p>
+    <h3>Checking and balancing</h3>
+    <ol>
+      <li><strong>Look and feel.</strong> A notch, a crack or a white spot means: replace, do not balance.</li>
+      <li><strong>Swap instead of brooding.</strong> A new set of propellers is the quickest test of all. If the peak then disappears from the log, the search is already over.</li>
+      <li><strong>Balance statically.</strong> The US manufacturer APC has the balance checked using the moulded hole at the back of the hub, because the drilled side is not always straight. Material is removed at the tip of the heavier blade; with electric drives, a strip of adhesive tape on the lighter one also works<sup><a href="#q14">14</a></sup>.</li>
+      <li><strong>Check the seating.</strong> The propeller must sit centrally. With APC, only the adapter ring does the centring, and the bore itself should be oversized for that<sup><a href="#q14">14</a></sup>. According to ArduPilot, adapters must be concentric and very straight<sup><a href="#q12">12</a></sup>.</li>
+    </ol>
+    <p>Never balance a running propeller, and stay out of the plane of rotation during a test run. APC advises you to expect a propeller to fail at any time, especially at full throttle on the ground<sup><a href="#q15">15</a></sup>.</p>
+    <p>Balancing does not help against the air pulse over the arm. It occurs even with flawless parts. More on choosing a propeller can be found in the <a href="ratgeber-propeller.html">propeller guide</a>.</p>
+
+    <h2 id="k8">8. Motor and bearings</h2>
+<!-- bild:start vibrationen-motor -->
+<!-- bild:ende vibrationen-motor -->
+    <p>If the peak remains after the propeller swap, it is the motor's turn. It contributes much less to the vibration than the propeller<sup><a href="#q13">13</a></sup>, but without a propeller it can be checked quickly and thoroughly.</p>
+    <p><strong>By hand.</strong> Disconnect the battery and slowly turn each bell with your fingers: it should run smoothly between the detents of the magnets and not scrape. Then try to tilt it and pull it upwards. Vertical play is exactly the fault that ArduPilot suspects behind high values on the Z axis<sup><a href="#q1">1</a></sup>. The comparison with the other motors says more than any single impression.</p>
+    <p><strong>By ear.</strong> Run the motors one at a time without propellers. According to ArduPilot they should run smoothly; worn or screeching bearings need to be replaced<sup><a href="#q12">12</a></sup>.</p>
+    <h3>Bearings age even when standing still</h3>
+    <p>A bearing can be damaged without turning. The Japanese bearing manufacturer NSK describes hollows in the raceway that are caused by vibration of a stationary bearing, for example during transport, and are encouraged by poor lubrication (technical term: false brinelling)<sup><a href="#q16">16</a></sup>. For the copter this means: a long car journey on a hard surface is no rest for the motors, and a case with a soft insert costs little.</p>
+    <h3>Balancing the motor itself</h3>
+    <p>This can be worthwhile with inexpensive or large motors. ArduPilot describes a method without a measuring device: <em>with no propeller</em>, you fasten a small cable tie around the motor bell, trim off the end and let the motor run. Then you turn the cable tie step by step until the vibration is lowest. Finally, a small dot of hot glue goes where the clasp was<sup><a href="#q12">12</a></sup>.</p>
+    <p>Wear safety glasses while doing this, because a cable tie that comes loose at high rotational speed flies off with great force.</p>
+
+    <h2 id="k9">9. Frame: when an arm sings along</h2>
+<!-- bild:start vibrationen-rahmen -->
+<!-- bild:ende vibrationen-rahmen -->
+    <p>Every component has a frequency at which it vibrates by itself when struck: its natural frequency. If the drive hits exactly this frequency, the vibration builds up (technical term: resonance), and a small imbalance is enough for a large amplitude.</p>
+    <p>Mechanically, an arm is a beam that is firmly clamped at one end and carries a mass at the other, the motor. There is a simple approximation formula for this case<sup><a href="#q17">17</a></sup>. It contains four quantities: the stiffness of the material, the shape of the cross-section, the mass at the end and the length. Three conclusions are enough for practical purposes:</p>
+    <ul>
+      <li><strong>Length has a strong effect.</strong> An arm that is ten per cent shorter vibrates around 17&nbsp;per cent higher (our calculation).</li>
+      <li><strong>Heavy motors pull the frequency down.</strong> If the mass at the end doubles, it drops by around 29&nbsp;per cent (our calculation).</li>
+      <li><strong>More stiffness raises it.</strong> Betaflight describes the same thing: a stiffer arm shifts the resonance upwards and weakens it at the same time, heavier motors lower and strengthen it<sup><a href="#q18">18</a></sup>.</li>
+    </ul>
+    <p>The aim is to keep the natural frequency of the arm away from the rotation frequency in hover, because that is where the copter spends most of its time. However, the formula assumes perfectly rigid clamping. A real clamp gives a little and thus behaves like a less stiff arm. So treat the result as an upper limit.</p>
+    <p>ArduPilot sums up the requirements briefly: flexible frames and above all flexible arms are a big cause of asynchronous vibration. Arms made of aluminium or carbon bend and twist less. The connections from motor to arm and from arm to centre must be firm, which is sometimes a problem with carbon tubes<sup><a href="#q12">12</a></sup>.</p>
+    <h3>How to check it on your own copter</h3>
+    <ol>
+      <li>Hold the centre firmly and try to bend and twist each arm. The arm that gives more than the others is suspect.</li>
+      <li>Flick each arm at the motor and listen, because four identical arms sound the same. A dull tone suggests a crack or a loose clamp.</li>
+      <li>On carbon, look for pale spots and frayed edges, because that is where the layers have separated.</li>
+    </ol>
+    <p>What matters with plates and tubes is explained in the <a href="ratgeber-carbon-frame.html">carbon guide</a>.</p>
+
+    <h2 id="k10">10. Screws and everything that is loose</h2>
+<!-- bild:start vibrationen-schrauben -->
+<!-- bild:ende vibrationen-schrauben -->
+    <p>First on the PX4 list, even before balancing, is attaching everything firmly: landing gear, GPS mast and every other attachment<sup><a href="#q19">19</a></sup>. A loose part does not only vibrate itself, it also knocks against the frame and thereby excites other frequencies.</p>
+    <p>Why do screws come loose at all? The most frequent cause is not the shaking as such, but sideways sliding between the screw head and the component. As long as nothing slips there, the screw does not come loose even under severe vibration<sup><a href="#q20">20</a></sup>. Slipping is prevented by sufficient clamping force.</p>
+    <p>Three rules follow from this, one of which surprises many people:</p>
+    <ul>
+      <li><strong>Leave out spring washers.</strong> Tests have shown that conventional spring washers tend to aid self-loosening rather than prevent it<sup><a href="#q20">20</a></sup>.</li>
+      <li><strong>Use threadlocker.</strong> According to the same source, adhesive in the thread offers the greatest resistance to loosening<sup><a href="#q20">20</a></sup>. One example is the medium-strength Loctite&nbsp;243, which can be undone again with normal tools<sup><a href="#q21">21</a></sup>. The strength values in the datasheet apply after 24&nbsp;hours at 23&nbsp;degrees Celsius<sup><a href="#q21">21</a></sup>, so do not apply it just before take-off.</li>
+      <li><strong>Not on plastic.</strong> The manufacturer advises against use on plastics, because thermoplastics in particular can suffer stress cracking<sup><a href="#q21">21</a></sup>. Most printed parts belong to this group. A nut with a plastic insert, which grips by friction, is an option there instead<sup><a href="#q20">20</a></sup>.</li>
+    </ul>
+    <p>Locking does not replace clamping force, however. Even a completely bonded thread does not help if the joint moves under load<sup><a href="#q20">20</a></sup>. A line of paint across screw head and component shows you at a glance before every flight whether anything has turned.</p>
+
+    <h2 id="k11">11. Damping: softer is not better</h2>
+<!-- bild:start vibrationen-daempfung -->
+<!-- bild:ende vibrationen-daempfung -->
+    <p>Damping the flight controller is only worthwhile once the sources are in order. A soft mount is a spring with a mass on it, and this pair in turn has a natural frequency. Three ranges need to be distinguished<sup><a href="#q22">22</a></sup>:</p>
+    <ul>
+      <li>If the disturbance is <strong>below 1.41 times</strong> the natural frequency, the mount <strong>amplifies</strong> it.</li>
+      <li>At exactly 1.41 times, it passes through unchanged.</li>
+      <li>Only <strong>above that</strong> does it become smaller, and isolation is effective at a much larger ratio.</li>
+    </ul>
+    <p>For our example with 83&nbsp;Hz this means: the mount must vibrate below 59&nbsp;Hz to help at all (our calculation). If it sits at a quarter of the disturbing frequency, that is, at around 21&nbsp;Hz, only about 7&nbsp;per cent still gets through mathematically (our calculation for a spring without damping). Large copters with slow propellers are therefore harder to decouple than small ones.</p>
+    <p>Even so, it cannot be made as soft as you like, because a soft mount acts like a filter and delays the signal<sup><a href="#q23">23</a></sup>. According to ArduPilot, the board does not need more room to move than the amplitude of the vibration, nor does it benefit from it<sup><a href="#q12">12</a></sup>.</p>
+    <h3>Four mistakes that ruin good damping</h3>
+    <ul>
+      <li><strong>Too little mass.</strong> According to ArduPilot, ready-made dampers are mostly designed for five to ten times what a typical autopilot weighs<sup><a href="#q12">12</a></sup>, and under a light board they therefore remain almost rigid. The remedy is a shared carrier plate with the receiver, because more mass is easier to damp<sup><a href="#q12">12</a></sup>.</li>
+      <li><strong>Stiff cables.</strong> A taut cable carries the vibration past the damping. ArduPilot recommends highly flexible wires with strain relief, and as few of them as possible<sup><a href="#q12">12</a></sup>.</li>
+      <li><strong>Strapped down.</strong> A hook-and-loop strap that presses the board down tightly cancels the effect of the pads<sup><a href="#q12">12</a></sup>.</li>
+      <li><strong>Screw touches the hole.</strong> With rubber grommets in the corners, the board must be able to move freely in all directions, otherwise the vibration travels directly through the screws<sup><a href="#q18">18</a></sup>.</li>
+    </ul>
+    <p>Squares of one to two centimetres made of foam or gel at the four corners have proven themselves<sup><a href="#q12">12</a></sup>. With gel, temperature counts: for the product Moon Gel, ArduPilot reports failures above 100&nbsp;degrees Fahrenheit, which is around 38&nbsp;degrees Celsius<sup><a href="#q12">12</a></sup>. So check such pads more often in summer.</p>
+    <p>To be honest about it: you hardly know in advance how strongly a particular grommet damps. The author of the Betaflight page openly writes that hard data on this is missing<sup><a href="#q18">18</a></sup>. That is why every change calls for a new measuring flight.</p>
+
+    <h2 id="k12">12. What filters can and cannot do</h2>
+<!-- bild:start vibrationen-filter -->
+<!-- bild:ende vibrationen-filter -->
+    <p>Modern flight software removes a large part of the motor noise mathematically. If the electronic speed controller (ESC) reports the rotational speed back, Betaflight places narrow notch filters exactly on the disturbing frequencies. The motors stay cooler, and even slightly bent propellers cause less trouble<sup><a href="#q6">6</a></sup>.</p>
+    <p>That tempts people to skip the mechanics, but three reasons speak against it.</p>
+    <p><strong>First, the force remains.</strong> A filter cleans the signal, not the copter. Bearings, screws and solder joints continue to be stressed, it just looks better in the log.</p>
+    <p><strong>Second, every filter costs time.</strong> It delays the signal, the controller reacts later as a result, and we have worked out how much that amounts to in the <a href="ratgeber-flight-controller.html#k6">flight controller guide</a>.</p>
+    <p><strong>Third, there are disturbances that no filter reaches.</strong> If something vibrates faster than half the sampling rate, it appears in the signal at a false, lower position (technical term: aliasing). As an example, ArduPilot cites a three-inch copter whose motors reach 600&nbsp;Hz at full throttle, sampled at 1&nbsp;kilohertz<sup><a href="#q5">5</a></sup>. Such mirrored disturbances must be eliminated at the source, through better mounting or a stiffer frame<sup><a href="#q24">24</a></sup>. A typical sign is a copter that leans to one side although you are commanding level flight<sup><a href="#q1">1</a></sup>.</p>
+    <p>PX4 therefore calls adjusting the filters the last measure: it is better to reduce the source of the vibration than to filter it out in software<sup><a href="#q19">19</a></sup>.</p>
+
+    <h2 id="k13">13. The procedure in the right order</h2>
+<!-- bild:start vibrationen-ablauf -->
+<!-- bild:ende vibrationen-ablauf -->
+    <p>Finally, everything as a work list. Only ever change <strong>one</strong> thing and then fly the same test flight again, because anyone who swaps three things at once does not know afterwards what helped.</p>
+    <ol>
+      <li><strong>Record the starting point.</strong> Test flight with fast logging, save the log. Note the vibration values, the counter and the frequency of every peak.</li>
+      <li><strong>Calculate the rotation frequency.</strong> RPM divided by 60, plus the result times the blade count. This lets you divide the peaks into drive and rest.</li>
+      <li><strong>Tighten everything.</strong> Landing gear, masts, arms, motors, battery holder, cables.</li>
+      <li><strong>Fit new propellers.</strong> If the peak remains, the old ones are cleared.</li>
+      <li><strong>Check the motors individually.</strong> Without propellers: running, noise, play.</li>
+      <li><strong>Check the frame.</strong> Bend the arms, flick them, look for cracks and separated layers.</li>
+      <li><strong>Check the damping.</strong> Does the board move freely? Is a cable touching it?</li>
+      <li><strong>Only now turn to the filters.</strong></li>
+    </ol>
+    <p>Keep the log of a good flight as a reference, because curves from the same copter can be compared directly with each other<sup><a href="#q4">4</a></sup>. If the value rises from flight to flight, that is a good reason to go through the list from the top.</p>
+    <p><strong>When you should stop flying:</strong> the clipping counter rises steadily during the flight. Or the values are above 60&nbsp;m/s². Or a motor is too hot to touch after a short flight<sup><a href="#q3">3</a></sup>. PX4 shows examples of extreme vibration with the clear advice not to fly like that<sup><a href="#q4">4</a></sup>.</p>
+    <p>Which components go together is shown by the parts lists for the <a href="ratgeber-teileliste-10-zoll.html">10-inch</a> and the <a href="ratgeber-teileliste-13-build-1.html">13-inch copter</a>. And if you get stuck with a log, write to us via <a href="index.html#kontakt">the contact form</a>.</p>
+
+    <p class="muted klein abstand-gross">This guide does not replace an individual technical
+    assessment. All information is provided without guarantee. Where we calculated instead of measured, it says so
+    explicitly. All sources were accessed and checked in December 2026.</p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Quotations from English-language sources are given in the wording of the source.  Quotations from German-language sources are our translation; the linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">ArduPilot, “Measuring Vibration”. Limits of 30 and 60 m/s², usual values below 15 with peaks up to 30, calculation of the Vibe values as a standard deviation, clipping counter at 16 g, interpretation of the axes, wrong attitude estimate caused by aliasing:
+        <a href="https://ardupilot.org/copter/docs/common-measuring-vibration.html" rel="noopener" target="_blank">ardupilot.org, Measuring Vibration</a></li>
+      <li id="q2">ArduPilot, “Vibration Failsafe”. Saturation of the accelerometers above 60 m/s², possible climb at full throttle, switching of the altitude controller:
+        <a href="https://ardupilot.org/copter/docs/vibration-failsafe.html" rel="noopener" target="_blank">ardupilot.org, Vibration Failsafe</a></li>
+      <li id="q3">Betaflight, “PID Tuning Guide”. The D-term amplifies high-frequency vibration ten to a hundred times, hot motors as a result:
+        <a href="https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide" rel="noopener" target="_blank">betaflight.com, PID Tuning Guide</a></li>
+      <li id="q4">PX4, “Log Analysis using Flight Review”. Consequences of high vibration, example of a loose landing gear with a peak close to 50 Hz, blade passing frequency of a DJI F450 around 100 Hz, rule of thumb for the acceleration plot in hover, causes often not identifiable from the log alone:
+        <a href="https://docs.px4.io/main/en/log/flight_review" rel="noopener" target="_blank">docs.px4.io, Flight Review</a></li>
+      <li id="q5">ArduPilot, “Measuring Vibration with IMU Batch Sampler”. Frequency analysis from the log, peak at the blade passage frequency, limit at half the sampling rate, example of a five-inch copter with 180 Hz, typical motor frequencies of 200 and 100 Hz, test flight of at least one minute:
+        <a href="https://ardupilot.org/copter/docs/common-imu-batchsampling.html" rel="noopener" target="_blank">ardupilot.org, IMU Batch Sampler</a></li>
+      <li id="q6">Betaflight, “DShot RPM Filtering”. Notch filters on the reported motor speed, residual noise from bearings, wind and turbulence remains, frame and propeller resonances as lines of fixed frequency, requirements for light filtering:
+        <a href="https://betaflight.com/docs/wiki/guides/current/DSHOT-RPM-Filtering" rel="noopener" target="_blank">betaflight.com, DShot RPM Filtering</a></li>
+      <li id="q7">Betaflight, “Black Box logging and usage”. Recorded quantities, viewer as part of the Betaflight App, recommended logging rate of 2 kHz for detailed analysis, rates that are too low do not show vibration:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Black-Box-logging-and-usage" rel="noopener" target="_blank">betaflight.com, Black Box logging</a></li>
+      <li id="q8">Oscar Liang, “Blackbox”. Spectrum view of the Blackbox viewer, frequency versus throttle plot, 2 kHz logging for vibration up to 1 kHz, comparison only between logs of the same length:
+        <a href="https://oscarliang.com/blackbox/" rel="noopener" target="_blank">oscarliang.com/blackbox</a></li>
+      <li id="q9">ArduPilot, “Raw IMU Logging for FFT Analysis”. Raw data logging from firmware 4.5 on H7 autopilots, regular test flight of at least 30 seconds, very large logs:
+        <a href="https://ardupilot.org/copter/docs/common-raw-imu-logging.html" rel="noopener" target="_blank">ardupilot.org, Raw IMU Logging</a></li>
+      <li id="q10">ArduPilot, “Filter Review Tool”. Web tool that draws the noise spectrum before and after the filters from a log:
+        <a href="https://firmware.ardupilot.org/Tools/WebTools/FilterReview/" rel="noopener" target="_blank">firmware.ardupilot.org, Filter Review</a></li>
+      <li id="q11">B. Ghalamchi, Z. Jia, M. W. Mueller, “Real-time vibration-based propeller fault diagnosis for multicopters”, University of California, Berkeley. Imbalance force as the product of mass, distance and the square of the angular velocity, tests on three multicopters with one damaged propeller, roughly threefold amplitude on the smallest copter:
+        <a href="https://hiperlab.berkeley.edu/wp-content/uploads/2019/10/2019-Real-time-vibration-based-propeller-fault-diagnosis-for-multicopters.pdf" rel="noopener" target="_blank">hiperlab.berkeley.edu (PDF)</a></li>
+      <li id="q12">ArduPilot, “Vibration Damping”. Blades passing over the arms as the largest source, arm flex, requirements for bearings, adapters and propellers, balancing the motor with a cable tie, foam and gel squares, matching to the mass, flexible cables, heat limit of Moon Gel:
+        <a href="https://ardupilot.org/copter/docs/common-vibration-damping.html" rel="noopener" target="_blank">ardupilot.org, Vibration Damping</a></li>
+      <li id="q13">V. Popardovský et al., “Tricopter Vibration Analysis”, Diagnostyka 22 (3), 2021, abstract. Propeller as the largest source of vibration in the drive unit, motor with a much smaller share, balance statically first, then dynamically:
+        <a href="https://doi.org/10.29354/diag/141314" rel="noopener" target="_blank">doi.org/10.29354/diag/141314</a></li>
+      <li id="q14">APC Propellers, “Technical Support Advisories”. Checking the balance using the moulded hole at the back of the hub, removing material at the tip of the heavy blade, adhesive tape on the light blade, centring via the adapter ring:
+        <a href="https://www.apcprop.com/technical-information/technical-support-advisories/" rel="noopener" target="_blank">apcprop.com, Technical Support Advisories</a></li>
+      <li id="q15">APC Propellers, “Safety Concerns”. Propellers can fail at any time, avoid standing in the plane of rotation, vibration as an additional load on the blade:
+        <a href="https://www.apcprop.com/technical-information/safety-concerns/" rel="noopener" target="_blank">apcprop.com, Safety Concerns</a></li>
+      <li id="q16">NSK, “False Brinelling”. Hollows in the raceway caused by vibration of a stationary bearing, for example during transport, and by poor lubrication:
+        <a href="https://www.nsk.com/eu-en/tools-resources/troubleshooting/damage-by-type/false-brinelling/" rel="noopener" target="_blank">nsk.com, False Brinelling</a></li>
+      <li id="q17">The Engineering ToolBox, “Structures: Vibration Frequency”. Natural frequency of a cantilever beam with a mass at the end:
+        <a href="https://www.engineeringtoolbox.com/structures-vibration-frequency-d_1989.html" rel="noopener" target="_blank">engineeringtoolbox.com</a></li>
+      <li id="q18">Betaflight, “Soft Mounting and Noise Reduction”, section “Damping Theory”. Dampers behave like springs and create a resonance of their own, influence of mass, arm resonance, free movement of the board, missing measurement data on real dampers:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Soft-Mounting-and-Noise-Reduction" rel="noopener" target="_blank">betaflight.com, Soft Mounting</a></li>
+      <li id="q19">PX4, “Vibration Isolation”. Order of remedies: attach everything firmly, balance propellers, good components, isolation, software filters as the last measure:
+        <a href="https://docs.px4.io/main/en/assembly/vibration_isolation" rel="noopener" target="_blank">docs.px4.io, Vibration Isolation</a></li>
+      <li id="q20">Bolt Science, “Self-Loosening of Bolts and Nuts”. Sideways sliding as the most frequent cause of self-loosening, importance of clamping force, spring washers not recommended, chemical locking with the greatest resistance:
+        <a href="https://www.boltscience.com/pages/vibloose.htm" rel="noopener" target="_blank">boltscience.com</a></li>
+      <li id="q21">Henkel, Technical Data Sheet LOCTITE 243, April 2025. Medium-strength threadlocker for metal threads, removable with hand tools, test values after 24 hours at 23 °C, not recommended for plastics:
+        <a href="https://datasheets.tdx.henkel.com/LOCTITE-243-en_GL.pdf" rel="noopener" target="_blank">datasheets.tdx.henkel.com (PDF)</a></li>
+      <li id="q22">Embry-Riddle Aeronautical University, “Vibration isolation” (course material, hosted by Purdue University). Amplification below and reduction above 1.41 times the natural frequency, low damping for effective isolation:
+        <a href="https://www.purdue.edu/freeform/ervibrations/chapter-v-animations/vibration-isolation/" rel="noopener" target="_blank">purdue.edu, Vibration isolation</a></li>
+      <li id="q23">PX4, “MC Filter Tuning &amp; Control Latency”. Soft frames and soft mounting increase the latency in the control loop, blade pass frequency as the Nth harmonic of an N-blade propeller:
+        <a href="https://docs.px4.io/main/en/config_mc/filter_tuning" rel="noopener" target="_blank">docs.px4.io, Filter Tuning</a></li>
+      <li id="q24">ArduPilot, “Managing Gyro Noise with the Dynamic Harmonic Notch Filters”. Aliased frequencies cannot be filtered and must be eliminated at the source, notch filters on the rotation frequency and its harmonics, static notches against frame resonances:
+        <a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" rel="noopener" target="_blank">ardupilot.org, Dynamic Harmonic Notch Filters</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Published</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="../assets/ratgeber/en/flight-controller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Flight controller: Eight thousand decisions per second</div>
+          <div class="rg-teaser">The flight controller is the only component on the copter that moves nothing and still
+          decides everything. What really happens on this board, which datasheet figure
+          counts and which one only looks good.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-autopilot.html">
+        <img src="../assets/ratgeber/en/autopilot-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Autopilot: Three gyros that distrust each other</div>
+          <div class="rg-teaser">An FPV board controls a rotation rate, and does so superbly. An autopilot does something
+          else: it claims to know where it is. What that takes, and how you can tell
+          that you need it.</div>
+          <div class="rg-meta">Guide · Reading time approx. 16 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="../assets/ratgeber/en/videouebertragung-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Video transmission: What your copter shows you</div>
+          <div class="rg-teaser">The video link from analogue to digital: DJI O4, Walksnail Avatar and HDZero compared,
+          what latency and bitrate really mean, how to extend range legally and what the
+          legal situation in Germany allows.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

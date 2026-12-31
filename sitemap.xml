@@ -158,6 +158,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dracolabsgermany.com/ratgeber-vibrationen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-vibrationen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-vibrationen.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dracolabsgermany.com/ratgeber-videouebertragung.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-videouebertragung.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-videouebertragung.html"/>
@@ -353,6 +361,14 @@
     <loc>https://dracolabsgermany.com/en/ratgeber-teileliste-13-build-1.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-teileliste-13-build-1.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-teileliste-13-build-1.html"/>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/ratgeber-vibrationen.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-vibrationen.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-vibrationen.html"/>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

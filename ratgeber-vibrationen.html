@@ -6,10 +6,15 @@
 <title>Vibrationen finden: Was die Frequenz verrät — Vibrations-Ratgeber | Draco Labs</title>
 <meta name="description" content="Vibrationen am Multicopter messen, die Ursache aus dem Spektrum ablesen und abstellen: Propeller, Motorlager, Rahmen, Schrauben, Dämpfung. Jede Zahl mit Quelle.">
 <meta name="keywords" content="Drohne Vibration, Copter vibriert, Vibration messen ArduPilot, Blackbox Spektrum, Propeller auswuchten, Motorlager Drohne, Flight Controller Dämpfung, Rahmenresonanz, Clipping Beschleunigungssensor">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <meta name="author" content="Draco Labs Germany">
 <link rel="canonical" href="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-vibrationen.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-vibrationen.html">
+<!-- sprachen:ende -->
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
@@ -99,6 +104,7 @@
       <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
+    <div class="sprache" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/ratgeber-vibrationen.html" hreflang="en" lang="en">EN</a></div>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
@@ -208,7 +214,7 @@
     <p><strong>ArduPilot.</strong>  Ab Firmware 4.5 lassen sich auf Autopiloten mit H7-Prozessor die Rohdaten des Sensors direkt mitschreiben<sup><a href="#q9">9</a></sup>.  Auf anderen Geräten sammelt der sogenannte Batch Sampler kurze Pakete schneller Messungen<sup><a href="#q5">5</a></sup>.  Beide Logs liest das Webwerkzeug Filter Review und zeichnet daraus das Spektrum vor und nach den Filtern<sup><a href="#q10">10</a></sup>.</p>
     <p><strong>PX4.</strong>  Hier lädst du das Log in den Webdienst Flight Review.  Einen Teil der Diagramme bekommst du nur, wenn vorher das schnelle Aufzeichnungsprofil eingeschaltet war<sup><a href="#q4">4</a></sup>.</p>
     <h3>Der Testflug</h3>
-    <p>Ein sanfter Schwebeflug reicht nicht.  ArduPilot verlangt für die Vibrationswerte einen normalen Flug von einigen Minuten<sup><a href="#q1">1</a></sup> und für die Rohdaten einen normalen Flug von mindestens 30&nbsp;Sekunden<sup><a href="#q9">9</a></sup>.  Fliege zusätzlich einen Abschnitt, in dem du das Gas langsam vom Schweben bis zur höheren Leistung steigerst.  Er macht im nächsten Kapitel den Unterschied zwischen Raten und Ablesen.</p>
+    <p>Ein sanfter Schwebeflug reicht nicht.  ArduPilot verlangt für die Vibrationswerte einen normalen Flug von einigen Minuten<sup><a href="#q1">1</a></sup> und für die Rohdaten einen normalen Flug von mindestens 30&nbsp;Sekunden<sup><a href="#q9">9</a></sup>.  Mit dem Batch Sampler soll er mindestens eine Minute dauern<sup><a href="#q5">5</a></sup>.  Fliege zusätzlich einen Abschnitt, in dem du das Gas langsam vom Schweben bis zur höheren Leistung steigerst.  Er macht im nächsten Kapitel den Unterschied zwischen Raten und Ablesen.</p>
     <p>Vergleiche später nur Logs, die ungefähr gleich lang sind.  In der Auswertung von Betaflight sieht ein langes Log allein wegen seiner Länge unruhiger aus als ein kurzes<sup><a href="#q8">8</a></sup>.  Und schalte die schnelle Aufzeichnung danach wieder ab, denn sie erzeugt sehr große Dateien<sup><a href="#q9">9</a></sup>.</p>
 
     <h2 id="k5">5. Das Spektrum lesen: wandert es mit?</h2>
@@ -418,11 +424,58 @@
 <!-- historie:start -->
     <h2>Änderungshistorie</h2>
     <ul class="muted historie">
-      <li><strong>31.12.2026</strong> · Erstveröffentlichung</li>
+      <li><strong>31.12.2026</strong> · Veröffentlichung</li>
     </ul>
 <!-- historie:ende -->
 
 <!-- partner:start -->
+    <h2>Partner &amp; Empfehlungen</h2>
+    <p class="muted"><strong>Anzeige:</strong> Ausrüstung, die wir selbst nutzen und
+    empfehlen können.  Die folgenden Links sind Affiliate-Links; kaufst du darüber,
+    erhalten wir eine Provision, für dich ändert sich am Preis nichts.  Empfohlen
+    wird nur, was uns fachlich überzeugt.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D-Druck-Filament (PLA, PETG, TPU), Filament-Trockner und Zubehör; damit
+          drucken wir Prototypen und Halterungen.</div>
+          <div class="partner-coupon">Gutscheincode beim Checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">Deutscher FPV-Fachhandel mit schnellem Versand und Support; Akkus,
+          Ladegeräte (u.&nbsp;a. ISDT) und FPV-Komponenten, die wir im Aufbau verwenden.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Hersteller von FPV-Frames, Motoren und Komponenten; unser Partner für
+          X-Class-Frames der Toruk-Serie für Long-Range-Builds.</div>
+          <div class="partner-coupon">Gutscheincode beim Checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store der LiPo-Marke Ovonic; unser Partner für Flugakkus rund um FPV-
+          und Long-Range-Builds.  Die ROAM-Serie deckt mit 6S- und 8S-Packs bis
+          8.000&nbsp;mAh genau die von uns bevorzugten Klassen von 10 bis
+          15 Zoll ab.</div>
+        </div>
+      </a>
+    </div>
 <!-- partner:ende -->
     <!-- weiter:start -->
     <section class="weiter">
