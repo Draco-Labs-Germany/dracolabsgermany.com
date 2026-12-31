@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The label decides, not the drone: C5 and Remote ID guide | Draco Labs</title>
+<meta name="description" content="Class C5 and Remote ID as the regulations word them: what Part 16 requires, when the accessories kit applies, who has to broadcast and what the standard does not cover. Every obligation with its reference.">
+<meta name="keywords" content="C5 drone, class C5 requirements, Remote ID EU, direct remote identification, STS-01, accessories kit C3 to C5, EN 4709-002, UAS operator registration number">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-c5-remote-id.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-c5-remote-id.html">
+<!-- sprachen:ende -->
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The label decides, not the drone: C5 and Remote ID">
+<meta property="og:description" content="Why C5 opens only one door, why a C0 device broadcasts nothing and what Implementing Decision 2024/2103 restricts. Every obligation with its reference.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/c5-remote-id-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The label decides, not the drone: C5 and Remote ID">
+<meta name="twitter:description" content="C5, accessories kit, STS-01 and direct remote identification: documented point by point from the regulations.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/c5-remote-id-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The label decides, not the drone: class C5 and Remote ID",
+  "description": "Guide to class C5 and direct remote identification: requirements from Part 16 of Regulation (EU) 2019/945, accessories kit for C3, standard scenario STS-01, broadcast obligations per class, data fields and radio methods, conformity assessment and the restricted harmonised standard.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/c5-remote-id-hook.jpg",
+  "datePublished": "2026-09-06",
+  "dateModified": "2026-12-31",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The label decides, not the drone",
+      "item": "https://dracolabsgermany.com/en/ratgeber-c5-remote-id.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-c5-remote-id.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">The label decides, not the drone</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>The label decides, not the drone</h1>
+    <p class="teaser">C5 and direct
+    remote identification are usually mentioned together and mean two different things. What
+    the regulations actually require, point by point.</p>
+    <p class="meta">Guide &middot; Law &amp; operation &middot; Reading time approx. 19 min &middot; Updated: December 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/c5-remote-id-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. Who assigns the label</a></li>
+        <li><a href="#k2">2. C5 as the regulation words it</a></li>
+        <li><a href="#k3">3. The accessories kit: C3 becomes C5</a></li>
+        <li><a href="#k4">4. What C5 is actually for</a></li>
+        <li><a href="#k5">5. Who has to broadcast and who does not</a></li>
+        <li><a href="#k6">6. What is broadcast</a></li>
+        <li><a href="#k7">7. The operator number and its secret part</a></li>
+        <li><a href="#k8">8. Which radio path is used for the broadcast</a></li>
+        <li><a href="#k9">9. The add-on and what it lacks</a></li>
+        <li><a href="#k10">10. Who checks, and the restriction of the standard</a></li>
+        <li><a href="#k11">11. What open-source firmware delivers today</a></li>
+        <li><a href="#k12">12. The route to the decision</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p><strong>C5 is a class identification label that the manufacturer assigns.</strong>
+      It opens exactly one door: the standard scenario STS-01 in the specific category. Technically,
+      C5 is a <strong>C3 with four additional requirements</strong>. These include a low-speed mode
+      of no more than 5 metres per second and a means of terminating the flight. A C3 device can
+      be retrofitted with an accessories kit if the manufacturer of the kit approves it and
+      the software remains untouched. <strong>Remote identification depends on the label,
+      not on the drone:</strong> C0 and C4 broadcast nothing, C1, C2, C3, C5 and C6 broadcast. In the
+      specific category, every single aircraft has had to broadcast since 1 January 2024. The
+      harmonised standard for this has been in the Official Journal since July 2024
+      <strong>with a restriction</strong>.</p>
+    </div>
+
+    <p>Anyone who builds a copter themselves sooner or later comes across two letter-and-digit pairs
+    that sound like the same subject. One is a class identification label on the device, the
+    other a number belonging to the operator. The two are regularly confused. The
+    Luftfahrt-Bundesamt (LBA, the German Federal Aviation Office) expressly points this out on its own page<sup><a href="#q4">4</a></sup>. It says that
+    the marking of the device should not be confused with the operator number<sup><a href="#q4">4</a></sup>.
+    This article separates the two and then goes into the wording of the texts.</p>
+
+    <p>For orientation within our other texts: the safeguards of an autopilot, that is the
+    return function and flight termination, are covered in the
+    <a href="../ratgeber-autopilot.html">autopilot guide</a>. The serial connection and the
+    CAN bus through which a remote identification module is connected are covered in the
+    <a href="ratgeber-flight-controller.html">flight controller guide</a>. The 2.4 gigahertz band,
+    which control and remote identification share, is covered in the
+    <a href="ratgeber-funk-kommunikation.html">radio guide</a>.</p>
+
+    <p><strong>What this article does not cover:</strong> the open category in its full
+    breadth and the proof of competency for remote pilots. Nor does it cover UAS geographical zones,
+    insurance and the operational authorisation following a risk assessment. Also not covered: the U-space regulatory framework
+    and the American Remote ID rule of the FAA. The text stays with two things: the
+    class identification label C5 and direct remote identification.</p>
+
+    <p><strong>Note:</strong> Every number and every obligation in this text has a footnote that
+    points to a verifiable source. Where we have calculated instead of quoting, this is stated
+    expressly. This article is not legal advice. If we have made a
+    mistake, feel free to contact us at any time.</p>
+
+    <h2 id="k1">1. Who assigns the label</h2>
+    <!-- bild:start c5-remote-id-kennzeichen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/c5-remote-id-kennzeichen.jpg" alt="Diagram: a CE card with a German caption in the image that reads “Erklaerung des Herstellers” (manufacturer's declaration), next to it a red cross and the note that no authority is involved"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Not a seal but a declaration: the manufacturer affixes the CE marking itself. Still from our knowledge video for this article.</figcaption>
+    </figure>
+<!-- bild:ende c5-remote-id-kennzeichen -->
+
+    <p>A class identification label is not a test seal issued by an authority. It is a declaration by the
+    manufacturer. Delegated Regulation (EU) 2019/945 requires the manufacturer to build the product
+    in accordance with the requirements of the Annex<sup><a href="#q1">1</a></sup>. To do so, it must draw up the technical documentation
+    and carry out a conformity assessment procedure<sup><a href="#q1">1</a></sup>. Only then
+    does it draw up the EU declaration of conformity and affix the CE
+    marking<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>The Luftfahrt-Bundesamt puts the consequence briefly. As a user you cannot assign a C class
+    yourself<sup><a href="#q5">5</a></sup>. Nor can it be derived from
+    the maximum take-off mass alone, because further technical requirements
+    apply<sup><a href="#q5">5</a></sup>. Certification and classification can be carried out
+    by the manufacturer only<sup><a href="#q5">5</a></sup>.</p>
+
+    <p>The same applies in reverse. Anyone who changes something on a classified device that affects the
+    essential requirements of the regulation must remove the class identification
+    label<sup><a href="#q4">4</a></sup>. The example given by the office is a change to the
+    flight height limitation<sup><a href="#q4">4</a></sup>. After that, operation is possible only in the
+    specific category, and that requires an operational authorisation from the competent
+    authority<sup><a href="#q4">4</a></sup>.</p>
+
+    <p>Privately built devices are intended for the builder's own use, are not placed on the
+    market and therefore carry no C class<sup><a href="#q5">5</a></sup>. In the
+    open category they may fly in A1 only if the take-off mass is below 250 grams<sup><a href="#q5">5</a></sup>. Otherwise
+    only subcategory A3 remains open<sup><a href="#q5">5</a></sup>. This is the framework a self-build sits in before
+    any question of class even begins.</p>
+
+    <h2 id="k2">2. C5 as the regulation words it</h2>
+
+    <p>C5 was not introduced with the original version but added later by Delegated Regulation
+    (EU) 2020/1058 of 27 April 2020<sup><a href="#q2">2</a></sup>. It adds
+    Parts 16 and 17 to the Annex, which contain C5 and C6<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>Part 16 begins with a reference. A class C5 UAS must comply with the requirements of Part 4<sup><a href="#q2">2</a></sup>. Only its points 2 and 10 are excepted<sup><a href="#q2">2</a></sup>.
+    Part 4 describes class C3 of the regulation. For C5 this means, among other things, a maximum take-off mass of less than
+    25 kilograms and a maximum dimension of less than 3 metres<sup><a href="#q1">1</a></sup>. Added to that are exclusively
+    electric propulsion, a unique serial number compliant with ANSI/CTA-2063-2019 and direct
+    remote identification<sup><a href="#q1">1</a></sup>. Likewise: at least one green flashing light
+    to distinguish it from manned aircraft at night<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>The two exceptions are revealing. Point 2 of Part 4 is the
+    120-metre height limitation, point 10 is geo-awareness<sup><a href="#q1">1</a></sup>.
+    Both do not apply to class C5. If a geo-awareness function is present, however, it must
+    comply with Part 4 point 10<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>Added to that are the requirements of Part 16 of the Annex itself. A C5 device is not a fixed-wing aircraft
+    unless it is tethered<sup><a href="#q2">2</a></sup>. During flight it provides the remote pilot
+    with clear and concise information on the height above the surface or the
+    take-off point<sup><a href="#q2">2</a></sup>. It has a low-speed mode selectable by the remote pilot
+    that limits the ground speed to no more than 5 metres per second<sup><a href="#q2">2</a></sup>. That is <strong>18 kilometres per hour</strong>,
+    our calculation from the figure in metres per second.</p>
+
+    <p>The fourth requirement is the heaviest. The remote pilot must have means
+    to terminate the flight<sup><a href="#q2">2</a></sup>. These must be reliable, predictable and
+    independent of the automatic flight control and guidance
+    system<sup><a href="#q2">2</a></sup>. The independence expressly applies to the
+    activation as well<sup><a href="#q2">2</a></sup>. They must force the aircraft to descend,
+    prevent powered horizontal displacement and reduce the impact
+    energy<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>Finally, link monitoring. The remote pilot must be able to continuously monitor the quality of the command and
+    control link<sup><a href="#q2">2</a></sup>. The remote pilot receives an
+    alert when the link is likely to be lost or to degrade, and a second one
+    when the link is lost<sup><a href="#q2">2</a></sup>. The manufacturer's instructions
+    must describe the means to terminate the flight<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>Because Part 4 continues to apply with only two exceptions, three more
+    obligations are attached to C5 that are easily overlooked. The command and control link must be protected against
+    unauthorised access<sup><a href="#q1">1</a></sup>. When the charge level of the
+    battery or the control station is low, the remote pilot must be warned in good time in order to land
+    safely<sup><a href="#q1">1</a></sup>. And the device comes with an information notice from EASA on
+    the applicable limitations<sup><a href="#q1">1</a></sup>. For a tethered device,
+    Part 4 limits the tether length to less than 50 metres and prescribes ten times the weight as the
+    minimum strength<sup><a href="#q1">1</a></sup>.</p>
+
+    <h2 id="k3">3. The accessories kit: C3 becomes C5</h2>
+
+    <p>Part 16 point 8 allows a second route to the class. A C5 system may consist of a
+    C3 system fitted with an accessories kit for
+    conversion<sup><a href="#q2">2</a></sup>. In this case all accessories must be marked with a
+    C5 label<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>Four conditions are attached to this. First, the C3 device must have the necessary
+    interfaces to the accessories<sup><a href="#q2">2</a></sup>. Second, the
+    accessories kit must not change the software of the C3 system<sup><a href="#q2">2</a></sup>.
+    Third, the kit must be designed and each accessory marked in such a way that installation
+    succeeds<sup><a href="#q2">2</a></sup>. The benchmark is an operator who follows the instructions
+    supplied<sup><a href="#q2">2</a></sup>. Fourth, the kit may be placed on the market independently of the C3
+    system<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>If it is sold separately, three further conditions apply. It must not affect the compliance of the
+    C3 system with Part 4<sup><a href="#q2">2</a></sup>. It must ensure
+    that the converted system complies with all additional requirements of Part 16<sup><a href="#q2">2</a></sup>. And it must be accompanied by manufacturer's instructions that contain a
+    list of all C3 systems that can be converted as well as installation and operating
+    instructions<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>This list is the core. The kit does not fit every C3 device, only those that
+    its manufacturer lists<sup><a href="#q2">2</a></sup>. The software prohibition rules out that
+    the conversion is a firmware update<sup><a href="#q2">2</a></sup>. The manufacturer of the
+    kit must also provide it with a type number and a unique serial
+    number<sup><a href="#q1">1</a></sup>. And it must inform the market surveillance authority of its
+    principal place of business when it places a C5 system, a C6 system or an accessory
+    for C5 on the market<sup><a href="#q1">1</a></sup>.</p>
+
+    <h2 id="k4">4. What C5 is actually for</h2>
+
+    <p>C5 is not an improvement of C3 for the open category. C5 does not appear in the open category
+    at all: subcategories A1, A2 and A3 name classes C0 to C4 and
+    legacy devices<sup><a href="#q3">3</a></sup>. C5 appears in exactly one place, namely in
+    Appendix 1 to Implementing Regulation (EU) 2019/947, the standard scenario
+    STS-01<sup><a href="#q3">3</a></sup> with its own conditions.</p>
+
+    <p>STS-01 is operation in visual line of sight over a controlled ground area in a
+    populated environment<sup><a href="#q3">3</a></sup>. The operation is to be conducted with an aircraft
+    that is marked as C5 and complies with the requirements of Part 16<sup><a href="#q3">3</a></sup>. Direct remote identification must be active and up to date
+    during the operation<sup><a href="#q3">3</a></sup>. The Luftfahrt-Bundesamt names the same condition in its
+    overview as C5 or C3 with the corresponding accessories kit<sup><a href="#q7">7</a></sup>.</p>
+
+    <p>The conditions of STS-01 explain the technical requirements of the Annex. The flight height goes
+    up to 120 metres above the closest point of the surface of the earth<sup><a href="#q3">3</a></sup>.
+    In untethered operation the ground speed must be below 5 metres per
+    second<sup><a href="#q3">3</a></sup>. Exactly this number appears as the low-speed mode in
+    Part 16 of the Annex<sup><a href="#q2">2</a></sup>.</p>
+
+    <p>The controlled ground area consists of three zones: the flight geography area,
+    the contingency area and the ground risk buffer<sup><a href="#q3">3</a></sup>. The
+    contingency area extends at least 10 metres beyond the flight geography
+    area<sup><a href="#q3">3</a></sup>. The ground risk buffer depends on height and mass:
+    at a height of 120 metres it is 25 metres up to a take-off mass of 10 kilograms and 60 metres
+    above that<sup><a href="#q3">3</a></sup>. Between the flight area and the outer edge there are therefore, in the
+    least favourable case, <strong>at least 70 metres</strong>, our calculation from the two
+    figures.</p>
+
+    <p>The remote pilot needs a certificate of theoretical knowledge and an accreditation of the
+    completed practical examination<sup><a href="#q3">3</a></sup>. The additional
+    theory examination comprises at least 40 multiple-choice questions<sup><a href="#q3">3</a></sup>. The
+    certificate is valid for five years<sup><a href="#q3">3</a></sup>.</p>
+
+    <p>The counterpart is C6 with the scenario STS-02, operation beyond visual line of sight in a
+    sparsely populated environment with airspace observers<sup><a href="#q3">3</a></sup>. C6 has a
+    maximum speed in level flight of 50 metres per second<sup><a href="#q2">2</a></sup>,
+    that is <strong>180 kilometres per hour</strong> by our calculation. Without airspace observers
+    the aircraft may fly no more than 1 kilometre from the remote pilot, with observers
+    no more than 2 kilometres<sup><a href="#q3">3</a></sup>.</p>
+
+    <p>STS-02 sets additional conditions for visibility and procedure. The flight visibility in the operational area
+    must be more than 5 kilometres<sup><a href="#q3">3</a></sup>. During launch and
+    recovery of the unmanned aircraft, the remote pilot must keep visual contact with the
+    aircraft<sup><a href="#q3">3</a></sup>. Without airspace observers the device must follow a pre-programmed
+    flight path beyond visual line of sight<sup><a href="#q3">3</a></sup>. This matches
+    the technical requirement from Part 17: the trajectory must be programmable, and the device
+    needs a means to prevent it from breaching a programmable
+    operational volume<sup><a href="#q2">2</a></sup>.</p>
+
+    <h2 id="k5">5. Who has to broadcast and who does not</h2>
+
+    <p>This is where the most common mistake lies. The obligation of direct remote identification does not apply to
+    every drone but depends on the class identification label. Part 1 of the regulation, that is C0, contains
+    no remote identification<sup><a href="#q1">1</a></sup>. Part 5, that is C4, does not
+    either<sup><a href="#q1">1</a></sup>. C1, C2 and C3 contain it, C5 through the reference to
+    Part 4, and C6 likewise<sup><a href="#q1">1</a></sup><sup><a href="#q2">2</a></sup>.</p>
+
+    <p>In the open category the obligation is therefore attached to the device in each case. A1 requires it for
+    C1, A2 for C2, A3 for C2 and C3, in each case together with
+    geo-awareness<sup><a href="#q3">3</a></sup>. For a C0 device in A1 and a C4 device in
+    A3 the regulation names no such condition<sup><a href="#q3">3</a></sup>.</p>
+
+    <p>Legacy devices are the second case. Unclassified devices that were placed on the market before
+    1 January 2024 may continue to be operated: in A1 below
+    250 grams, in A3 below 25 kilograms<sup><a href="#q3">3</a></sup>. This article of the regulation names no
+    remote identification obligation<sup><a href="#q3">3</a></sup>. The
+    Luftfahrt-Bundesamt describes the same situation as still possible, but only
+    with restrictions<sup><a href="#q5">5</a></sup>.</p>
+
+    <p>Before this cut-off date a separate transitional regime applied. Until 31 December 2023,
+    devices without a class identification label could be operated in the open category in tiers by
+    mass<sup><a href="#q3">3</a></sup>. The three tiers were below 500 grams, below 2 kilograms with a minimum distance of 50 metres
+    from people, and below 25 kilograms take-off mass<sup><a href="#q3">3</a></sup>. This transitional period has expired and has been replaced by
+    Article 20<sup><a href="#q3">3</a></sup>. National standard scenarios that
+    Member States were allowed to accept until the end of 2023 lost their validity for good on
+    1 January 2026<sup><a href="#q3">3</a></sup>.</p>
+
+    <p>Since 1 January 2024, only devices that comply with the
+    requirements of Regulation (EU) 2019/945 may be placed on the market in the EU<sup><a href="#q4">4</a></sup>. Among other things, they must bear a
+    class identification label from C0 to C6, a CE marking and a serial number<sup><a href="#q4">4</a></sup>.
+    Remaining stock without classification may still be sold if it was first made available on the EU market before this cut-off
+    date<sup><a href="#q4">4</a></sup>.</p>
+
+    <p>The third and strictest rule applies in the specific category. There the UAS operator must
+    ensure that each individual unmanned aircraft is equipped with at least one green
+    flashing light and with an active and up-to-date remote identification
+    system<sup><a href="#q3">3</a></sup>. This provision has applied unchanged since 1 January
+    2024<sup><a href="#q3">3</a></sup>. It is not tied to a class but to every
+    aircraft in this category.</p>
+
+    <h2 id="k6">6. What is broadcast</h2>
+
+    <p>The regulation defines direct remote identification as a system that ensures the local broadcast of information
+    about an aircraft in operation, so that it can be obtained without physical
+    access to the device<sup><a href="#q3">3</a></sup>. Part 4 point 9(b)
+    lists what must be broadcast in real time and periodically during the whole duration of the
+    flight<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>There are six items. First, the UAS operator registration number together with the verification code of the
+    Member State<sup><a href="#q1">1</a></sup>. Second, the unique serial number of the
+    aircraft<sup><a href="#q1">1</a></sup>. Third, the time stamp, the geographical position and
+    the height above the surface or the take-off point<sup><a href="#q1">1</a></sup>. Fourth, the
+    route course measured clockwise from true north and the ground
+    speed<sup><a href="#q1">1</a></sup>. Fifth, the position of the remote pilot or, if that is not available,
+    of the take-off point<sup><a href="#q1">1</a></sup>. Sixth, an indication of the emergency status of the
+    system<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>Two boundary conditions are in the same point. The broadcast uses an open and
+    documented transmission protocol<sup><a href="#q1">1</a></sup>. And it must be made in such a way
+    that the data can be received directly by existing mobile devices within the broadcasting
+    range<sup><a href="#q1">1</a></sup>. The second point becomes important in chapter 10.</p>
+
+    <p>Besides the direct variant there is network remote identification. Part 4 point 17 governs
+    it, but only for the case that a device is equipped with
+    it<sup><a href="#q1">1</a></sup>. It transmits the same six items, but in such a way that they
+    can be received through a network<sup><a href="#q1">1</a></sup>. The difference is
+    practical: the direct variant needs neither an internet connection nor a server, the network variant
+    needs both<sup><a href="#q8">8</a></sup>.</p>
+
+    <h2 id="k7">7. The operator number and its secret part</h2>
+
+    <p>The operator number comes from Article 14 of the
+    Implementing Regulation<sup><a href="#q3">3</a></sup>. UAS operators register themselves when they operate a device with a take-off mass of 250 grams
+    or more in the open category<sup><a href="#q3">3</a></sup>. The threshold has a second half.
+    A lighter device that transfers more than 80 joules in an impact with a
+    human is equally subject to registration<sup><a href="#q3">3</a></sup>. The same applies to a device with a sensor
+    that can capture personal data<sup><a href="#q3">3</a></sup>. In the specific
+    category the obligation applies at any mass<sup><a href="#q3">3</a></sup>.</p>
+
+    <p>Registration takes place in the Member State of residence, for legal persons at the principal place of business, and
+    never in more than one Member State<sup><a href="#q3">3</a></sup>. The number is to be displayed on every
+    aircraft<sup><a href="#q3">3</a></sup>. In Germany the
+    Luftfahrt-Bundesamt keeps the register and issues the electronic registration number, e-ID
+    for short<sup><a href="#q6">6</a></sup>. An operator can operate several devices under one
+    number<sup><a href="#q6">6</a></sup>. The fee is 20 euros for natural persons and
+    50 euros for legal persons<sup><a href="#q6">6</a></sup>.</p>
+
+    <p>Technically the number has two parts. It consists of a public part with a
+    check character and three randomly generated secret characters<sup><a href="#q8">8</a></sup>. Both
+    parts come from the registration system of the Member State and both are uploaded into the
+    system<sup><a href="#q8">8</a></sup>. Only the public part together with the
+    check character is broadcast<sup><a href="#q8">8</a></sup>.</p>
+
+    <p>The secret part is not stored in the aircraft and not
+    broadcast<sup><a href="#q8">8</a></sup>. It serves only to check whether the user has entered a
+    valid number<sup><a href="#q8">8</a></sup>. Because the check character is calculated over both
+    parts, authorities with access to the secret part can tell whether the
+    broadcast number belongs to a registered record<sup><a href="#q8">8</a></sup>. An
+    observer with a receiver app cannot, and therefore sees no personal
+    data<sup><a href="#q8">8</a></sup>.</p>
+
+    <p>The regulation requires exactly this check. The system performs a consistency check on
+    the complete string<sup><a href="#q1">1</a></sup>. In case of inconsistency it sends
+    an error message to the operator<sup><a href="#q1">1</a></sup>. If the check fails,
+    the number and the verification code are not broadcast<sup><a href="#q1">1</a></sup>.
+    In addition, the system must make it harder to tamper with the
+    functionality<sup><a href="#q1">1</a></sup>.</p>
+
+    <h2 id="k8">8. Which radio path is used for the broadcast</h2>
+
+    <p>The regulation names no radio method, only an open and documented
+    protocol<sup><a href="#q1">1</a></sup>. The European standard for this is EN 4709-002, drawn up
+    by the European Committee for Standardization<sup><a href="#q9">9</a></sup>. It describes four
+    broadcast methods that build on Bluetooth and Wi-Fi, because only these are available in common mobile
+    phones<sup><a href="#q8">8</a></sup>.</p>
+
+    <p>The four methods differ considerably. According to the standardisation group, Bluetooth 4 Legacy Advertising
+    reaches about 250 metres at a transmit power of 10
+    milliwatts<sup><a href="#q8">8</a></sup>. Bluetooth 5 Long Range reaches about
+    1 kilometre at the same power<sup><a href="#q8">8</a></sup>. Wi-Fi NAN and Wi-Fi Beacon
+    each reach about 2 kilometres at 100 milliwatts<sup><a href="#q8">8</a></sup>. All
+    figures apply to ideal conditions, and in a city the range can easily
+    halve<sup><a href="#q8">8</a></sup>.</p>
+
+    <p>On the receiving side the picture is more lopsided than the ranges suggest. Bluetooth
+    4 Legacy is received by all Android and all iOS models<sup><a href="#q8">8</a></sup>. Bluetooth
+    5 Long Range and Wi-Fi NAN are received only by selected newer Android models and by no
+    iOS device at all<sup><a href="#q8">8</a></sup>. The open-source project OpenDroneID gives the reason:
+    Apple does not provide suitable interfaces for methods other than Bluetooth 4 Legacy
+    Advertising<sup><a href="#q14">14</a></sup>.</p>
+
+    <p>The broadcast interval is fixed. Dynamic messages with position and vector go out
+    at least every second<sup><a href="#q8">8</a></sup>. Static messages with the
+    identification data at least every three seconds<sup><a href="#q8">8</a></sup>. Static
+    messages therefore come <strong>three times less often</strong> than dynamic ones, our calculation from
+    the two intervals. At the time of broadcast the position data must not be older than one second<sup><a href="#q8">8</a></sup>.</p>
+
+    <p>The standard also prescribes an omnidirectional radiation pattern and requires the
+    transmit power to be set as high as possible, but within the national
+    limits<sup><a href="#q8">8</a></sup>. It does not govern further radio-frequency characteristics
+    but refers onward to the relevant radio standards such as ETSI EN 300 328 and
+    EN 301 489<sup><a href="#q8">8</a></sup>.</p>
+
+    <p>Seven message types are defined. Mandatory for C1, C2, C3 and for add-ons are
+    Basic ID, Location/Vector, System, Operator ID and the Message
+    Pack<sup><a href="#q8">8</a></sup>. The Self-ID message with a free text on the
+    purpose of the operation is optional<sup><a href="#q8">8</a></sup>. The Message Pack combines several
+    messages and is used with Bluetooth Extended Advertising, Wi-Fi NAN and Wi-Fi
+    Beacon<sup><a href="#q8">8</a></sup>. The reason for the split is the tight size limit
+    of a Bluetooth Legacy radio burst<sup><a href="#q17">17</a></sup>.</p>
+
+    <p>The European standard is deliberately built close to the American ASTM F3411 so that
+    receivers recognise as many sources as possible<sup><a href="#q8">8</a></sup>. The choice of mandatory methods
+    differs, however. In Europe, Bluetooth 5 Long Range, Wi-Fi NAN on 2.4 gigahertz
+    and Wi-Fi Beacon are the mandatory methods, Bluetooth Legacy is
+    optional<sup><a href="#q8">8</a></sup>. In the American standard it is the other way
+    round<sup><a href="#q8">8</a></sup>. A transmitter only has to support one of the
+    mandatory methods<sup><a href="#q8">8</a></sup>. Wi-Fi Beacon does not appear in the
+    American standard at all, and the authentication message appears only
+    there<sup><a href="#q8">8</a></sup>.</p>
+
+    <h2 id="k9">9. The add-on and what it lacks</h2>
+
+    <p>Part 6 of the Annex governs a product of its own: the direct remote identification
+    add-on<sup><a href="#q1">1</a></sup>. It is not an accessory in the everyday
+    sense but a product subject to CE marking with its own requirements. Its manufacturer must provide it
+    with a type number and a unique serial
+    number<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>The requirements resemble those for a built-in system. The add-on allows the
+    upload of the operator number and performs the same consistency
+    check<sup><a href="#q1">1</a></sup>. It bears its own serial number compliant with
+    ANSI/CTA-2063-2019, legible on the add-on, on the packaging or in the
+    instructions<sup><a href="#q1">1</a></sup>. It makes it harder to tamper with the
+    functionality<sup><a href="#q1">1</a></sup>. And the instructions name the transmission protocol
+    and the installation on the aircraft<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>One difference is clear in the wording. Part 6 lists five data fields, Part 4 lists
+    six<sup><a href="#q1">1</a></sup>. The indication of the emergency status is missing for the
+    add-on<sup><a href="#q1">1</a></sup>. The standardisation group records the same point: the
+    emergency status applies to C1, C2 and C3 and is not required for the
+    add-on<sup><a href="#q8">8</a></sup>. Second difference: the add-on broadcasts its
+    own serial number, not that of the aircraft<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>A data sheet shows how small such modules are. An OEM module available on the
+    market measures 22.5 by 16 by 5 millimetres and weighs 1.5 grams with
+    connectors<sup><a href="#q15">15</a></sup>. It draws 3 milliamperes on average and at most
+    10 milliamperes, is powered by the flight controller and speaks MAVLink 2 over
+    UART<sup><a href="#q15">15</a></sup>. As radio methods the manufacturer names Bluetooth 4.0
+    Legacy and 5.0 Long Range with up to 3 kilometres<sup><a href="#q15">15</a></sup>.</p>
+
+    <p>This range figure is above the standardisation group's estimate of about 1 kilometre for
+    the same method<sup><a href="#q8">8</a></sup>. That is <strong>three times the value</strong>,
+    our calculation from the two figures. We do not judge this: one number is a
+    manufacturer's figure, the other an estimate under expressly ideal
+    conditions<sup><a href="#q8">8</a></sup>. A battery-powered module from the same manufacturer
+    weighs 32 grams and additionally supports the network
+    variant<sup><a href="#q16">16</a></sup>.</p>
+
+    <h2 id="k10">10. Who checks, and the restriction of the standard</h2>
+
+    <p>Article 13 of Regulation (EU) 2019/945 names three routes of
+    conformity assessment<sup><a href="#q1">1</a></sup>. The first is internal
+    production control under Part 7, that is an assessment without a testing body being
+    involved<sup><a href="#q1">1</a></sup>. It is open for Parts 1, 5, 6, 16 and 17,
+    that is for C0, C4, the add-on and C5 and C6 together<sup><a href="#q1">1</a></sup>. The two other
+    routes are EU-type examination and full
+    quality assurance<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>The Luftfahrt-Bundesamt describes the same facts in plain language. For
+    classes C0, C4, C5 and C6 and for direct remote identification add-ons, the
+    manufacturer can also carry out the certification itself<sup><a href="#q4">4</a></sup>. By
+    converse inference, C1, C2 and C3, that is Parts 2 to 4, remain reserved for the two other
+    routes<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>The first route has a condition. It applies only if the manufacturer has applied harmonised standards for all those
+    requirements for which such standards exist and
+    whose references have been published in the Official Journal<sup><a href="#q1">1</a></sup>. For anyone who follows a
+    harmonised standard, conformity with the requirements covered by it
+    is presumed<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>Exactly here a restriction has been in the Official Journal since 1 August 2024.
+    Implementing Decision (EU) 2024/2103 of July 2024 publishes the reference of
+    EN 4709-002:2023 expressly <strong>with restrictions</strong><sup><a href="#q9">9</a></sup>.
+    The reasoning: the standard does not adequately cover the requirement that the signal can be received directly
+    by existing mobile devices<sup><a href="#q9">9</a></sup>.</p>
+
+    <p>The annex to the decision names the affected provisions individually. They are Part 2
+    point 12(b), Part 3 point 14(b), Part 4 point 9(b) and Part 6
+    point 3<sup><a href="#q9">9</a></sup>. For these requirements the standard does not confer a
+    presumption of conformity<sup><a href="#q9">9</a></sup>. Part 4 point 9(b) is exactly
+    the provision that, through the reference in Part 16, also applies to C5<sup><a href="#q2">2</a></sup>.</p>
+
+    <h2 id="k11">11. What open-source firmware delivers today</h2>
+
+    <p>For a self-build the question is practical: can an open autopilot firmware do this? The
+    answer has two parts. ArduPilot supports OpenDroneID from version 4.2, over MAVLink to
+    a compatible module on a serial port or on
+    DroneCAN<sup><a href="#q10">10</a></sup>. The MAVLink messages for this are aligned with ASTM F3411 and
+    with prEN 4709-002<sup><a href="#q17">17</a></sup>.</p>
+
+    <p>Tamper protection is the laborious part. For this, ArduPilot requires a specially
+    built firmware that enables the function and prevents non-compliant firmware from being loaded through a
+    ground station or the usual tools<sup><a href="#q10">10</a></sup>. Technically
+    this is done through a separate board ID for the OpenDroneID variant, which the bootloader
+    cross-checks<sup><a href="#q11">11</a></sup>. Added to that are parameters that are set to
+    read-only at compile time so that users can no longer change
+    them<sup><a href="#q11">11</a></sup>.</p>
+
+    <p>The project also supplies a transmitter module firmware. ArduRemoteID runs on ESP32-S3 and
+    ESP32-C3 and supports all four methods: Wi-Fi Broadcast, Wi-Fi NAN, Bluetooth 4 Legacy and
+    Bluetooth 5 Long Range<sup><a href="#q12">12</a></sup>. The connection is made over MAVLink
+    or DroneCAN<sup><a href="#q12">12</a></sup>. In the locked state the firmware can
+    only be updated through a secured Wi-Fi interface with a key
+    pair<sup><a href="#q12">12</a></sup>. The project expressly states that
+    compliant configuration remains the responsibility of the user or
+    manufacturer<sup><a href="#q12">12</a></sup>.</p>
+
+    <p>There are open tools for checking the result. The library opendroneid-core-c encodes and
+    decodes the messages according to both ASTM F3411 and ASD-STAN prEN 4709-002<sup><a href="#q14">14</a></sup>.
+    The project refers to receiver apps for Android and iOS and to a
+    WireShark dissector for Bluetooth and Wi-Fi packets<sup><a href="#q14">14</a></sup>. For a
+    serious conformity test, however, it recommends a shielded room, because otherwise
+    other transmitters interfere<sup><a href="#q14">14</a></sup>. A maintained list of tested
+    mobile phones is also part of the project<sup><a href="#q14">14</a></sup>.</p>
+
+    <p>PX4 is more open in its self-disclosure at this point. Version 1.14 sends the messages
+    for location and system at 1 hertz each<sup><a href="#q13">13</a></sup>. The documentation
+    calls the function experimental, however, and lists known
+    gaps<sup><a href="#q13">13</a></sup>. One of them is that the serial number is not sent in the required
+    ANSI/CTA-2063 format<sup><a href="#q13">13</a></sup>. Another is that
+    arming depends only on a heartbeat of the module and not on its
+    readiness message<sup><a href="#q13">13</a></sup>.</p>
+
+    <p>That is the honest state of affairs. The technology exists, is open source and documented. It
+    does not replace a conformity assessment, however: it does not produce a class identification
+    label<sup><a href="#q5">5</a></sup>. For a privately built device that is consistent,
+    because it is not placed on the market<sup><a href="#q5">5</a></sup>.</p>
+
+    <h2 id="k12">12. The route to the decision</h2>
+
+    <p>The order of the questions is more important than any recommendation. It follows from the
+    structure of the two regulations and can be worked through in five steps.</p>
+
+    <p><strong>First: clarify the category.</strong> Open or specific decides almost everything
+    else. C5 belongs exclusively in the specific category, and there in the scenario
+    STS-01<sup><a href="#q3">3</a></sup>. Anyone who stays in the open category does not need
+    C5<sup><a href="#q3">3</a></sup>.</p>
+
+    <p><strong>Second: clarify the origin of the device.</strong> Bought and classified,
+    legacy device from before 2024 or privately built are three different legal situations with three
+    different limits<sup><a href="#q3">3</a></sup><sup><a href="#q5">5</a></sup>. A
+    self-build cannot carry a class identification label<sup><a href="#q5">5</a></sup>.</p>
+
+    <p><strong>Third: check the broadcast obligation.</strong> It follows from the label and from the
+    category, not from the weight<sup><a href="#q1">1</a></sup><sup><a href="#q3">3</a></sup>.
+    In the specific category it applies to every aircraft<sup><a href="#q3">3</a></sup>.</p>
+
+    <p><strong>Fourth: complete the registration.</strong> The operator number is a prerequisite
+    for every system, because it has to be uploaded<sup><a href="#q1">1</a></sup>. In
+    Germany it is issued by the Luftfahrt-Bundesamt<sup><a href="#q6">6</a></sup>.</p>
+
+    <p><strong>Fifth: cross-check the receiving side.</strong> Anyone who uses a module should
+    check whether the signal arrives on common phones. For Bluetooth 4 Legacy that holds
+    broadly, for the other three methods only to a limited extent<sup><a href="#q8">8</a></sup>. There are
+    free receiver apps for Android for checking<sup><a href="#q10">10</a></sup>.</p>
+
+    <p>A worked example with <strong>assumed</strong> numbers shows how tight STS-01 becomes on the
+    ground. Assume a copter with a take-off mass of 12 kilograms, a flight geography area of
+    100 by 100 metres and a flight height of 120 metres. The table then requires a
+    ground risk buffer of 60 metres, plus 10 metres of
+    contingency area<sup><a href="#q3">3</a></sup>. The controlled ground area therefore measures
+    <strong>240 by 240 metres</strong>, our calculation from the assumed dimensions. Within
+    this area the operator must ensure that no uninvolved persons are
+    present<sup><a href="#q7">7</a></sup>.</p>
+
+    <p>Which components a copter needs for this is set out in our parts lists, for example in the
+    <a href="ratgeber-teileliste-13-build-1.html">parts list for the thirteen-inch build</a>. If you are
+    unsure which category a planned operation falls into, you can get in touch with us through
+    <a href="index.html#kontakt">our contact page</a>. Binding information on
+    classification, however, is given by the competent authority, not by us.</p>
+
+    <p class="muted klein">This guide does not replace an individual technical
+    assessment or legal advice. All information is provided without guarantee. Where we have calculated instead of quoting,
+    this is stated expressly. All sources were retrieved and checked in September 2026.
+    The regulation text in force at the time is always authoritative.</p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">European Union, “Delegierte Verordnung (EU) 2019/945”, consolidated version
+        of 24 June 2025. Part 1 (C0, without remote identification), Part 4 (C3: below 25 kg, below 3 m,
+        electric propulsion, serial number compliant with ANSI/CTA-2063-2019, direct remote identification with
+        six data fields, geo-awareness, green flashing light, network variant in
+        point 17), Part 5 (C4, without remote identification), Part 6 (add-on with five
+        data fields), Article 6 (obligations of manufacturers, type and serial number, notification to
+        market surveillance), Article 12 (presumption of conformity), Article 13 (three procedures, internal
+        production control for Parts 1, 5, 6, 16 and 17):
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02019R0945-20250624" rel="noopener" target="_blank">eur-lex.europa.eu, 02019R0945</a></li>
+      <li id="q2">European Commission, “Delegierte Verordnung (EU) 2020/1058” of 27 April
+        2020. Part 16 (C5: reference to Part 4 without its points 2 and 10, no fixed-wing aircraft,
+        height indication, low-speed mode 5 m/s, means to terminate the flight, monitoring of the
+        command and control link, accessories kit for C3 with four conditions) and Part 17 (C6: 50 m/s,
+        programmable operational volume, flight termination):
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32020R1058" rel="noopener" target="_blank">eur-lex.europa.eu, 32020R1058</a></li>
+      <li id="q3">European Union, “Durchführungsverordnung (EU) 2019/947”, consolidated version
+        of 01 May 2025. Article 2 point 13 (definition of direct remote identification),
+        Article 14 (registration, threshold of 250 g or more than 80 joules of impact energy, sensor for
+        personal data, specific
+        category at any mass, one Member State, displaying the number), Article 20
+        (legacy devices from before 01 January 2024 in A1 and A3), Article 23 (date of application of
+        UAS.SPEC.050 point 1(l)(ii) on 01 January 2024), UAS.OPEN.020/030/040 (classes
+        per subcategory), UAS.SPEC.050 (green flashing light and remote identification system for every
+        aircraft), Appendix 1 Chapter I (STS-01: 120 m, 5 m/s, controlled ground area, table of the
+        ground risk buffer, C5 requirement, 40 examination questions, five years of validity) and
+        Chapter II (STS-02: C6, 1 km without and 2 km with airspace observers):
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02019R0947-20250501" rel="noopener" target="_blank">eur-lex.europa.eu, 02019R0947</a></li>
+      <li id="q4">Luftfahrt-Bundesamt, “C-klassifizierte UAS”. Cut-off date 01 January 2024 for
+        placing on the market, class identification label C0 to C6 with CE marking and serial number,
+        self-certification by the manufacturer for C0, C4, C5, C6 and direct remote identification
+        add-ons, remaining stock, warning against confusing the class identification label with the
+        operator number, removal of the label after modifications and the consequence for the
+        operating category:
+        <a href="https://www.lba.de/DE/Drohnen/Marktueberwachung/C_klassifizierte_UAS/C_klassifizierte_UAS_node.html" rel="noopener" target="_blank">lba.de, C-klassifizierte UAS</a></li>
+      <li id="q5">Luftfahrt-Bundesamt, “Bestandsgeräte (ohne C-Klassifizierung) und privat
+        hergestellte UAS”. Continued operation of legacy devices with restrictions, privately
+        built UAS without a C class and only in A1 below 250 g or in A3, no assignment of a
+        C class by the user, classification by the manufacturer only:
+        <a href="https://www.lba.de/DE/Drohnen/Marktueberwachung/Bestands_UAS/Bestands_UAS_node.html" rel="noopener" target="_blank">lba.de, Bestands-UAS</a></li>
+      <li id="q6">Luftfahrt-Bundesamt, “UAS-Betreiberregistrierung”. Registration obligation from
+        250 g and for sensors for personal data, electronic registration number
+        (e-ID) on every device, several devices under one number, fees of 20 euros for
+        natural persons and 50 euros for legal persons:
+        <a href="https://www.lba.de/DE/Drohnen/UAS_Betreiberregistrierung/UAS_Betreiberregistrierung_node.html" rel="noopener" target="_blank">lba.de, UAS-Betreiberregistrierung</a></li>
+      <li id="q7">Luftfahrt-Bundesamt, “Informationen zu Standardszenarien (STS)”. Operational declaration
+        instead of operational authorisation, STS-01 with C5 or C3 plus accessories kit, controlled ground area
+        without uninvolved persons, operations manual according to Appendix 5, STS-02 with C6 and
+        airspace observers:
+        <a href="https://www.lba.de/DE/Drohnen/Standardszenario_DE_STS_FARM/Standardszenario_DE_STS_FARM_node.html" rel="noopener" target="_blank">lba.de, standard scenarios</a></li>
+      <li id="q8">ASD-STAN, “Direct Remote ID: Introduction to the European UAS Digital Remote ID
+        Technical Standard”. Table of the four broadcast methods with ranges of 250 m, 1 km and
+        2 km as well as 10 mW and 100 mW, reception capability of Android and iOS, halving of the
+        range in a city, comparison of direct and network remote identification,
+        split of the operator number into a public and a secret part, seven message types
+        with mandatory marking per class, emergency status only for C1 to C3, broadcast intervals of 1 s and 3 s,
+        omnidirectional radiation, reference to ETSI EN 300 328 and EN 301 489:
+        <a href="https://cms.stan-shop.org/uploads/2024/01/ASD-STAN_DRI_Introduction_to_the_European_digital_RID_UAS_Standard.pdf" rel="noopener" target="_blank">stan-shop.org, DRI introduction (PDF)</a></li>
+      <li id="q9">European Commission, “Durchführungsbeschluss (EU) 2024/2103” of 30 July
+        2024. Publication of the reference of EN 4709-002:2023 with restrictions,
+        reasoning that direct reception by mobile devices is not adequately covered,
+        list of the affected provisions Part 2 point 12(b), Part 3 point 14(b),
+        Part 4 point 9(b) and Part 6 point 3, drawn up by CEN:
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202402103" rel="noopener" target="_blank">eur-lex.europa.eu, Decision 2024/2103</a></li>
+      <li id="q10">ArduPilot, “Remote ID (aka Drone ID)”. OpenDroneID support from
+        version 4.2 over MAVLink on a serial port or DroneCAN, special firmware for
+        tamper protection that prevents non-compliant firmware from being loaded, list of compatible
+        modules, Drone ID tab in the Mission Planner, Android apps for listening in:
+        <a href="https://ardupilot.org/copter/docs/common-remoteid.html" rel="noopener" target="_blank">ardupilot.org, Remote ID</a></li>
+      <li id="q11">ArduPilot, “OpenDroneID” (developer documentation). Separate board ID for
+        the OpenDroneID firmware, cross-check by the bootloader, parameters set to
+        read-only at compile time, building the bootloader and the main firmware:
+        <a href="https://ardupilot.org/dev/docs/opendroneid.html" rel="noopener" target="_blank">ardupilot.org, OpenDroneID</a></li>
+      <li id="q12">ArduPilot, “ArduRemoteID” (project readme). Transmitter module firmware for
+        ESP32-S3 and ESP32-C3, four broadcast methods (Wi-Fi Broadcast, Wi-Fi NAN, Bluetooth 4 Legacy,
+        Bluetooth 5 Long Range), connection over MAVLink or DroneCAN, locked state with
+        key pair and Wi-Fi interface, responsibility of the user or manufacturer for
+        compliant configuration:
+        <a href="https://github.com/ArduPilot/ArduRemoteID" rel="noopener" target="_blank">github.com, ArduRemoteID</a></li>
+      <li id="q13">PX4, “Remote ID”. Sending of OPEN_DRONE_ID_LOCATION and
+        OPEN_DRONE_ID_SYSTEM at 1 Hz each in version 1.14, classification as experimental, known
+        gaps including the wrong serial number format and arming that depends only on the
+        heartbeat, parameter COM_ARM_ODID:
+        <a href="https://docs.px4.io/main/en/peripherals/remote_id.html" rel="noopener" target="_blank">docs.px4.io, Remote ID</a></li>
+      <li id="q14">OpenDroneID, “opendroneid-core-c” (project readme). Library for encoding
+        and decoding the messages according to ASTM F3411 and ASD-STAN prEN 4709-002, receiver apps
+        for Android and iOS, missing iOS interfaces for methods other than Bluetooth 4
+        Legacy Advertising, tools for testing with WireShark:
+        <a href="https://github.com/opendroneid/opendroneid-core-c" rel="noopener" target="_blank">github.com, opendroneid-core-c</a></li>
+      <li id="q15">Dronetag, “Dronetag DRI” (product page with technical data). Dimensions
+        22.5 by 16 by 5 millimetres, weight 1.5 grams with connectors, average current 3 mA and
+        maximum current 10 mA, power supply from the flight controller, Bluetooth 4.0 Legacy and 5.0 Long
+        Range with up to 3 kilometres, MAVLink 2 over UART, operating temperature from minus 40 to
+        plus 85 degrees Celsius:
+        <a href="https://dronetag.com/products/dri" rel="noopener" target="_blank">dronetag.com, DRI</a></li>
+      <li id="q16">Dronetag, “Dronetag Mini” (product page). Weight 32 grams, combination of
+        direct and network remote identification, battery life up to 14 hours:
+        <a href="https://dronetag.com/products/mini" rel="noopener" target="_blank">dronetag.com, Mini</a></li>
+      <li id="q17">MAVLink, “Open Drone ID”. Alignment of the MAVLink messages with ASTM F3411
+        and ASD-STAN prEN 4709-002, four defined broadcast methods, size limit of a
+        Bluetooth Legacy radio burst as the reason for the split into six messages and one
+        Message Pack:
+        <a href="https://mavlink.io/en/services/opendroneid.html" rel="noopener" target="_blank">mavlink.io, Open Drone ID</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Chapter 4: STS-02 requires visual contact during launch and recovery of the unmanned aircraft</li>
+      <li><strong>06 September 2026</strong> &middot; First published</li>
+    </ul>
+<!-- historie:ende -->
+
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the camera really measures</div>
+          <div class="rg-teaser">RGB, thermal imaging, LiDAR and multispectral: four sensors, four entirely different
+          measured quantities. And four datasheet figures that promise something other
+          than what most people read into them.</div>
+          <div class="rg-meta">Guide · Reading time approx. 33 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="../assets/ratgeber/nutzlast-gimbal-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What the copter can carry</div>
+          <div class="rg-teaser">Payload, sensors and image stabilisation: what a gimbal costs, why the third axis is the
+          most expensive one and when a fixed mount with good damping delivers the
+          better image.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

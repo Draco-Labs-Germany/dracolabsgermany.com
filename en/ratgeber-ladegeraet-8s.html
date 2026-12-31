@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The battery and its charger: LiPo chargers 6S/8S | Draco Labs</title>
+<meta name="description" content="Charger guide for 6S/8S LiPo batteries in heavy-lift copters: power, balancer, AC/DC and safety, explained clearly. With an overview of the German market.">
+<meta name="keywords" content="LiPo charger 8S, 6S charger, ISDT charger, Junsi iCharger, SkyRC, balance charging, charging long range multicopter, FPV charger guide, XT90 charging">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-ladegeraet-8s.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-ladegeraet-8s.html">
+<!-- sprachen:ende -->
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="The battery and its charger: charger guide for 6S/8S">
+<meta property="og:description" content="The right charger for 6S/8S LiPo batteries in long-range and heavy-lift multicopters, explained clearly. With an overview of the German market.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/ladegeraet-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The battery and its charger: charger guide for 6S/8S">
+<meta name="twitter:description" content="The right charger for 6S/8S LiPo batteries, explained clearly. With an overview of the German market.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/ladegeraet-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The battery and its charger: the right charger for 6S/8S batteries",
+  "description": "Charger guide for 6S and 8S LiPo batteries in long-range and heavy-lift multicopters: power, cell count, balancer, AC/DC and safety, with an overview of the German market.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/ladegeraet-hook.jpg",
+  "datePublished": "2026-07-12",
+  "dateModified": "2026-08-25",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "The battery and its charger",
+      "item": "https://dracolabsgermany.com/en/ratgeber-ladegeraet-8s.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-ladegeraet-8s.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">The battery and its charger</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>The battery and its charger</h1>
+    <p class="teaser">The right charger for 6S/8S LiPo batteries in long-range and heavy-lift copters, explained clearly.</p>
+    <p class="meta">Guide · Long-Range &amp; Heavy-Lift · Reading time approx. 9 min · Updated: August 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/ladegeraet-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. Cell count: matches the battery</a></li>
+        <li><a href="#k2">2. Power (watts): determines the charging time</a></li>
+        <li><a href="#k3">3. AC or DC?</a></li>
+        <li><a href="#k4">4. Balancer &amp; safety</a></li>
+        <li><a href="#k5">5. Practical: connectors, charge leads &amp; parallel boards</a></li>
+        <li><a href="#k6">6. Quick selection by use</a></li>
+        <li><a href="#k7">7. Frequently asked questions</a></li>
+        <li><a href="#a1">Technical deep dive (with sources)</a></li>
+        <li><a href="#a2">Manufacturers available in Germany (market overview)</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <strong>In short:</strong> 13-inch copters with 8S packs need a charger with
+      <strong>at least 8S, 300&nbsp;W or more and a real balancer</strong>.  AC units are convenient
+      (power supply built in), DC units are cheaper and more powerful at the same output.  Readily
+      available in Germany are ISDT, Junsi (iCharger), SkyRC, ToolkitRC and Graupner, all through
+      specialist RC retailers.  Make sure you have the matching charge lead from banana/XT60 to <strong>XT90</strong>.
+    </div>
+
+    <p>A good battery is only as good as its charger.  In long-range and heavy-lift multicopters
+    with high-capacity 6S and 8S packs, the charger decides charging time, cell balance and above
+    all <strong>safety</strong>.  This guide explains what matters when buying, how a
+    LiPo charger actually works technically, and which manufacturers you can get in Germany.  It goes
+    with our battery guide <a href="ratgeber-akku-13-zoll.html">You and your battery</a>.</p>
+
+    <p class="muted klein"><strong>Transparency:</strong> Some product links in
+    this article are affiliate links and marked (Ad).  If you buy through them, we receive
+    a small payment; the price for you stays the same.  We only recommend what we
+    can justify technically, and the justification is always in the text.</p>
+    <h2 id="k1">1. Cell count: matches the battery</h2>
+    <p>The charger has to support at least the cell count of your largest batteries.  For
+    13-inch builds that means <strong>at least 8S</strong>.  Many inexpensive chargers stop at 6S.
+    Then you cannot balance-charge 8S packs.  Look for the <strong>balancer port (XH)</strong>
+    for the matching cell count.  If you fly 6S today and move to 8S later, it is better to buy an
+    8S-capable unit straight away, which saves the second purchase.</p>
+
+    <h2 id="k2">2. Power (watts): determines the charging time</h2>
+<!-- bild:start ladegeraet-leistung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/ladegeraet-leistung.jpg" alt="Diagram: power comparison of 200, 300 and 600 watts when charging an 8S battery, with German labels in the image"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Charging time is power: an 8S pack with 8,000&nbsp;mAh needs around 240&nbsp;W for 1C, 200&nbsp;W is not enough for that.  All diagrams in this guide are stills from our knowledge video.</figcaption>
+    </figure>
+<!-- bild:ende ladegeraet-leistung -->
+    <p>Charging time depends on power.  Example: an 8S 8,000&nbsp;mAh pack at 1C (=&nbsp;8&nbsp;A
+    charge current) at 29.6&nbsp;V needs around <strong>240&nbsp;W</strong>.  So a 200 W unit does not charge such a pack
+    at the full 1C rate.  For 8S capacities, <strong>300&nbsp;W or more</strong> makes sense;
+    more reserve means faster and gentler charging.  Important: DC units often only reach the
+    printed maximum power at a high input voltage.  A charger with 1,000&nbsp;W on a
+    12 V power supply delivers considerably less in reality, because the input current is limited.</p>
+
+    <h2 id="k3">3. AC or DC?</h2>
+<!-- bild:start ladegeraet-ac-dc -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/ladegeraet-ac-dc.jpg" alt="Diagram: AC charger with internal power supply versus DC charger with external power supply, with German labels in the image"
+        width="1200" height="675" loading="lazy">
+      <figcaption>AC versus DC: in the AC charger the power supply is built in, in the DC charger it sits outside and leaves room for more power.</figcaption>
+    </figure>
+<!-- bild:ende ladegeraet-ac-dc -->
+    <p><strong>AC</strong> units have the power supply built in and plug straight into the wall socket,
+    convenient for the workshop and at home.  <strong>DC</strong> units need a separate power supply, but
+    are cheaper and more powerful at the same output, ideal in the field on a car battery or a
+    strong servo power supply.  If you want a lot of power (heavy lift, several large packs), you are usually better off with DC plus
+    a strong power supply.  If you only charge conveniently at home, take AC.</p>
+
+    <h2 id="k4">4. Balancer &amp; safety</h2>
+<!-- bild:start ladegeraet-balancer -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/ladegeraet-balancer.jpg" alt="Diagram: the balance connector measures all eight cells individually at 4.20 volts, with German labels in the image"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The balancer measures each cell individually: the target is exactly 4.20&nbsp;V per cell.</figcaption>
+    </figure>
+<!-- bild:ende ladegeraet-balancer -->
+    <p>Mandatory for LiPo are <strong>balanced charging</strong> (equalises the cell voltages) and a
+    <strong>storage function</strong> (charges or discharges to a storage voltage of around 3.8&nbsp;V/cell).
+    Good units display the internal resistance per cell, an early warning system for tired packs.  Further
+    useful protective functions are temperature cut-off, capacity and time limits and
+    reverse polarity detection.  The basic rule regardless of the unit: always charge on a fireproof surface, never
+    unattended and never overnight.</p>
+
+    <h2 id="k5">5. Practical: connectors, charge leads &amp; parallel boards</h2>
+    <p>The charge output of many units is a <strong>4 mm banana socket</strong> or an XT60 connector.
+    Your 8S packs, however, usually have <strong>XT90(-S)</strong>.  So you need a matching
+    charge lead from banana/XT60 to XT90, plus the <strong>XH balance connector</strong> for the cell count.
+    Charging several batteries at once?  A <strong>parallel charge board</strong> saves time, but only with
+    packs at the same state of charge and with the same cell count, otherwise dangerous equalising currents flow.
+    A <strong>dual/duo charger</strong> with two separate channels is the safe alternative if you
+    often want to charge two packs in parallel.</p>
+
+    <h2 id="k6">6. Quick selection by use</h2>
+    <div data-nosnippet>
+<table>
+      <thead>
+        <tr><th>Use</th><th>Recommended class</th><th>What to look for</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Beginner, one 8S pack, charging at home</td>
+          <td>AC charger, 1&times;8S, 300&nbsp;W</td>
+          <td>Power supply built in, storage function, simple operation</td>
+        </tr>
+        <tr>
+          <td>Ambitious, several packs, fast charging</td>
+          <td>DC charger, 1&times;8S, 500–1,000&nbsp;W + strong power supply</td>
+          <td>Power reserve, internal resistance measurement</td>
+        </tr>
+        <tr>
+          <td>Two packs regularly in parallel</td>
+          <td>Duo/dual charger, 2&times;8S</td>
+          <td>Two independent channels instead of a parallel board</td>
+        </tr>
+        <tr>
+          <td>Field/mobile without a wall socket</td>
+          <td>DC charger + car battery/power station</td>
+          <td>Input voltage determines real power</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+    <h2 id="k7">7. Frequently asked questions</h2>
+    <p><strong>At what rate should I charge?</strong>  1C is the proven standard and is gentle on the
+    cells.  Many modern packs allow more, but lower charge rates noticeably extend the service
+    life.  If you are in no hurry, charge at 1C or below.</p>
+    <p><strong>What does storage/storage charge mean?</strong>  LiPos age quickly when they lie around full (4.2&nbsp;V)
+    or empty.  The storage function brings each cell to around 3.8&nbsp;V, the ideal
+    storage state for days to weeks without flying.</p>
+    <p><strong>Do I really need balancing?</strong>  Yes.  Without a balancer the cell voltages drift
+    apart, and individual cells are overcharged or deep-discharged.  That costs capacity and in
+    the extreme case is a fire risk.</p>
+    <p><strong>Is a 6S charger with an adapter enough for 8S?</strong>  No.  A 6S unit cannot address the two
+    additional cells electrically, and no adapter changes that.  You need real
+    8S capability.</p>
+
+    <h2 id="a1">Technical deep dive (with sources)</h2>
+    <p>How does a LiPo charger actually charge?  If you understand what happens inside the unit, you buy with more purpose and
+    charge more safely.</p>
+
+    <h3>CC/CV: the basic principle of every LiPo charge</h3>
+<!-- bild:start ladegeraet-cccv -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/ladegeraet-cccv.jpg" alt="Diagram: CC/CV charge curve with constant voltage and falling current in phase 2, with German labels in the image"
+        width="1200" height="675" loading="lazy">
+      <figcaption>CC/CV: first a constant current charges, then the charger holds the voltage and the current falls.</figcaption>
+    </figure>
+<!-- bild:ende ladegeraet-cccv -->
+    <p>LiPo cells are charged using the <strong>constant current / constant voltage</strong> method
+    (CC/CV for short).<sup>[1]</sup>  In the first phase (CC) the charger pushes a constant current into
+    the battery, for example 8&nbsp;A at 1C, while the voltage rises slowly.  When the cell reaches
+    <strong>4.20&nbsp;V</strong>, the charger switches to the second phase (CV): it holds the voltage
+    exactly constant, and the current drops by itself.  When the current falls below a
+    cut-off threshold (typically around C/10 to C/20), the battery counts as full and the charger ends the
+    process.<sup>[1]</sup>  The 4.20 V limit is critical: even exceeding it slightly accelerates
+    ageing and increases the safety risk, which is why the charger has to hit the voltage precisely.</p>
+
+    <h3>Balancing: why each cell is monitored individually</h3>
+    <p>An 8S pack consists of eight cells connected in series.  The main connector only sees the
+    total voltage, not the individual cell.  Through the <strong>balance connector (XH)</strong> the
+    charger measures each cell separately.<sup>[2]</sup>  Because cells never behave exactly the same, their
+    voltages would otherwise drift apart.  In <strong>passive balancing</strong> the charger slows down the
+    cells that are already fuller by dissipating their excess energy as heat through small resistors
+    until the weaker cells have caught up.<sup>[2]</sup>  That way all eight cells evenly reach
+    4.20&nbsp;V in the end.  Without balancing, a drifting cell would be overcharged while others still
+    had reserve, and that is exactly what has to be avoided.</p>
+
+    <h3>Power electronics: buck, boost and efficiency</h3>
+    <p>At its core, a charger is a regulated <strong>DC-DC converter</strong>.  If the
+    input voltage is above the battery voltage, it works as a <strong>buck converter</strong> (step-down converter);
+    if it is below, as a <strong>boost converter</strong> (step-up converter).<sup>[3]</sup>  This is exactly
+    the reason why the real charging power depends on the input voltage: a DC charger with
+    1,000&nbsp;W rated power draws only half the current at 24&nbsp;V that it does at 48&nbsp;V and delivers
+    correspondingly less if the power supply is too weak.  Modern synchronous switching regulators reach
+    efficiencies above 90&nbsp;%<sup>[3]</sup>, the rest becomes heat, which is why powerful chargers are actively
+    cooled.</p>
+
+    <h3>AC versus DC: where the power supply sits</h3>
+    <p>The only difference in principle is the location of the power supply.  An <strong>AC charger</strong> already has
+    a switched-mode power supply with power factor correction built in and converts the 230&nbsp;V directly.
+    A <strong>DC charger</strong> expects direct voltage at its input and leaves the
+    230 V conversion to an external power supply or a battery.  That is why a DC unit is smaller and cheaper at the same
+    output power; it only moves the expensive power supply stage outside.</p>
+
+    <h3>Condition diagnosis: internal resistance as an early warning</h3>
+    <p>Better chargers measure the <strong>internal resistance (IR)</strong> of each cell.<sup>[4]</sup>  An
+    IR value that is rising or conspicuously high compared with the neighbouring cells indicates ageing or a defect,
+    often before the pack noticeably weakens in flight.  If you keep an eye on the IR values, you spot a
+    tired battery in time and replace it instead of risking a failure in the air.</p>
+
+    <h2 id="a2">Manufacturers available in Germany (market overview)</h2>
+    <p class="muted mini randnotiz">
+      <strong>Advertising notice:</strong> Some of the following links are affiliate links.  If you buy through
+      these links, we receive a commission from the seller.  The price for you does not change.
+    </p>
+    <p>The market for LiPo chargers is dominated by a few specialised manufacturers, all of which are readily
+    available through German specialist RC retailers (e.g. ToniSport, Höllein, MHM-Modellbau, Modellbau Berlinski).
+    All of the following brands offer units that can charge an 8S pack with XT90; in
+    practice all you need is the matching charge lead to XT90.  Overview in alphabetical order:</p>
+    <div data-nosnippet>
+<table>
+      <thead>
+        <tr><th>Manufacturer</th><th>Origin</th><th>Typical 8S units</th><th>Strengths</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ISDT</strong></td>
+          <td>China, wide EU distribution</td>
+          <td>Q8 Max (DC, 8S), P30 (DC, 2&times;8S, 1,000&nbsp;W/channel)</td>
+          <td>Very good value for money, compact, simple operation</td>
+        </tr>
+        <tr>
+          <td><strong>Junsi (iCharger)</strong></td>
+          <td>China, high end</td>
+          <td>X8 (1,100&nbsp;W, 8S, 30&nbsp;A), DX8 (duo, 1,600&nbsp;W)</td>
+          <td>Highest power and precision, the reference for heavy lift</td>
+        </tr>
+        <tr>
+          <td><strong>SkyRC</strong></td>
+          <td>China</td>
+          <td>D8neo (duo, up to 8S, 1,600&nbsp;W), Neo series</td>
+          <td>Robust, also designed for industrial and frequent-flyer use</td>
+        </tr>
+        <tr>
+          <td><strong>ToolkitRC</strong></td>
+          <td>China</td>
+          <td>M series (e.g. M9, 1&times;8S)</td>
+          <td>Many functions in a compact housing, good display</td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+    <p class="muted klein">Note on origin: LiPo chargers are manufactured almost without exception in
+    Asia.  An independent German manufacturer brand practically no longer exists in this segment
+    (Graupner as a German company has been off the market since 2020).  What matters, therefore, is a
+    specialist retailer with German support and warranty, which can make the difference when service
+    is needed.</p>
+
+    <p>Good value and beginner-friendly for a single 8S pack is a compact DC unit such as the
+    <strong>ToolkitRC M9</strong> (1–8S, 600&nbsp;W) or the <strong>ISDT Q8 Max</strong>, each with a
+    matching power supply.  If you are looking for maximum power for heavy lift and several large packs, go for
+    a <strong>Junsi iCharger X8</strong> (1,100&nbsp;W, 8S).  In Germany all three are conveniently available with
+    fast shipping through specialist RC retailers.</p>
+    <p class="abstand">
+      <a href="https://www.fpv24.com/de/isdt/isdt-q8-max-lipo-ladegeraet-1-8s-1000w-30a-dc-xt60-smart-charger?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ View the ISDT Q8 Max at FPV24 (Ad)</a><br>
+      <a href="https://www.tonisport.de/junsi-icharger/" rel="sponsored noopener" target="_blank">➜ View Junsi iCharger at a specialist retailer (Ad)</a><br>
+      <a href="ratgeber-akku-13-zoll.html">➜ Goes with this: You and your battery (battery guide 13 inch)</a>
+    </p>
+    <p class="abstand">
+      <a href="index.html#kontakt">➜ Request personal advice on your build</a>
+    </p>
+
+    <p class="muted klein abstand-gross">
+      This guide does not replace an individual technical check.  All information is provided without guarantee.
+    </p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li>[1] Battery University: "Charging Lithium-Ion" (BU-409), CC/CV charging method.
+        <a href="https://batteryuniversity.com/article/bu-409-charging-lithium-ion" rel="noopener" target="_blank">batteryuniversity.com</a></li>
+      <li>[2] Roger's Hobby Center: "A Guide to Understanding LiPo Batteries" (balancing/balance connector).
+        <a href="https://rogershobbycenter.com/lipoguide" rel="noopener" target="_blank">rogershobbycenter.com</a></li>
+      <li>[3] Texas Instruments: basics of buck/boost DC-DC converters and efficiency.
+        <a href="https://www.ti.com/power-management/overview.html" rel="noopener" target="_blank">ti.com</a></li>
+      <li>[4] Junsi/iCharger: product documentation on internal resistance measurement (IR).
+        <a href="https://www.tonisport.de/junsi-icharger/" rel="noopener" target="_blank">tonisport.de</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>25 August 2026</strong> · Knowledge videos reissued: self-contained blocks, new voice</li>
+      <li><strong>12 August 2026</strong> · Snippet protection: summary and tables blocked for Google snippets/AI Overviews (data-nosnippet), AI training crawlers excluded via robots.txt</li>
+      <li><strong>12 August 2026</strong> · Diagrams from the knowledge video added; change history introduced</li>
+      <li><strong>12 August 2026</strong> · Partner cards DarwinFPV and Ampow, AI label in the footer</li>
+      <li><strong>18 July 2026</strong> · Partner block added; affiliate link to the ISDT charger</li>
+      <li><strong>14 July 2026</strong> · Knowledge video for the article embedded</li>
+      <li><strong>12 July 2026</strong> · First publication</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- video:start lader_grundlagen -->
+    <h2>Video for this article (German)</h2>
+    <p class="muted">A thousand watts that are not: the charger for the 8S packs of your drone.  The article as a video, narrated and animated.</p>
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/dBtM-LUjhc8" title="A thousand watts that are not" loading="lazy" allowfullscreen
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+    </div>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "A thousand watts that are not",
+  "description": "The charger for the 8S packs of your drone",
+  "thumbnailUrl": "https://i.ytimg.com/vi/dBtM-LUjhc8/maxresdefault.jpg",
+  "uploadDate": "2026-08-24T18:00:00+02:00",
+  "duration": "PT9M54S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/dBtM-LUjhc8",
+  "contentUrl": "https://www.youtube.com/watch?v=dBtM-LUjhc8",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs"
+  },
+  "transcript": "Willkommen bei Draco Labs.  In den nächsten Minuten geht es um das Ladegerät für die Akkus deiner Drohne.  Danach weißt du, warum die Wattzahl auf dem Deckel so wenig verrät.  Auf deinem Ladegerät steht 1000 Watt.  Angeschlossen lädt es mit 300.  Kein Defekt, keine Werbelüge, keine Einstellung, die du übersehen hast.  Das Gerät tut genau das, was es soll.  Der Grund steht auf einem ganz anderen Gerät.  Und dasselbe Missverständnis kostet die meisten Leute auch noch ihren zweiten Lader.  Denk an eine Wasserleitung im Keller.  Du willst die Wanne schneller voll haben und kaufst dir einen dickeren Hahn.  Der neue Hahn kann das Dreifache.  Du baust ihn ein, drehst auf — und die Wanne braucht genauso lange wie vorher.  Denn hinter dem Hahn liegt dieselbe dünne Leitung wie vorher.  Sie bestimmt, wie viel Wasser überhaupt ankommt.  Der Hahn kann nur verteilen, was durch sie hindurchpasst.  Du hast das falsche Teil aufgerüstet.  Nicht das Gerät war zu klein, sondern das, was davor liegt.  Bei einem Ladegerät ist das genauso.  Wir kommen darauf zurück, sobald klar ist, was so ein Gerät überhaupt tut.  LiPo-Zellen werden nach dem Verfahren Konstantstrom, kurz CC, und Konstantspannung, kurz CV, geladen.  In der ersten Phase schiebt der Lader einen konstanten Strom in den Akku — zum Beispiel 8 Ampere bei 1C — während die Spannung langsam steigt.  Erreicht die Zelle 4,20 Volt, schaltet der Lader in die zweite Phase um: Er hält die Spannung exakt konstant, der Strom fällt dabei von selbst ab.  Unterschreitet der Strom eine Abschaltschwelle — typisch rund ein Zehntel bis ein Zwanzigstel der Kapazität — gilt der Akku als voll und der Lader beendet den Vorgang.  Die 4,20-Volt-Grenze ist kritisch: Schon eine geringe Überschreitung beschleunigt die Alterung und erhöht das Sicherheitsrisiko.  Deshalb muss der Lader die Spannung präzise treffen.  Ein 8S-Pack besteht aus acht in Reihe geschalteten Zellen.  Der Hauptanschluss sieht nur die Summenspannung, nicht die einzelne Zelle.  Über den Balancerstecker misst der Lader jede Zelle getrennt.  Weil sich Zellen nie exakt gleich verhalten, laufen ihre Spannungen sonst auseinander.  Beim passiven Balancing bremst der Lader die schon volleren Zellen aus, indem er deren überschüssige Energie über kleine Widerstände als Wärme abführt, bis die schwächeren Zellen aufgeholt haben.  So erreichen am Ende alle acht Zellen gleichmäßig 4,20 Volt.  Ohne Balancing würde eine driftende Zelle überladen, während andere noch Reserve hätten — genau das gilt es zu vermeiden.  Pflicht bei LiPo ist balanciertes Laden — es gleicht die Zellspannungen aus — und eine Storage-Funktion, die auf die Lagerspannung von rund 3,8 Volt pro Zelle lädt oder entlädt.  Gute Geräte zeigen den Innenwiderstand je Zelle an — ein Frühwarnsystem für müde Packs.  Weitere sinnvolle Schutzfunktionen sind Temperaturabschaltung, Kapazitäts- und Zeitlimit sowie eine Verpolungserkennung.  Und die Grundregel, unabhängig vom Gerät: immer auf feuerfester Unterlage, nie unbeaufsichtigt und nie über Nacht laden.  Das Ladegerät muss mindestens die Zellenzahl deiner größten Akkus unterstützen.  Für 13-Zoll-Builds heißt das mindestens 8S.  Viele günstige Charger hören bei 6S auf.  Dann kannst du 8S-Packs nicht balanciert laden.  Achte auf den Balancer-Anschluss — XH — für die passende Zellenzahl.  Wer heute 6S fliegt und später auf 8S umsteigt, kauft besser gleich ein 8S-fähiges Gerät.  Das spart den Zweitkauf.  Jetzt zurück zur dünnen Leitung aus dem Keller.  Denn auch ein Lader hat etwas, das vor ihm liegt.  Im Kern ist ein Ladegerät ein geregelter Gleichspannungswandler.  Liegt die Eingangsspannung über der Akkuspannung, arbeitet er als Buck-Wandler, also Abwärtswandler.  Liegt sie darunter, als Boost-Wandler, also Aufwärtswandler.  Genau hier liegt der Grund, warum die reale Ladeleistung von der Eingangsspannung abhängt: Ein Lader mit 1000 Watt Nennleistung zieht bei 24 Volt nur den halben Strom wie bei 48 Volt — und liefert entsprechend weniger, wenn das Netzteil zu schwach ist.  Moderne Synchron-Schaltregler erreichen Wirkungsgrade über 90 Prozent.  Der Rest wird Wärme — weshalb leistungsstarke Lader aktiv gekühlt sind.  Die Ladezeit hängt an der Leistung.  Ein Beispiel: Ein 8S-Pack mit 8000 Milliamperestunden braucht bei 1C — das sind 8 Ampere Ladestrom — und 29,6 Volt rund 240 Watt.  Ein 200-Watt-Gerät lädt so ein Pack also nicht mit voller 1C-Rate.  Für 8S-Kapazitäten sind 300 Watt aufwärts sinnvoll.  Mehr Reserve bedeutet schnelleres und schonenderes Laden.  Wichtig: Die aufgedruckte Maximalleistung erreichen DC-Geräte oft erst bei hoher Eingangsspannung.  Ein Lader mit 1000 Watt an einem 12-Volt-Netzteil liefert real deutlich weniger, weil der Eingangsstrom begrenzt ist.  Der einzige prinzipielle Unterschied ist der Ort des Netzteils.  Ein AC-Lader hat ein Schaltnetzteil mit Leistungsfaktorkorrektur bereits eingebaut und wandelt die 230 Volt direkt.  Ein DC-Lader erwartet am Eingang schon Gleichspannung und überlässt die 230-Volt-Wandlung einem externen Netzteil oder einer Batterie.  Deshalb ist ein DC-Gerät bei gleicher Ausgangsleistung kleiner und günstiger — es verlagert nur die teure Netzteilstufe nach außen.  AC-Geräte haben das Netzteil eingebaut und kommen direkt an die Steckdose — bequem für Werkstatt und Zuhause.  DC-Geräte brauchen ein separates Netzteil, sind dafür bei gleicher Leistung günstiger und stärker — ideal fürs Feld an einer Autobatterie oder einem kräftigen Servonetzteil.  Wer viel Leistung will — Heavy-Lift, mehrere große Packs — fährt mit DC plus starkem Netzteil meist besser.  Wer nur bequem zuhause lädt, nimmt AC.  Bessere Lader messen den Innenwiderstand jeder Zelle.  Ein steigender oder gegenüber den Nachbarzellen auffällig hoher Wert zeigt Alterung oder einen Defekt an — oft bevor der Pack im Flug spürbar schwächelt.  Wer die Werte im Blick behält, erkennt einen müden Akku rechtzeitig und tauscht ihn aus, statt einen Ausfall in der Luft zu riskieren.  Der Ladeausgang vieler Geräte ist eine 4-Millimeter-Bananenbuchse oder ein XT-60-Stecker.  Deine 8S-Packs haben aber in der Regel XT-90.  Du brauchst also eine passende Ladeleitung von Banane oder XT-60 auf XT-90, plus den XH-Balancerstecker für die Zellenzahl.  Mehrere Akkus gleichzeitig laden? Ein Parallel-Charge-Board spart Zeit — aber nur bei Packs mit gleichem Ladezustand und gleicher Zellenzahl.  Sonst fließen gefährliche Ausgleichsströme.  Ein Dual- oder Duo-Lader mit zwei getrennten Kanälen ist die sichere Alternative, wenn du oft zwei Packs parallel laden willst.  Für deinen Aufbau heißt das drei Dinge.  Erstens: Kauf das Gerät nach der Zellenzahl, nicht nach der Wattzahl.  Mindestens 8S, echter Balancer, Storage-Funktion.  Zweitens: Rechne die Leistung von deinem Eingang her. 240 Watt braucht ein 8S-Pack mit 8000 Milliamperestunden bei 1C — was davon ankommt, entscheidet dein Netzteil, nicht der Aufdruck.  Drittens: Sieh dir nach jedem Laden den Innenwiderstand an.  Er ist der einzige Wert, der dir sagt, wie es deinen Zellen wirklich geht.  Mit welcher Rate man lädt und was Storage genau ist, steht als Frage und Antwort im Ratgeber.  Welche Marke — das steht dort ebenfalls, Link in der Beschreibung.  Ein Ladegerät kaufst du nicht nach der Zahl auf dem Deckel.  Du kaufst es nach dem, was du davorstellst.  Was hängt bei euch am Eingang — Netzteil, Autobatterie oder Powerstation? Und wisst ihr, was da wirklich ankommt? Schreibt es in die Kommentare."
+}
+    </script>
+<!-- video:ende lader_grundlagen -->
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The muscle between battery and motor</div>
+          <div class="rg-teaser">An ESC (electronic speed controller) carries an ampere figure, and almost every piece of
+          buying advice online consists of comparing that figure with another one. It is
+          the least informative specification on the whole component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 32 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-propeller.html">
+        <img src="../assets/ratgeber/propeller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">The cheapest thrust in the world</div>
+          <div class="rg-teaser">Propellers cost a few euros and still decide how long your copter flies, how loud it is
+          and how it feels. Here you learn what diameter, pitch and blade count mean and
+          which number is worth changing.</div>
+          <div class="rg-meta">Guide · Reading time approx. 26 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-motoren.html">
+        <img src="../assets/ratgeber/motoren-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Where the thrust comes from</div>
+          <div class="rg-teaser">Brushless motors for FPV and long-range copters: what stator size and KV really mean,
+          why large propellers want to turn slowly and how to recognise quality before
+          you buy.</div>
+          <div class="rg-meta">Guide · Reading time approx. 21 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

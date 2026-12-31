@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three gyros that distrust each other: autopilot guide | Draco Labs</title>
+<meta name="description" content="Autopilot guide for copters: what ArduPilot and PX4 can do and what an FPV board cannot. EKF, Pixhawk standard, redundancy, CAN, failsafes and EU law. Every number with a source.">
+<meta name="keywords" content="autopilot drone, ArduPilot PX4 difference, Pixhawk standard, EKF state estimation, flight controller redundancy, DroneCAN, failsafe copter, EASA open category A3">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-autopilot.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three gyros that distrust each other: from the FPV board to the autopilot">
+<meta property="og:description" content="Why an autopilot runs a slower control loop and still flies more calmly, what the EKF really does and why redundancy only starts with the second sensor. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-autopilot.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/autopilot-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three gyros that distrust each other: from the FPV board to the autopilot">
+<meta name="twitter:description" content="EKF, Pixhawk standard, redundancy, CAN and failsafes: what sets an autopilot apart from an FPV board. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/autopilot-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Three gyros that distrust each other: from the FPV board to the autopilot",
+  "description": "Autopilot guide for copters: cascaded control loops, state estimation with the EKF, choosing firmware between INAV, ArduPilot and PX4, the Pixhawk standard and sensor redundancy, DroneCAN, failsafes and the EU rules of the open category, explained using manufacturer data and firmware documentation.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/autopilot-hook.jpg",
+  "datePublished": "2026-08-20",
+  "dateModified": "2026-08-20",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-autopilot.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Three gyros that distrust each other",
+      "item": "https://dracolabsgermany.com/en/ratgeber-autopilot.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="ratgeber.html#teilelisten">Parts lists</a>
+      <a href="index.html#neuigkeiten">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener" title="The shop is in German and ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">Three gyros that distrust each other</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Three gyros that distrust each other</h1>
+    <p class="teaser">An FPV board controls a
+    rotation rate, and does so superbly.  An autopilot does something else: it claims to know
+    where it is.  What that takes, and how you can tell that you need it.</p>
+    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 16 min · Updated: August 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/autopilot-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. Where the FPV board ends</a></li>
+        <li><a href="#k2">2. More loops than one</a></li>
+        <li><a href="#k3">3. Why four hundred hertz are enough</a></li>
+        <li><a href="#k4">4. The EKF: one attitude from many sensors</a></li>
+        <li><a href="#k5">5. The firmware decides on the board</a></li>
+        <li><a href="#k6">6. The Pixhawk standard</a></li>
+        <li><a href="#k7">7. Redundancy means comparing</a></li>
+        <li><a href="#k8">8. CAN instead of a wiring harness</a></li>
+        <li><a href="#k9">9. What happens when something fails</a></li>
+        <li><a href="#k10">10. Law: the open category</a></li>
+        <li><a href="#k11">11. When the step is worth it</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>An autopilot is not a faster flight controller but a
+      different one.  It wraps <strong>three further control loops</strong> around the one that an
+      FPV board also has, runs a <strong>joint state estimation across all sensors</strong>
+      and keeps a dozen failsafes ready.  In return it runs a slower loop: ArduPilot runs at
+      400&nbsp;hertz, twenty times slower than an 8-kilohertz Betaflight, and still flies
+      more calmly.  The price is memory, weight and money.  The most important number here is not a
+      performance figure but a check threshold: <strong>0.75&nbsp;metres per second
+      squared</strong> is how far two accelerometers may differ, otherwise
+      ArduPilot refuses to arm.  A copter with a single gyro cannot even
+      carry out this check.</p>
+    </div>
+
+    <p>The <a href="ratgeber-flight-controller.html">flight controller guide</a> is about the
+    innermost control loop: gyro, filters, controller, motors, eight thousand times per second.  That
+    loop is enough to fly, and a five-inch freestyle copter needs nothing more.  But as soon as a
+    copter is supposed to hold its attitude by itself, fly to a position or find its way home alone
+    after a loss of the radio link, it is no longer enough.  Then loops are added that enclose the first one from
+    the outside, and with them a whole class of hardware that is built differently.</p>
+
+    <p><strong>What this article does not cover:</strong> the innermost control loop itself.
+    Gyro and noise density, loop rate, filter chain, PID tuning and the mounting of the board
+    are covered in the <a href="ratgeber-flight-controller.html">flight controller guide</a> and apply
+    to an autopilot unchanged.  Also not covered: the speed controller, that is, the ESC (electronic speed controller), which
+    is covered in the <a href="ratgeber-esc.html">ESC guide</a>, and the radio link, which is covered in the
+    <a href="ratgeber-funk-kommunikation.html">radio guide</a>.  This text is
+    also not a setup manual: it explains what an autopilot brings along and why,
+    not the order in which you set its parameters.</p>
+
+    <p><strong>Note:</strong> Every number in this text has a footnote that points to a
+    verifiable source.  Where we have calculated instead of measured, this is stated
+    explicitly.  In case we have made a mistake, feel free to contact us at any time.</p>
+
+    <h2 id="k1">1. Where the FPV board ends</h2>
+    <!-- bild:start autopilot-grenze -->
+    <!-- bild:ende autopilot-grenze -->
+
+    <p>A multicopter cannot fly without closed-loop control.  This control is a closed
+    loop of setpoint, actual value, error and control output, and in aerobatic mode (technical term:
+    Acro) it is exactly one loop, which controls rotation rates.  A single sensor is enough for that: the
+    gyro.  Betaflight gets by with it in this mode, and that is why a racing quad flies perfectly well without
+    GPS and without an altimeter.</p>
+
+    <p>An autopilot answers a different question.  Not “how fast am I rotating right now”,
+    but “where am I, how fast am I moving and where am I supposed to go”.  That cannot be derived from
+    a gyro, and so PX4 names four types of sensor as the minimum equipment:
+    gyro, accelerometer, magnetometer and
+    barometer<sup><a href="#q14">14</a></sup>.  Only evaluating them together yields an
+    attitude in space instead of a rotation rate about one axis.</p>
+
+    <p>Between the two worlds lies a third.  INAV grew out of Betaflight and
+    adds navigation to it: it supports fixed-wing aircraft, gliders, multicopters and even
+    vehicles on land and on water, and offers waypoint missions, return to launch as well as
+    position and altitude hold<sup><a href="#q20">20</a></sup>.  Anyone who does not want to build a
+    surveying machine straight away often finds the right middle ground there.</p>
+
+    <p>The rest of this article describes what is added in the topmost of these three levels.
+    At the core there are four things: more control loops, a joint state estimation, sensors that are
+    present several times over and a set of rules for the case that something fails.  Each of them costs
+    memory, and that is why the way up does not end at the software but at the
+    board.</p>
+
+    <h2 id="k2">2. More loops than one</h2>
+    <!-- bild:start autopilot-kaskade -->
+    <!-- bild:ende autopilot-kaskade -->
+
+    <p>PX4 explicitly describes the structure as a cascade, that is, as a staggered set of control loops nested
+    inside one another.  A position controller issues a velocity setpoint, a
+    velocity controller turns that into an acceleration setpoint, this becomes an attitude setpoint, and the
+    innermost loop turns it into rotation rates again and finally into
+    motor commands<sup><a href="#q13">13</a></sup>.  The innermost of these loops is exactly the one that
+    an FPV board also has.  The three others are the difference.</p>
+
+    <p>Each outer loop may run more slowly than the inner one, because a position
+    changes more slowly than a rotation rate.  And each outer loop may be built more simply.  PX4
+    implements this consistently: the position controller is a pure P controller, the
+    velocity controller a full PID, the attitude controller again a P controller with feedforward,
+    and only the innermost rate controller is a complete PID with a
+    gain factor<sup><a href="#q13">13</a></sup>.</p>
+
+    <p>That is not thrift but intent.  Anyone who controls too much on the outside gets slow
+    swinging motions that build up over seconds and that are often mistaken for
+    gusts of wind when flying.  A copter that circles its point in wide arcs while holding position
+    almost never has a GPS problem, but an outer controller that is set too aggressively.</p>
+
+    <p>A look at the numbers shows that it is the same physics with different scaling.  For
+    the rate controller of a multicopter, PX4 gives typical P values between 0.01 for a
+    four-inch racer and 0.04 for a machine of the 500 class, D values between 0.01 and 0.04
+    and I values between 0.5 for a VTOL and 8 for the small
+    racer<sup><a href="#q15">15</a></sup>.  These numbers cannot be compared with the Betaflight values from the
+    <a href="ratgeber-flight-controller.html#k7">flight controller guide</a>,
+    because the firmwares scale differently internally.  The ratios very much
+    can: in PX4, too, too much D counts as the cause of twitching, hot motors, and there, too,
+    the guide recommends proceeding in steps of 20 to 30&nbsp;per cent and reducing to
+    5 to 10 for fine-tuning<sup><a href="#q15">15</a></sup>.</p>
+
+    <h2 id="k3">3. Why four hundred hertz are enough</h2>
+    <!-- bild:start autopilot-looprate -->
+    <!-- bild:ende autopilot-looprate -->
+
+    <p>Anyone coming from the FPV world stumbles at this point.  There, loop rates of
+    8&nbsp;kilohertz are used for advertising.  On Pixhawk hardware, ArduPilot runs with a main loop of
+    400&nbsp;hertz, that is, 2.5&nbsp;milliseconds per
+    pass<sup><a href="#q12">12</a></sup><sup><a href="#q2">2</a></sup>.  That is twenty times
+    slower (our calculation).  Nevertheless, surveying copters running ArduPilot fly more calmly than
+    most racing quads.</p>
+
+    <p>By the arithmetic, this should not work.  A digital system can only cleanly
+    capture oscillations whose frequency is below half its sampling rate; everything above that
+    appears as a false, lower frequency in the signal (technical term: aliasing).  A
+    400-hertz loop would thus only get as far as 200&nbsp;hertz (our calculation), and that is exactly where
+    the fundamental frequency of the motors lies: ArduPilot gives around 200&nbsp;hertz for smaller copters and
+    around 100&nbsp;hertz for larger machines<sup><a href="#q3">3</a></sup>.  The loop would
+    therefore be exactly as fast as the disturbance it is supposed to filter out.</p>
+
+    <p>The resolution is a separation that cannot be seen from the outside: ArduPilot does not sample the
+    gyro in step with the main loop.  The sensor backend runs at
+    1&nbsp;kilohertz by default and can be set via a parameter to 2 to the power of N kilohertz, that is, up to
+    4&nbsp;kilohertz<sup><a href="#q3">3</a></sup><sup><a href="#q2">2</a></sup>.  Filtering is
+    fast, control is slower.  The same separation exists in the Betaflight world under a different
+    name, where the second gyro low-pass works at the speed of the gyro loop and
+    not at that of the PID loop.</p>
+
+    <p>Why the main loop then stays slow at all is explained by the scheduler.  It
+    counts in units of 2.5&nbsp;milliseconds, each task declares its expected run time
+    in microseconds, and the scheduler uses that to decide whether it still fits into the current pass
+    or waits for the next one<sup><a href="#q12">12</a></sup>.  An autopilot simply
+    has more to do than control.  At the same time it estimates its state, reads half a dozen
+    sensors, talks to the ground station, runs a mission and monitors a dozen
+    failsafes.  The 400&nbsp;hertz are not a lack of performance but a budget.</p>
+
+    <p>Anyone who still wants the loop faster can have it faster, but not
+    for free.  ArduPilot offers a fast rate loop of up to 4&nbsp;kilohertz in a separate
+    thread and states soberly in the same documentation that H7 autopilots carry the
+    increased load cleanly, whereas F4 systems may not be able to
+    sustain it<sup><a href="#q2">2</a></sup>.  The same limit shows up with the filters:
+    an octocopter on which three harmonics are filtered runs
+    8&nbsp;×&nbsp;3&nbsp;=&nbsp;24 notch filters at the same time, and anyone who activates too many of them has
+    no computing cycles left, with unpredictable consequences<sup><a href="#q1">1</a></sup>.</p>
+
+    <p>That answers the processor question without a single megahertz figure having been mentioned.
+    An autopilot needs computing headroom not for the control loop but for everything that runs
+    alongside it.</p>
+
+    <h2 id="k4">4. The EKF: one attitude from many sensors</h2>
+    <!-- bild:start autopilot-ekf -->
+    <!-- bild:ende autopilot-ekf -->
+
+    <p>The real centrepiece of an autopilot is not a controller but an estimator.
+    Betaflight and INAV blend gyro and accelerometer in such a way that the gyro carries the short
+    time spans and the accelerometer the long ones.  ArduPilot and PX4 do something
+    fundamentally different: they run an extended Kalman filter, EKF for short, which combines all
+    available sensors into a joint estimate of position, velocity and attitude
+    and in doing so continuously assesses how far it currently trusts which sensor.</p>
+
+    <p>How finely this works is shown by the source management.  ArduPilot allows you to define separately for
+    horizontal position, altitude, vertical velocity and yaw angle which
+    source is responsible in each case, and to switch between three such source sets in
+    flight<sup><a href="#q8">8</a></sup>.  A copter can thus follow GPS outdoors and
+    switch to another set when flying into a hall, without the control loop noticing
+    anything of it.</p>
+
+    <p>Two examples show what follows from this in practice.  The yaw angle normally comes from the
+    magnetometer, which however is disturbed exactly where strong currents flow, that is, on the copter itself.
+    ArduPilot therefore offers to determine the heading instead from the signal travel times of two
+    GPS antennas, which must be at least 30&nbsp;centimetres apart; the
+    compass thereby becomes unnecessary<sup><a href="#q9">9</a></sup>.  And where no GPS at all
+    is available, an optical flow sensor can observe the ground texture and derive the
+    ground speed from it<sup><a href="#q11">11</a></sup>.</p>
+
+    <p>Both are capabilities that simply do not exist in Betaflight, because nobody there
+    needs them.  And both explain why the firmware decision comes before the hardware
+    decision: a state estimation of this kind is not an add-on module that you retrofit later,
+    but the core around which everything else is built.</p>
+
+    <h2 id="k5">5. The firmware decides on the board</h2>
+    <!-- bild:start autopilot-firmware -->
+    <!-- bild:ende autopilot-firmware -->
+
+    <p>Two boards with the same processor and the same gyro behave completely
+    differently when different firmware runs on them.  For autopilots this applies twice over,
+    because here the firmware determines not only the behaviour but also the space required.</p>
+
+    <p>The state estimation, the mission logic and the many sensor drivers have to fit into the
+    flash memory, and that is exactly where small boards fail.  ArduPilot states soberly in its
+    hardware list that most F4 boards do not include all
+    features because of the flash limit; anyone who needs a particular feature has to have a custom-fitted firmware
+    built from which other things have been removed<sup><a href="#q4">4</a></sup>.  The processor
+    therefore limits not the speed here but the range of features.  Anyone who wants to use ArduPilot
+    or PX4 seriously buys H7.</p>
+
+    <p>It is revealing what ArduPilot itself points to when choosing an autopilot.
+    The list of criteria reads: sensor redundancy, number of motor outputs, number of serial
+    ports, external buses, analogue inputs and outputs, built-in extra features, size
+    and price<sup><a href="#q4">4</a></sup>.  The processor clock speed does not appear in this
+    list.  The first two points are exactly the ones that the next three chapters are
+    about.</p>
+
+    <p>For the choice between the two big projects there is no universally valid answer,
+    and anyone who claims otherwise has usually used only one of the two.  ArduPilot brings
+    more ready-made vehicle types and more parameters, PX4 a stricter internal structure and
+    documentation that lays the control loop open.  Anyone who cannot decide should
+    check which ground station and which sensors are common in the planned application.  The
+    hardware built to the Pixhawk standard carries both.</p>
+
+    <h2 id="k6">6. The Pixhawk standard</h2>
+    <!-- bild:start autopilot-pixhawk -->
+    <!-- bild:ende autopilot-pixhawk -->
+
+    <p>Unlike in the FPV world, where every manufacturer maintains its own mounting pattern, there is
+    an open hardware standard for autopilots.  The Pixhawk standards describe not only
+    individual boards but entire product lines: the autopilot standards v5X, v6X, v6C and v6U,
+    plus a connector standard, a bus standard for the autopilot itself, one for the
+    payload and one, still in progress, for smart
+    batteries<sup><a href="#q18">18</a></sup>.  The bus standard defines pinout,
+    block diagrams, PCB guidelines and connector
+    specifications<sup><a href="#q18">18</a></sup>, the payload standard additionally a MAVLink-based
+    software interface and protection against damage when plugging in under
+    power<sup><a href="#q18">18</a></sup>.  The result is that boards from different
+    manufacturers are interchangeable.</p>
+
+    <p>What makes up such a device can be read off the Pixhawk&nbsp;6X.  It carries an STM32H753
+    with 480&nbsp;megahertz, 2&nbsp;megabytes of flash and 1&nbsp;megabyte of
+    RAM<sup><a href="#q16">16</a></sup>.  More interesting than these numbers, however, is a
+    second, tiny processor with 24&nbsp;megahertz and 8&nbsp;kilobytes of memory that only serves the
+    outputs<sup><a href="#q16">16</a></sup>.  This input-output processor is not a
+    budget model but a safety measure: if the main software crashes, the small
+    processor keeps holding the motors.  The same component already sat on the predecessor,
+    the Pixhawk&nbsp;4<sup><a href="#q17">17</a></sup>.</p>
+
+    <p>It is twenty times slower than the main processor (our calculation).  Anyone who talks about processors
+    on the flight controller mostly talks about megahertz.  What is remarkable is that the
+    most serious platform on the market entrusts its safety to the slowest building block
+    of all.  This is paid for at a point you should know about: on these boards the motor outputs
+    hang on the input-output processor, which brings restrictions for
+    DShot<sup><a href="#q10">10</a></sup>.</p>
+
+    <p>Two further properties concern the sensors and have nothing to do with computing
+    power.  First, the sensor board is <strong>heated</strong>: heating resistors keep the
+    gyros at operating temperature<sup><a href="#q16">16</a></sup>.  That is no luxury, because the
+    ICM-45686 fitted has a temperature drift of ±0.005&nbsp;degrees per second per degree
+    Celsius<sup><a href="#q19">19</a></sup>; if the copter cools down by twenty degrees in the climb,
+    the zero point of the gyro drifts by a tenth of a degree per second (our calculation).  For
+    a racing quad that is irrelevant, for a copter that is supposed to hold a position for twenty
+    minutes it is not.  Second, the same board is <strong>mechanically
+    isolated</strong><sup><a href="#q16">16</a></sup>, so it brings its vibration damping
+    with it instead of leaving it to the builder.</p>
+
+    <p>And finally the power supply, where safety comes before performance.  The
+    Pixhawk&nbsp;6X limits the current of a single telemetry port to 1.5&nbsp;amperes
+    and all remaining ports together likewise to 1.5&nbsp;amperes<sup><a href="#q16">16</a></sup>.
+    A short circuit at one connector therefore does not take down the autopilot.  An FPV controller
+    delivers more on its rails but protects nothing.</p>
+
+    <h2 id="k7">7. Redundancy means comparing</h2>
+    <!-- bild:start autopilot-redundanz -->
+    <!-- bild:ende autopilot-redundanz -->
+
+    <p>A single sensor has no way of noticing that it is wrong.  That is the
+    whole reason for redundancy, and it also explains why a second sensor achieves more than a
+    better one.</p>
+
+    <p>In its current version, the Pixhawk&nbsp;6X carries three identical
+    inertial measurement units of type ICM-45686 and two barometers of different design,
+    namely ICP20100 and BMP388<sup><a href="#q16">16</a></sup>.  Two different
+    barometers instead of two identical ones are no coincidence: identical components have identical
+    weaknesses, different components fail under different conditions.</p>
+
+    <p>More important than the number is the separation anyway.  The sensor domains are completely
+    isolated from one another, with their own buses and their own
+    power supply<sup><a href="#q16">16</a></sup>.  Two sensors that hang on the same
+    voltage rail fail together, and then you have no redundancy but
+    double the weight.</p>
+
+    <p>But redundancy only takes effect when someone compares the sensors, and that is exactly what the
+    firmware does before every take-off.  ArduPilot refuses to arm if two
+    accelerometers differ by more than 0.75&nbsp;metres per second squared
+    or two gyros by more than 5&nbsp;degrees per second<sup><a href="#q7">7</a></sup>.
+    Further thresholds concern the altitude, which must agree between barometer and state estimation to
+    within one metre, the voltage of the servo rail with at least
+    4.3&nbsp;volts and the calibration of the radio control channels<sup><a href="#q7">7</a></sup>.</p>
+
+    <p>This paragraph is the core of the whole article.  A copter with a single gyro
+    cannot even carry out this check.  It always takes off, even if its sensor
+    reports nonsense, and you find out in the air.</p>
+
+    <h2 id="k8">8. CAN instead of a wiring harness</h2>
+
+    <p>The <a href="ratgeber-flight-controller.html#k8">flight controller guide</a> explains what
+    upgrading an FPV board fails on in practice: the serial ports (technical term:
+    UART), of which there are typically six, two of them permanently assigned.  Receiver,
+    video transmitter, GPS, telemetry and camera control all want one.</p>
+
+    <p>The big autopilots solve the same problem differently: instead of giving each device its own
+    line, all of them hang on a shared two-wire bus.  The protocol used for this
+    is called DroneCAN and is the standard CAN protocol of ArduPilot and
+    PX4<sup><a href="#q21">21</a></sup>; it originates from the UAVCAN project and was
+    continued when that project's successor version would have meant a
+    break<sup><a href="#q21">21</a></sup>.  Each node is assigned its address dynamically,
+    and the messages are defined in a description language of their
+    own<sup><a href="#q21">21</a></sup>.</p>
+
+    <p>In practice this means: GPS, compass, power monitoring and rangefinder arrive via
+    two wires instead of via four connectors.  For this the Pixhawk&nbsp;6X offers two CAN buses
+    and in addition an Ethernet port with 100&nbsp;megabits per
+    second<sup><a href="#q16">16</a></sup>, through which a payload or a companion computer
+    is connected.</p>
+
+    <p>The difference is not one of convenience.  A bus can be extended without
+    the board having to have a free port left over for it.  That is exactly the reason why
+    an autopilot still fits after five years and an FPV board no longer does after two
+    rebuilds.</p>
+
+    <h2 id="k9">9. What happens when something fails</h2>
+    <!-- bild:start autopilot-failsafe -->
+    <!-- bild:ende autopilot-failsafe -->
+
+    <p>The autopilot is also the authority that decides what happens when something goes wrong.
+    For this ArduPilot runs ten separate failsafes: loss of the radio control, empty battery,
+    loss of the ground station link, failure of the state estimation, loss of the
+    position fix, excessive vibration, missing terrain data, crash detection,
+    parachute release and an independent watchdog for the
+    software<sup><a href="#q6">6</a></sup>.</p>
+
+    <p>The radio control failsafe is a good example of how finely this is regulated.  The
+    time until it triggers is one second by default<sup><a href="#q5">5</a></sup>.
+    It triggers not only when the transmitter is switched off, but also when the copter leaves
+    radio range, when the receiver power supply fails and when a cable is
+    broken<sup><a href="#q5">5</a></sup>.  As the response you can set return to launch,
+    landing on the spot, a smart return along the outbound path or
+    flying to a previously defined landing point<sup><a href="#q5">5</a></sup>.  The
+    threshold at which a receiver counts as failed must be above 910&nbsp;microseconds
+    pulse width and at least ten units below the normal
+    throttle minimum<sup><a href="#q5">5</a></sup>.  Anyone who does not set these values cleanly has
+    either a failsafe that never triggers or one that triggers in flight for no reason.</p>
+
+    <p>PX4 solves the same task with a comparable list and adds one point to it that is
+    legally relevant: a virtual fence in the shape of a cylinder around the launch point, which
+    the copter does not leave<sup><a href="#q14">14</a></sup>.  In addition, arming
+    is refused if the aircraft is in an unhealthy state, and the aircraft is
+    automatically disarmed again if it does not take off promptly after
+    arming<sup><a href="#q14">14</a></sup>.</p>
+
+    <p>This list is the real reason why a copter with a payload gets an
+    autopilot.  Not because it controls better, but because it has a well-thought-out behaviour for the day
+    on which something does not work.</p>
+
+    <h2 id="k10">10. Law: the open category</h2>
+
+    <p>In the EU, a privately built copter as a rule flies in the open category, and
+    that has three subcategories.  A1 concerns aircraft under 250&nbsp;grams and the classes C0
+    and C1, A2 the class C2 with less than 4&nbsp;kilograms, A3 the classes C3 and C4 as well as
+    older aircraft up to 25&nbsp;kilograms<sup><a href="#q23">23</a></sup>.  In A2 a
+    horizontal distance of 30&nbsp;metres from uninvolved persons must be kept, which is reduced
+    to 5&nbsp;metres with low-speed mode activated; in A3 it is 150&nbsp;metres from persons
+    and from built-up areas<sup><a href="#q23">23</a></sup>.  For all subcategories a
+    height limit of 120&nbsp;metres above ground applies<sup><a href="#q23">23</a></sup>.  And with
+    limited exceptions, all aircraft in the open category must be equipped with a system for
+    remote identification<sup><a href="#q23">23</a></sup>.</p>
+
+    <p>Two things follow from this for choosing the autopilot.  First: the height limit and the
+    distance rules are not something that can be kept in mind on the ground; they belong in the
+    configuration as a limit, and that requires a firmware that knows altitude limits and geographic
+    fences in the first place.  That is exactly one of the features that falls victim to the flash
+    memory on a small F4 board<sup><a href="#q4">4</a></sup>.</p>
+
+    <p>Second: the low-speed mode, with which the distance in A2 can be reduced from 30 to 5&nbsp;metres,
+    is a feature of the aircraft and part of its classification.  A
+    self-built copter does not have it in this sense, no matter how slowly you set it up.
+    Anyone who wants to fly in this category buys a classified aircraft; anyone who builds their own
+    stays in A3.</p>
+
+    <h2 id="k11">11. When the step is worth it</h2>
+
+    <p>From everything above a simple decision rule follows, and it has nothing
+    to do with skill, but with what the copter is supposed to carry and where it is supposed to fly.</p>
+
+    <p><strong>Freestyle and racing:</strong> Betaflight, FPV board, done.  Everything in this
+    article would be weight you paid for.  What counts is in the
+    <a href="ratgeber-flight-controller.html">flight controller guide</a>: mounting, filters,
+    connections, logging.</p>
+
+    <p><strong>Flying a route, holding altitude and position, coming back:</strong> INAV on
+    decent FPV hardware<sup><a href="#q20">20</a></sup>.  The jump to the full autopilot
+    is mostly not yet worth it here.</p>
+
+    <p><strong>Payload over other people's ground, surveying, commissioned work:</strong> ArduPilot
+    or PX4 on hardware built to the Pixhawk standard, with H7, several inertial measurement units and
+    a CAN port<sup><a href="#q16">16</a></sup><sup><a href="#q21">21</a></sup>.  From here on,
+    redundancy is not a feature but a prerequisite.</p>
+
+    <p>The price of this last step is more manageable than many think.  A
+    Pixhawk&nbsp;4 weighs 15.8&nbsp;grams with a footprint of 44 by
+    84&nbsp;millimetres<sup><a href="#q17">17</a></sup>, an FPV controller such as the SpeedyBee
+    F405&nbsp;V4 10.5&nbsp;grams on the usual mounting pattern of
+    30.5&nbsp;millimetres<sup><a href="#q22">22</a></sup>.  That is around 50&nbsp;per cent more
+    mass, but in absolute numbers only a good five grams (our calculation).  The footprint, by
+    contrast, is around four times as large (our calculation), and that is the number that actually
+    determines the build: it is not the weight that decides, but whether the board fits in
+    at all.</p>
+
+    <p>For our 13-inch long-range build the answer is therefore an autopilot built to the
+    Pixhawk standard, because there GPS, compass and power monitoring arrive via the bus
+    anyway<sup><a href="#q16">16</a></sup><sup><a href="#q21">21</a></sup> and because a copter
+    of this class should not take off without a sensor comparison before the start.  For the
+    10-inch build and for five-inch freestyle copters it stays with Betaflight, and the time saved
+    goes into the mounting and into the filter chain.</p>
+
+    <p>If you are unsure whether your project really needs the step to the autopilot,
+    talk to us before you order.  The answer is “no” more often than one expects, and
+    when it is “yes”, it mostly changes the frame as well.</p>
+
+    <p class="abstand">
+      <a href="ratgeber-flight-controller.html">➜ Related: the flight controller guide</a><br>
+      <a href="ratgeber-esc.html">➜ Related: the ESC guide</a><br>
+      <a href="ratgeber-funk-kommunikation.html">➜ Related: radio and communication</a><br>
+      <a href="ratgeber-nutzlast-gimbal.html">➜ Related: payload and gimbal</a><br>
+      <a href="ratgeber-teileliste-13-build-1.html">➜ Related: parts list for the 13-inch build</a><br><br>
+      <a href="index.html#kontakt">➜ Request personal advice on your build</a>
+    </p>
+
+    <p class="muted klein abstand-gross">
+      This guide does not replace an individual technical assessment.  All information is provided without
+      guarantee.  Where we have calculated instead of measured, this is stated explicitly.  All
+      sources were retrieved and checked in August 2026.
+    </p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">ArduPilot, “Managing Gyro Noise with the Dynamic Harmonic Notch Filters”.
+        Operating modes of the harmonic notch filter, notches up to sixteen times the
+        fundamental frequency, three harmonics as the safe range, worked example of an octocopter with
+        8 × 3 = 24 notch filters, warning against using up the computing cycles:
+        <a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" rel="noopener" target="_blank">ardupilot.org, Dynamic Harmonic Notch Filters</a></li>
+      <li id="q2">ArduPilot, “Aggressive Rate Loop Tuning”.  Main loop 400 Hz by default,
+        corresponding to 2.5 ms, fast rate loop of up to 4 kHz in a separate thread,
+        gyro sampling rate via INS_GYRO_RATE, recommendations for filter cut-off frequencies, statement
+        of the higher computing load and that F4 systems may not be able to sustain it,
+        whereas H7 autopilots can:
+        <a href="https://ardupilot.org/copter/docs/high-loop-rate-tuning.html" rel="noopener" target="_blank">ardupilot.org, Aggressive Rate Loop Tuning</a></li>
+      <li id="q3">ArduPilot, “Measuring Vibration with IMU Batch Sampler”.  Default
+        sampling of the sensor backend at 1 kHz and adjustability to 2 to the power of N kHz,
+        logging of the sensor data before and after the filter, typical motor fundamental frequencies of
+        around 200 Hz for small and around 100 Hz for large copters, statement that vibration
+        above 100 Hz causes attitude and position problems:
+        <a href="https://ardupilot.org/copter/docs/common-imu-batchsampling.html" rel="noopener" target="_blank">ardupilot.org, IMU Batch Sampler</a></li>
+      <li id="q4">ArduPilot, “Autopilot Hardware Options”.  Statement that most
+        F4 boards do not include all features because of the flash limit and that a
+        custom firmware has to be built for this, list of selection criteria for an
+        autopilot (sensor redundancy, outputs, serial ports, external buses, analogue
+        inputs and outputs, built-in features, size, price):
+        <a href="https://ardupilot.org/copter/docs/common-autopilots.html" rel="noopener" target="_blank">ardupilot.org, Autopilot Hardware Options</a></li>
+      <li id="q5">ArduPilot, “Radio Failsafe”.  Trigger conditions including a switched-off
+        transmitter, loss of range, failure of the receiver power supply and a broken cable,
+        default time of 1 second, threshold above 910 microseconds and at least
+        10 units below the throttle minimum, responses from return to launch through landing to
+        flying to a defined landing point:
+        <a href="https://ardupilot.org/copter/docs/radio-failsafe.html" rel="noopener" target="_blank">ardupilot.org, Radio Failsafe</a></li>
+      <li id="q6">ArduPilot, “Failsafe”.  Overview of the ten failsafes: radio control, battery,
+        ground station, state estimation, dead reckoning, vibration, terrain data,
+        crash detection, parachute and independent watchdog:
+        <a href="https://ardupilot.org/copter/docs/failsafe-landing-page.html" rel="noopener" target="_blank">ardupilot.org, Failsafe</a></li>
+      <li id="q7">ArduPilot, “Pre-Arm Safety Checks”.  Consistency thresholds of 0.75 m/s² between
+        two accelerometers and 5 degrees per second between two gyros,
+        altitude agreement of barometer and state estimation to within 1 metre,
+        minimum voltage of the servo rail of 4.3 volts, requirements for the channel calibration
+        and further checks:
+        <a href="https://ardupilot.org/copter/docs/common-prearm-safety-checks.html" rel="noopener" target="_blank">ardupilot.org, Pre-Arm Safety Checks</a></li>
+      <li id="q8">ArduPilot, “EKF Source Selection”.  Separate definition of the sources for
+        horizontal position and velocity, altitude, vertical velocity and yaw angle,
+        three switchable source sets, possible sources from GPS through rangefinders, beacons,
+        external navigation and optical flow to the compass and GPS-based yaw angle:
+        <a href="https://ardupilot.org/copter/docs/common-ekf-sources.html" rel="noopener" target="_blank">ardupilot.org, EKF Source Selection</a></li>
+      <li id="q9">ArduPilot, “GPS for Yaw (Moving Baseline)”.  Determination of the heading from the
+        signal travel times of two separate antennas, minimum spacing of 30 centimetres,
+        plausibility check of the reported spacing to within 20 per cent, omission of the compass
+        and its susceptibility to interference from motors and ESCs:
+        <a href="https://ardupilot.org/copter/docs/common-gps-for-yaw.html" rel="noopener" target="_blank">ardupilot.org, GPS for Yaw</a></li>
+      <li id="q10">ArduPilot, “DShot ESCs”.  The four speeds DShot150, 300, 600 and
+        1200 with 150 to 1,200 kilobaud and the recommendations for their use, bidirectional DShot as
+        a property of certain ESCs, restrictions of the motor outputs on boards with an
+        input-output processor:
+        <a href="https://ardupilot.org/copter/docs/common-dshot-escs.html" rel="noopener" target="_blank">ardupilot.org, DShot ESCs</a></li>
+      <li id="q11">ArduPilot, “Optical Flow Sensors”.  Derivation of the ground speed
+        from ground texture and visible features, support by Copter, Plane and Rover,
+        classification as a method of navigation without GPS:
+        <a href="https://ardupilot.org/copter/docs/common-optical-flow-sensors-landingpage.html" rel="noopener" target="_blank">ardupilot.org, Optical Flow Sensors</a></li>
+      <li id="q12">ArduPilot Dev, “Scheduling Code to Run Intermittently”.  Fast loop at
+        400 Hz on Pixhawk hardware, time accounting of the scheduler in units of 2.5 ms, declaration of the
+        expected run time of each task in microseconds and use of this estimate to
+        decide whether a task still fits into the current pass:
+        <a href="https://ardupilot.org/dev/docs/code-overview-scheduling-your-new-code-to-run-intermittently.html" rel="noopener" target="_blank">ardupilot.org, Scheduling Code</a></li>
+      <li id="q13">PX4, “Controller Diagrams”.  Cascaded control structure of position,
+        velocity, attitude and rate loop, position controller as a pure P controller,
+        velocity controller as a PID, attitude controller as a P controller with feedforward on a
+        quaternion basis, rate controller as a PID with a gain factor, low-pass filters on the
+        derivative paths and limiting of the integral term:
+        <a href="https://docs.px4.io/main/en/flight_stack/controller_diagrams.html" rel="noopener" target="_blank">docs.px4.io, Controller Diagrams</a></li>
+      <li id="q14">PX4, “Basic Concepts”.  Gyro, accelerometer, magnetometer and
+        barometer as the minimum equipment, recommended additional sensors, list of
+        failsafes including a virtual fence in the shape of a cylinder, refusal to
+        arm in an unhealthy state and automatic disarming without a prompt take-off:
+        <a href="https://docs.px4.io/main/en/getting_started/px4_basic_concepts.html" rel="noopener" target="_blank">docs.px4.io, Basic Concepts</a></li>
+      <li id="q15">PX4, “Multicopter PID Tuning Guide”.  Typical value ranges of the rate controller
+        from 0.01 to 0.04 for P and D and 0.5 to 8 for I depending on the size of the aircraft, twitching
+        motors that run hot as a consequence of too high a D term, proceeding in steps of 20
+        to 30 per cent and 5 to 10 per cent for fine-tuning, effect of airmode and note
+        on unintended climbing with strong oscillations:
+        <a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter.html" rel="noopener" target="_blank">docs.px4.io, Multicopter PID Tuning Guide</a></li>
+      <li id="q16">PX4 and Holybro, “Pixhawk 6X”.  STM32H753 with 480 MHz, 2 MB flash and 1 MB RAM,
+        input-output processor STM32F100 with 24 MHz and 8 KB memory, three ICM-45686 and two
+        barometers ICP20100 and BMP388, triply separated sensor domains with their own
+        buses and their own power supply, heated and mechanically isolated sensor board,
+        current limit of 1.5 amperes per port group, four serial ports, two
+        CAN buses and 100-megabit Ethernet:
+        <a href="https://docs.px4.io/main/en/flight_controller/pixhawk6x.html" rel="noopener" target="_blank">docs.px4.io, Pixhawk 6X</a></li>
+      <li id="q17">PX4 and Holybro, “Pixhawk 4”.  STM32F765 with 216 MHz, 2 MB flash and 512 KB RAM,
+        input-output processor STM32F100 with 24 MHz, sensors ICM-20689 and BMI055 or
+        ICM-20602 respectively, magnetometer IST8310 and barometer MS5611, five serial
+        ports, weight 15.8 grams at 44 by 84 millimetres:
+        <a href="https://docs.px4.io/main/en/flight_controller/pixhawk4.html" rel="noopener" target="_blank">docs.px4.io, Pixhawk 4</a></li>
+      <li id="q18">Pixhawk, “Standards”.  Autopilot reference standards v6X, v5X, v6C and v6U,
+        connector standard, autopilot bus standard with pinout, block diagrams,
+        PCB guideline and connector specifications, payload bus standard with
+        MAVLink interface and protection when plugging in under power, standard for smart
+        batteries in draft:
+        <a href="https://pixhawk.org/standards/" rel="noopener" target="_blank">pixhawk.org/standards</a></li>
+      <li id="q19">TDK InvenSense, “ICM-45686”.  Noise density of the gyro of 3.8 mdps/√Hz,
+        measuring range up to ±4,000 degrees per second and ±32 g, current draw 0.42 mA in low-noise
+        six-axis operation, temperature drift of ±0.005 degrees per second per degree Celsius for the gyro,
+        BalancedGyro design:
+        <a href="https://invensense.tdk.com/products/motion-tracking/6-axis/icm-45686/" rel="noopener" target="_blank">invensense.tdk.com, ICM-45686</a></li>
+      <li id="q20">INAV, “INAV Wiki”.  Supported vehicle types from fixed-wing aircraft through
+        multicopters to land and water vehicles, navigation functions with
+        waypoint missions, return to launch as well as position and altitude hold, supported
+        processors from STM32F405 with 168 MHz and 1 MB flash to STM32H743 with 480 MHz and 2 MB
+        flash, end of F411 support after version 7.1.2:
+        <a href="https://github.com/iNavFlight/inav/wiki" rel="noopener" target="_blank">github.com, INAV Wiki</a></li>
+      <li id="q21">DroneCAN, “DroneCAN”.  Classification as the standard CAN protocol of ArduPilot
+        and PX4 for peripherals, technical identity with UAVCAN and continuation after the
+        break of the successor version, description language for messages, dynamic allocation of the
+        node addresses:
+        <a href="https://dronecan.github.io/" rel="noopener" target="_blank">dronecan.github.io</a></li>
+      <li id="q22">SpeedyBee, “SpeedyBee F405 V4 BLS 55A 30x30 FC &amp; ESC Stack”.  Processor
+        STM32F405, gyro ICM-42688-P, built-in barometer, microSD slot for cards
+        up to 4 gigabytes, six UARTs with permanently assigned Bluetooth and telemetry port,
+        voltage rails 5 V/3 A, 9 V/3 A, 3.3 V/500 mA and 4.5 V/1 A, input range 3S to 6S,
+        mounting pattern 30.5 by 30.5 millimetres, weight 10.5 grams:
+        <a href="https://www.speedybee.com/speedybee-f405-v4-bls-55a-30x30-fc-esc-stack/" rel="noopener" target="_blank">speedybee.com, F405 V4 Stack</a></li>
+      <li id="q23">EASA, “Open category (low risk) civil drones”.  Subcategories A1, A2 and A3
+        with the associated aircraft classes, mass limits of 250 grams, 4 kilograms and
+        25 kilograms, minimum distance of 30 metres in A2 reduced to 5 metres with
+        low-speed mode activated, 150 metres distance in A3, height limit of 120 metres above ground,
+        obligation of remote identification with limited exceptions:
+        <a href="https://easa.europa.eu/en/domains/civil-drones-rpas/open-category-civil-drones" rel="noopener" target="_blank">easa.europa.eu, Open Category</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>20 August 2026</strong> · First published</li>
+    </ul>
+<!-- historie:ende -->
+
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="../assets/ratgeber/flight-controller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Eight thousand decisions per second</div>
+          <div class="rg-teaser">The flight controller is the only component on the copter that moves nothing and still
+          decides everything. What really happens on this board, which datasheet figure
+          counts and which one only looks good.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="../assets/ratgeber/videouebertragung-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">What your copter shows you</div>
+          <div class="rg-teaser">The video link from analogue to digital: DJI O4, Walksnail Avatar and HDZero compared,
+          what latency and bitrate really mean, how to extend range legally and what the
+          legal situation in Germany allows.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-funk-kommunikation.html">
+        <img src="../assets/ratgeber/funk-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">How you talk to your copter</div>
+          <div class="rg-teaser">What really happens between your thumbs and the motors: the RC link from ExpressLRS to
+          Crossfire, the numbers RSSI and LQ, the GPS principle and the antenna as the
+          most important component.</div>
+          <div class="rg-meta">Guide · Reading time approx. 20 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="index.html#neuigkeiten">News</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
