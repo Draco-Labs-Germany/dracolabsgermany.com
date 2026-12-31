@@ -144,8 +144,8 @@
       <p>Vibration ist kein Schönheitsfehler: Sie täuscht die Sensoren, heizt die Motoren und kann einen
       Copter ungewollt steigen lassen.  Du musst sie aber nicht erraten, denn <strong>der Flight Controller
       misst sie bei jedem Flug mit</strong>.  Entscheidend ist die Frequenz: Was <strong>mit der Drehzahl
-      wandert</strong>, kommt vom Antrieb.  Was <strong>immer an derselben Stelle</strong> steht, ist ein Teil
-      des Rahmens oder etwas Loses.  Abgestellt wird in fester Reihenfolge: erst befestigen, dann Propeller
+      wandert</strong>, kommt vom Antrieb.  Was <strong>immer an derselben Stelle</strong> steht, ist die
+      Eigenschwingung eines Bauteils oder etwas Loses.  Abgestellt wird in fester Reihenfolge: erst befestigen, dann Propeller
       und Motoren in Ordnung bringen, dann den Rahmen, danach dämpfen.  <strong>Filter kommen zuletzt</strong>,
       und manche Störung kann kein Filter entfernen.</p>
     </div>
@@ -186,7 +186,7 @@
     </table>
     <p>Der zweite Wert ist ein Zähler, und er steigt jedes Mal, wenn ein Beschleunigungssensor an seine Grenze von 16&nbsp;g stößt, also an das 16-Fache der Erdbeschleunigung.  Man nennt das Übersteuern (Fachwort: Clipping).  Im Idealfall steht der Zähler nach dem Flug auf null.  Werte unter 100 gelten als vertretbar, vor allem nach harten Landungen, eine stetig steigende Zahl zeigt dagegen ein ernstes Problem<sup><a href="#q1">1</a></sup>.</p>
     <p><strong>Sieh dir diesen Zähler zuerst an.</strong>  ArduPilot empfiehlt genau diese Reihenfolge<sup><a href="#q1">1</a></sup>, und sie ist leicht zu begründen: Ein übersteuerter Sensor liefert keine Messwerte mehr, die man auswerten könnte.</p>
-    <p>Betaflight kennt keine solche Tabelle, dort arbeitest du mit dem Kreiselsignal und seinem Frequenzbild, um das es in den nächsten Kapiteln geht.  Die Grenzwerte oben gelten für die Auswertung von ArduPilot, und als Schwelle solltest du sie nicht auf andere Software übertragen.</p>
+    <p>Für Betaflight haben wir keine vergleichbare Tabelle gefunden, dort arbeitest du mit dem Kreiselsignal und seinem Frequenzbild, um das es in den nächsten Kapiteln geht.  Die Grenzwerte oben gelten für die Auswertung von ArduPilot, und als Schwelle solltest du sie nicht auf andere Software übertragen.</p>
 
     <h2 id="k3">3. Jede Quelle hat ihre Frequenz</h2>
 <!-- bild:start vibrationen-frequenzen -->
@@ -195,46 +195,46 @@
     <p><strong>Die Drehfrequenz.</strong>  Teile die Drehzahl je Minute durch 60, mehr ist nicht nötig.  Nehmen wir einen angenommenen Copter mit 13-Zoll-Propellern, der im Schwebeflug 5.000&nbsp;Umdrehungen je Minute dreht: Seine Drehfrequenz liegt bei rund 83&nbsp;Hz (unsere Rechnung).  Mit dieser Frequenz rüttelt alles, was einmal je Umdrehung passiert, vor allem eine Unwucht.</p>
     <p><strong>Die Blattfolgefrequenz.</strong>  Multipliziere die Drehfrequenz mit der Zahl der Blätter: Bei zwei Blättern sind das in unserem Beispiel rund 167&nbsp;Hz, bei drei Blättern 250&nbsp;Hz (unsere Rechnung).  Sie entsteht, weil jedes Blatt beim Überstreichen des Auslegers einen Stoß erzeugt.  ArduPilot nennt die Spitze bei dieser Frequenz ein häufiges Merkmal der Auswertung<sup><a href="#q5">5</a></sup>.</p>
     <p>Zur Einordnung zwei Werte aus der Praxis: Die Motorfrequenz liegt laut ArduPilot bei kleineren Coptern oft um 200&nbsp;Hz und bei großen um 100&nbsp;Hz<sup><a href="#q5">5</a></sup>.  Große Propeller drehen langsamer, deshalb liegt ihre Störung tiefer, und das ist kein Vorteil, denn je tiefer die Störung liegt, desto näher rückt sie an die Bewegungen heran, die der Regler zum Fliegen braucht.</p>
-    <p>Zu beiden Frequenzen gehören Vielfache, die Oberwellen.  Ein Kerbfilter, der der Motordrehzahl folgt, deckt bei Betaflight in der Voreinstellung die ersten drei davon ab<sup><a href="#q6">6</a></sup>.</p>
-    <p>Alles, was nicht zu diesen Zahlen passt, kommt aus einer anderen Quelle.  Genau darin liegt der Wert der kleinen Rechnung: Du weißt vorher, wo der Antrieb stehen <em>muss</em>, und erkennst den Rest als Fremdkörper.</p>
+    <p>Eine Störung zeigt sich außerdem oft beim Doppelten und Dreifachen ihrer Grundfrequenz.  Betaflight filtert deshalb in der Voreinstellung je Motor drei Frequenzen: die Drehfrequenz selbst, ihr Doppeltes und ihr Dreifaches<sup><a href="#q6">6</a></sup>.</p>
+    <p>Was nicht zu diesen Zahlen passt, kommt meist aus einer anderen Quelle, eine Ausnahme beschreibt Kapitel&nbsp;12.  Genau darin liegt der Wert der kleinen Rechnung: Du weißt vorher, wo der Antrieb stehen <em>muss</em>, und erkennst den Rest als Fremdkörper.</p>
 
     <h2 id="k4">4. So zeichnest du richtig auf</h2>
 <!-- bild:start vibrationen-aufzeichnen -->
 <!-- bild:ende vibrationen-aufzeichnen -->
     <p>Für ein Frequenzbild muss der Flight Controller schnell genug mitschreiben.  Die Grenze ist hart: Eine Auswertung zeigt keine Frequenz oberhalb der halben Abtastrate<sup><a href="#q5">5</a></sup>.  Wer 1.000-mal je Sekunde aufzeichnet, sieht also höchstens bis 500&nbsp;Hz.</p>
-    <p><strong>Betaflight.</strong>  Die Aufzeichnung heißt Blackbox.  Für eine genaue Auswertung empfiehlt die Dokumentation 2&nbsp;Kilohertz, für den allgemeinen Gebrauch reicht 1&nbsp;Kilohertz.  Bei der niedrigsten Rate erkennst du grobe Fehler, aber keine Vibration mehr<sup><a href="#q7">7</a></sup>.  Mit 2&nbsp;Kilohertz werden Schwingungen bis 1&nbsp;Kilohertz sichtbar<sup><a href="#q8">8</a></sup>.  Das Spektrum zeigt der Blackbox Explorer, das Auswerteprogramm von Betaflight, wahlweise auch über der Gasstellung<sup><a href="#q8">8</a></sup>.</p>
+    <p><strong>Betaflight.</strong>  Die Aufzeichnung heißt Blackbox.  Für eine genaue Auswertung empfiehlt die Dokumentation 2&nbsp;Kilohertz, für den allgemeinen Gebrauch reicht 1&nbsp;Kilohertz.  Bei der niedrigsten Rate erkennst du grobe Fehler, aber keine Vibration mehr<sup><a href="#q7">7</a></sup>.  Mit 2&nbsp;Kilohertz werden Schwingungen bis 1&nbsp;Kilohertz sichtbar<sup><a href="#q8">8</a></sup>.  Ausgewertet wird das Log in der Betaflight App, in der das frühere Einzelprogramm Blackbox Explorer aufgegangen ist<sup><a href="#q7">7</a></sup>.  Dort lässt sich das Spektrum auch über der Gasstellung anzeigen<sup><a href="#q8">8</a></sup>.</p>
     <p><strong>ArduPilot.</strong>  Ab Firmware 4.5 lassen sich auf Autopiloten mit H7-Prozessor die Rohdaten des Sensors direkt mitschreiben<sup><a href="#q9">9</a></sup>.  Auf anderen Geräten sammelt der sogenannte Batch Sampler kurze Pakete schneller Messungen<sup><a href="#q5">5</a></sup>.  Beide Logs liest das Webwerkzeug Filter Review und zeichnet daraus das Spektrum vor und nach den Filtern<sup><a href="#q10">10</a></sup>.</p>
     <p><strong>PX4.</strong>  Hier lädst du das Log in den Webdienst Flight Review.  Einen Teil der Diagramme bekommst du nur, wenn vorher das schnelle Aufzeichnungsprofil eingeschaltet war<sup><a href="#q4">4</a></sup>.</p>
     <h3>Der Testflug</h3>
-    <p>Ein sanfter Schwebeflug reicht nicht.  ArduPilot verlangt für die Vibrationswerte einen normalen Flug von einigen Minuten<sup><a href="#q1">1</a></sup> und für die Rohdaten mindestens 30&nbsp;Sekunden mit normalen Manövern<sup><a href="#q9">9</a></sup>.  Fliege zusätzlich einen Abschnitt, in dem du das Gas langsam vom Schweben bis zur höheren Leistung steigerst.  Er macht im nächsten Kapitel den Unterschied zwischen Raten und Ablesen.</p>
-    <p>Vergleiche später nur Logs, die ungefähr gleich lang sind.  Im Blackbox Explorer sieht ein langes Log allein wegen seiner Länge unruhiger aus als ein kurzes<sup><a href="#q8">8</a></sup>.  Und schalte die schnelle Aufzeichnung danach wieder ab, denn sie erzeugt sehr große Dateien<sup><a href="#q9">9</a></sup>.</p>
+    <p>Ein sanfter Schwebeflug reicht nicht.  ArduPilot verlangt für die Vibrationswerte einen normalen Flug von einigen Minuten<sup><a href="#q1">1</a></sup> und für die Rohdaten einen normalen Flug von mindestens 30&nbsp;Sekunden<sup><a href="#q9">9</a></sup>.  Fliege zusätzlich einen Abschnitt, in dem du das Gas langsam vom Schweben bis zur höheren Leistung steigerst.  Er macht im nächsten Kapitel den Unterschied zwischen Raten und Ablesen.</p>
+    <p>Vergleiche später nur Logs, die ungefähr gleich lang sind.  In der Auswertung von Betaflight sieht ein langes Log allein wegen seiner Länge unruhiger aus als ein kurzes<sup><a href="#q8">8</a></sup>.  Und schalte die schnelle Aufzeichnung danach wieder ab, denn sie erzeugt sehr große Dateien<sup><a href="#q9">9</a></sup>.</p>
 
     <h2 id="k5">5. Das Spektrum lesen: wandert es mit?</h2>
 <!-- bild:start vibrationen-spektrum -->
 <!-- bild:ende vibrationen-spektrum -->
     <p>Ein Spektrum zeigt auf der waagerechten Achse die Frequenz und nach oben die Stärke.  Jede Spitze ist eine Schwingung.  Die wichtigste Frage an jede Spitze lautet: <strong>Wandert sie, wenn du mehr Gas gibst?</strong></p>
-    <p><strong>Sie wandert mit.</strong>  Dann hängt sie an der Drehzahl und kommt von Propeller oder Motor.  Liegt sie bei der Drehfrequenz, denke zuerst an Unwucht.  Liegt sie bei der Blattfolgefrequenz, ist es überwiegend der Luftstoß der Blätter über dem Ausleger.</p>
+    <p><strong>Sie wandert mit.</strong>  Dann hängt sie an der Drehzahl und kommt von Propeller oder Motor.  Liegt sie bei der Drehfrequenz, denke zuerst an Unwucht, denn deren Kraft läuft genau einmal je Umdrehung um<sup><a href="#q11">11</a></sup>.  Liegt sie bei der Blattfolgefrequenz, denke an die Blätter, die über den Ausleger streichen<sup><a href="#q5">5</a></sup>.</p>
     <p><strong>Sie bleibt stehen.</strong>  Dann schwingt ein Bauteil mit seiner eigenen Frequenz.  Betaflight beschreibt Resonanzen von Rahmen oder Propeller als kräftige Linien mit fester Frequenz<sup><a href="#q6">6</a></sup>.  In der Darstellung über der Gasstellung ist der Unterschied besonders gut zu sehen: Der Antrieb zieht schräge Linien, eine Resonanz eine senkrechte oder waagerechte, je nachdem, wie das Programm die Achsen legt.</p>
     <p><strong>Es ist gar keine Spitze, sondern ein breiter Teppich.</strong>  Raue Lager, Wind und Verwirbelung erzeugen kein sauberes Einzelsignal.  Betaflight nennt genau diese drei als Rest, den ein Drehzahlfilter nicht entfernt<sup><a href="#q6">6</a></sup>.</p>
-    <p>Ein gutes Beispiel liefert PX4.  Dort zeigt ein Log eine einzelne Spitze nahe 50&nbsp;Hz, und die Ursache war ein loses Landegestell<sup><a href="#q4">4</a></sup>.  Die Frequenz lag so tief, dass der voreingestellte Filter bei 80&nbsp;Hz sie nicht erfasst hätte<sup><a href="#q4">4</a></sup>.  Eine Schraube war hier die richtige Antwort, kein Parameter.</p>
+    <p>Ein gutes Beispiel liefert PX4.  Dort zeigt ein Log eine einzelne Spitze nahe 50&nbsp;Hz, und die Ursache war ein loses Landegestell<sup><a href="#q4">4</a></sup>.  Die Frequenz lag so tief, dass der voreingestellte Filter bei 80&nbsp;Hz sie nicht erfasst hätte<sup><a href="#q4">4</a></sup>.  Gegen ein loses Bauteil hilft Festziehen, kein Parameter.</p>
     <table>
       <tr><th>Was du siehst</th><th>Wahrscheinliche Ursache</th><th>Weiter bei</th></tr>
       <tr><td>Spitze bei der Drehfrequenz, wandert mit dem Gas</td><td>Unwucht von Propeller oder Motor, krummer Adapter</td><td>Kapitel&nbsp;7 und&nbsp;8</td></tr>
       <tr><td>Spitze bei Drehfrequenz mal Blattzahl, wandert mit</td><td>Blätter streichen über die Ausleger</td><td>Kapitel&nbsp;7</td></tr>
-      <tr><td>Spitze mit fester Frequenz</td><td>Resonanz von Arm, Rahmen oder Anbauteil</td><td>Kapitel&nbsp;9 und&nbsp;10</td></tr>
+      <tr><td>Spitze mit fester Frequenz</td><td>Resonanz von Arm, Rahmen, Anbauteil, seltener vom Propeller selbst</td><td>Kapitel&nbsp;9 und&nbsp;10</td></tr>
       <tr><td>Wandernde Spitze wird an einer Stelle plötzlich stark</td><td>Antrieb trifft die Eigenfrequenz eines Bauteils</td><td>Kapitel&nbsp;9</td></tr>
       <tr><td>Breites Rauschen ohne klare Spitze</td><td>raue Lager, Wind, Verwirbelung</td><td>Kapitel&nbsp;8</td></tr>
     </table>
     <h3>Ein Beispiel von vorn bis hinten</h3>
-    <p>Nehmen wir an, das Log unseres 13-Zoll-Copters zeigt drei Spitzen: bei 83, 120 und 167&nbsp;Hz.  Gerechnet haben wir vorher 83&nbsp;Hz für die Drehfrequenz und 167&nbsp;Hz für die Blattfolge.  Zwei der drei Spitzen gehören also zum Antrieb, während die dritte zu keiner der beiden Zahlen passt.</p>
+    <p>Nehmen wir an, das Log des angenommenen 13-Zoll-Copters zeigt drei Spitzen: bei 83, 120 und 167&nbsp;Hz.  Gerechnet haben wir vorher 83&nbsp;Hz für die Drehfrequenz und 167&nbsp;Hz für die Blattfolge.  Zwei der drei Spitzen gehören also zum Antrieb, während die dritte zu keiner der beiden Zahlen passt.</p>
     <p>Im Abschnitt mit steigendem Gas verschieben sich die erste und die letzte Spitze gemeinsam nach oben.  Die mittlere bleibt bei 120&nbsp;Hz stehen und wird besonders stark, sobald die Drehfrequenz dort ankommt.  Das geschieht bei 7.200&nbsp;Umdrehungen je Minute (unsere Rechnung).  Damit ist der Fall klar: Irgendein Bauteil hat seine Eigenfrequenz bei 120&nbsp;Hz, und der Antrieb trifft sie beim Steigen.</p>
-    <p>Gesucht wird jetzt kein Propeller, sondern ein Arm, ein Mast oder ein Halter.  Du klopfst die Teile der Reihe nach ab, ziehst nach, was locker ist, und fliegst denselben Test noch einmal.</p>
+    <p>Gesucht wird jetzt zuerst ein Arm, ein Mast oder ein Halter, und erst danach ein Propeller, der selbst schwingt.  Du klopfst die Teile der Reihe nach ab, ziehst nach, was locker ist, und fliegst denselben Test noch einmal.</p>
     <p>Die Tabelle ist eine Suchhilfe, kein Urteil.  PX4 weist ausdrücklich darauf hin, dass sich eine Quelle oder die Mischung mehrerer Quellen oft nicht allein aus dem Log bestimmen lässt<sup><a href="#q4">4</a></sup>.  Dann hilft nur, den Copter in die Hand zu nehmen.</p>
 
     <h2 id="k6">6. Die Achse als zweiter Hinweis</h2>
 <!-- bild:start vibrationen-achsen -->
 <!-- bild:ende vibrationen-achsen -->
-    <p>ArduPilot gibt die Vibration für drei Achsen aus: X nach vorn, Y zur Seite, Z nach oben.  Schon das Verhältnis der drei Werte grenzt die Suche ein, ganz ohne Spektrum.</p>
+    <p>ArduPilot gibt die Vibration für drei Achsen aus: X in Flugrichtung, Y zur Seite, Z in der Hochachse.  Schon das Verhältnis der drei Werte grenzt die Suche ein, ganz ohne Spektrum.</p>
     <ul>
       <li><strong>X und Y sind beide hoch:</strong> Motorlager oder Unwucht am Propeller, möglicherweise auch eine insgesamt zu schwache Dämpfung<sup><a href="#q1">1</a></sup>.</li>
       <li><strong>Nur X oder nur Y ist hoch:</strong> die Befestigung des Flight Controllers.  Vielleicht schlägt ein Kabel gegen die Platine oder hält sie fest<sup><a href="#q1">1</a></sup>.</li>
@@ -248,7 +248,7 @@
 <!-- bild:ende vibrationen-propeller -->
     <p>Warum schon ein kleiner Schaden so viel ausmacht, zeigt die Formel der Unwuchtkraft.  Sie ist das Produkt aus der überschüssigen Masse, ihrem Abstand zur Drehachse und dem Quadrat der Winkelgeschwindigkeit<sup><a href="#q11">11</a></sup>.  Das Quadrat ist der entscheidende Teil: Doppelte Drehzahl bedeutet vierfache Kraft.</p>
     <p>Rechnen wir unser Beispiel durch.  Fehlt an der Spitze eines 13-Zoll-Blattes ein Zehntelgramm, wirkt bei 5.000&nbsp;Umdrehungen je Minute eine umlaufende Kraft von rund 4,5&nbsp;Newton (unsere Rechnung).  Das entspricht dem Gewicht von etwa 460&nbsp;Gramm, das 83-mal je Sekunde im Kreis am Ausleger zerrt.  Bei doppelter Drehzahl wären es 18&nbsp;Newton (unsere Rechnung).</p>
-    <p>Dass das keine Theorie ist, haben Forscher der University of California in Berkeley gemessen.  Sie schnitten bei drei Multicoptern jeweils einem Propeller ein Stück der Spitze ab, beim größeren Propellertyp rund 40&nbsp;Milligramm.  Beim kleinsten Copter stieg der Ausschlag des Beschleunigungssensors durch den Schaden auf etwa das Dreifache<sup><a href="#q11">11</a></sup>.  Allein aus diesen Daten ließ sich sogar bestimmen, <em>welcher</em> Propeller beschädigt war<sup><a href="#q11">11</a></sup>.</p>
+    <p>Dass das keine Theorie ist, haben Forscher der University of California in Berkeley gemessen.  Sie schnitten bei drei Multicoptern jeweils einem Propeller ein Stück der Spitze ab, beim größeren Propellertyp rund 40&nbsp;Milligramm.  Beim kleinsten Copter stieg der Ausschlag des Beschleunigungssensors durch den Schaden auf etwa das Dreifache<sup><a href="#q11">11</a></sup>.  Zusammen mit den Befehlen an die Motoren ließ sich daraus sogar bestimmen, <em>welcher</em> Propeller beschädigt war<sup><a href="#q11">11</a></sup>.</p>
     <h3>Was die größte Quelle ist, hängt vom Zustand ab</h3>
     <p>Hier sind sich die Quellen nicht einig.  ArduPilot nennt als normalerweise größte Quelle die Blätter, die über die Ausleger streichen<sup><a href="#q12">12</a></sup>.  Eine Untersuchung an einem Versuchs-Tricopter nennt den ungleich verteilten Propeller und empfiehlt, erst den Propeller allein und danach die ganze Antriebseinheit zu wuchten<sup><a href="#q13">13</a></sup>.  Beides passt zusammen, wenn man die Fälle trennt: Den Luftstoß gibt es auch am perfekten Propeller, die Unwucht kommt bei einem fehlerhaften dazu.</p>
     <h3>Prüfen und wuchten</h3>
@@ -259,7 +259,7 @@
       <li><strong>Sitz prüfen.</strong>  Der Propeller muss mittig sitzen.  Bei APC zentriert allein der Adapterring, die Bohrung selbst soll dafür Übermaß haben<sup><a href="#q14">14</a></sup>.  Adapter müssen laut ArduPilot konzentrisch und sehr gerade sein<sup><a href="#q12">12</a></sup>.</li>
     </ol>
     <p>Wuchte nie an einem laufenden Propeller und bleibe beim Probelauf aus der Drehebene.  APC rät, jederzeit mit dem Versagen eines Propellers zu rechnen, besonders bei Vollgas am Boden<sup><a href="#q15">15</a></sup>.</p>
-    <p>Gegen den Luftstoß über dem Ausleger hilft Wuchten nicht.  Ihn gibt es auch bei einwandfreien Teilen, und verändern lässt er sich nur durch die Konstruktion.  Mehr zur Wahl des Propellers steht im <a href="ratgeber-propeller.html">Propeller-Ratgeber</a>.</p>
+    <p>Gegen den Luftstoß über dem Ausleger hilft Wuchten nicht.  Er entsteht auch bei einwandfreien Teilen.  Mehr zur Wahl des Propellers steht im <a href="ratgeber-propeller.html">Propeller-Ratgeber</a>.</p>
 
     <h2 id="k8">8. Motor und Lager</h2>
 <!-- bild:start vibrationen-motor -->
@@ -279,11 +279,11 @@
     <p>Jedes Bauteil hat eine Frequenz, mit der es von selbst schwingt, wenn man es anstößt: seine Eigenfrequenz.  Trifft der Antrieb genau diese Frequenz, schaukelt sich die Schwingung auf (Fachwort: Resonanz), und eine kleine Unwucht genügt für einen großen Ausschlag.</p>
     <p>Ein Ausleger ist mechanisch ein Balken, der auf einer Seite fest eingespannt ist und am anderen Ende eine Masse trägt, den Motor.  Für diesen Fall gibt es eine einfache Näherungsformel<sup><a href="#q17">17</a></sup>.  Vier Größen stehen darin: die Steifigkeit des Werkstoffs, die Form des Querschnitts, die Masse am Ende und die Länge.  Drei Folgerungen genügen für die Praxis:</p>
     <ul>
-      <li><strong>Länge wirkt am stärksten.</strong>  Ein um zehn Prozent kürzerer Arm schwingt rund 17&nbsp;Prozent höher (unsere Rechnung).</li>
+      <li><strong>Länge wirkt stark.</strong>  Ein um zehn Prozent kürzerer Arm schwingt rund 17&nbsp;Prozent höher (unsere Rechnung).</li>
       <li><strong>Schwere Motoren ziehen die Frequenz nach unten.</strong>  Verdoppelt sich die Masse am Ende, sinkt sie um rund 29&nbsp;Prozent (unsere Rechnung).</li>
       <li><strong>Mehr Steifigkeit hebt sie an.</strong>  Betaflight beschreibt dasselbe: Ein steiferer Arm verschiebt die Resonanz nach oben und schwächt sie zugleich ab, schwerere Motoren senken und verstärken sie<sup><a href="#q18">18</a></sup>.</li>
     </ul>
-    <p>Das Ziel ist, die Eigenfrequenz des Arms von der Drehfrequenz im Schwebeflug fernzuhalten, denn dort verbringt der Copter die meiste Zeit.  Die Formel rechnet allerdings mit einer völlig starren Einspannung.  In Wirklichkeit gibt jede Klemmung und jede Schraube ein wenig nach, und die echte Frequenz liegt deshalb tiefer als die gerechnete.</p>
+    <p>Das Ziel ist, die Eigenfrequenz des Arms von der Drehfrequenz im Schwebeflug fernzuhalten, denn dort verbringt der Copter die meiste Zeit.  Die Formel rechnet allerdings mit einer völlig starren Einspannung.  Eine echte Klemmung gibt ein wenig nach und verhält sich damit wie ein weniger steifer Arm.  Nimm das Ergebnis deshalb als obere Grenze.</p>
     <p>ArduPilot fasst die Anforderungen knapp zusammen: Biegsame Rahmen und vor allem biegsame Arme sind eine große Ursache ungleichmäßiger Vibration.  Arme aus Aluminium oder Carbon biegen und verdrehen sich weniger.  Die Verbindungen vom Motor zum Arm und vom Arm zur Mitte müssen fest sein, was bei Rohren aus Carbon manchmal ein Problem ist<sup><a href="#q12">12</a></sup>.</p>
     <h3>So prüfst du es am eigenen Copter</h3>
     <ol>
@@ -316,7 +316,7 @@
       <li>Erst <strong>darüber</strong> wird sie kleiner, und wirksam ist die Isolierung bei einem deutlich größeren Verhältnis.</li>
     </ul>
     <p>Für unser Beispiel mit 83&nbsp;Hz bedeutet das: Die Lagerung muss unterhalb von 59&nbsp;Hz schwingen, damit sie überhaupt hilft (unsere Rechnung).  Liegt sie bei einem Viertel der Störfrequenz, also bei rund 21&nbsp;Hz, kommen rechnerisch nur noch etwa 7&nbsp;Prozent an (unsere Rechnung für eine Feder ohne Dämpfung).  Große Copter mit langsamen Propellern sind deshalb schwerer zu entkoppeln als kleine.</p>
-    <p>Beliebig weich geht es trotzdem nicht, denn eine weiche Lagerung wirkt wie ein Filter und verzögert das Signal<sup><a href="#q23">23</a></sup>.  Und die Platine soll sich nicht weiter bewegen können, als die Vibration ausschlägt<sup><a href="#q12">12</a></sup>, sonst misst der Sensor die Bewegung der Aufhängung statt der des Copters.</p>
+    <p>Beliebig weich geht es trotzdem nicht, denn eine weiche Lagerung wirkt wie ein Filter und verzögert das Signal<sup><a href="#q23">23</a></sup>.  Mehr Spielraum, als die Vibration ausschlägt, braucht die Platine laut ArduPilot nicht, und er bringt ihr auch nichts<sup><a href="#q12">12</a></sup>.</p>
     <h3>Vier Fehler, die eine gute Dämpfung zunichtemachen</h3>
     <ul>
       <li><strong>Zu wenig Masse.</strong>  Fertige Dämpfer aus dem Handel sind laut ArduPilot meist für das Fünf- bis Zehnfache dessen gebaut, was ein üblicher Autopilot wiegt<sup><a href="#q12">12</a></sup>, und unter einer leichten Platine bleiben sie deshalb beinahe starr.  Abhilfe schafft eine gemeinsame Trägerplatte mit dem Empfänger, weil mehr Masse leichter zu dämpfen ist<sup><a href="#q12">12</a></sup>.</li>
@@ -324,7 +324,7 @@
       <li><strong>Festgezurrt.</strong>  Ein Klettband, das die Platine fest niederdrückt, hebt die Wirkung der Polster auf<sup><a href="#q12">12</a></sup>.</li>
       <li><strong>Schraube berührt die Bohrung.</strong>  Bei Gummipuffern in den Ecken muss sich die Platine in alle Richtungen frei bewegen lassen, sonst geht die Vibration direkt über die Schrauben<sup><a href="#q18">18</a></sup>.</li>
     </ul>
-    <p>Bewährt haben sich Quadrate von ein bis zwei Zentimetern aus Schaumstoff oder Gel an den vier Ecken<sup><a href="#q12">12</a></sup>.  Bei Gel zählt die Temperatur: Für das Produkt Moon Gel nennt ArduPilot Ausfälle oberhalb von 100&nbsp;Grad Fahrenheit, das sind rund 38&nbsp;Grad Celsius<sup><a href="#q12">12</a></sup>.  Unter einer dunklen Haube in der Sonne ist das schnell erreicht.</p>
+    <p>Bewährt haben sich Quadrate von ein bis zwei Zentimetern aus Schaumstoff oder Gel an den vier Ecken<sup><a href="#q12">12</a></sup>.  Bei Gel zählt die Temperatur: Für das Produkt Moon Gel nennt ArduPilot Ausfälle oberhalb von 100&nbsp;Grad Fahrenheit, das sind rund 38&nbsp;Grad Celsius<sup><a href="#q12">12</a></sup>.  Prüfe solche Polster im Sommer deshalb öfter.</p>
     <p>Ehrlich bleibt dabei: Wie stark ein bestimmter Puffer dämpft, weiß man vorher kaum.  Der Autor der Betaflight-Seite schreibt offen, dass belastbare Messdaten dazu fehlen<sup><a href="#q18">18</a></sup>.  Darum gehört nach jeder Änderung ein neuer Messflug dazu.</p>
 
     <h2 id="k12">12. Was Filter können und was nicht</h2>
@@ -351,7 +351,7 @@
       <li><strong>Dämpfung prüfen.</strong>  Bewegt sich die Platine frei?  Liegt ein Kabel an?</li>
       <li><strong>Erst jetzt an die Filter.</strong></li>
     </ol>
-    <p>Hebe das Log eines guten Fluges als Vergleichsgrundlage auf, denn Kurven desselben Copters lassen sich direkt miteinander vergleichen<sup><a href="#q4">4</a></sup>.  Steigt der Wert über Wochen langsam an, kündigt sich ein Lager oder ein loses Teil an, lange bevor etwas bricht.</p>
+    <p>Hebe das Log eines guten Fluges als Vergleichsgrundlage auf, denn Kurven desselben Copters lassen sich direkt miteinander vergleichen<sup><a href="#q4">4</a></sup>.  Steigt der Wert von Flug zu Flug, ist das ein guter Anlass, die Liste von vorn durchzugehen.</p>
     <p><strong>Wann du nicht mehr fliegen solltest:</strong> Der Zähler für Übersteuerung steigt während des Fluges stetig.  Oder die Werte liegen über 60&nbsp;m/s².  Oder ein Motor ist nach kurzem Flug zu heiß zum Anfassen<sup><a href="#q3">3</a></sup>.  PX4 zeigt Beispiele extremer Vibration mit dem klaren Hinweis, so nicht zu fliegen<sup><a href="#q4">4</a></sup>.</p>
     <p>Welche Bauteile zusammenpassen, zeigen die Teilelisten für den <a href="ratgeber-teileliste-10-zoll.html">10-Zöller</a> und den <a href="ratgeber-teileliste-13-build-1.html">13-Zöller</a>.  Und wenn du mit einem Log nicht weiterkommst, schreib uns über <a href="index.html#kontakt">das Kontaktformular</a>.</p>
 
@@ -373,11 +373,11 @@
         <a href="https://ardupilot.org/copter/docs/common-imu-batchsampling.html" rel="noopener" target="_blank">ardupilot.org, IMU Batch Sampler</a></li>
       <li id="q6">Betaflight, „DShot RPM Filtering“.  Kerbfilter auf die gemeldete Motordrehzahl, Restrauschen aus Lagern, Wind und Verwirbelung bleibt, Rahmen- und Propellerresonanzen als Linien mit fester Frequenz, Voraussetzungen für schwache Filterung:
         <a href="https://betaflight.com/docs/wiki/guides/current/DSHOT-RPM-Filtering" rel="noopener" target="_blank">betaflight.com, DShot RPM Filtering</a></li>
-      <li id="q7">Betaflight, „Black Box logging and usage“.  Aufgezeichnete Größen, empfohlene Aufzeichnungsrate von 2 kHz für genaue Auswertung, zu niedrige Raten zeigen Vibration nicht:
+      <li id="q7">Betaflight, „Black Box logging and usage“.  Aufgezeichnete Größen, Betrachter als Teil der Betaflight App, empfohlene Aufzeichnungsrate von 2 kHz für genaue Auswertung, zu niedrige Raten zeigen Vibration nicht:
         <a href="https://betaflight.com/docs/wiki/guides/current/Black-Box-logging-and-usage" rel="noopener" target="_blank">betaflight.com, Black Box logging</a></li>
-      <li id="q8">Oscar Liang, „Blackbox“.  Spektrumansicht im Blackbox Explorer, Darstellung Frequenz über Gas, 2 kHz Aufzeichnung für Vibration bis 1 kHz, Vergleich nur zwischen gleich langen Logs:
+      <li id="q8">Oscar Liang, „Blackbox“.  Spektrumansicht des Blackbox-Betrachters, Darstellung Frequenz über Gas, 2 kHz Aufzeichnung für Vibration bis 1 kHz, Vergleich nur zwischen gleich langen Logs:
         <a href="https://oscarliang.com/blackbox/" rel="noopener" target="_blank">oscarliang.com/blackbox</a></li>
-      <li id="q9">ArduPilot, „Raw IMU Logging for FFT Analysis“.  Rohdatenaufzeichnung ab Firmware 4.5 auf H7-Autopiloten, Testflug von mindestens 30 Sekunden mit normalen Manövern, sehr große Logs:
+      <li id="q9">ArduPilot, „Raw IMU Logging for FFT Analysis“.  Rohdatenaufzeichnung ab Firmware 4.5 auf H7-Autopiloten, normaler Testflug von mindestens 30 Sekunden, sehr große Logs:
         <a href="https://ardupilot.org/copter/docs/common-raw-imu-logging.html" rel="noopener" target="_blank">ardupilot.org, Raw IMU Logging</a></li>
       <li id="q10">ArduPilot, „Filter Review Tool“.  Webwerkzeug, das aus einem Log das Störspektrum vor und nach den Filtern zeichnet:
         <a href="https://firmware.ardupilot.org/Tools/WebTools/FilterReview/" rel="noopener" target="_blank">firmware.ardupilot.org, Filter Review</a></li>
