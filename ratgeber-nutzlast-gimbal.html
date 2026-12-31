@@ -44,7 +44,7 @@
   "description": "Nutzlast- und Gimbal-Ratgeber für FPV- und Long-Range-Copter: Leistungsbedarf, Schwerpunkt, Vibrationsdämpfung, 2 gegen 3 Achsen, elektronische Stabilisierung und die rechtlichen Grenzen.",
   "image": "https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg",
   "datePublished": "2026-11-20",
-  "dateModified": "2026-11-21",
+  "dateModified": "2026-12-31",
   "author": { "@type": "Organization", "name": "Draco Labs Germany" },
   "publisher": {
     "@type": "Organization",
@@ -751,8 +751,8 @@
 
     <p><strong>Weg zwei: der Gimbal regelt selbst, der Flight Controller richtet ihn nur aus.</strong>
     Das ist die heute übliche Bauart und der Grund, warum ein Protokoll gebraucht wird.  MAVLink
-    trennt dafür zwei Rollen.  Das <em>Gimbal Device</em> ist „die eigentliche Hardware und
-    Low-Level-Software".  Der <em>Gimbal Manager</em> ist die Software, die „Befehle aus mehreren
+    trennt dafür zwei Rollen.  Das <em>Gimbal Device</em> ist „das eigentliche Gimbal-Gerät, Hardware und
+    Software".  Der <em>Gimbal Manager</em> ist die Software, die „Befehle aus mehreren
     Quellen entflicht und die Fähigkeiten des Geräts abstrahiert".<sup><a href="#q24">23</a></sup>
     Der Manager hat dabei „eine 1:1-Beziehung zu einem bestimmten Gimbal Device und ist die einzige
     Partei im MAVLink-Netz, die dieses Gerät direkt kommandieren
@@ -974,7 +974,8 @@
       <li id="q17">Gyroflow.  Stabilisierung mit Bewegungsdaten aus Gyroskop und optional
         Beschleunigungssensor, Rolling-Shutter-Korrektur, adaptiver dynamischer Beschnitt mit
         Zoomgrenze, Bewegungsdaten wahlweise aus dem Flight Controller:
-        <a href="https://gyroflow.xyz/" rel="noopener" target="_blank">gyroflow.xyz</a></li>
+        <a href="https://gyroflow.xyz/" rel="noopener" target="_blank">gyroflow.xyz</a> ·
+        <a href="https://github.com/gyroflow/gyroflow#readme" rel="noopener" target="_blank">Projektbeschreibung auf GitHub</a></li>
       <li id="q19">Teledyne Vision Solutions, „Global Shutter Imaging".  Rolling-Shutter-Sensoren
         lesen jeweils nur eine Zeile aus, das Objekt bewegt sich zwischenzeitlich; Global Shutter
         startet und stoppt die Belichtung aller Pixel gleichzeitig:
@@ -1027,6 +1028,7 @@
 <!-- historie:start -->
     <h2>Änderungshistorie</h2>
     <ul class="muted historie">
+      <li><strong>31.12.2026</strong> · Kapitel 9: Definition des Gimbal Device nach dem Wortlaut der Quelle; Quelle 17 um die Projektbeschreibung ergänzt</li>
       <li><strong>21.11.2026</strong> · Wissensvideo-Serie ergänzt</li>
       <li><strong>20.11.2026</strong> · Verweis auf den neu erschienenen Kamerasysteme-Ratgeber verlinkt</li>
       <li><strong>20.11.2026</strong> · Erstveröffentlichung</li>

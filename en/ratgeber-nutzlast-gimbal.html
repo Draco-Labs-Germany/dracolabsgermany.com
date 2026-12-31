@@ -21,7 +21,7 @@
 <meta property="og:title" content="What the copter can carry: payload and image stabilisation">
 <meta property="og:description" content="What a gimbal costs in weight, current and build height, why the third axis is the most expensive one and when a fixed mount with damping delivers the better image.">
 <meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-nutzlast-gimbal.html">
-<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/en/nutzlast-gimbal-hook.jpg">
 <meta property="og:site_name" content="Draco Labs Germany">
 <meta property="og:locale" content="en_GB">
 
@@ -29,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What the copter can carry: payload and image stabilisation">
 <meta name="twitter:description" content="Gimbal or electronic stabilisation? Weight, current, field of view and the law, with sourced figures.">
-<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/en/nutzlast-gimbal-hook.jpg">
 
 <link rel="icon" type="image/png" href="../assets/emblem.png">
 <link rel="stylesheet" href="../style.css">
@@ -42,7 +42,7 @@
   "@type": "Article",
   "headline": "What the copter can carry: payload, sensors and image stabilisation",
   "description": "Payload and gimbal guide for FPV and long-range copters: power demand, centre of gravity, vibration damping, 2 versus 3 axes, electronic stabilisation and the legal limits.",
-  "image": "https://dracolabsgermany.com/assets/ratgeber/nutzlast-gimbal-hook.jpg",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/en/nutzlast-gimbal-hook.jpg",
   "datePublished": "2026-11-20",
   "dateModified": "2026-11-21",
   "author": { "@type": "Organization", "name": "Draco Labs Germany" },
@@ -329,8 +329,8 @@
 
     <p>The frequencies can be named. The flight software Betaflight derives the fundamental frequency
     from the motor speed by dividing the revolutions per minute by 60.
-    In addition it filters its harmonics: by default twelve notch filters run per axis, covering "the first three
-    harmonics of the noise signature of each motor".<sup><a href="#q6">6</a></sup> On a
+    In addition it filters its harmonics: by default twelve notch filters run per axis, covering "the first 3
+    harmonics of each motor's noise signature".<sup><a href="#q6">6</a></sup> On a
     copter whose motors run at around 5,000&nbsp;revolutions per minute in hover, the
     fundamental frequency is therefore around 83&nbsp;Hz (our calculation: 5,000&nbsp;÷&nbsp;60). A
     three-blade propeller beats the air three times per revolution, so the so-called blade pass frequency
@@ -362,10 +362,10 @@
     <p>Vibration can be measured, and before it ruins the image. The flight controller
     already measures it, because its own attitude control suffers from it. ArduPilot gives
     clear limits for this: values <strong>below 30&nbsp;m/s²</strong> are "normally acceptable",
-    above that problems occur, and <strong>above 60&nbsp;m/s²</strong> there are "almost always
+    above that problems occur, and <strong>above 60&nbsp;m/s²</strong> there are "nearly always […]
     problems" with position or altitude hold.<sup><a href="#q7">7</a></sup> In addition the
     software counts so-called clipping events, in which the accelerometer runs into its
-    limit. Zero is ideal, "low numbers (below 100)" are still considered
+    limit. Zero is ideal, "low numbers (&lt;100)" are still considered
     fine.<sup><a href="#q7">7</a></sup> These values apply to the flight controller, not to the
     camera, but they are the best indicator available: a copter whose FC sits cleanly also offers
     usable conditions for the camera.</p>
@@ -380,11 +380,11 @@
 
     <p>The decisive relationship is therefore <strong>the match between the damping material
     and the mass it is supposed to carry</strong>. The documentation explicitly points out
-    that "the amount and type of damping medium must be carefully matched to the weight (the mass) of the
-    part to be isolated".<sup><a href="#q8">8</a></sup> And it names a
-    trap for everyone who buys ready-made dampers. To work optimally, "practically all
-    off-the-shelf solutions are designed for an isolated mass that weighs at least five to
-    ten times as much as an average autopilot".<sup><a href="#q8">8</a></sup> Ready-made rubber mounts from the model shop are therefore
+    that "the amount and type of damping medium needs to be carefully matched to the weight (mass) of the
+    item we are trying to isolate".<sup><a href="#q8">8</a></sup> And it names a
+    trap for everyone who buys ready-made dampers. To work optimally, "virtually all
+    off the shelf solutions […] are designed for an isolated mass that would weigh at least 5 to
+    10 times what an average autopilot weighs".<sup><a href="#q8">8</a></sup> Ready-made rubber mounts from the model shop are therefore
     almost always intended for heavier loads than those put on them, and so they work
     in the wrong range.</p>
 
@@ -392,7 +392,7 @@
     damping platforms, O-ring suspensions and foam earplugs as practicable solutions.
     For gels it warns of failure through heat.<sup><a href="#q8">8</a></sup> And it contains
     an inconspicuous but useful note: you should make sure that a
-    strap "does not hold the component down so tightly that it impairs the damping effect of the
+    strap "does not hold down the controller so securely that it interferes with the damping of the
     pads".<sup><a href="#q8">8</a></sup> Exactly that happens regularly: mounted with clean
     damping, then pulled tight with a hook-and-loop strap, which bridges the damping.</p>
 
@@ -417,7 +417,7 @@
     (technical term: brushless gimbal), that is without a gearbox between motor and axis.</p>
 
     <p>BaseCam Electronics, maker of the widely used gimbal controller SimpleBGC, describes the
-    principle like this: each axis of rotation runs "through the centre of gravity of the system of camera and frame" and is
+    principle like this: each axis of rotation runs "through the center of gravity (CG) of the 'Camera + frame' system" and is
     rigidly connected to the motor.<sup><a href="#q9">9</a></sup> This sentence is the most important
     design rule of all. <strong>A gimbal has to be balanced</strong>, in such a way
     that the camera stays put by itself in every position. If it is not, the motor has to
@@ -434,9 +434,9 @@
     the control loop mechanically.</p>
 
     <p>Two advantages inherent in the design follow from this. First, in direct drive there is "no
-    backlash of the kind inherent in gears or belts"<sup><a href="#q9">9</a></sup> A
+    backlash inherent gears or belts"<sup><a href="#q9">9</a></sup> A
     geared gimbal always has a breakaway torque and a reversal backlash, and both are visible in the image.
-    Second, according to the manufacturer this design needs "no complex and expensive high-resolution
+    Second, according to the manufacturer this design needs "no […] complex and expensive high-definition
     encoders for each axis", because the small sensor board on the camera platform
     is sufficient.<sup><a href="#q9">9</a></sup> That explains why usable gimbals have become
     affordable at all. In the top class encoders are fitted anyway, because they improve the
@@ -485,18 +485,18 @@
     <p>This classification is built into the open standards themselves. MAVLink is the common
     protocol through which almost all flight controllers talk to accessories and the ground station. Its
     specification lists the axes as separately <em>optional</em> capabilities of a gimbal.
-    Dedicated flags indicate whether a device supports "rotating around the roll axis", "around the pitch axis" or "around the
+    Dedicated flags indicate whether a device supports "rotating around roll axis", "around pitch axis" or "around
     yaw axis".<sup><a href="#q11">11</a></sup> A gimbal with two axes is therefore
     not an incomplete device but an intended design.</p>
 
     <p>It becomes even clearer when looking at how a gimbal is <em>controlled</em>. The
     central command in ArduPilot is called <code>MAV_CMD_DO_GIMBAL_MANAGER_PITCHYAW</code> and moves
-    the gimbal "to desired pitch/yaw angles or rates".<sup><a href="#q12">12</a></sup> The
+    the gimbal "to a desired pitch and yaw angle or […] at a desired rate".<sup><a href="#q12">12</a></sup> The
     roll axis does not appear in the name of this command at all, and that is no oversight: in the
     MAVLink specification, roll is defined as a <em>stabilisation</em> axis. The
-    corresponding flag describes holding the roll angle "at an absolute angle relative to the
-    horizon" and states explicitly: "this is generally the default
-    with a stabilising gimbal".<sup><a href="#q11">11</a></sup> The specification uses the same
+    corresponding flag describes holding the roll angle "to absolute angle relative to
+    horizon" and states explicitly: "This is generally the default
+    with a stabilizing gimbal".<sup><a href="#q11">11</a></sup> The specification uses the same
     wording for the pitch axis.<sup><a href="#q11">11</a></sup></p>
 
     <p><strong>Roll and pitch keep the image steady, the yaw axis points
@@ -542,9 +542,9 @@
     outputs. It shifts the output crop from frame to frame so that the movement
     drops out.</p>
 
-    <p>A sensor manufacturer describes it concisely: EIS "intelligently crops every single frame
-    on the basis of motion sensor data in order to reduce image shake".<sup><a href="#q15">15</a></sup>
-    The decisive clause is "on the basis of motion sensor data": modern EIS does not guess the
+    <p>A sensor manufacturer describes it concisely: EIS "intelligently crops each individual image
+    based on motion sensor data to reduce video blur".<sup><a href="#q15">15</a></sup>
+    The decisive clause is "based on motion sensor data": modern EIS does not guess the
     movement from the image content but reads it from a gyroscope. That way it
     also works where methods based on image content fail: with uniform surfaces, at
     night, with moving objects in the image.</p>
@@ -552,9 +552,9 @@
     <p>The price is always the same: <strong>field of view</strong>. What is reserved at the edge for the shift
     is no longer available as image. A study on
     gyroscope-based video stabilisation describes exactly this procedure: after the compensation
-    there are "black areas near the image borders", which can be "removed by
-    cropping". As a simple solution it suggests "choosing the crop factor larger than the
-    maximum expected image motion".<sup><a href="#q16">16</a></sup> The rougher the flight, the
+    there are "black areas near the frame borders", which can be "eliminated by
+    cropping". As a simple solution it suggests "to set the crop factor to be larger than the
+    maximum expected image movement".<sup><a href="#q16">16</a></sup> The rougher the flight, the
     more edge you have to sacrifice.</p>
 
     <p>Exactly this gives rise to the core trade-off of this guide. <strong>A gimbal costs
@@ -580,7 +580,7 @@
     device. The flight controller is named
     explicitly.<sup><a href="#q17">17</a></sup> This turns a blackbox recording, which many
     log for troubleshooting, into the data basis of the image stabilisation. These
-    tools also offer an "adaptive zoom level (dynamic cropping)" with an adjustable
+    tools also offer an "adaptive zoom (dynamic cropping)" with an adjustable
     limit<sup><a href="#q17">17</a></sup>, so they crop only as much as the respective passage
     needs.</p>
 
@@ -602,12 +602,12 @@
     <p>Almost all cameras in copters use CMOS sensors that read out the image line by line
     (technical term: rolling shutter). Teledyne Vision Solutions, a manufacturer of cameras for
     industrial machine vision, describes the consequence like this: such sensors "distort images
-    of moving objects because they only ever read out one line of their array at a time". By the time they
+    of moving objects because they only read out one line of their arrays at a time". By the time they
     read the next line, "the object has moved".<sup><a href="#q19">18</a></sup></p>
 
-    <p>The counterpart is called global shutter. It "starts and stops the
-    exposure of all pixels of an array simultaneously, electronically
-    controlled".<sup><a href="#q19">18</a></sup></p>
+    <p>The counterpart is called global shutter. It "starts and stops
+    exposure of all pixels in an array simultaneously, under electronic
+    control".<sup><a href="#q19">18</a></sup></p>
 
     <p>Why is this so relevant for copters? Because a vibrating copter moves the camera exactly
     during this line-by-line readout. Each image line is recorded from a minimally different
@@ -702,8 +702,8 @@
 
     <p><strong>Downward distance measurement.</strong> Laser and ultrasonic sensors report the
     distance to the ground to the flight controller. ArduPilot uses downward-facing
-    rangefinders "automatically in flight modes with altitude control, such as Altitude Hold, Loiter and
-    PosHold".<sup><a href="#q21">20</a></sup> Further applications are precision landing,
+    rangefinders "automatically […] in flight modes which have height control, such as Altitude Hold, Loiter and
+    PosHold Mode".<sup><a href="#q21">20</a></sup> Further applications are precision landing,
     terrain following and obstacle avoidance. Depending on the device, the connection runs via I²C, analogue,
     serial interfaces or DroneCAN.<sup><a href="#q21">20</a></sup> For camera flights this
     is more than convenience: a copter that knows its height above ground keeps recording distances
@@ -711,16 +711,16 @@
 
     <p><strong>High-precision positioning.</strong> Normal GNSS is not enough for surveying. With
     two GNSS receivers the heading can be determined as well (technical term: moving
-    baseline), which according to ArduPilot "removes the need for a compass, which can suffer from
+    baseline), which according to ArduPilot "removes the need for a compass which may suffer from
     magnetic interference".<sup><a href="#q22">21</a></sup> On carbon frames with
     high motor currents in particular this is a real argument, see also our
     <a href="ratgeber-funk-kommunikation.html">guide to radio and GPS</a>. The requirement is
-    tangible: "Two antennas are required in any case", and they "must be at least
-    30&nbsp;cm apart on the aircraft".<sup><a href="#q22">21</a></sup> On a
+    tangible: "two antennas are required in each case", and they "must be separated by at least
+    30&nbsp;cm on the vehicle".<sup><a href="#q22">21</a></sup> On a
     13-inch copter that is a design task, not just a
     purchasing decision. As a check the documentation gives a clear criterion: the
     second receiver has to report fix type 6 (Fixed RTK). In addition, the reported distance between the
-    modules has to match the measured one "within 20&nbsp;per cent".<sup><a href="#q22">21</a></sup></p>
+    modules has to match the measured one "within 20%".<sup><a href="#q22">21</a></sup></p>
 
     <p>All three classes share one point that is easily overlooked during planning. They
     need not only space and current but also <strong>interfaces on the flight controller</strong>,
@@ -742,24 +742,24 @@
     <p><strong>Way one: the flight controller stabilises itself.</strong> With simple,
     servo-driven gimbals the flight software takes over the control and outputs angles as
     PWM signals. ArduPilot explicitly distinguishes this from the second design: it supports
-    "brushless direct-drive gimbals that have their own stabilisation controllers, and the
-    simpler servo-driven gimbals where ArduPilot takes over the
+    "brushless direct drive gimbals […] that have their own self-stabilization controllers and the
+    simpler servo-driven gimbals in which ArduPilot controls the
     stabilisation".<sup><a href="#q23">22</a></sup> The advantage is simplicity and price. The
     disadvantage is that the control quality depends on the computing time and the sensor position of the flight controller,
     which does not sit on the camera.</p>
 
     <p><strong>Way two: the gimbal controls itself, the flight controller only points it.</strong>
     This is the design common today and the reason why a protocol is needed. MAVLink
-    separates two roles for this. The <em>Gimbal Device</em> is "the actual hardware and
-    low-level software". The <em>Gimbal Manager</em> is the software that "untangles commands from several
-    sources and abstracts the capabilities of the device".<sup><a href="#q24">23</a></sup>
-    The manager has "a 1:1 relationship with a particular Gimbal Device and is the only
-    party in the MAVLink network that is allowed to command this device
-    directly".<sup><a href="#q24">23</a></sup></p>
+    separates two roles for this. The <em>Gimbal Device</em> is "the actual gimbal device, hardware and
+    software". The <em>Gimbal Manager</em> is "software to deconflict gimbal messages and commands from different
+    sources, and to abstract the capabilities of the Gimbal Device from gimbal users".<sup><a href="#q24">23</a></sup>
+    The manager has "a 1:1 relationship with a particular Gimbal Device, and is the only
+    party on the MAVLink network that is allowed to directly command that
+    device".<sup><a href="#q24">23</a></sup></p>
 
     <p>This separation sounds academic but solves a real problem: without it, the remote control
     and the ground station would send contradictory commands to the same gimbal at the same time. PX4
-    implements the same model and works "as a Gimbal Manager" that accepts high-level MAVLink
+    implements the same model and works "as the gimbal manager" that accepts high-level MAVLink
     commands and translates them for the device.<sup><a href="#q25">24</a></sup> Configuration
     is separated into input (where the commands come from: remote control, ground station or
     automatic switching) and output (how the gimbal is talked to).<sup><a href="#q25">24</a></sup></p>
@@ -776,8 +776,8 @@
     among other things, targeting modes that point at a geographic location
     (<code>MAV_CMD_DO_SET_ROI_LOCATION</code>) or follow another aircraft
     (<code>MAV_CMD_DO_SET_ROI_SYSID</code>).<sup><a href="#q12">12</a></sup> From version 4.5 the
-    software also switches "automatically to RC targeting mode as soon as the pilot moves a configured
-    roll/pitch/yaw input".<sup><a href="#q14">14</a></sup> For a camera that is to keep a
+    software also switches "automatically […] to RC Targeting Mode if the pilot moves any configured
+    Roll/Pitch/Yaw RC targeting inputs".<sup><a href="#q14">14</a></sup> For a camera that is to keep a
     fixed object in view during an automatic flight, this is the main reason
     for a protocol-capable gimbal.</p>
 
@@ -906,7 +906,7 @@
     inspection. All information is provided without guarantee. Where we have calculated instead of measured, it says so
     explicitly. The sources were retrieved in August 2026 and checked again in November 2026.</p>
 
-    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Passages quoted from sources were translated together with it and may differ in wording from the source.  The linked sources are authoritative.</p>
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Quotations from English-language sources are given in the wording of the source.  Quotations from German-language sources are our translation; the linked sources are authoritative.</p>
 
     <h2>Sources</h2>
     <ol class="muted quellen">
@@ -964,7 +964,7 @@
         <code>MNT1_ROLL_MAX</code> and the corresponding pitch and yaw parameters:
         <a href="https://ardupilot.org/copter/docs/common-mount-targeting.html" rel="noopener" target="_blank">ardupilot.org: Mount Targeting</a></li>
       <li id="q15">TDK InvenSense, "Image Stabilization". Distinction between optical and electronic
-        stabilisation; EIS "intelligently crops every single frame on the basis of
+        stabilisation; EIS "intelligently crops each individual image based on
         motion sensor data":
         <a href="https://www.invensense.tdk.com/en-us/image-stabilization" rel="noopener" target="_blank">invensense.tdk.com: Image Stabilization</a></li>
       <li id="q16">Sensors (MDPI) / PMC, "Gyroscope-Based Video Stabilization for Electro-Optical
@@ -975,7 +975,8 @@
       <li id="q17">Gyroflow. Stabilisation with motion data from a gyroscope and optionally an
         accelerometer, rolling shutter correction, adaptive dynamic cropping with
         zoom limit, motion data optionally from the flight controller:
-        <a href="https://gyroflow.xyz/" rel="noopener" target="_blank">gyroflow.xyz</a></li>
+        <a href="https://gyroflow.xyz/" rel="noopener" target="_blank">gyroflow.xyz</a> ·
+        <a href="https://github.com/gyroflow/gyroflow#readme" rel="noopener" target="_blank">project description on GitHub</a></li>
       <li id="q19">Teledyne Vision Solutions, "Global Shutter Imaging". Rolling shutter sensors
         read out only one line at a time, the object moves in the meantime; global shutter
         starts and stops the exposure of all pixels simultaneously:
@@ -1028,6 +1029,7 @@
 <!-- historie:start -->
     <h2>Change history</h2>
     <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Chapter 9: definition of the Gimbal Device according to the wording of the source; source 17 supplemented by the project description</li>
       <li><strong>21 November 2026</strong> · Knowledge video series added</li>
       <li><strong>20 November 2026</strong> · Reference to the newly published camera systems guide linked</li>
       <li><strong>20 November 2026</strong> · First publication</li>
@@ -1116,7 +1118,7 @@
     <h2>Read on</h2>
     <div class="rg-raster">
       <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
-        <img src="../assets/ratgeber/kamerasysteme-hook.jpg" alt=""
+        <img src="../assets/ratgeber/en/kamerasysteme-hook.jpg" alt=""
              width="1200" height="675" loading="lazy">
         <div class="rg-text">
           <div class="rg-titel">What the camera really measures</div>
@@ -1127,7 +1129,7 @@
         </div>
       </a>
       <a class="rg-kachel" href="ratgeber-carbon-frame.html">
-        <img src="../assets/ratgeber/carbon-frame-hook.jpg" alt=""
+        <img src="../assets/ratgeber/en/carbon-frame-hook.jpg" alt=""
              width="1200" height="675" loading="lazy">
         <div class="rg-text">
           <div class="rg-titel">From crude oil to FPV frame</div>
@@ -1137,7 +1139,7 @@
         </div>
       </a>
       <a class="rg-kachel" href="ratgeber-esc.html">
-        <img src="../assets/ratgeber/esc-hook.jpg" alt=""
+        <img src="../assets/ratgeber/en/esc-hook.jpg" alt=""
              width="1200" height="675" loading="lazy">
         <div class="rg-text">
           <div class="rg-titel">The muscle between battery and motor</div>
