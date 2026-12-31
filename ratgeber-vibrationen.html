@@ -177,6 +177,7 @@
 <!-- bild:start vibrationen-messwerte -->
 <!-- bild:ende vibrationen-messwerte -->
     <p>ArduPilot rechnet die Vibration während des Fluges aus und schreibt sie ins Log, also in die Flugaufzeichnung.  Dafür entfernt die Software zuerst die langsame Bewegung des Copters und bildet dann die Standardabweichung der Beschleunigung, getrennt für alle drei Achsen<sup><a href="#q1">1</a></sup>.  Die Standardabweichung sagt, wie stark die Werte um ihren Mittelwert streuen, und heraus kommt ein Wert in Metern je Sekunde zum Quadrat (m/s²).</p>
+    <div data-nosnippet>
     <table>
       <tr><th>Vibrationswert</th><th>Bedeutung laut ArduPilot</th></tr>
       <tr><td>unter 15&nbsp;m/s², Spitzen bis 30</td><td>übliches Bild eines gesunden Copters<sup><a href="#q1">1</a></sup></td></tr>
@@ -184,6 +185,7 @@
       <tr><td>über 30&nbsp;m/s²</td><td>Probleme sind möglich<sup><a href="#q1">1</a></sup></td></tr>
       <tr><td>über 60&nbsp;m/s²</td><td>fast immer Probleme beim Halten von Höhe und Position<sup><a href="#q1">1</a></sup></td></tr>
     </table>
+    </div>
     <p>Der zweite Wert ist ein Zähler, und er steigt jedes Mal, wenn ein Beschleunigungssensor an seine Grenze von 16&nbsp;g stößt, also an das 16-Fache der Erdbeschleunigung.  Man nennt das Übersteuern (Fachwort: Clipping).  Im Idealfall steht der Zähler nach dem Flug auf null.  Werte unter 100 gelten als vertretbar, vor allem nach harten Landungen, eine stetig steigende Zahl zeigt dagegen ein ernstes Problem<sup><a href="#q1">1</a></sup>.</p>
     <p><strong>Sieh dir diesen Zähler zuerst an.</strong>  ArduPilot empfiehlt genau diese Reihenfolge<sup><a href="#q1">1</a></sup>, und sie ist leicht zu begründen: Ein übersteuerter Sensor liefert keine Messwerte mehr, die man auswerten könnte.</p>
     <p>Für Betaflight haben wir keine vergleichbare Tabelle gefunden, dort arbeitest du mit dem Kreiselsignal und seinem Frequenzbild, um das es in den nächsten Kapiteln geht.  Die Grenzwerte oben gelten für die Auswertung von ArduPilot, und als Schwelle solltest du sie nicht auf andere Software übertragen.</p>
@@ -217,6 +219,7 @@
     <p><strong>Sie bleibt stehen.</strong>  Dann schwingt ein Bauteil mit seiner eigenen Frequenz.  Betaflight beschreibt Resonanzen von Rahmen oder Propeller als kräftige Linien mit fester Frequenz<sup><a href="#q6">6</a></sup>.  In der Darstellung über der Gasstellung ist der Unterschied besonders gut zu sehen: Der Antrieb zieht schräge Linien, eine Resonanz eine senkrechte oder waagerechte, je nachdem, wie das Programm die Achsen legt.</p>
     <p><strong>Es ist gar keine Spitze, sondern ein breiter Teppich.</strong>  Raue Lager, Wind und Verwirbelung erzeugen kein sauberes Einzelsignal.  Betaflight nennt genau diese drei als Rest, den ein Drehzahlfilter nicht entfernt<sup><a href="#q6">6</a></sup>.</p>
     <p>Ein gutes Beispiel liefert PX4.  Dort zeigt ein Log eine einzelne Spitze nahe 50&nbsp;Hz, und die Ursache war ein loses Landegestell<sup><a href="#q4">4</a></sup>.  Die Frequenz lag so tief, dass der voreingestellte Filter bei 80&nbsp;Hz sie nicht erfasst hätte<sup><a href="#q4">4</a></sup>.  Gegen ein loses Bauteil hilft Festziehen, kein Parameter.</p>
+    <div data-nosnippet>
     <table>
       <tr><th>Was du siehst</th><th>Wahrscheinliche Ursache</th><th>Weiter bei</th></tr>
       <tr><td>Spitze bei der Drehfrequenz, wandert mit dem Gas</td><td>Unwucht von Propeller oder Motor, krummer Adapter</td><td>Kapitel&nbsp;7 und&nbsp;8</td></tr>
@@ -225,6 +228,7 @@
       <tr><td>Wandernde Spitze wird an einer Stelle plötzlich stark</td><td>Antrieb trifft die Eigenfrequenz eines Bauteils</td><td>Kapitel&nbsp;9</td></tr>
       <tr><td>Breites Rauschen ohne klare Spitze</td><td>raue Lager, Wind, Verwirbelung</td><td>Kapitel&nbsp;8</td></tr>
     </table>
+    </div>
     <h3>Ein Beispiel von vorn bis hinten</h3>
     <p>Nehmen wir an, das Log des angenommenen 13-Zoll-Copters zeigt drei Spitzen: bei 83, 120 und 167&nbsp;Hz.  Gerechnet haben wir vorher 83&nbsp;Hz für die Drehfrequenz und 167&nbsp;Hz für die Blattfolge.  Zwei der drei Spitzen gehören also zum Antrieb, während die dritte zu keiner der beiden Zahlen passt.</p>
     <p>Im Abschnitt mit steigendem Gas verschieben sich die erste und die letzte Spitze gemeinsam nach oben.  Die mittlere bleibt bei 120&nbsp;Hz stehen und wird besonders stark, sobald die Drehfrequenz dort ankommt.  Das geschieht bei 7.200&nbsp;Umdrehungen je Minute (unsere Rechnung).  Damit ist der Fall klar: Irgendein Bauteil hat seine Eigenfrequenz bei 120&nbsp;Hz, und der Antrieb trifft sie beim Steigen.</p>
