@@ -11,10 +11,22 @@ hierher. Aufruf also aus `draco-labs`, nicht aus diesem Verzeichnis:
 
     python tools/check_ratgeber.py
 
+## Aufbau (Template 2027)
+
+- `style.css` ist das eine Stylesheet, `site.js` eine kleine Zugabe ohne
+  Drittanbieter-Requests; die Seite funktioniert ohne JavaScript.
+- Seitentypen über die Klasse an `<main>`: `legal` (Text), `legal artikel`
+  (Ratgeber, Artikel), `legal leistung` (Leistungen), `uebersicht`.
+- Keine Inline-Styles im Inhalt. Den Bauplan hält `template_umzug.py` in
+  `draco-labs/tools/`.
+- Deutsch liegt im Wurzelverzeichnis, Englisch künftig unter `/en/` mit
+  denselben Dateinamen.
+
 ## Arbeitsregeln
 
 - **Nicht von Hand editieren**, was ein Werkzeug erzeugt: Kopf-Navigation,
-  Footer, Social-Leiste, Partnerblock, Video-Einbettungen, Standbilder,
+  Footer, Social-Leiste, die Wissens-Übersicht `ratgeber.html`, in Artikeln die
+  Blöcke zwischen den Markern `krumen`, `aufmacher`, `inhalt` und `weiter`, Partnerblock, Video-Einbettungen, Standbilder,
   Meta-Tags, `og:`-Bilder, `robots.txt` und `sitemap.xml` werden nachgezogen
   und überschreiben Handarbeit beim nächsten Lauf. Dazu gehört auch der Block
   zwischen `<!-- aktionen:start -->` und `<!-- aktionen:ende -->` in

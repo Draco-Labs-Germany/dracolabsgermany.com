@@ -1,496 +1,559 @@
-/* Draco Labs Germany — Palette 1:1 aus dem Shop-Theme
-   (draco-labs/shop/design/theme/assets/base.css). Website und Shop sollen wie
-   ein Auftritt aussehen; der Shop ist der Kanon, hier wird nachgezogen.
+/* Draco Labs Germany — Template 2027.
 
-   Der Kern des Unterschieds war nicht der Farbton, sondern die TIEFE: der Shop
-   hat einen dunklen Grund (#171B20) und ZWEI hellere Ebenen darüber (--surface
-   für Karten, --surface2 für Verläufe). Erst dadurch heben sich Karten ab und
-   Cyan/Rot leuchten. Die Website hatte nur eine Ebene, dicht am Hintergrund —
-   deshalb wirkte alles flach. */
+   Marke unveraendert (draco-labs/branding/brand-guide.md, verbindlich): dunkler
+   Grund, ZWEI hellere Ebenen darueber, Cyan und Rot nur als Akzent, Systemschrift
+   ohne Webfont. Der Shop (draco-labs/shop/design/theme/assets/base.css) bleibt der
+   Kanon fuer Farben und Kopf.
+
+   Neu ist der Aufbau: Seitentypen statt einem Layout fuer alles.
+     main.legal            Grundtypografie fuer Fliesstext (Rechtsseiten)
+     main.legal.artikel    Ratgeber/Artikel: Kopf, Verzeichnis, Lesespalte
+     main.legal.leistung   Leistungsseiten: Karten, Preisbloecke
+     main.uebersicht       Wissens-Uebersicht (ratgeber.html)
+   Die Klassen der Werkzeuge (rg-*, partner-*, produkt-*, aktion-*, artikel-bild,
+   video-*, historie, hinweis, stand-leiste) heissen wie bisher.
+
+   Alles funktioniert ohne JavaScript; site.js ist reine Zugabe. */
+
+/* ---- Tokens -------------------------------------------------------------- */
 :root {
   --bg: #171B20; --surface: #212932; --panel: #2B343D; --line: #39434d;
   --ink: #E9ECEF; --muted: #9AA3AB; --cyan: #2FB4CC; --red: #E23B33;
+
+  --line-stark: #4a5560;
+  --cyan-zart: rgba(47, 180, 204, .12);
+  --auf-cyan: #0b1015;                 /* Schrift auf Cyan-Flaechen */
+
+  --radius: 6px; --radius-gross: 10px;
+  --schatten: 0 10px 30px rgba(0, 0, 0, .28);
+
+  /* Abstandsraster */
+  --a1: 4px; --a2: 8px; --a3: 14px; --a4: 22px; --a5: 34px; --a6: 56px; --a7: 88px;
+
+  /* Fliessende Schriftgroessen: klein auf dem Handy, nie groesser als noetig */
+  --text: 1rem;
+  --text-lese: clamp(1rem, .96rem + .2vw, 1.0625rem);
+  --text-klein: .875rem;
+  --text-mini: .8125rem;
+  --h1: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --h2: clamp(1.25rem, 1.1rem + .7vw, 1.55rem);
+  --h3: 1.0625rem;
+
+  --breite: 1180px;
+  --lesebreite: 46rem;
+  --kopfhoehe: 68px;
 }
-* { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
+
+/* ---- Grund --------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg); color: var(--ink);
-  font: 16px/1.6 system-ui, "Segoe UI", Arial, sans-serif;
+  font: var(--text)/1.6 system-ui, "Segoe UI", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+img, video { max-width: 100%; }
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 2px;
+}
 h1, h2, h3 { text-wrap: balance; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+p, li, figcaption { text-wrap: pretty; }
+.wrap { max-width: var(--breite); margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--muted); }
+.klein { font-size: var(--text-klein); }
+.mini { font-size: var(--text-mini); }
 
-/* Sprungziele der Kopf-Navi: der sticky Header (68px) wuerde sonst den
-   Abschnittsanfang verdecken und z. B. #leistungen wie #ratgeber aussehen lassen. */
-[id] { scroll-margin-top: 88px; }
+/* Sprungziele: der sticky Kopf wuerde den Abschnittsanfang sonst verdecken. */
+[id] { scroll-margin-top: calc(var(--kopfhoehe) + 20px); }
 
-/* Standleiste ueber dem Kopf: wann zuletzt beim Haendler nachgefragt wurde.
-   Steht ueber dem sticky Header und scrollt bewusst weg -- sie ist eine Angabe
-   zum Stand der Seite, keine Navigation. Erzeugt von tools/aktionen.py. */
+/* Sprunglink fuer die Tastatur: unsichtbar, bis er den Fokus hat. */
+.sprung {
+  position: absolute; left: 12px; top: -60px; z-index: 30;
+  background: var(--cyan); color: var(--auf-cyan); font-weight: 700;
+  padding: 10px 16px; border-radius: var(--radius);
+}
+.sprung:focus { top: 12px; }
+
+/* Knoepfe */
+.knopf {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--cyan); color: var(--auf-cyan); font-weight: 700;
+  padding: 11px 20px; border-radius: var(--radius); letter-spacing: .02em;
+  border: 1px solid var(--cyan); transition: filter .15s, background .15s, border-color .15s;
+}
+.knopf:hover { filter: brightness(1.1); text-decoration: none; }
+.knopf.zweit { background: transparent; color: var(--ink); border-color: var(--line-stark); }
+.knopf.zweit:hover { border-color: var(--cyan); filter: none; }
+
+/* ---- Standleiste (tools/aktionen.py) ------------------------------------- */
 .stand-leiste {
   background: var(--surface); border-bottom: 1px solid var(--line);
   font-size: .78rem; color: var(--muted); letter-spacing: .02em;
 }
-.stand-leiste .wrap {
-  display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 5px 24px;
-}
+.stand-leiste .wrap { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 5px 24px; }
 .stand-leiste time { color: var(--ink); font-variant-numeric: tabular-nums; }
-.stand-punkt {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--cyan);
-  flex: 0 0 auto;
-}
-@media (max-width: 560px) {
-  .stand-leiste { font-size: .72rem; }
-  .stand-leiste .wrap { padding: 5px 16px; }
-}
+.stand-punkt { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); flex: 0 0 auto; }
 
-/* Kopf */
+/* ---- Kopf ---------------------------------------------------------------- */
 header.site {
   border-bottom: 1px solid var(--line);
   background: rgba(23, 27, 32, .94); backdrop-filter: blur(8px);
-  position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 0; z-index: 20;
 }
-/* Typografie des Kopfes 1:1 aus dem Shop-Theme (header.shop/.brand/nav.main),
-   sonst wirkt die Navi trotz gleicher Schriftfamilie „anders" als im Shop. */
-header.site .wrap {
-  display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 24px;
-}
-header.site img { height: 44px; width: 44px; object-fit: contain; }
-header.site .name {
-  font-weight: 800; font-size: 1.02rem; letter-spacing: .10em; text-transform: uppercase;
-}
-header.site .name small {
-  display: block; font-size: .58rem; font-weight: 600; letter-spacing: .34em; color: var(--muted);
-}
-header.site nav { margin-left: auto; display: flex; gap: 22px; font-size: .9rem; }
+header.site .wrap { display: flex; align-items: center; gap: 12px; height: var(--kopfhoehe); }
+header.site img { height: 44px; width: 44px; object-fit: contain; display: block; }
+header.site .name { font-weight: 800; font-size: 1.02rem; letter-spacing: .10em; text-transform: uppercase; }
+header.site .name small { display: block; font-size: .58rem; font-weight: 600; letter-spacing: .34em; color: var(--muted); }
+header.site nav { margin-left: auto; display: flex; gap: 20px; font-size: .9rem; }
 header.site nav a { color: var(--ink); font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
-header.site nav a:hover { border-bottom-color: var(--cyan); text-decoration: none; }
+header.site nav a:hover, header.site nav a[aria-current] { border-bottom-color: var(--cyan); text-decoration: none; }
 
-/* Shop-Button — bleibt auf JEDER Breite sichtbar, auch wenn das Menü zuklappt.
-   Er ist der einzige Weg von der Website in den Shop. */
+/* Sprachumschalter: zwei Kuerzel, die aktive Sprache ist kein Link. */
+.sprache {
+  display: flex; align-items: center; gap: 2px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .06em; border: 1px solid var(--line); border-radius: var(--radius); padding: 2px;
+}
+.sprache a, .sprache span { padding: 3px 7px; border-radius: 4px; color: var(--muted); }
+.sprache span[aria-current] { background: var(--panel); color: var(--ink); }
+.sprache a:hover { color: var(--cyan); text-decoration: none; }
+
 .shop-btn {
-  background: var(--cyan); color: #0d1418; font-weight: 700; font-size: 14px;
+  background: var(--cyan); color: var(--auf-cyan); font-weight: 700; font-size: 14px;
   padding: 9px 16px; border-radius: 4px; letter-spacing: .03em; white-space: nowrap;
 }
 .shop-btn:hover { filter: brightness(1.1); text-decoration: none; }
 
-/* Burger — Zustand steckt in der Checkbox, kein JavaScript nötig. */
+/* Burger ohne JavaScript: die Checkbox haelt den Zustand. */
 .menu-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .burger { display: none; cursor: pointer; padding: 8px; }
-.burger span {
-  display: block; width: 22px; height: 2px; background: var(--ink);
-  border-radius: 2px; transition: transform .2s, opacity .2s;
-}
+.burger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
 .burger span + span { margin-top: 5px; }
 .menu-toggle:focus-visible + .burger { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* Hero — Lichtkegel wie im Shop, statt flachem Grund */
-.hero {
-  text-align: center; padding: 72px 24px 64px;
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(900px 420px at 50% 34%, #2B343D 0%, #171B20 70%);
-}
-.hero img { width: min(320px, 70vw); height: auto;
-  filter: drop-shadow(0 18px 44px rgba(0, 0, 0, .55)); }
-.hero h1 {
-  font-size: clamp(26px, 4.5vw, 40px); letter-spacing: .1em;
-  text-transform: uppercase; margin-top: 18px; font-weight: 800;
-}
-.hero p.tagline { color: var(--muted); font-size: 18px; margin-top: 10px; }
-.hero .accent { color: var(--cyan); }
-
-/* Hinweiskasten auf den Leistungsseiten. Roter Balken statt Cyan, weil hier
-   keine Zusatzinfo steht, sondern eine Bedingung: wer Akkus mitschickt,
-   bekommt sie nicht zurueck. Muss vor dem Versand gelesen worden sein. */
-.hinweis {
-  background: var(--panel); border: 1px solid var(--line);
-  border-left: 3px solid var(--red); border-radius: 10px;
-  padding: 16px 20px; margin: 22px 0;
-}
-.hinweis p { margin: 0; }
-.hinweis p + p { margin-top: 8px; }
-.hinweis .titel {
-  font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
-  font-size: 13px; color: var(--red);
-}
-
-/* Leistungen */
-.cards {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px; padding: 8px 0 40px;
-}
-.card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  border-top: 3px solid var(--cyan); padding: 24px 22px;
-  transition: border-color .15s, transform .15s;
-}
-.card:nth-child(2) { border-top-color: var(--red); }
-.card:hover { transform: translateY(-3px); border-color: #4a5560; }
-.card:hover { border-top-color: var(--cyan); }
-.card:nth-child(2):hover { border-top-color: var(--red); }
-.card h2 { font-size: 18px; margin: 0 0 8px; letter-spacing: .04em; }
-.card p { color: var(--muted); font-size: 15px; }
-@media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
-
-/* Abschnitte — Überschrift + Trennlinie wie die .sechead im Shop.
-   Die Linie kommt aus ::after, damit das HTML unangetastet bleibt. */
-section.block { padding: 56px 0; border-top: 1px solid var(--line); }
-section.block h2 {
-  display: flex; align-items: baseline; gap: 18px; margin-bottom: 24px;
-  font-size: 1.45rem; font-weight: 800; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--ink);
-}
-section.block h2::after {
-  content: ""; flex: 1; height: 1px; background: var(--line);
-}
-.contact-grid { display: flex; flex-wrap: wrap; gap: 28px; }
-.contact-grid div { min-width: 220px; }
-.contact-grid .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
-
-/* Fuß */
-footer.site {
-  border-top: 1px solid var(--line); margin-top: 40px;
-  padding: 26px 0 34px; color: var(--muted); font-size: 14px;
-}
-footer.site .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; }
-/* EU-KI-Label (AI MODIFIED, weiß 50 % — Regeln: draco-labs/branding/ai-kennzeichnung.md) */
-footer.site .ai-label { display: block; height: 40px; margin-top: 16px; }
-
-/* Social-Leiste — identisch zum Shop-Theme (shop/design/theme/assets/base.css).
-   Monochrom, Markenfarbe erst beim Hover; Inline-SVG, damit keine Grafiken von
-   Meta/ByteDance beim Seitenaufruf nachgeladen werden (Drittanbieter-Request). */
-footer.site nav.social { display: flex; gap: 12px; margin-bottom: 22px; }
-footer.site nav.social a {
-  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-  background: #1b2127; border: 1px solid var(--line);
-  transition: background .15s, border-color .15s, transform .15s;
-}
-footer.site nav.social svg { width: 19px; height: 19px; fill: var(--muted); transition: fill .15s; }
-footer.site nav.social a:hover { transform: translateY(-2px); border-color: transparent; }
-footer.site nav.social a:hover svg { fill: #fff; }
-footer.site nav.social a.yt:hover { background: #ff0000; }
-footer.site nav.social a.ig:hover { background: linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); }
-footer.site nav.social a.tt:hover { background: #000; }
-@media (prefers-reduced-motion: reduce) { footer.site nav.social a:hover { transform: none; } }
-
-/* ---- Kopf: Burger ----------------------------------------------------------
-   Bis hierher hatte die Seite KEINE einzige Media Query: die Navigation lief
-   auf schmalen Displays schlicht über. Sie klappt deshalb hinter den Burger;
-   Logo und Shop-Button bleiben immer stehen.
-
-   Eigener Breakpoint, weiter oben als der Rest der Mobil-Regeln (760px): sieben
-   Menüpunkte plus Logo und Shop-Knopf brauchen rund 950px, im Hochformat eines
-   Tablets (768px) lief die Leiste sonst wieder über. */
-@media (max-width: 900px) {
-  /* height: auto — die feste Kopfhöhe der Desktop-Regel würde das aufgeklappte
-     Burger-Menü abschneiden, das hier in eine zweite Zeile umbricht. */
+@media (max-width: 1000px) {
   header.site .wrap { flex-wrap: wrap; gap: 10px; height: auto; padding: 10px 16px; }
   header.site img { height: 36px; width: 36px; }
   header.site .name { font-size: 14px; margin-right: auto; }
-  .shop-btn { order: 2; padding: 8px 13px; }
-  .burger { display: block; order: 3; }
-
-  /* Zugeklappt = Höhe 0. max-height statt grid-template-rows: 0fr — letzteres
-     definiert nur die ERSTE Zeile, die weiteren Links landen in impliziten
-     Zeilen und blieben sichtbar (genau der Fehler beim ersten Versuch).
-     Der max-height-Wert ist absichtlich großzügig; er begrenzt nur, er setzt
-     keine Höhe — er muss aber über der echten Höhe liegen, sonst schneidet er
-     die letzten Punkte ab (sieben Punkte à ~44px). */
+  .sprache { order: 2; }
+  .shop-btn { order: 3; padding: 8px 13px; }
+  .burger { display: block; order: 4; }
   header.site nav {
-    order: 4; flex-basis: 100%; margin-left: 0;
-    flex-direction: column; gap: 0;
-    max-height: 0; overflow: hidden;
-    transition: max-height .25s ease;
+    order: 5; flex-basis: 100%; margin-left: 0; flex-direction: column; gap: 0;
+    max-height: 0; overflow: hidden; transition: max-height .25s ease;
   }
-  .menu-toggle:checked ~ nav { max-height: 440px; }
-  header.site nav a {
-    padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 15px;
-  }
+  .menu-toggle:checked ~ nav { max-height: 460px; }
+  header.site nav a { padding: 12px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
   header.site nav a:last-child { border-bottom: 0; }
-
-  /* Burger wird beim Öffnen zum Kreuz. */
   .menu-toggle:checked + .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .menu-toggle:checked + .burger span:nth-child(2) { opacity: 0; }
   .menu-toggle:checked + .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 }
 
-/* ---- Mobil ---------------------------------------------------------------- */
-@media (max-width: 760px) {
-  .wrap { padding: 0 16px; }
-
-  /* Der Hero lief rechts aus dem Bild: Sperrsatz (letter-spacing) plus clamp()
-     ergaben auf 390px eine Zeile, die breiter war als der Bildschirm. */
-  .hero { padding: 48px 16px 44px; }
-  .hero h1 { font-size: 22px; letter-spacing: .04em; }
-  .hero p.tagline { font-size: 16px; }
-  .hero img { width: min(240px, 62vw); }
-  section.block { padding: 40px 0; }
-  section.block h2 { font-size: 1.2rem; letter-spacing: .04em; }
-  .contact-grid { gap: 18px; }
+/* ---- Startseite: Hero ---------------------------------------------------- */
+.hero {
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(900px 460px at 78% 40%, #2B343D 0%, #171B20 70%);
 }
-@media (prefers-reduced-motion: reduce) {
-  header.site nav, .burger span { transition: none; }
+.hero .wrap {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--a6); align-items: center; padding-top: var(--a7); padding-bottom: var(--a7);
+}
+.hero .dach {
+  color: var(--cyan); font-size: var(--text-mini); font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.hero h1 { font-size: var(--h1); line-height: 1.12; font-weight: 800; letter-spacing: -.01em; margin-top: var(--a3); }
+.hero .tagline { color: var(--muted); font-size: clamp(1.02rem, .95rem + .4vw, 1.2rem); margin-top: var(--a4); max-width: 34em; }
+.hero .accent { color: var(--cyan); }
+.hero .knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--a5); }
+.hero-bild img { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 44px rgba(0, 0, 0, .55)); }
+.hero-fakten {
+  list-style: none; padding: 0; margin-top: var(--a5);
+  display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: var(--text-klein);
+}
+.hero-fakten li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); margin-right: 9px; vertical-align: .08em; }
+@media (max-width: 820px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: var(--a5); padding-top: var(--a6); padding-bottom: var(--a6); }
+  .hero-bild { order: -1; max-width: 240px; }
 }
 
-/* Rechtstexte & Ratgeber */
-main.legal { padding: 48px 0; }
-main.legal .wrap { max-width: 900px; }
-main.legal h1 { font-size: 28px; margin-bottom: 18px; line-height: 1.25; }
-main.legal h2 {
-  font-size: 20px; margin: 56px 0 16px; padding-top: 22px;
-  color: var(--cyan); border-top: 1px solid var(--line); line-height: 1.3;
+/* ---- Abschnitte der Startseite ------------------------------------------- */
+section.block { padding: var(--a6) 0; border-top: 1px solid var(--line); }
+section.block:first-of-type { border-top: 0; }
+section.block > h2, .abschnitt-kopf h2 {
+  display: flex; align-items: baseline; gap: 18px; margin-bottom: var(--a4);
+  font-size: var(--h2); font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
 }
-main.legal h3 { font-size: 16px; margin: 34px 0 10px; color: var(--cyan); }
-/* Optionsbloecke in Teilelisten deutlich voneinander absetzen */
-main.legal p.option { margin-top: 30px; }
-main.legal p { color: var(--ink); margin-bottom: 14px; }
-main.legal ul, main.legal ol { margin: 0 0 16px; padding-left: 22px; }
-main.legal li { color: var(--ink); margin-bottom: 6px; }
-main.legal .muted { color: var(--muted); }
+section.block > h2::after, .abschnitt-kopf h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+section.block > p { max-width: var(--lesebreite); }
+section.block > p + p { margin-top: var(--a3); }
+.mehr { display: inline-block; margin-top: var(--a4); font-weight: 600; }
 
-/* Änderungshistorie (tools/ratgeber_changelog.py) — wächst mit jeder Änderung,
-   deshalb feste Höhe von ca. 5 Einträgen und danach vertikal scrollen */
-main.legal ul.historie {
-  font-size: 14px; line-height: 1.9; padding-left: 20px;
-  max-height: 150px; overflow-y: auto;
+/* Leistungskarten */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--a3); }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  border-top: 3px solid var(--cyan); padding: 24px 22px; display: flex; flex-direction: column;
+  transition: border-color .15s, transform .15s;
+}
+.card:nth-child(2) { border-top-color: var(--red); }
+.card:hover { transform: translateY(-3px); border-color: var(--line-stark); border-top-color: var(--cyan); }
+.card:nth-child(2):hover { border-top-color: var(--red); }
+.card h2, .card h3 { font-size: 1.125rem; margin-bottom: 8px; letter-spacing: .03em; }
+.card p { color: var(--muted); font-size: .9375rem; }
+.card p + p { margin-top: auto; padding-top: var(--a3); }
+
+.contact-grid { display: flex; flex-wrap: wrap; gap: 28px; }
+.contact-grid div { min-width: 220px; }
+.contact-grid .label { color: var(--muted); font-size: var(--text-mini); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---- Kacheln: Raster und Karussell (tools/ratgeber_karussell.py) ---------- */
+.rg-raster { display: grid; gap: var(--a3); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 18px; }
+.rg-karussell {
+  display: flex; gap: var(--a3); margin-top: 18px;
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
   scrollbar-width: thin; scrollbar-color: var(--panel) transparent;
 }
-main.legal ul.historie::-webkit-scrollbar { width: 8px; }
-main.legal ul.historie::-webkit-scrollbar-thumb { background: var(--panel); border-radius: 4px; }
-main.legal ul.historie::-webkit-scrollbar-track { background: transparent; }
-
-/* Artikel-Illustrationen — Standbilder aus den Wissensvideos (tools/ratgeber_stills.py) */
-main.legal .artikel-bild { margin: 26px 0; }
-main.legal .artikel-bild img {
-  display: block; width: 100%; height: auto;
-  border: 1px solid var(--line); border-radius: 10px;
+.rg-karussell .rg-kachel { flex: 0 0 340px; scroll-snap-align: start; }
+.rg-kachel {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; transition: transform .2s, border-color .2s, box-shadow .2s;
 }
-main.legal .artikel-bild figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.rg-kachel:hover { transform: translateY(-3px); border-color: var(--cyan); box-shadow: var(--schatten); text-decoration: none; }
+.rg-kachel img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel); border-bottom: 1px solid var(--line); }
+.rg-text { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.rg-titel { font-weight: 700; font-size: 1.0625rem; line-height: 1.3; color: var(--ink); }
+.rg-teaser { color: var(--muted); font-size: var(--text-klein); margin-top: 6px; }
+.rg-meta { color: var(--muted); font-size: var(--text-mini); margin-top: auto; padding-top: 14px; letter-spacing: .04em; }
+@media (max-width: 640px) { .rg-karussell .rg-kachel { flex-basis: 78vw; } }
 
-/* Tabellen in Ratgeber-Texten — klar abgesetzt, mit Rahmen */
-main.legal table {
-  width: 100%; border-collapse: collapse; margin: 28px 0;
-  background: var(--panel); border: 1px solid var(--line);
-  border-radius: 10px; overflow: hidden; font-size: 15px;
+/* ---- Wissens-Uebersicht (ratgeber.html) ---------------------------------- */
+main.uebersicht { padding: var(--a6) 0 var(--a5); }
+main.uebersicht h1 { font-size: var(--h1); line-height: 1.15; font-weight: 800; }
+main.uebersicht .teaser { color: var(--muted); font-size: 1.0625rem; max-width: var(--lesebreite); margin-top: var(--a3); }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--a5); }
+.filter a {
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  font-size: var(--text-klein); color: var(--ink); background: var(--surface);
 }
-main.legal thead, main.legal tr:first-child { }
+.filter a:hover, .filter a[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
+.filter a[aria-pressed="true"] { background: var(--cyan-zart); }
+.rubrik { padding-top: var(--a6); }
+.rubrik[hidden] { display: none; }
+.rubrik h2 { font-size: var(--h2); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; display: flex; align-items: baseline; gap: 18px; }
+.rubrik h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.rubrik > p { color: var(--muted); margin-top: 6px; max-width: var(--lesebreite); }
+
+/* ---- Fliesstext: Grundtyp fuer Rechtsseiten, Artikel, Leistungen --------- */
+main.legal { padding: var(--a5) 0 var(--a6); }
+main.legal > .wrap { max-width: 900px; }
+main.legal h1 { font-size: var(--h1); line-height: 1.15; font-weight: 800; margin-bottom: var(--a3); }
+main.legal h2 {
+  font-size: var(--h2); line-height: 1.3; margin: var(--a6) 0 var(--a3); padding-top: var(--a4);
+  border-top: 1px solid var(--line);
+}
+main.legal h2 a { color: inherit; }
+main.legal h3 { font-size: var(--h3); margin: var(--a5) 0 10px; color: var(--cyan); }
+main.legal p { margin-bottom: var(--a3); }
+main.legal ul, main.legal ol { margin: 0 0 16px; padding-left: 22px; }
+main.legal li { margin-bottom: 6px; }
+main.legal li::marker { color: var(--muted); }
+main.legal p.option { margin-top: 30px; }
+main.legal .abstand { margin-top: var(--a3); }
+main.legal .abstand-gross { margin-top: var(--a5); }
+main.legal .schluss { margin-top: var(--a3); margin-bottom: 40px; }
+main.legal sup { font-size: .72em; line-height: 0; }
+main.legal sup a { padding: 0 2px; font-weight: 600; }
+main.legal .teaser { color: var(--muted); font-size: clamp(1.05rem, 1rem + .3vw, 1.1875rem); line-height: 1.5; max-width: var(--lesebreite); }
+main.legal .meta { color: var(--muted); font-size: var(--text-klein); letter-spacing: .03em; margin-top: var(--a3); }
+
+/* Brotkrumen */
+.krumen { font-size: var(--text-mini); color: var(--muted); margin-bottom: var(--a4); }
+main.legal .krumen ol { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+main.legal .krumen li { margin: 0; }
+.krumen li + li::before { content: "›"; margin-right: 8px; color: var(--line-stark); }
+.krumen a { color: var(--muted); }
+.krumen a:hover { color: var(--cyan); }
+
+/* Kasten "Kurz gesagt" und Hinweiskasten */
+.kurz {
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--cyan);
+  border-radius: var(--radius-gross); padding: 20px 22px; margin: var(--a4) 0 var(--a5);
+}
+main.legal .kurz p { margin: 0; }
+main.legal .kurz p + p { margin-top: 8px; }
+main.legal .kurz ul { margin: 0; padding-left: 20px; line-height: 1.8; }
+main.legal .kurz .kurz-titel, .hinweis .titel {
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  font-size: var(--text-mini); color: var(--cyan); margin-bottom: 8px;
+}
+.hinweis {
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--red);
+  border-radius: var(--radius-gross); padding: 16px 20px; margin: var(--a4) 0;
+}
+main.legal .hinweis p { margin: 0; }
+main.legal .hinweis p + p { margin-top: 8px; }
+main.legal .hinweis .titel { color: var(--red); }
+
+/* Quellen, Historie */
+main.legal ol.quellen { font-size: var(--text-klein); line-height: 1.75; padding-left: 28px; overflow-wrap: anywhere; }
+main.legal ol.quellen li { margin-bottom: 8px; }
+main.legal ol.quellen li:target { color: var(--ink); background: var(--cyan-zart); outline: 6px solid var(--cyan-zart); border-radius: 2px; }
+main.legal ul.historie {
+  font-size: var(--text-klein); line-height: 1.9; padding-left: 20px; max-height: 150px; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--panel) transparent;
+}
+
+/* Bilder im Text (tools/ratgeber_stills.py) */
+main.legal .artikel-bild { margin: var(--a4) 0; }
+main.legal .artikel-bild img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-gross); }
+main.legal .artikel-bild figcaption { color: var(--muted); font-size: var(--text-mini); margin-top: 8px; }
+.bild-reihe { display: flex; gap: var(--a3); overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--panel) transparent; }
+main.legal .bild-reihe .artikel-bild { flex: 0 0 auto; margin: 0; }
+
+/* Tabellen: eigene Scroll-Huelle statt hochkant gedrehter Koepfe. Die Huelle ist
+   der <div data-nosnippet>, den tools/ratgeber_nosnippet.py ohnehin setzt. */
+main.legal div:has(> table) { overflow-x: auto; margin: var(--a4) 0; border: 1px solid var(--line); border-radius: var(--radius-gross); background: var(--surface); }
+main.legal table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 main.legal th {
-  background: rgba(47, 180, 204, .14); color: var(--cyan);
-  text-align: left; font-weight: 700; letter-spacing: .02em;
-  padding: 12px 16px; border-bottom: 2px solid var(--cyan);
+  background: var(--cyan-zart); color: var(--cyan); text-align: left; font-weight: 700;
+  padding: 12px 16px; border-bottom: 2px solid var(--cyan); vertical-align: bottom;
 }
-main.legal td {
-  padding: 12px 16px; border-bottom: 1px solid var(--line);
-  border-right: 1px solid var(--line); color: var(--ink); vertical-align: top;
-}
-main.legal td:last-child { border-right: 0; }
+main.legal td { padding: 11px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
 main.legal td[rowspan] { vertical-align: middle; }
 main.legal tr:last-child td { border-bottom: 0; }
-main.legal tbody tr:nth-child(even),
-main.legal tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
-
-/* Tabellen auf dem Handy — der alte Word-Trick: die Spaltenköpfe stehen hochkant,
-   dadurch dürfen die Spalten schmal werden. Der Fließtext in den Zellen wird
-   kleiner, und falls es trotzdem nicht passt, scrollt die Tabelle für sich. */
+main.legal tbody tr:nth-child(even), main.legal tr:nth-child(even) { background: rgba(255, 255, 255, .025); }
 @media (max-width: 760px) {
-  main.legal table { display: block; overflow-x: auto; font-size: 13px; }
-  main.legal td { padding: 8px 10px; }
-  main.legal th {
-    padding: 10px 6px; font-size: 12px; line-height: 1.25;
-    writing-mode: vertical-rl; transform: rotate(180deg);
-    white-space: nowrap; text-align: left; vertical-align: bottom;
-  }
-  main.legal th br { display: none; }
-  main.legal th .muted { display: none; }
-  /* Erste Spalte ist die Zeilenbeschriftung — die bleibt waagerecht lesbar. */
-  main.legal th:first-child {
-    writing-mode: horizontal-tb; transform: none;
-    padding: 10px 12px; vertical-align: middle;
-  }
+  main.legal table { font-size: var(--text-klein); min-width: 520px; }
+  main.legal th, main.legal td { padding: 9px 11px; }
 }
 
-/* ---- Partner & Empfehlungen (Affiliate) ---------------------------------- */
-.partner-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  gap: 14px; margin-top: 18px;
+/* ---- Artikel ------------------------------------------------------------- */
+main.legal.artikel > .wrap { max-width: var(--breite); }
+/* Text des Kopfes in Lesebreite, das Bild darunter ueber die volle Breite. */
+.artikel-kopf > :not(.aufmacher) { max-width: 56rem; }
+.aufmacher { margin: var(--a5) 0 0; }
+.aufmacher img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: var(--radius-gross); background: var(--panel);
 }
+.artikel-raster {
+  display: grid; grid-template-columns: 250px minmax(0, var(--lesebreite));
+  gap: var(--a6); justify-content: space-between; margin-top: var(--a5);
+}
+.artikel-text { min-width: 0; font-size: var(--text-lese); line-height: 1.7; }
+.artikel-text > :first-child { margin-top: 0; }
+main.legal .artikel-text h2 { color: var(--ink); }
+
+/* Inhaltsverzeichnis: am Rechner mitlaufende Spalte, am Handy aufklappbar. */
+.verzeichnis { align-self: start; position: sticky; top: calc(var(--kopfhoehe) + 20px); max-height: calc(100vh - var(--kopfhoehe) - 40px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--panel) transparent; }
+.verzeichnis summary {
+  font-size: var(--text-mini); font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer; list-style: none; padding: 2px 0 10px;
+}
+.verzeichnis summary::-webkit-details-marker { display: none; }
+main.legal .verzeichnis ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--line); }
+main.legal .verzeichnis li { margin: 0; }
+.verzeichnis a {
+  display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent;
+  color: var(--muted); font-size: var(--text-klein); line-height: 1.35;
+}
+.verzeichnis a:hover { color: var(--ink); text-decoration: none; }
+.verzeichnis a[aria-current] { color: var(--cyan); border-left-color: var(--cyan); }
+@media (min-width: 1001px) {
+  .verzeichnis summary { pointer-events: none; }
+}
+@media (max-width: 1000px) {
+  .artikel-raster { grid-template-columns: minmax(0, 1fr); gap: var(--a4); }
+  .verzeichnis {
+    position: static; max-height: none; background: var(--surface);
+    border: 1px solid var(--line); border-radius: var(--radius-gross); padding: 14px 18px 6px;
+  }
+  .verzeichnis summary { padding-bottom: 8px; }
+  .verzeichnis summary::after { content: "+"; float: right; color: var(--cyan); font-size: 1.1rem; line-height: 1; }
+  .verzeichnis[open] summary::after { content: "–"; }
+  main.legal .verzeichnis ol { margin-bottom: 10px; }
+}
+
+/* Lesefortschritt (site.js setzt die Breite; ohne JS bleibt die Leiste unsichtbar) */
+.fortschritt { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--cyan); z-index: 40; }
+
+/* Weiterlesen und Rueckweg */
+.weiter { margin-top: var(--a6); }
+.nach-oben {
+  position: fixed; right: 18px; bottom: 18px; z-index: 15; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line-stark); color: var(--ink); font-size: 1.1rem;
+  box-shadow: var(--schatten);
+}
+.nach-oben:hover { border-color: var(--cyan); color: var(--cyan); text-decoration: none; }
+.nach-oben[hidden] { display: none; }
+
+/* ---- Leistungsseiten ----------------------------------------------------- */
+main.legal.leistung h2 { color: var(--ink); }
+main.legal.leistung ul:not(.historie) { list-style: none; padding-left: 0; }
+main.legal.leistung ul:not(.historie) li { position: relative; padding-left: 26px; }
+main.legal.leistung ul:not(.historie) li::before {
+  content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--cyan);
+}
+/* Preisblock: der <div data-nosnippet> unter jedem Paket */
+main.legal.leistung div[data-nosnippet]:not(:has(table)) {
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--cyan);
+  border-radius: var(--radius); padding: 18px 22px; margin: var(--a4) 0 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+main.legal.leistung div[data-nosnippet]:not(:has(table)) p {
+  margin: 0; font-weight: 700; font-size: 1.0625rem; display: contents;
+}
+main.legal.leistung div[data-nosnippet]:not(:has(table)) a {
+  background: var(--cyan); color: var(--auf-cyan);
+  padding: 9px 16px; border-radius: 4px; font-size: var(--text-klein); font-weight: 700;
+}
+main.legal.leistung div[data-nosnippet]:not(:has(table)) a:hover { filter: brightness(1.1); text-decoration: none; }
+
+/* ---- Partner & Empfehlungen (tools/partner_block.py) --------------------- */
+.partner-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--a3); margin-top: 18px; }
 @media (max-width: 640px) { .partner-grid { grid-template-columns: 1fr; } }
 .partner-card {
   display: flex; align-items: center; gap: 16px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  border-left: 3px solid var(--cyan); padding: 16px 18px;
-  transition: transform .2s, border-color .2s;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  border-left: 3px solid var(--cyan); padding: 16px 18px; transition: transform .2s, border-color .2s;
 }
-.partner-card:hover { transform: translateY(-3px); border-color: #4a5560; text-decoration: none; }
-.partner-card img { flex: 0 0 auto; border-radius: 6px; background: #fff; padding: 4px; }
+.partner-card:hover { transform: translateY(-3px); border-color: var(--line-stark); text-decoration: none; }
+.partner-card img { flex: 0 0 auto; border-radius: var(--radius); background: #fff; padding: 4px; }
 .partner-name { font-weight: 700; letter-spacing: .06em; color: var(--ink); }
-.partner-desc { color: var(--muted); font-size: 14px; margin-top: 3px; }
-.partner-coupon { margin-top: 10px; font-size: 14px; color: var(--ink); }
+.partner-desc { color: var(--muted); font-size: var(--text-klein); margin-top: 3px; line-height: 1.5; }
+.partner-coupon { margin-top: 10px; font-size: var(--text-klein); color: var(--ink); }
 .partner-coupon code {
-  display: inline-block; margin-left: 6px; padding: 2px 10px;
-  font-weight: 800; letter-spacing: .04em; font-size: 15px;
-  color: var(--cyan); background: rgba(47,180,204,.12);
-  border: 1px solid var(--cyan); border-radius: 4px;
+  display: inline-block; margin-left: 6px; padding: 2px 10px; font-weight: 800; letter-spacing: .04em;
+  font-size: 15px; color: var(--cyan); background: var(--cyan-zart); border: 1px solid var(--cyan); border-radius: 4px;
 }
-@media (prefers-reduced-motion: reduce) { .partner-card:hover { transform: none; } }
 
-/* ---- Produktbilder der Partner (Affiliate) -------------------------------
-   Karten unter den Kaufempfehlungen der Ratgeber; gepflegt von
-   tools/produktbilder.py.  Die Marke steht sichtbar unter jedem Foto — das ist
-   Auflage der Bildfreigabe von DarwinFPV, nicht nur Deko. */
-/* auto-FILL statt auto-fit und eine feste Obergrenze je Spalte: sonst zieht
-   sich eine einzelne Karte (z. B. der 4320-Motor) ueber die volle Breite. */
-.produkt-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 190px));
-  gap: 14px; margin-top: 16px; justify-content: start;
-}
+/* ---- Produktbilder der Partner (tools/produktbilder.py) ------------------ */
+.produkt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 190px)); gap: var(--a3); margin-top: 16px; justify-content: start; }
 .produkt-karte {
-  display: block; text-align: center; padding: 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  display: block; text-align: center; padding: 12px; line-height: 1.4;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   transition: transform .2s, border-color .2s;
 }
-.produkt-karte:hover { transform: translateY(-3px); border-color: #4a5560; text-decoration: none; }
-.produkt-karte img {
-  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
-  border-radius: 4px; background: #fff;
-}
-.produkt-marke {
-  margin-top: 10px; font-weight: 700; letter-spacing: .06em;
-  font-size: 13px; color: var(--cyan); text-transform: uppercase;
-}
-.produkt-name { color: var(--ink); font-size: 14px; margin-top: 2px; }
+.produkt-karte:hover { transform: translateY(-3px); border-color: var(--line-stark); text-decoration: none; }
+.produkt-karte img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 4px; background: #fff; }
+.produkt-marke { margin-top: 10px; font-weight: 700; letter-spacing: .06em; font-size: var(--text-mini); color: var(--cyan); text-transform: uppercase; }
+.produkt-name { color: var(--ink); font-size: var(--text-klein); margin-top: 2px; }
 .produkt-hinweis { color: var(--muted); font-size: 12px; margin-top: 6px; }
-@media (prefers-reduced-motion: reduce) { .produkt-karte:hover { transform: none; } }
 
-/* ---- Aktionen der Partner ------------------------------------------------
-   Kachel je laufender Aktion auf aktionen.html; gepflegt von
-   draco-labs/tools/aktionen.py. Links das Hero (Hochformat, weil die
-   Partner-Kurzvideos 9:16 sind und nicht beschnitten werden duerfen), rechts
-   Text, Artikel und Kennzeichnung. */
-.aktion-grid { display: grid; gap: 22px; margin-top: 22px; }
+/* ---- Aktionen der Partner (tools/aktionen.py) ---------------------------- */
+.aktion-grid { display: grid; gap: var(--a4); margin-top: var(--a4); }
 .aktion-karte {
-  display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  display: grid; grid-template-columns: 270px 1fr; gap: var(--a4); align-items: start;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   border-left: 3px solid var(--cyan); padding: 18px;
 }
 .aktion-karte.ohne-hero { grid-template-columns: 1fr; }
-/* Markenzeichen statt Aufmacher: bei Partnern, die uns nur Logo und Banner
-   freigeben (Sunlu), steht das freigestellte Logo klein ueber dem Titel. */
 .aktion-partnerlogo { display: block; height: 30px; width: auto; margin-bottom: 10px; }
-.aktion-hero video, .aktion-hero img {
-  width: 100%; height: auto; display: block; border-radius: 5px; background: #000;
-}
-.aktion-karte h3 { margin: 4px 0 10px; }
-.aktion-marke {
-  font-weight: 700; letter-spacing: .06em; font-size: 13px;
-  color: var(--cyan); text-transform: uppercase;
-}
-
-/* Artikelreihe: dieselbe Kachelform wie .produkt-karte, aber mit Preis. */
-.aktion-artikel {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px; margin: 16px 0;
-}
+.aktion-hero video, .aktion-hero img { width: 100%; height: auto; display: block; border-radius: 5px; background: #000; }
+main.legal .aktion-karte h3 { margin: 4px 0 10px; }
+.aktion-marke { font-weight: 700; letter-spacing: .06em; font-size: var(--text-mini); color: var(--cyan); text-transform: uppercase; }
+.aktion-artikel { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin: 16px 0; }
 .aktion-artikel-karte {
   display: block; text-align: center; padding: 10px;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 5px;
-  transition: transform .2s, border-color .2s;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 5px; transition: transform .2s, border-color .2s;
 }
-.aktion-artikel-karte:hover {
-  transform: translateY(-3px); border-color: #4a5560; text-decoration: none;
-}
-.aktion-artikel-karte img {
-  width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
-  border-radius: 4px; background: #fff;
-}
-.aktion-artikel-marke {
-  display: block; margin-top: 8px; font-weight: 700; letter-spacing: .06em;
-  font-size: 11px; color: var(--cyan); text-transform: uppercase;
-}
-.aktion-artikel-name { display: block; color: var(--ink); font-size: 13px; }
-.aktion-artikel-preis {
-  display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--ink);
-}
-.aktion-artikel-preis s { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 6px; }
-.aktion-artikel-rabatt {
-  display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 3px;
-  background: var(--cyan); color: #0b1015; font-size: 12px; font-weight: 700;
-}
-/* Karte ohne Bild: bei Partnern ohne Bildfreigabe (Sunlu) traegt der Text
-   allein. Etwas mehr Luft, damit die Kachel nicht wie ein Fehler aussieht. */
+.aktion-artikel-karte:hover { transform: translateY(-3px); border-color: var(--line-stark); text-decoration: none; }
+.aktion-artikel-karte img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 4px; background: #fff; }
+.aktion-artikel-marke { display: block; margin-top: 8px; font-weight: 700; letter-spacing: .06em; font-size: 11px; color: var(--cyan); text-transform: uppercase; }
+.aktion-artikel-name { display: block; color: var(--ink); font-size: var(--text-mini); }
+.aktion-artikel-preis { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.aktion-artikel-preis s { font-weight: 400; font-size: var(--text-mini); color: var(--muted); margin-left: 6px; }
+.aktion-artikel-rabatt { display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 3px; background: var(--cyan); color: var(--auf-cyan); font-size: 12px; font-weight: 700; }
 .aktion-artikel-karte.ohne-bild { padding: 16px 12px; text-align: left; }
 .aktion-artikel-karte.ohne-bild .aktion-artikel-name { min-height: 2.6em; }
-
 .aktion-code { font-size: 15px; }
-.aktion-frist { color: var(--muted); font-size: 13px; }
+.aktion-frist { color: var(--muted); font-size: var(--text-mini); }
 .aktion-tun { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.aktion-btn {
-  display: inline-block; padding: 9px 16px; border-radius: 4px;
-  background: var(--cyan); color: #0b1015; font-weight: 700;
-}
+.aktion-btn { display: inline-block; padding: 9px 16px; border-radius: 4px; background: var(--cyan); color: var(--auf-cyan); font-weight: 700; }
 .aktion-btn:hover { text-decoration: none; filter: brightness(1.1); }
-.aktion-anzeige {
-  color: var(--muted); font-size: 12px; letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.aktion-mehr { font-size: 14px; }
+.aktion-anzeige { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.aktion-mehr { font-size: var(--text-klein); }
 @media (max-width: 700px) {
   .aktion-karte { grid-template-columns: 1fr; }
   .aktion-hero { max-width: 240px; margin: 0 auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .aktion-artikel-karte:hover { transform: none; }
-}
 
-/* ---- Ratgeber- & Teilelisten-Karussell -----------------------------------
-   Horizontal scrollbare Kachelreihe (reines CSS, scroll-snap, kein JS);
-   gepflegt von tools/ratgeber_karussell.py. Skaliert mit beliebig vielen
-   Artikeln: die Startseite bleibt gleich hoch, die angeschnittene nächste
-   Kachel zeigt, dass es weitergeht. */
-.rg-karussell {
-  display: flex; gap: 14px; margin-top: 18px;
-  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
-  scrollbar-width: thin; scrollbar-color: var(--panel) transparent;
-}
-.rg-karussell::-webkit-scrollbar { height: 8px; }
-.rg-karussell::-webkit-scrollbar-thumb { background: var(--panel); border-radius: 4px; }
-.rg-karussell::-webkit-scrollbar-track { background: transparent; }
-.rg-kachel {
-  flex: 0 0 340px; scroll-snap-align: start; display: block;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
-  border-top: 3px solid var(--cyan); overflow: hidden;
-  transition: transform .2s, border-color .2s;
-}
-.rg-kachel:hover { transform: translateY(-3px); border-color: #4a5560; text-decoration: none; }
-.rg-kachel img {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  object-fit: cover; background: var(--panel); border-bottom: 1px solid var(--line);
-}
-.rg-text { padding: 16px 18px 18px; }
-.rg-titel { font-weight: 700; letter-spacing: .04em; color: var(--ink); }
-.rg-teaser { color: var(--muted); font-size: 14px; margin-top: 6px; }
-.rg-meta { color: var(--muted); font-size: 13px; margin-top: 12px; letter-spacing: .04em; }
-@media (max-width: 640px) { .rg-kachel { flex-basis: 78vw; } }
-@media (prefers-reduced-motion: reduce) { .rg-kachel:hover { transform: none; } }
-
-/* ---- Video-Raster ---------------------------------------------------------
-   Responsives Raster fuer mehrere eingebettete Videos (Artikel-Galerien).
-   Die Player laden per loading="lazy" erst beim Heranscrollen, sonst zoege
-   eine Seite mit neun Embeds beim Aufruf neun YouTube-Player nach. */
-.video-raster {
-  display: grid; gap: 22px; margin: 22px 0;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
+/* ---- Videos (tools/embed_video.py) --------------------------------------- */
+.video-raster { display: grid; gap: var(--a4); margin: var(--a4) 0; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .video-karte { display: flex; flex-direction: column; margin: 0; }
-.video-rahmen {
-  position: relative; padding-top: 56.25%;
-  border-radius: 8px; overflow: hidden; background: var(--panel);
-  border: 1px solid var(--line);
-}
+.video-rahmen { position: relative; padding-top: 56.25%; margin: var(--a4) 0; border-radius: 8px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+.video-karte .video-rahmen { margin: 0; }
 .video-rahmen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.video-karte figcaption { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.video-karte figcaption { color: var(--muted); font-size: var(--text-mini); margin-top: 8px; }
 .video-karte .video-kanal { display: block; margin-top: 4px; letter-spacing: .04em; }
+
+/* ---- Fuss ---------------------------------------------------------------- */
+footer.site { border-top: 1px solid var(--line); margin-top: var(--a6); padding: var(--a6) 0 var(--a5); color: var(--muted); font-size: var(--text-klein); background: #14181c; }
+.fuss-raster { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--a5); }
+.fuss-marke .zeile { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.fuss-marke img.emblem { width: 40px; height: 40px; object-fit: contain; }
+.fuss-marke p { margin-top: var(--a3); max-width: 26em; }
+.fuss-spalte h2 { font-size: var(--text-mini); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--a3); }
+.fuss-spalte a { display: block; color: var(--muted); padding: 4px 0; }
+.fuss-spalte a:hover { color: var(--cyan); text-decoration: none; }
+.fuss-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--a3); margin-top: var(--a5); padding-top: var(--a4); border-top: 1px solid var(--line); }
+footer.site .ai-label { display: block; height: 40px; }
+footer.site nav.social { display: flex; gap: 12px; margin-top: var(--a4); }
+footer.site nav.social a {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: #1b2127; border: 1px solid var(--line); transition: background .15s, border-color .15s, transform .15s;
+}
+footer.site nav.social svg { width: 19px; height: 19px; fill: var(--muted); transition: fill .15s; }
+footer.site nav.social a:hover { transform: translateY(-2px); border-color: transparent; }
+footer.site nav.social a:hover svg { fill: #fff; }
+footer.site nav.social a.yt:hover { background: #ff0000; }
+footer.site nav.social a.ig:hover { background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+footer.site nav.social a.tt:hover { background: #000; }
+@media (max-width: 820px) { .fuss-raster { grid-template-columns: 1fr 1fr; } .fuss-marke { grid-column: 1 / -1; } }
+@media (max-width: 460px) { .fuss-raster { grid-template-columns: 1fr; } }
+
+/* ---- Handy --------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .stand-leiste { font-size: .72rem; }
+  .stand-leiste .wrap { padding: 5px 16px; }
+  section.block { padding: 40px 0; }
+  main.legal h2 { margin-top: 40px; }
+}
+
+/* ---- Weniger Bewegung, Druck --------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .card:hover, .rg-kachel:hover, .partner-card:hover, .produkt-karte:hover,
+  .aktion-artikel-karte:hover, footer.site nav.social a:hover { transform: none; }
+}
+@media print {
+  header.site, footer.site, .verzeichnis, .nach-oben, .fortschritt, .weiter, .sprung, .stand-leiste { display: none !important; }
+  body { background: #fff; color: #000; }
+  .artikel-raster { display: block; }
+  a { color: #000; text-decoration: underline; }
+}
+
+/* ---- Kleine Helfer aus der Umstellung der Inline-Styles ------------------ */
+main.legal ul.luftig { line-height: 1.9; }
+main.legal .randnotiz { border-left: 3px solid var(--cyan); padding-left: 12px; }
+.normal { font-weight: 400; }
+/* Der Banner ist sehr breit; am Handy bekaeme er sonst nur einen Streifen. */
+@media (max-width: 760px) { .aufmacher img { min-height: 150px; object-fit: cover; } }
+
+/* ---- Bilderreihen im Artikel (Galerien) ---------------------------------- */
+main.legal .rg-karussell .artikel-bild { flex: 0 0 auto; margin: 0; scroll-snap-align: start; }
+main.legal .artikel-bild img.hoch-290 { width: auto; height: 290px; }
+main.legal .artikel-bild img.hoch-300 { width: auto; height: 300px; }
+main.legal .artikel-bild img.hoch-360 { width: auto; height: 360px; }
+main.legal .artikel-bild img.schmal { max-width: 420px; }
+main.legal .artikel-bild video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius-gross); }
+main.legal .rg-karussell .artikel-bild figcaption { max-width: 22rem; }

@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
@@ -49,12 +50,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Was dein Copter dir zeigt",
+      "item": "https://dracolabsgermany.com/ratgeber-videouebertragung.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -62,28 +92,57 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Was dein Copter dir zeigt</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>Was dein Copter dir zeigt</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">Die Videostrecke von analog bis digital: DJI O4, Walksnail Avatar und HDZero im Vergleich, was Latenz und Bitrate wirklich bedeuten, wie man Reichweite legal verlängert und was die Rechtslage in Deutschland erlaubt.</p>
-    <p class="muted">Ratgeber · Videotechnik &amp; FPV · Lesezeit ca. 25 Min · Stand: Juli 2026</p>
+    <p class="teaser">Die Videostrecke von analog bis digital: DJI O4, Walksnail Avatar und HDZero im Vergleich, was Latenz und Bitrate wirklich bedeuten, wie man Reichweite legal verlängert und was die Rechtslage in Deutschland erlaubt.</p>
+    <p class="meta">Ratgeber · Videotechnik &amp; FPV · Lesezeit ca. 25 Min · Stand: Juli 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/videouebertragung-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Die zweite Funkstrecke: warum Video eigene Physik hat</a></li>
+        <li><a href="#k2">2. Analog: Fernsehtechnik am Copter</a></li>
+        <li><a href="#k3">3. Digital: aus Bildern werden Pakete</a></li>
+        <li><a href="#k4">4. DJI: der Konzern, der das Hobby digitalisiert hat</a></li>
+        <li><a href="#k5">5. Walksnail Avatar: die Antwort von Caddx</a></li>
+        <li><a href="#k6">6. HDZero: digital, aber ohne Kompression</a></li>
+        <li><a href="#k7">7. OpenIPC und Ascent: der aktuelle Stand der Entwicklung</a></li>
+        <li><a href="#k8">8. Latenz: die wichtigste und die am schlechtesten vergleichbare Zahl</a></li>
+        <li><a href="#k9">9. Was in Deutschland erlaubt ist</a></li>
+        <li><a href="#k10">10. Sichtlinie, Höhe und Horizont</a></li>
+        <li><a href="#k11">11. Reichweite legal verlängern: die Empfangsseite</a></li>
+        <li><a href="#k12">12. Rekorde, ehrlich eingeordnet</a></li>
+        <li><a href="#k13">13. Welches System für wen</a></li>
+        <li><a href="#k14">14. Was das für deinen nächsten Build heißt</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <p style="margin:0">Dein Videobild ist eine eigene Funkstrecke, getrennt vom Steuersignal.  Analog
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Dein Videobild ist eine eigene Funkstrecke, getrennt vom Steuersignal.  Analog
       überträgt Fernsehtechnik aus den Fünfzigern: grob aufgelöst, aber ohne Kompressionslatenz,
       und das Bild rauscht, statt einzufrieren.  Digital (DJI, Walksnail, HDZero) liefert HD, kauft
       das aber je nach System mit Latenz und hartem Bildabriss.  In Deutschland gilt auf
@@ -106,7 +165,7 @@
     <p><strong>Hinweis:</strong> Jede Zahl in diesem Text hat eine Fußnote, die auf eine nachprüfbare
     Quelle zeigt.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich dabei.  Für den Fall,
     dass wir einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
-    <p class="muted" style="font-size:14px"><strong>Transparenz:</strong> Einige Produktlinks in diesem
+    <p class="muted klein"><strong>Transparenz:</strong> Einige Produktlinks in diesem
     Artikel führen zum deutschen Fachhändler FPV24 und sind Affiliate-Links (Anzeige).  Kaufst du
     darüber, erhalten wir eine kleine Vergütung, für dich ändert sich am Preis nichts.  Empfohlen
     wird nur, was wir fachlich begründen können, und die Begründung steht immer im Text.</p>
@@ -165,7 +224,7 @@
     rauscht das Bild zunehmend, aber es bleibt ein Bild; digitale Systeme zeigen stattdessen
     Klötzchen und frieren im schlimmsten Fall ein.<sup><a href="#q3">3</a></sup>  Ein verrauschtes
     Bild kann man nach Hause fliegen, ein eingefrorenes nicht.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.fpv24.com/de/team-blacksheep/tbs-unify-pro-32hv-mmcx-video-transmitter?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ TBS Unify Pro32 HV Analog-VTX bei FPV24 ansehen (Anzeige)</a>
     </p>
 
@@ -227,7 +286,7 @@
     unter 23&nbsp;dBm auf 5,1&nbsp;GHz.<sup><a href="#q6">6</a></sup>  Was hinter diesen Zahlen
     steckt, ist der spannendste Teil der deutschen Rechtslage und bekommt in
     <a href="#k9">Kapitel&nbsp;9</a> seinen Auftritt.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-fpv-lufteinheit-pro?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ DJI O4 Air Unit Pro bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-lite-fpv-air-unit?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ DJI O4 Air Unit (die leichte Variante) bei FPV24 ansehen (Anzeige)</a>
     </p>
@@ -247,7 +306,7 @@
     CE-Grenze, die auch DJI auf 5,8&nbsp;GHz einhält, und wir werden ihr in
     <a href="#k9">Kapitel&nbsp;9</a> wieder begegnen: Sie ist kein Zufall, sondern deutsches
     beziehungsweise europäisches Recht in Firmware gegossen.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.fpv24.com/de/walksnail/walksnail-avatar-hd-digital-fpv-camera-pro-kit?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Walksnail Avatar HD Pro Kit bei FPV24 ansehen (Anzeige)</a>
     </p>
 
@@ -277,7 +336,7 @@
     5,5&nbsp;g.<sup><a href="#q10">10</a></sup>  Als Reichweite in Sichtlinie nennt der Hersteller
     bis zu 7,3&nbsp;km.<sup><a href="#q8">8</a></sup>  Die Zielgruppe ist klar: Racing und alle,
     für die eine konstante, niedrige Latenz wichtiger ist als das schönste Bild.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.fpv24.com/de/hdzero/hdzero-race-v3-vtx?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ HDZero Race V3 VTX bei FPV24 ansehen (Anzeige)</a>
     </p>
 
@@ -454,7 +513,7 @@
     DJI-System darf im 5,1-GHz-Band mit der achtfachen Strahlungsleistung des 5,8-GHz-Bands
     senden.  Das ist der leise, legale Reichweitenvorteil des Systems, über den kaum jemand
     spricht.</p>
-    <p class="muted" style="font-size:14px">Hinweis: Wir geben die Verfügungen verkürzt auf die
+    <p class="muted klein">Hinweis: Wir geben die Verfügungen verkürzt auf die
     für FPV-Video relevanten Zeilen wieder.  Verbindlich ist immer der Originaltext der
     Bundesnetzagentur, siehe Quellenangaben.  Dieser Ratgeber ist keine Rechtsberatung.</p>
 
@@ -531,7 +590,7 @@
     wir vom RC-Link kennen: Zwei unterschiedlich ausgerichtete Antennen haben selten gleichzeitig
     ein Loch.  Die Digitalsysteme haben Diversity von Haus aus eingebaut, die O4 Pro etwa mit
     zwei kompletten Empfangszügen.<sup><a href="#q6">6</a></sup></p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.fpv24.com/de/lumenier/lumenier-axii-hd-58ghz-fpv-patch-antenna-rhcp?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Lumenier AXII HD Patch-Antenne (RHCP) bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/truerc/truerc-x-air-mk-ii-58-fpv-antenne-fuer-dji-fpv-lhcp?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ TrueRC X-Air MK II für DJI-Brillen bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/immersionrc/immersionrc-rapidfire-analog-plus-fpv-glasses-receiver-module?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ ImmersionRC rapidFIRE Diversity-Modul bei FPV24 ansehen (Anzeige)</a>
@@ -622,24 +681,24 @@
       Die Reichweite deiner Videostrecke ist nie die Grenze, die zuerst greift.</li>
     </ul>
 
-    <p style="margin-top:16px">Wir bauen 13-Zoll-Copter und beraten herstellerneutral zu Video,
+    <p class="abstand">Wir bauen 13-Zoll-Copter und beraten herstellerneutral zu Video,
     Funk und Aufbau.  Wenn du unsicher bist, welches Videosystem und welche Antennenanordnung zu
     deinem Vorhaben passen, sprich uns an, bevor du bestellst.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">➜ Frames und Komponenten ab 13 Zoll im Shop</a><br>
       <a href="ratgeber-funk-kommunikation.html">➜ Passend dazu: Wie du mit deinem Copter sprichst (RC-Link, GPS und Antennen)</a><br>
       <a href="ratgeber-carbon-frame.html">➜ Ebenfalls passend: Vom Erdöl zum FPV-Frame (warum Carbon funkt wie ein Blech)</a><br><br>
       <a href="index.html#kontakt">➜ Persönliche Beratung zu deinem Build anfragen</a>
     </p>
 
-    <p class="muted" style="margin-top:34px; font-size:14px">
+    <p class="muted klein abstand-gross">
       Dieser Ratgeber ersetzt keine individuelle technische Prüfung und keine Rechtsberatung.
       Alle Angaben ohne Gewähr.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich
       dabei.  Alle Quellen wurden im Juli 2026 abgerufen und geprüft.
     </p>
 
     <h2>Quellenangaben</h2>
-    <ol class="muted" style="font-size:14px; line-height:1.9; padding-left:20px">
+    <ol class="muted quellen">
       <li id="q1">ITU-R, Recommendation BT.470-6 „Conventional television systems" — 625 Zeilen /
         50 Halbbilder (Systeme B, G), 525 Zeilen / 60 Halbbilder (System M), Zeilensprung 2:1,
         Seitenverhältnis 4:3:
@@ -770,10 +829,9 @@
 <!-- video:start vtx_physik -->
     <h2>Video zum Artikel</h2>
     <p class="muted">Wie das Bild in die Brille kommt: Analog gegen digital · und warum das schlechtere Bild dich nach Hause bringt.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/x_NWB5tx-Co" title="Wie das Bild in die Brille kommt" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -797,10 +855,9 @@
 
 <!-- video:start vtx_kette -->
     <p class="muted">Die Kette aufmachen: Ein Glied weglassen, die Kette öffnen · und was die Latenzzahlen wirklich messen.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/600vHoOI0ss" title="Die Kette aufmachen" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -824,10 +881,9 @@
 
 <!-- video:start vtx_recht -->
     <p class="muted">25 Milliwatt und was man daraus macht: Was du in Deutschland von der Reichweite deiner Drohne tatsächlich benutzen darfst.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/c9UTReTgyv8" title="25 Milliwatt und was man daraus macht" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -898,32 +954,102 @@
       </a>
     </div>
 <!-- partner:ende -->
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="assets/ratgeber/flight-controller-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Achttausend Entscheidungen pro Sekunde“, darüber das
+             Rendering eines Flight-Controller-Stacks aus zwei Platinen mit
+             Gummitüllen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI GENERATED“
+             im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Achttausend Entscheidungen pro Sekunde</div>
+          <div class="rg-teaser">Der Flight Controller von Kreisel bis Montage: warum die Filterkette wichtiger ist als
+          der Prozessor und was eine Loop-Rate wirklich bedeutet.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 25 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-funk-kommunikation.html">
+        <img src="assets/ratgeber/funk-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Drei Funkstrecken am Copter“, darüber das Rendering
+             eines GPS-Moduls mit Keramik-Patchantenne und eines kleinen
+             Steuerempfängers mit T-Antenne in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Wie du mit deinem Copter sprichst</div>
+          <div class="rg-teaser">Der RC-Link von ExpressLRS bis Crossfire: was RSSI und LQ bedeuten, wie GPS funktioniert
+          und warum die Antenne der wichtigste Zentimeter deines Copters ist.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 20 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
+             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
+             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild"
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was die Kamera wirklich misst</div>
+          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
+          Datenblattzahl trägt und welche nichts verspricht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 </body>

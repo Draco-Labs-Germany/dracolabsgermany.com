@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
@@ -49,12 +50,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Vom Erdöl zum FPV-Frame",
+      "item": "https://dracolabsgermany.com/ratgeber-carbon-frame.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -62,28 +92,58 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Vom Erdöl zum FPV-Frame</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>Vom Erdöl zum FPV-Frame</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">Wie aus einem Erdölprodukt eine Carbonfaser wird, wie daraus Platten und Rohre entstehen, und woran du erkennst, ob dein Frame gutes Material ist.</p>
-    <p class="muted">Ratgeber · Werkstoffkunde &amp; Fertigung · Lesezeit ca. 18 Min · Stand: Juli 2026</p>
+    <p class="teaser">Wie aus einem Erdölprodukt eine Carbonfaser wird, wie daraus Platten und Rohre entstehen, und woran du erkennst, ob dein Frame gutes Material ist.</p>
+    <p class="meta">Ratgeber · Werkstoffkunde &amp; Fertigung · Lesezeit ca. 18 Min · Stand: Juli 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/carbon-frame-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Der Anfang: Carbon kommt aus dem Erdöl</a></li>
+        <li><a href="#k2">2. Die Prozesskette: dreimal Hitze, immer unter Zug</a></li>
+        <li><a href="#k3">3. Warum Carbon so teuer ist</a></li>
+        <li><a href="#k4">4. Fasertypen: warum „T700" als Verkaufsargument meistens leer ist</a></li>
+        <li><a href="#k5">5. Von der Faser zur Platte</a></li>
+        <li><a href="#k6">6. Der Lagenaufbau: hier entscheidet sich alles</a></li>
+        <li><a href="#k7">7. Gute Platte, schlechte Platte: vier Tests ohne Labor</a></li>
+        <li><a href="#k8">8. Carbon leitet Strom: die Folgen für Elektronik und Funk</a></li>
+        <li><a href="#k9">9. Rohre: warum bei 13 Zoll die Bauart wechselt</a></li>
+        <li><a href="#k10">10. Warum große Copter ein Vibrationsproblem haben</a></li>
+        <li><a href="#k11">11. Carbon oder Aluminium?</a></li>
+        <li><a href="#k12">12. Carbon bearbeiten: was funktioniert und was nicht</a></li>
+        <li><a href="#k13">13. Der Staub: das eigentliche Risiko</a></li>
+        <li><a href="#k14">14. Entsorgung: die unbequeme Wahrheit</a></li>
+        <li><a href="#k15">15. Was das für deinen nächsten Build heißt</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <p style="margin:0">Carbon beginnt als <strong>Erdöl</strong>: Propylen wird zu Acrylnitril, daraus wird
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Carbon beginnt als <strong>Erdöl</strong>: Propylen wird zu Acrylnitril, daraus wird
       <strong>Polyacrylnitril (PAN)</strong> gesponnen, das unter Zug oxidiert und bei bis zu 1.500&nbsp;°C
       verkohlt wird.  Aus 2&nbsp;kg PAN wird dabei nur <strong>1&nbsp;kg Faser</strong>, der Rest entweicht als Gas.
       Das ist der Grund für den Preis.  Für dein Frame gilt: <strong>„T700" sagt nichts über die Steifigkeit</strong>,
@@ -107,11 +167,11 @@
     Quelle zeigt.  Für weitere Informationen folgt bitte den Quellenangaben.  Für den Fall, dass wir
     einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
 
-    <p class="muted" style="font-size:14px"><strong>Transparenz:</strong> Einige Produktlinks in
+    <p class="muted klein"><strong>Transparenz:</strong> Einige Produktlinks in
     diesem Artikel sind Affiliate-Links und als (Anzeige) markiert.  Kaufst du darüber, erhalten
     wir eine kleine Vergütung, für dich ändert sich am Preis nichts.  Empfohlen wird nur, was wir
     fachlich begründen können, und die Begründung steht immer im Text.</p>
-    <h2>1. Der Anfang: Carbon kommt aus dem Erdöl</h2>
+    <h2 id="k1">1. Der Anfang: Carbon kommt aus dem Erdöl</h2>
     <p>Die Kette beginnt in der Raffinerie.  Aus Erdöl wird <strong>Propylen</strong>, daraus im
     sogenannten SOHIO-Prozess durch Ammoxidation (Propylen plus Ammoniak plus Luft über einem
     Bismut-Molybdat-Katalysator) das <strong>Acrylnitril</strong>.  (SOHIO steht für
@@ -125,11 +185,11 @@
     kontrollierbar bleibt.</p>
     <p><strong>Mindestens 90&nbsp;Prozent aller Carbonfasern weltweit entstehen aus
     PAN.</strong><sup><a href="#q1">1</a></sup>  Die Alternativen (Pech, Viskose) sind Nischen.</p>
-    <p class="muted" style="font-size:14px">Der Titel dieses Artikels ist also wörtlich gemeint.  Der
+    <p class="muted klein">Der Titel dieses Artikels ist also wörtlich gemeint.  Der
     schwarze, technisch anmutende Werkstoff, mit dem wir Gewicht sparen, ist am Anfang der Kette
     schlicht ein Erdölprodukt.</p>
 
-    <h2>2. Die Prozesskette: dreimal Hitze, immer unter Zug</h2>
+    <h2 id="k2">2. Die Prozesskette: dreimal Hitze, immer unter Zug</h2>
 <!-- bild:start carbon-prozesskette -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/carbon-prozesskette.jpg" alt="Schemabild: Prozesskette vom Erdöl über Propylen, Acrylnitril und PAN zu den Öfen"
@@ -185,12 +245,12 @@
     Bei 15&nbsp;Prozent kippt es: Zu viel Zug reißt Fehlstellen ins Material, und die Faser wird wieder
     schlechter.  Es gibt also einen schmalen Korridor, und ihn zu treffen ist ein gutes Stück des
     Wissens, das die Faserhersteller voneinander unterscheidet.</p>
-    <p class="muted" style="font-size:14px">Damit du die 408,6&nbsp;GPa richtig einordnest: Das ist ein
+    <p class="muted klein">Damit du die 408,6&nbsp;GPa richtig einordnest: Das ist ein
     <strong>Laborwert an Versuchsfasern</strong>, nicht das, was du kaufen kannst.  Handelsübliche Fasern
     wie T300 und T700 liegen bei 230&nbsp;GPa (siehe Kapitel&nbsp;4).  Wichtig an der Studie ist nicht
     die absolute Zahl, sondern der Verlauf: <em>zu wenig Zug</em> ist schlecht, <em>zu viel</em> auch.</p>
 
-    <h2>3. Warum Carbon so teuer ist</h2>
+    <h2 id="k3">3. Warum Carbon so teuer ist</h2>
     <p>Die Antwort steckt in einer einzigen Zahl: <strong>Aus 2&nbsp;kg PAN wird 1&nbsp;kg
     Carbonfaser.</strong>  Die Ausbeute liegt bei etwa 50&nbsp;Prozent.<sup><a href="#q1">1</a></sup>
     Die andere Hälfte verlässt den Ofen als Gas.  Man bezahlt also immer die doppelte Menge Rohstoff.</p>
@@ -225,7 +285,7 @@
     mehr Ware, und der Kilopreis sinkt.  Deshalb fliegen Windräder auf 50K-Fasern.  Für dünne,
     hochwertige Platten braucht man dagegen dünne Bündel, und die sind teurer.</p>
 
-    <h2>4. Fasertypen: warum „T700" als Verkaufsargument meistens leer ist</h2>
+    <h2 id="k4">4. Fasertypen: warum „T700" als Verkaufsargument meistens leer ist</h2>
 <!-- bild:start carbon-t700 -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/carbon-t700.jpg" alt="Schemabild: Zugfestigkeit und E-Modul von T300 und T700 im Balkenvergleich"
@@ -237,7 +297,7 @@
     Hersteller tatsächlich sagen:</p>
     <div data-nosnippet>
 <table>
-      <tr><th>Faser</th><th>Zugfestigkeit<br><span class="muted" style="font-weight:400">(wann sie reißt)</span></th><th>E-Modul<br><span class="muted" style="font-weight:400">(wie steif sie ist)</span></th><th>Bruchdehnung<br><span class="muted" style="font-weight:400">(wie weit sie sich vorher dehnt)</span></th><th>Beleg</th></tr>
+      <tr><th>Faser</th><th>Zugfestigkeit<br><span class="muted normal">(wann sie reißt)</span></th><th>E-Modul<br><span class="muted normal">(wie steif sie ist)</span></th><th>Bruchdehnung<br><span class="muted normal">(wie weit sie sich vorher dehnt)</span></th><th>Beleg</th></tr>
       <tr><td>Toray T300</td><td>3.530 MPa</td><td><strong>230 GPa</strong></td><td>1,5 %</td><td><a href="#q6">[6]</a></td></tr>
       <tr><td>Toray T700S</td><td>4.900 MPa</td><td><strong>230 GPa</strong></td><td>2,1 %</td><td><a href="#q7">[7]</a></td></tr>
       <tr><td>Zoltek PX35 (50K)</td><td>4.137 MPa</td><td>242 GPa</td><td>1,7 %</td><td><a href="#q8">[8]</a></td></tr>
@@ -252,7 +312,7 @@
     sagt die Faser allein nichts über das fertige Bauteil, denn dazwischen liegt das, was wirklich
     zählt: wie die Lagen übereinandergeschichtet sind.</p>
 
-    <h2>5. Von der Faser zur Platte</h2>
+    <h2 id="k5">5. Von der Faser zur Platte</h2>
     <p>Die Faser kommt als Bündel.  Für eine Platte muss daraus eine Fläche werden, und dafür gibt es
     zwei Wege.  Beim <strong>Gewebe</strong> sind die Bündel verwoben wie bei einem Stoff (das typische
     Schachbrettmuster heißt Köperbindung); es trägt in zwei Richtungen.  Beim <strong>Gelege</strong>
@@ -263,7 +323,7 @@
     zeigt, wie viel des Bauteils tatsächlich Faser ist statt Harz; je mehr Faser, desto tragfähiger:</p>
     <div data-nosnippet>
 <table>
-      <tr><th>Verfahren</th><th>Anteil Faser am Volumen<br><span class="muted" style="font-weight:400">(Faservolumengehalt)</span></th><th>Beleg</th></tr>
+      <tr><th>Verfahren</th><th>Anteil Faser am Volumen<br><span class="muted normal">(Faservolumengehalt)</span></th><th>Beleg</th></tr>
       <tr><td>Von Hand laminiert, ohne Vakuum</td><td>ca. 50 %</td><td><a href="#q9">[9]</a></td></tr>
       <tr><td>Im Vakuumsack, Harz eingesaugt</td><td>60 bis 70 %</td><td><a href="#q9">[9]</a></td></tr>
       <tr><td>Vorgetränktes Gewebe (Prepreg), gepresst oder im Druckofen</td><td>am höchsten</td><td><a href="#q9">[9]</a></td></tr>
@@ -283,7 +343,7 @@
     ein Arm, der auf Biegung belastet wird.  Luft im Material ist deshalb kein Schönheitsfehler, sondern
     der direkte Weg zum Armbruch.  Praktisch heißt das: Ein von Hand ohne Vakuum laminiertes Bauteil ist
     genau deshalb kein Frame-Material.</p>
-    <p class="muted" style="font-size:14px">Nebenbei: Platten entstehen in der Praxis meist nicht im
+    <p class="muted klein">Nebenbei: Platten entstehen in der Praxis meist nicht im
     Druckofen, sondern <strong>zwischen beheizten Pressplatten</strong>.  Ein deutscher Hersteller gibt
     das für seine Platten ausdrücklich so an.<sup><a href="#q16">16</a></sup></p>
 
@@ -303,7 +363,7 @@
     </ul>
     <p>Und jetzt die Praxis: Gemessen erreicht eine <strong>schwarze Fahrzeugkarosserie in praller
     Sonne rund 70&nbsp;°C</strong>, eine weiße nur 55&nbsp;°C.<sup><a href="#q14">14</a></sup></p>
-    <p class="muted" style="font-size:14px">Diese Messung ist an einer Karosserie erhoben, nicht an
+    <p class="muted klein">Diese Messung ist an einer Karosserie erhoben, nicht an
     einem Frame.  Die Übertragung auf ein schwarzes Carbon-Frame in der Sommersonne ist unsere
     <strong>Ableitung, keine Messung</strong>.  Eine belastbare Messreihe an Copter-Frames haben wir
     nicht gefunden.</p>
@@ -311,7 +371,7 @@
     seiner Erweichungstemperatur in der Sommersonne <strong>gefährlich nahe</strong>.  Eine gepresste
     Prepreg-Platte hat rund 50&nbsp;°C Reserve.</p>
 
-    <h2>6. Der Lagenaufbau: hier entscheidet sich alles</h2>
+    <h2 id="k6">6. Der Lagenaufbau: hier entscheidet sich alles</h2>
 <!-- bild:start carbon-lagenaufbau -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/carbon-lagenaufbau.jpg" alt="Schemabild: eine 3-mm-Platte als Stapel aus Gewebe-Decklagen und UD-Kern"
@@ -349,7 +409,7 @@
     Einschlag früher, als es die Datenblattwerte der verwendeten Carbonplatte vermuten lassen.
     <em>Diese Einordnung ist unsere, nicht die des Herstellers.</em></p>
 
-    <h2>7. Gute Platte, schlechte Platte: vier Tests ohne Labor</h2>
+    <h2 id="k7">7. Gute Platte, schlechte Platte: vier Tests ohne Labor</h2>
 
     <h3>Test 1: Wiegen und rechnen (der stärkste Test)</h3>
 <!-- bild:start carbon-dichte -->
@@ -411,7 +471,7 @@
     <p>Das ist die unangenehmste Fälschung, weil sie mit keinem der vier Tests sicher auffällt.  Hier
     hilft nur ein Lieferant, der sagt, woher sein Material kommt.</p>
 
-    <h2>8. Carbon leitet Strom: die Folgen für Elektronik und Funk</h2>
+    <h2 id="k8">8. Carbon leitet Strom: die Folgen für Elektronik und Funk</h2>
     <p>Dieser Abschnitt fehlt in fast jedem Ratgeber, und er ist der praktischste von allen.</p>
 
     <h3>Wie leitfähig ist Carbon wirklich?</h3>
@@ -432,7 +492,7 @@
     17&nbsp;S/m</strong>.  Das ist mehr als hundert Billionen Mal so viel, und der Grund ist simpel: Die Fasern
     berühren einander.<sup><a href="#q21">21</a></sup>  Gemessen wurde außerdem direkt auf der
     <strong>unbearbeiteten Oberfläche ab Werk</strong>, nicht an einer angeschliffenen Probe.</p>
-    <p class="muted" style="font-size:14px">Zum Geltungsbereich: Gemessen wurde an einer Platte, in der
+    <p class="muted klein">Zum Geltungsbereich: Gemessen wurde an einer Platte, in der
     <strong>alle Fasern längs liegen</strong>.  Deine Frame-Platte ist meistens Gewebe, hat also Fasern
     in zwei Richtungen; dort verteilt sich der hohe Leitwert entsprechend auf beide Richtungen in der
     Ebene.  Für die Aussage, auf die es hier ankommt, ändert das nichts: Auch quer durch die Dicke, wo
@@ -453,7 +513,7 @@
     Miss zwischen Rahmen und den Motoranschlüssen am ESC.  Ist dort ein Durchgang messbar, hast du
     genau diesen Kurzschluss.  Deshalb gilt: Schraubenlänge am Motor immer nachmessen und im Zweifel
     kürzere Schrauben nehmen.</p>
-    <p class="muted" style="font-size:14px"><strong>Unsere Überschlagsrechnung</strong> mit den
+    <p class="muted klein"><strong>Unsere Überschlagsrechnung</strong> mit den
     gemessenen Leitfähigkeiten<sup><a href="#q21">21</a></sup> und idealen Kontakten: Ein Kontaktfleck
     von 5 × 5&nbsp;mm durch eine 2-mm-Platte ergibt rund 5&nbsp;Ω.  An 6S (22,2&nbsp;V) wären das etwa
     4,4&nbsp;A, also rund 100&nbsp;W in einer daumennagelgroßen Fläche.  Längs eines Arms sind es
@@ -489,7 +549,7 @@
       <tr><td>3 mm (8 Lagen)</td><td><strong>70,9 bis 88,2 dB</strong></td><td>30 bis 401 MHz</td></tr>
     </table>
 </div>
-    <p class="muted" style="font-size:14px">Ehrlich dazugesagt: Diese Messung reicht nur bis
+    <p class="muted klein">Ehrlich dazugesagt: Diese Messung reicht nur bis
     450&nbsp;MHz, also <strong>nicht</strong> in die FPV-Bänder hinein.  Eine zweite Messreihe deckt
     300&nbsp;kHz bis 8,5&nbsp;GHz ab (und damit 868&nbsp;MHz sowie 2,4 und 5,8&nbsp;GHz) und findet für
     reines Carbon durchgehend <strong>über 15&nbsp;dB</strong>
@@ -538,7 +598,7 @@
       hinter den Akku.</li>
     </ul>
 
-    <h2>9. Rohre: warum bei 13 Zoll die Bauart wechselt</h2>
+    <h2 id="k9">9. Rohre: warum bei 13 Zoll die Bauart wechselt</h2>
 <!-- bild:start carbon-rohr -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/carbon-rohr.jpg" alt="Schemabild: Rohrprofil gegen flache Platte, rund zwölfmal steifer bei kleinerem Querschnitt"
@@ -564,7 +624,7 @@
     <p>Beim Biegen trägt das Material am Rand am meisten, weil es dort am weitesten von der Mitte weg
     ist.  Material in der Mitte bringt fast nichts.  Genau deshalb ist ein Rohr so effizient: Es hat
     seine ganze Wand außen und in der Mitte nur Luft.</p>
-    <p class="muted" style="font-size:14px"><strong>Unsere Rechnung</strong> nach den Standardformeln der
+    <p class="muted klein"><strong>Unsere Rechnung</strong> nach den Standardformeln der
     Festigkeitslehre (die Größe dahinter heißt Flächenträgheitsmoment): Ein flacher Arm aus 6&nbsp;mm
     dickem und 20&nbsp;mm breitem Material kommt in seiner schwachen Richtung auf 360&nbsp;mm⁴.  Ein
     Vierkantrohr 20 × 20&nbsp;mm mit 1&nbsp;mm Wandstärke kommt auf 4.585&nbsp;mm⁴.  <strong>Das Rohr ist
@@ -599,7 +659,7 @@
     tragen.  <em>Ehrlich dazugesagt:</em> Im Verdrehtest schnitten <strong>beide</strong> Carbonrohre
     schlecht ab, das gewickelte nur leicht besser.<sup><a href="#q20">20</a></sup>  Der belegte Vorsprung
     des gewickelten Rohres liegt also beim <em>Biegen</em>, nicht beim Verdrehen.</p>
-    <p class="muted" style="font-size:14px">Fairnesshalber zwei Einschränkungen: Der Test ist nicht nach
+    <p class="muted klein">Fairnesshalber zwei Einschränkungen: Der Test ist nicht nach
     Norm durchgeführt und mit 10-mm-Rohren gefahren.  Er taugt als Vergleich <em>zwischen</em> den
     Verfahren, nicht als absolute Zahl für dein 20-mm-Armrohr.  Und gemessen wurde an
     <strong>runden</strong> Rohren.  Dass das Ergebnis auch für Vierkantrohre gilt, ist unsere
@@ -663,14 +723,14 @@
     Schwachpunkt</strong>.  Im Crash bricht das billige, nachdruckbare Kunststoffteil, und Rohr und
     Platte, also die teuren Teile, überleben.  Ein Arm, der durch das Rohr verschraubt ist, reißt
     stattdessen genau am Bohrloch.</p>
-    <p class="muted" style="font-size:14px"><strong>Ehrlich dazugesagt:</strong> Dieser Abschnitt ist
+    <p class="muted klein"><strong>Ehrlich dazugesagt:</strong> Dieser Abschnitt ist
     unsere Konstruktionsempfehlung, keine Messung.  Belegt sind die beiden Bausteine, aus denen sie
     folgt: dass Bohren und Verschrauben eines Rohres <em>„keine empfohlene Methode"</em>
     ist<sup><a href="#q22">23</a></sup> und wie eine tragfähige Klebeverbindung aussehen
     muss.<sup><a href="#q23">24</a></sup>  Einen veröffentlichten Vergleichstest „durchgebohrter Arm
     gegen Arm mit Endstück" haben wir nicht gefunden.</p>
 
-    <h2>10. Warum große Copter ein Vibrationsproblem haben</h2>
+    <h2 id="k10">10. Warum große Copter ein Vibrationsproblem haben</h2>
 <!-- bild:start carbon-vibration -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/carbon-vibration.jpg" alt="Schemabild: Schwingungen eines 13-Zoll-Arms bei etwa 54 Hertz gegen 108 Hertz beim 5-Zöller"
@@ -687,7 +747,7 @@
     <strong>248&nbsp;g</strong><sup><a href="#q26b">28</a></sup>; ein 5-Zoll-Motor wiegt nur einen
     Bruchteil davon.  Und der Arm ist mit rund <strong>294&nbsp;mm</strong> beim Manta 13 fast dreimal
     so lang wie beim 5-Zöller.<sup><a href="#q27">29</a></sup></p>
-    <p class="muted" style="font-size:14px"><strong>Unsere Abschätzung</strong> mit dem Standardmodell
+    <p class="muted klein"><strong>Unsere Abschätzung</strong> mit dem Standardmodell
     für einen einseitig eingespannten Balken mit Gewicht am Ende (und geschätzter Steifigkeit) landet bei
     rund <strong>54&nbsp;Schwingungen pro Sekunde für den 13-Zoll-Arm</strong> gegenüber rund
     <strong>108&nbsp;beim 5-Zöller</strong>.  Das ist ein vereinfachtes Modell und liefert
@@ -699,7 +759,7 @@
     lässt sich sauber wegfiltern; beim langen, schwer beladenen 13-Zoll-Arm wird der Abstand eng.
     <strong>Ein steifer Arm ist bei großen Coptern deshalb kein Komfort, sondern die
     Konstruktionsentscheidung, auf der das ganze Tuning steht.</strong></p>
-    <p class="muted" style="font-size:14px">Wo genau die Grenze verläuft, sagen wir bewusst nicht: Bis zu
+    <p class="muted klein">Wo genau die Grenze verläuft, sagen wir bewusst nicht: Bis zu
     welcher Frequenz ein Regler arbeitet, hängt an PID-Werten, Filtern und Firmware, und eine allgemein
     belegte Zahl dafür haben wir nicht gefunden.  Belegt ist der Zusammenhang, nicht der Schwellenwert:
     schwerer Motor plus langer Arm ergibt eine tiefere und stärkere
@@ -729,7 +789,7 @@
     Steifigkeit.</strong>  Sie wächst mit der dritten Potenz: Von 3 auf 4&nbsp;mm ist die Platte
     2,37-mal so steif, wiegt aber nur 33&nbsp;Prozent mehr (unsere Rechnung).</p>
 
-    <h2>11. Carbon oder Aluminium?</h2>
+    <h2 id="k11">11. Carbon oder Aluminium?</h2>
     <p>Kennwerte eines Herstellers im direkten Vergleich.  Die Carbon-Spalte meint eine Platte, die in
     alle Richtungen gleich steif ist:<sup><a href="#q31">33</a></sup></p>
     <div data-nosnippet>
@@ -741,7 +801,7 @@
       <tr><td>Verhalten bei Überlast</td><td>bricht schlagartig, ohne Vorwarnung</td><td>verbiegt sich</td></tr>
     </table>
 </div>
-    <p class="muted" style="font-size:14px">Bevor du diese 70&nbsp;GPa gegen Kapitel&nbsp;6 hältst: Dort
+    <p class="muted klein">Bevor du diese 70&nbsp;GPa gegen Kapitel&nbsp;6 hältst: Dort
     steht für eine Platte, die in alle Richtungen gleich steif ist, ein Wert von
     35&nbsp;GPa<sup><a href="#q15">15</a></sup>, also halb so viel.  Beide Zahlen stammen von Herstellern und
     beide sind echt; wie steif so eine Platte ist, hängt an der Faser und daran, wie viel Faser überhaupt
@@ -759,7 +819,7 @@
     <p>Der zweite Unterschied ist der, den man im Crash spürt: Aluminium verbiegt sich und ist danach
     krumm, aber am Stück.  Carbon gibt nicht nach, es hält, bis es bricht.<sup><a href="#q31">33</a></sup></p>
 
-    <h2>12. Carbon bearbeiten: was funktioniert und was nicht</h2>
+    <h2 id="k12">12. Carbon bearbeiten: was funktioniert und was nicht</h2>
     <div data-nosnippet>
 <table>
       <tr><th>Verfahren</th><th>Eignung</th><th>Warum</th></tr>
@@ -785,7 +845,7 @@
       <li>In Faserrichtung fräsen franst am wenigsten aus.<sup><a href="#q32">34</a></sup></li>
     </ul>
 
-    <h2>13. Der Staub: das eigentliche Risiko</h2>
+    <h2 id="k13">13. Der Staub: das eigentliche Risiko</h2>
 <!-- bild:start carbon-staub -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/carbon-staub.jpg" alt="Schemabild: Carbon-Bruchstücke und Feinstaub, daneben die Regel Absaugung plus Maske"
@@ -815,7 +875,7 @@
     Aktenlage nicht sauber quantifiziert; die DGUV hält es für „wenig wahrscheinlich", schließt es aber
     nicht aus.<sup><a href="#q36">38</a></sup>  Die ehrliche Einordnung lautet deshalb: <strong>kein
     Asbest, aber trotzdem Absaugung und Maske.</strong></p>
-    <p class="muted" style="font-size:14px">Wir schreiben bewusst nicht „krebserregend".  Für
+    <p class="muted klein">Wir schreiben bewusst nicht „krebserregend".  Für
     Carbonfasern gibt es keine solche Einstufung, und die Datenlage zur Langzeitwirkung ist
     unvollständig.  Genau das ist ein Grund für Vorsicht, aber keiner für Panik.</p>
 
@@ -858,7 +918,7 @@
     <p>Diese Regeln gelten für <strong>Beschäftigte</strong>, also sobald jemand für dich arbeitet.  Der
     reine Privatbastler ist rechtlich nicht gebunden.  <strong>Seine Lunge schon.</strong></p>
 
-    <h2>14. Entsorgung: die unbequeme Wahrheit</h2>
+    <h2 id="k14">14. Entsorgung: die unbequeme Wahrheit</h2>
     <p>Das Umweltbundesamt schreibt, dass Carbon sich <strong>nicht zum Verbrennen in
     Müllverbrennungsanlagen eignet</strong>: Die Fasern verbrennen kaum, bleiben zurück und lösen in den
     Filteranlagen Kurzschlüsse aus, weil sie Strom leiten.  Auf die <strong>Deponie darf Carbon nach der
@@ -871,7 +931,7 @@
     Regelung für Kleinmengen gefunden</strong> und stellen das hier bewusst nicht als geklärt dar.  Der
     örtliche Entsorger ist der richtige Ansprechpartner.</p>
 
-    <h2>15. Was das für deinen nächsten Build heißt</h2>
+    <h2 id="k15">15. Was das für deinen nächsten Build heißt</h2>
     <ul>
       <li><strong>Ignoriere „T700" als Steifigkeitsargument.</strong>  T300 und T700 sind gleich steif.
       Frag nach Lagenaufbau, Dicke und Fertigungsverfahren.</li>
@@ -897,16 +957,16 @@
       <li><strong>Fräs nicht ohne Absaugung der Staubklasse H und FFP3-Maske.</strong></li>
     </ul>
 
-    <p style="margin-top:16px">Wir bauen 13-Zoll-Copter und beraten herstellerneutral zu Frame,
+    <p class="abstand">Wir bauen 13-Zoll-Copter und beraten herstellerneutral zu Frame,
     Antrieb und Aufbau.  Wenn du unsicher bist, welche Bauart zu deinem Vorhaben passt, sprich uns an,
     bevor du bestellst.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">➜ Frames und Komponenten ab 13 Zoll im Shop</a><br>
       <a href="ratgeber-funk-kommunikation.html">➜ Passend dazu: Wie du mit deinem Copter sprichst (Funk, GPS und Antennen)</a><br><br>
       <a href="index.html#kontakt">➜ Persönliche Beratung zu deinem Build anfragen</a>
     </p>
 
-    <p class="muted" style="margin-top:34px; font-size:14px">
+    <p class="muted klein abstand-gross">
       Dieser Ratgeber ersetzt keine individuelle technische Prüfung und keine Gefährdungsbeurteilung
       nach Gefahrstoffrecht.  Alle Angaben ohne Gewähr.  Wo wir gerechnet statt gemessen haben, steht
       es ausdrücklich dabei.  Alle Quellen wurden im Juli 2026 abgerufen und geprüft.
@@ -914,12 +974,12 @@
 
     <p>Wer mit einem fertigen Carbon-Frame starten will: die X-Class-Frames der Toruk-Serie
     unseres Partners DarwinFPV gibt es in 13 und 15 Zoll.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://collabs.shop/eronj6" rel="sponsored noopener" target="_blank">➜ Toruk 13 Frame Kit bei DarwinFPV ansehen (Anzeige)</a><br>
       <a href="https://collabs.shop/vsorw4" rel="sponsored noopener" target="_blank">➜ Toruk 15 Long-Range Frame Kit bei DarwinFPV ansehen (Anzeige)</a>
     </p>
     <h2>Quellenangaben</h2>
-    <ol class="muted" style="font-size:14px; line-height:1.9; padding-left:20px">
+    <ol class="muted quellen">
       <li id="q1">Nunna et al., „Development of a cost model for the production of carbon fibres",
         <em>Heliyon</em> 5(10), 2019 — Prozesskette, Temperaturen, Ausbeute, Kostenstruktur, Tow-Größe:
         <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6820247/" rel="noopener" target="_blank">pmc.ncbi.nlm.nih.gov/articles/PMC6820247</a></li>
@@ -1073,10 +1133,9 @@
 <!-- video:start carbon_entstehung -->
     <h2>Video zum Artikel</h2>
     <p class="muted">Vom Erdöl zum Frame: Warum aus 2 Kilo nur 1 Kilo wird · und warum die Platte am Ende so steif ist wie Aluminium.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/V7LXeqnR26s" title="Vom Erdöl zum Frame" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -1100,10 +1159,9 @@
 
 <!-- video:start carbon_pruefen -->
     <p class="muted">Gute Platte, schlechte Platte: Vier Tests ohne Labor · und warum dein Rahmen für Funk ein Blech ist.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/dRtZ3lSefFU" title="Gute Platte, schlechte Platte" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -1127,10 +1185,9 @@
 
 <!-- video:start carbon_bauen -->
     <p class="muted">Rohre, Zittern, Staub: Warum ab 13 Zoll Vierkantrohre an den Arm gehören · und wo der Arm wirklich bricht.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/X57nrFvGINU" title="Rohre, Zittern, Staub" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -1201,33 +1258,103 @@
       </a>
     </div>
 <!-- partner:ende -->
-
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
+             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
+             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild"
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was die Kamera wirklich misst</div>
+          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
+          Datenblattzahl trägt und welche nichts verspricht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="assets/ratgeber/nutzlast-gimbal-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was der Copter tragen kann“, darüber das Rendering
+             eines 3-Achsen-Gimbals mit Kamera auf einer Dämpferplatte mit vier
+             Gummidämpfern in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was der Copter tragen kann</div>
+          <div class="rg-teaser">Nutzlast und Bildstabilisierung: was ein Gimbal an Gewicht, Strom und Bauhöhe kostet,
+          warum die dritte Achse die teuerste ist und wann ein fester Halter mit
+          Dämpfung das bessere Bild liefert.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="assets/ratgeber/esc-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der Muskel zwischen Akku und Motor“, darüber das
+             Rendering eines 4-in-1-Reglers mit 24 Leistungstransistoren und
+             Akkuleitungen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Der Muskel zwischen Akku und Motor</div>
+          <div class="rg-teaser">Der Regler von der Halbbrücke bis zur Drehzahl-Rückmeldung: warum die Amperezahl eine
+          Prüfbedingung ist und keine Grenze und wo die Wärme wirklich entsteht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 32 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 </body>

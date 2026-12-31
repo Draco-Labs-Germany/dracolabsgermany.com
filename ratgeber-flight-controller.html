@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
@@ -49,12 +50,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Achttausend Entscheidungen pro Sekunde",
+      "item": "https://dracolabsgermany.com/ratgeber-flight-controller.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -62,30 +92,55 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Achttausend Entscheidungen pro Sekunde</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>Achttausend Entscheidungen pro Sekunde</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">Der Flight Controller ist das
+    <p class="teaser">Der Flight Controller ist das
     einzige Bauteil am Copter, das nichts bewegt und trotzdem über alles entscheidet.  Was in
     dieser Platine wirklich passiert, welche Datenblattzahl zählt und welche nur gut aussieht.</p>
-    <p class="muted">Ratgeber · Elektronik &amp; Steuerung · Lesezeit ca. 25 Min · Stand: November 2026</p>
+    <p class="meta">Ratgeber · Elektronik &amp; Steuerung · Lesezeit ca. 25 Min · Stand: November 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/flight-controller-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Was ein Flight Controller wirklich tut</a></li>
+        <li><a href="#k2">2. Der Kreisel ist das Herz</a></li>
+        <li><a href="#k3">3. Die Zahlen auf dem Datenblatt der IMU</a></li>
+        <li><a href="#k4">4. Der Prozessor, mit dem geworben wird</a></li>
+        <li><a href="#k5">5. Loop-Rate und Abtastung</a></li>
+        <li><a href="#k6">6. Filter: der eigentliche Hebel</a></li>
+        <li><a href="#k7">7. Der PID-Regler</a></li>
+        <li><a href="#k8">8. Die Anschlüsse, an denen es wirklich klemmt</a></li>
+        <li><a href="#k9">9. Einbau: wo die meisten Punkte verschenkt werden</a></li>
+        <li><a href="#k10">10. Wie wir auswählen</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <p style="margin:0">Ein Multicopter ist ohne Regelung nicht flugfähig, und der Flight
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Ein Multicopter ist ohne Regelung nicht flugfähig, und der Flight
       Controller ist diese Regelung.  Er vergleicht tausende Male je Sekunde, wie schnell sich
       der Copter dreht, mit dem, was der Pilot verlangt, und verteilt die Differenz auf die
       Motoren.  Die <strong>wichtigste Baugruppe ist der Kreisel</strong>, die
@@ -128,7 +183,7 @@
     <p><strong>Hinweis:</strong> Jede Zahl in diesem Text hat eine Fußnote, die auf eine
     nachprüfbare Quelle zeigt.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich
     dabei.  Für den Fall, dass wir einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
-    <p class="muted" style="font-size:14px"><strong>Transparenz:</strong> Einige Produktlinks in
+    <p class="muted klein"><strong>Transparenz:</strong> Einige Produktlinks in
     diesem Artikel sind Affiliate-Links und als (Anzeige) markiert.  Kaufst du darüber, erhalten
     wir eine kleine Vergütung, für dich ändert sich am Preis nichts.  Empfohlen wird nur, was wir
     fachlich begründen können, und die Begründung steht immer im Text.</p>
@@ -719,7 +774,7 @@
     <p>Platinen, die zu dieser Reihenfolge passen, findest du bei unserem Partner FPV24.  Den OddityRC
     H743 verbauen wir selbst.  Eine SD-Karte für die Aufzeichnung haben er und der Kakute H7, die
     übrigen speichern auf einem fest verlöteten Baustein.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.fpv24.com/de/oddityrc/oddityrc-h743-fc-flight-controller?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ OddityRC H743 (H743, microSD-Steckplatz, CAN-Bus, steckt in unserem eigenen Build) bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/holybro/holybro-kakute-h7-flight-controller-mit-bluetooth-barometer?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Holybro Kakute H7 (H743, ICM-42688-P, microSD-Steckplatz) bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/sequre/sequre-h743-v2-4-8s-dual-bec-x8-flight-controller-fc?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Sequre H743 V2 (H743, ICM-42688-P, für 4 bis 8 Zellen) bei FPV24 ansehen (Anzeige)</a><br>
@@ -746,7 +801,7 @@
     <p>Wenn du unsicher bist, welche Kombination aus Firmware und Platine zu deinem Vorhaben
     passt, sprich uns an, bevor du bestellst.</p>
 
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="ratgeber-motoren.html">➜ Passend dazu: der Motoren-Ratgeber</a><br>
       <a href="ratgeber-propeller.html">➜ Passend dazu: der Propeller-Ratgeber</a><br>
       <a href="ratgeber-funk-kommunikation.html">➜ Passend dazu: Funk und Kommunikation</a><br>
@@ -754,14 +809,14 @@
       <a href="index.html#kontakt">➜ Persönliche Beratung zu deinem Build anfragen</a>
     </p>
 
-    <p class="muted" style="margin-top:34px; font-size:14px">
+    <p class="muted klein abstand-gross">
       Dieser Ratgeber ersetzt keine individuelle technische Prüfung.  Alle Angaben ohne
       Gewähr.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich dabei.  Alle
       Quellen wurden im November 2026 abgerufen und geprüft.
     </p>
 
     <h2>Quellenangaben</h2>
-    <ol class="muted" style="font-size:14px; line-height:1.9; padding-left:20px">
+    <ol class="muted quellen">
       <li id="q1">Betaflight, „PID Tuning Guide".  Wirkung von P, I, D und Feedforward,
         Ausgangswerte 46 bis 50 (P), 45 bis 50 (I), 25 bis 27 (D) für Roll und Nick, D auf Gier
         null, Feedforward 100 und dessen Eigenschaft, keine Schwingung auslösen zu können; Gyro-
@@ -926,10 +981,9 @@
 <!-- video:start fc -->
     <h2>Video zum Artikel</h2>
     <p class="muted">Achttausend Entscheidungen pro Sekunde: Flight Controller verstehen: Kreisel, Regler, Filter, Montage.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/5jlMfpTrTu0" title="Achttausend Entscheidungen pro Sekunde" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -1002,32 +1056,103 @@
       </a>
     </div>
 <!-- partner:ende -->
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-videouebertragung.html">
+        <img src="assets/ratgeber/videouebertragung-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Analog oder digital?“, darüber das Rendering einer
+             digitalen Video-Lufteinheit, Kameramodul mit Flachbandkabel zum Sender
+             mit Kühlrippen und zwei Antennen, in cyanfarbenem Licht.  Mit KI
+             erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was dein Copter dir zeigt</div>
+          <div class="rg-teaser">Die Videoübertragung von analog bis DJI O4, Walksnail und HDZero: was Latenz wirklich
+          bedeutet, was in Deutschland erlaubt ist und wie du Reichweite legal
+          verlängerst.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 25 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-funk-kommunikation.html">
+        <img src="assets/ratgeber/funk-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Drei Funkstrecken am Copter“, darüber das Rendering
+             eines GPS-Moduls mit Keramik-Patchantenne und eines kleinen
+             Steuerempfängers mit T-Antenne in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Wie du mit deinem Copter sprichst</div>
+          <div class="rg-teaser">Der RC-Link von ExpressLRS bis Crossfire: was RSSI und LQ bedeuten, wie GPS funktioniert
+          und warum die Antenne der wichtigste Zentimeter deines Copters ist.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 20 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
+             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
+             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild"
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was die Kamera wirklich misst</div>
+          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
+          Datenblattzahl trägt und welche nichts verspricht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 

@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
@@ -49,12 +50,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Neuigkeiten",
+      "item": "https://dracolabsgermany.com/#neuigkeiten"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "DARPA Lift Challenge: „This competition was the catalyst\"",
+      "item": "https://dracolabsgermany.com/artikel-darpa-lift-challenge.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -62,28 +92,54 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="index.html#neuigkeiten">Neuigkeiten</a></li><li aria-current="page">DARPA Lift Challenge: „This competition was the catalyst"</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>DARPA Lift Challenge: „This competition was the catalyst"</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">Eine Woche in Dayton, Ohio: 76 Teams, 70 Wertungsversuche, unzählige Crashs, und am Ende gewinnt ausgerechnet die älteste Bauform der Branche.  Programm-Manager Phillip „Donna" Smith nannte den Wettbewerb zum Abschluss einen Katalysator: Der Funke ist gezündet, die Innovation gehört jetzt den Teams.</p>
-    <p class="muted">Neuigkeiten · Wettbewerbe &amp; Szene · Lesezeit ca. 8 Min · Stand: August 2026</p>
+    <p class="teaser">Eine Woche in Dayton, Ohio: 76 Teams, 70 Wertungsversuche, unzählige Crashs, und am Ende gewinnt ausgerechnet die älteste Bauform der Branche.  Programm-Manager Phillip „Donna" Smith nannte den Wettbewerb zum Abschluss einen Katalysator: Der Funke ist gezündet, die Innovation gehört jetzt den Teams.</p>
+    <p class="meta">Neuigkeiten · Wettbewerbe &amp; Szene · Lesezeit ca. 8 Min · Stand: August 2026</p>
+    <!-- aufmacher:start -->
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <ul style="margin:0; padding-left:20px; line-height:1.8">
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#a1">Worum es ging</a></li>
+        <li><a href="#a2">Der Trichter: von 489 auf 5</a></li>
+        <li><a href="#a3">Die Woche in Dayton</a></li>
+        <li><a href="#a4">Der Finaltag: die 4:1-Angriffe</a></li>
+        <li><a href="#a5">Der Sieger: Technik von 1940, perfektioniert</a></li>
+        <li><a href="#a6">Das Podium und die halbierten Schecks</a></li>
+        <li><a href="#a7">Die eigentliche Sensation flog außer Wertung</a></li>
+        <li><a href="#a8">Gescheitert, zurückgezogen, weitergebaut</a></li>
+        <li><a href="#a9">Was davon bleibt</a></li>
+        <li><a href="#a10">Bildergalerie: die Fluggeräte von Dayton</a></li>
+        <li><a href="#a11">Videos: die Challenge aus Sicht der Teams</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <ul>
         <li>Die DARPA Lift Challenge suchte ein unbemanntes Fluggerät unter 25&nbsp;kg, das mindestens das <strong>Vierfache seines Eigengewichts</strong> als Nutzlast über einen 9,3-km-Kurs trägt.  Zum Vergleich: Die beste Serien-Lastendrohne am Markt schafft etwa das 0,5-Fache.</li>
         <li>Gewonnen hat kein futuristischer Multikopter, sondern ein klassischer <strong>Elektro-Hubschrauber mit einem Hauptrotor</strong>: die „Katana" von AVIDrone.  13,3&nbsp;kg Leergewicht, 51&nbsp;kg Gusseisen als Fracht, Verhältnis 3,84:1.</li>
         <li>Die 4:1-Marke fiel in keinem gewerteten Lauf.  Deshalb griff eine bittere Klausel: <strong>Alle Podiumsplätze bekamen nur die Hälfte des Preisgelds</strong>, der Sieger 1,25 statt 2,5 Millionen Dollar.</li>
@@ -97,7 +153,7 @@
       <figcaption>Runde um Runde über der Flight Lane: ein Single-Rotor-Helikopter, die Gusseisen-Hantelscheibe hängt mittig unter dem Rumpf.  Foto: DARPA | Paul Flacks</figcaption>
     </figure>
 
-    <h2>Worum es ging</h2>
+    <h2 id="a1">Worum es ging</h2>
     <p>Die DARPA, die Forschungsagentur des US-Verteidigungsministeriums, schreibt seit Jahrzehnten Preiswettbewerbe aus, wenn sie einen Technologiesprung erzwingen will.  So brachte die Grand Challenge 2004 das autonome Fahren ins Rollen.  Diesmal lautete die Aufgabe: Baut ein senkrecht startendes unbemanntes Fluggerät (VTOL), das mit allen Komponenten und Energiespeicher <strong>unter 55 Pfund (24,9&nbsp;kg)</strong> wiegt und mindestens <strong>110 Pfund (49,9&nbsp;kg)</strong> Nutzlast über einen Kurs von 5 Nautischen Meilen (9,3&nbsp;km) trägt.  Wer das Vierfache seines Eigengewichts hebt, gewinnt bis zu 2,5 Millionen Dollar.</p>
     <p>Wie hart diese Vorgabe ist, zeigt der Marktvergleich: Aktuelle Lasten-Multikopter tragen typischerweise etwa ihr eigenes Gewicht, DJIs großer FlyCart 100 liegt bei ungefähr 0,53:1.  Gefordert war also grob der <strong>Faktor acht</strong> über der besten Serienhardware.</p>
     <p>Die Nutzlast war dabei herrlich profan vorgeschrieben: handelsübliche <strong>Gusseisen-Hantelscheiben</strong>, alle an einem einzigen Punkt befestigt.  Der Kurs: 12 Runden beladen (4&nbsp;NM) in einem nur 18&nbsp;m breiten und rund 320&nbsp;m langen Flugkorridor, dann Ablegen der Fracht, dann 3 Runden leer.  Flughöhe 150 Fuß mit 50 Fuß Toleranz, Zeitlimit 30 Minuten, zwei 90-Minuten-Flugfenster pro Team.  Wer den Korridor um mehr als gut 10 Meter verließ, dessen Lauf war automatisch beendet.</p>
@@ -107,7 +163,7 @@
       <figcaption>Profaner geht Nutzlast nicht: Hantelscheiben am Rand der Flight Lane, dahinter wartet ein Multikopter auf dem Startpad.  Foto: DARPA | Paul Flacks</figcaption>
     </figure>
 
-    <h2>Der Trichter: von 489 auf 5</h2>
+    <h2 id="a2">Der Trichter: von 489 auf 5</h2>
     <p>Die Zahlen erzählen die eigentliche Geschichte des Wettbewerbs.  <strong>489 Teams</strong> bewarben sich ab Januar 2026.  225 bestanden die technischen und regulatorischen Anforderungen, 132 wurden zum Finale eingeladen, <strong>76 traten Anfang August in Dayton an</strong>, 62 kamen durch die Sicherheitsabnahme.  Diese Teams flogen 70 offizielle Wertungsversuche.  Und dann: Nur <strong>9 vollständige, gewertete Läufe von genau 5 Teams</strong>.  Alle anderen scheiterten an Crashs, leeren Akkus, dem Verlassen des Flugkorridors oder daran, die 50-kg-Mindestlast überhaupt in die Luft zu bekommen.</p>
     <p>Programm-Manager Phillip „Donna" Smith brachte es so auf den Punkt: „All these teams... crashed.  They failed.  They picked themselves back up again and they tried again."  Frei übersetzt: Alle diese Teams sind abgestürzt, alle sind gescheitert, und alle haben sich wieder aufgerappelt und es erneut versucht.  Die DARPA selbst machte daraus keinen Hehl, sondern ein eigenes Highlight-Video: <a href="https://www.youtube.com/watch?v=2x2W3mwERiU" target="_blank" rel="noopener">„Lift Happens: Best of DARPA Lift Challenge Crashes"</a>.</p>
     <figure class="artikel-bild">
@@ -116,7 +172,7 @@
       <figcaption>Alltag in Dayton: Ein Multikopter geht nach dem Absturz neben dem Zaun in Flammen auf.  Foto: DARPA | Paul Flacks</figcaption>
     </figure>
 
-    <h2>Die Woche in Dayton</h2>
+    <h2 id="a3">Die Woche in Dayton</h2>
     <p>Austragungsort war das National Museum of the US Air Force in Dayton, Ohio.  Ab Sonntag, dem 2. August, liefen Check-in, Wiegen und Inspektion, ab Montag der tägliche Livestream.  Am Dienstag startete das offizielle Leaderboard, am Mittwoch wurde der interne Bestwert bereits „pulverisiert", wie es im offiziellen Tagesrückblick hieß.  Ab Donnerstag war das Gelände für das Publikum geöffnet, bei freiem Eintritt.  Am Freitag beendeten Nachmittagsgewitter den Flugtag vorzeitig.  Der Samstag brachte weitere Wertungsläufe, und der Sonntag das große Finale samt Preisverleihung.</p>
     <p>Für die FPV-Szene gab es dabei ein vertrautes Gesicht: <strong>Joshua Bardwell</strong>, vielen aus unzähligen FPV-Tutorials bekannt, kommentierte den offiziellen Livestream als Analyst.</p>
     <figure class="artikel-bild">
@@ -125,7 +181,7 @@
       <figcaption>Das Broadcast-Pult des offiziellen Livestreams, flankiert von den geflügelten Hantelscheiben-Trophäen des Wettbewerbs.  Foto: DARPA | Paul Flacks</figcaption>
     </figure>
     <p>Die kompakten offiziellen Tagesrückblicke von DARPAtv (je wenige Minuten, keine stundenlangen Streams):</p>
-    <ul style="line-height:1.9">
+    <ul class="luftig">
       <li><a href="https://www.youtube.com/watch?v=KC2fV6bn0Q4" target="_blank" rel="noopener">Recap 4. August</a>: das erste Leaderboard steht</li>
       <li><a href="https://www.youtube.com/watch?v=9MsWwqfUD1w" target="_blank" rel="noopener">Recap 5. August</a>: der Rekord fällt, ein neues Team übernimmt die Spitze</li>
       <li><a href="https://www.youtube.com/watch?v=NHlWHwqbqMk" target="_blank" rel="noopener">Recap 6. August</a>: Publikumsöffnung</li>
@@ -135,16 +191,16 @@
       <li><a href="https://www.youtube.com/watch?v=29107WlZsLY" target="_blank" rel="noopener">The Innovators</a>: Porträts der Menschen hinter den Maschinen</li>
     </ul>
 
-    <h2>Der Finaltag: die 4:1-Angriffe</h2>
+    <h2 id="a4">Der Finaltag: die 4:1-Angriffe</h2>
     <p>Am Sonntag wurde es dramatisch.  <strong>Vier Teams</strong> traten mit Konfigurationen an, die rechnerisch 4,1:1 oder mehr hergaben.  Es hätte der Moment werden können, in dem die Luftfahrtgeschichte ein neues Kapitel bekommt.  Stattdessen: <strong>Keines der vier kam durch</strong>.  Einem Team ging nach drei von fünf Meilen schlicht der Akku leer.  Ein anderes zerlegte beim Versuch mit einer 6,11:1-Konfiguration sein letztes verbliebenes Fluggerät.  Smith später: „We chose the target because we believed it might be possible...  Even though we didn't hit it in an official score, we saw the path at this competition."  Das Ziel sei bewusst so gewählt worden, dass es gerade eben möglich sein könnte, und auch ohne offiziellen 4:1-Lauf habe die Woche den Weg dorthin gezeigt.</p>
 
-    <h2>Der Sieger: Technik von 1940, perfektioniert</h2>
+    <h2 id="a5">Der Sieger: Technik von 1940, perfektioniert</h2>
     <p>Und dann die Pointe, über die die Szene seit Tagen diskutiert: Ganz oben stand am Ende kein exotisches Konzept, sondern die <strong>„Katana" von AVIDrone</strong>, ein batterieelektrischer Hubschrauber in klassischer Bauweise mit einem großen Hauptrotor und Heckausleger.  Also exakt die Konfiguration, die Serienhubschrauber seit den 1940er-Jahren definiert.  13,3&nbsp;kg Leergewicht, 51&nbsp;kg Hantelscheiben, Kurszeit 19:17 Minuten bei 30 Minuten Limit, gewertetes Verhältnis <strong>3,84:1</strong>.</p>
     <p>Warum schlägt der alte Heli die Multikopter?  Die Physik ist unbestechlich: Entscheidend ist die Flächenbelastung des Rotors (disk loading), also wie viel Gewicht jeder Quadratmeter Rotorkreisfläche stemmen muss.  Ein einzelner großer Rotor beschleunigt sehr viel Luft relativ langsam und verliert dabei weniger Leistung pro Kilogramm Auftrieb.  Viele kleine Propeller beschleunigen wenig Luft sehr schnell, und genau das kostet Wirkungsgrad.  Wenn allein das Verhältnis von Nutzlast zu Gewicht zählt, gewinnt die große Rotorscheibe.  Wie derselbe Zusammenhang am eigenen Copter aussieht, steht in unserem Ratgeber <a href="ratgeber-motoren.html">Wo der Schub herkommt</a>.</p>
     <p>Für Komponenten-Nerds interessant: Die Katana flog mit Akku-Modulen von Titan Batteries, Custom-Motoren und Reglern von Scorpion Power System (in der RC-Heli-Szene ein alter Bekannter), Carbon-Rotorblättern von Falcon Propeller und GNSS-Antennen von Calian.  Plattform, Antriebsstrang-Auslegung und Flugsteuerung entwickelte das Team selbst.</p>
     <p>Eine Randnotiz zur Einordnung: Die DARPA führt das Sieger-Team als „AVIDrone, Inc." aus Columbia, Maryland; kanadische Medien feiern zugleich den Tandem-Rotor-Hersteller Avidrone Aerospace aus der Region Waterloo, Ontario, als Sieger.  Wie die beiden genau zusammenhängen, ist öffentlich nicht dokumentiert.</p>
 
-    <h2>Das Podium und die halbierten Schecks</h2>
+    <h2 id="a6">Das Podium und die halbierten Schecks</h2>
     <div data-nosnippet>
 <table>
       <tr><th>Platz</th><th>Team</th><th>Konzept</th><th>Verhältnis</th><th>Preisgeld</th></tr>
@@ -155,14 +211,14 @@
 </div>
     <p>Der Haken: In den Regeln stand von Anfang an, dass unterhalb von 4:1 nur <strong>die Hälfte</strong> des jeweiligen Preisgelds ausgezahlt wird.  Genau das trat ein.  Von 6,5 Millionen Dollar Preistopf wurden 4 Millionen ausgeschüttet.  Dahinter platzierten sich H-Squared aus Boston (2,96:1) und MacGyver aus Baltimore (2,51:1) als einzige weitere Teams mit gewerteten Läufen.</p>
 
-    <h2>Die eigentliche Sensation flog außer Wertung</h2>
+    <h2 id="a7">Die eigentliche Sensation flog außer Wertung</h2>
     <p>Die vielleicht wichtigste Zahl der Woche steht gar nicht im offiziellen Klassement.  Das Team <strong>DefendTex</strong> hängte die Motoren seines Fluggeräts an <strong>Seile statt an eine starre Struktur</strong> und sparte damit fast das gesamte Strukturgewicht ein: Ein Gerät von nur 12 Pfund (5,4&nbsp;kg) hob 112 Pfund (50,8&nbsp;kg).  Das ist ein demonstriertes Verhältnis von <strong>9,63:1</strong>, mehr als das Doppelte des eigentlichen Wettbewerbsziels.  Einen vollständigen gewerteten Lauf schaffte das Konzept allerdings nie.  Die DARPA zeichnete es dennoch mit dem 500.000-Dollar-Preis „Most Promising Technology" aus.</p>
     <p>Zwei weitere Sonderpreise über je 500.000 Dollar gingen an das Autonomous-Micro-Air-Vehicle-Team der University of Maryland (ein Dreifach-Rotor, der nach dem Start in effizienten Propellerflug übergeht) und an die Portal Aircraft Company aus Texas, deren Turbinenabgase die Rotoren direkt antreiben, ganz ohne Antriebswellen (Blattspitzenantrieb, Fachwort: Tip Jet).</p>
 
-    <h2>Gescheitert, zurückgezogen, weitergebaut</h2>
+    <h2 id="a8">Gescheitert, zurückgezogen, weitergebaut</h2>
     <p>Zum vollständigen Bild gehören auch die anderen Geschichten der Woche.  Der eVTOL-Entwickler Jetoptera zog sein „Project Pegasus" schon Wochen vor dem Finale zurück und begründete das mit späten Regeländerungen, etwa der niedrigen Flughöhendeckelung und dem engen Rundkurs.  Das Team Burl Aerospace stürzte aus rund 30 Metern ab und stand nach einer Reparatur noch am selben Tag wieder auf der Startlinie.  Und unter den 76 Teams fanden sich neben Startups und Universitätsteams (darunter Penn State, Virginia Tech, Maryland und ein Zwölf-Rotor-Koloss der University of Nevada) auch Solo-Bastler, Highschool-Teams und ein FPV-YouTuber, dessen Baureihe zur Challenge über 400.000 Aufrufe sammelte.  Genau diese Mischung, vom Garagenprojekt bis zur Uni-Maschine, macht den Wettbewerb für unsere Szene so nahbar.</p>
 
-    <h2>Was davon bleibt</h2>
+    <h2 id="a9">Was davon bleibt</h2>
     <p>Den Satz, der dieser Geschichte ihren Titel gibt, sagte Smith bei der Preisverleihung: „The true value of this Challenge isn't measured in dollars; it's measured in the ideas that became prototypes, the prototypes that became aircraft, and the boundaries that you pushed every time you took to the flightline.  This competition was the catalyst, but the innovation it sparked is now yours to unleash."  Der wahre Wert des Wettbewerbs bemesse sich nicht in Dollar, sondern in Ideen, die zu Prototypen wurden, und Prototypen, die zu Fluggeräten wurden; der Wettbewerb sei der Katalysator gewesen, die entfachte Innovation gehöre nun den Teams.</p>
     <p>DARPA-Direktor Stephen Winchell fasste die Woche so zusammen: „The lifting capabilities demonstrated already exceed those available in the current market."  Die gezeigten Hebeleistungen übertreffen schon jetzt alles, was am Markt verfügbar ist.  Die Agentur legt Anschlussprogramme zur Kommerzialisierung der Subsysteme auf und vermittelt den Teams Investoren.  Die Siegerfluggeräte bekommen einen Platz als Dauerausstellung im National Museum of the US Air Force.</p>
     <p>Für uns als Entwickler ist die Lektion der Woche eine doppelte.  Erstens: Der Wirkungsgrad wohnt in der großen Rotorscheibe, nicht in der Anzahl der Motoren.  Zweitens: Zwischen einem Prototyp, der einmal spektakulär hebt, und einem System, das einen 9,3-km-Kurs zuverlässig durchfliegt, liegt genau die Ingenieursarbeit, an der in Dayton 71 von 76 Teams gescheitert sind.  Beides gilt im Großen wie im Kleinen, auch bei jedem Copter, der bei uns auf dem Tisch liegt.</p>
@@ -170,76 +226,76 @@
       <a href="index.html#kontakt">➜ Persönliche Beratung zu deinem Build anfragen</a>
     </p>
 
-    <h2>Bildergalerie: die Fluggeräte von Dayton</h2>
+    <h2 id="a10">Bildergalerie: die Fluggeräte von Dayton</h2>
     <p class="muted">Vom klassischen Heli über Seil- und Fachwerk-Konstruktionen bis zum Zwölf-Rotor-Koloss: ein Streifzug durch die Konzepte der Finalwoche (seitlich scrollen).</p>
     <div class="rg-karussell">
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-lift-aug-6-12626.jpg" alt="Unbemannter Single-Rotor-Helikopter mit Heckausleger im Flug"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Single-Rotor-Heli auf dem Kurs: die Bauform der Sieger.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-lift-aug-5-22638.jpg" alt="Helikopter-Konzept im Flug mit Hantelscheibe und Stützrad unter dem Rumpf"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Heli-Konzept mit Hantelscheibe direkt unter dem Hauptrotor.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-4-21402.jpg" alt="Quadrokopter im Flug, die Hantelscheiben hängen in einem orangefarbenen Tragegurt"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Multikopter mit Hantelscheiben im Tragegurt.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-4-21380.jpg" alt="Rotorträger im Flug, die Nutzlast hängt an einer langen Seilaufhängung darunter"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Motoren oben, Last am Seil: einer der radikalen Leichtbau-Ansätze.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-lift-aug-5-12558.jpg" alt="V-förmiges Fluggerät aus Fachwerk-Streben im Flug vor einem Hangar"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Fachwerk statt Rohrarme: V-förmiger Leichtbau im Flug.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-lift-aug-5-12365.jpg" alt="Silhouette eines Multikopters mit zwölf Rotoren von unten gegen den bewölkten Himmel"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Zwölf Rotoren gegen den Himmel.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-4-22089.jpg" alt="Großer Multikopter mit acht Rotoren im Flug, die Nutzlastscheibe hängt mittig unter dem Rahmen"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Acht Rotoren, die Nutzlast hängt mittig unter dem Rahmen.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-4-21242.jpg" alt="Quadrokopter mit runder Nutzlast im Vorbeiflug vor blauem Himmel"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Klassischer Quadrokopter im Vorbeiflug.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-3-20493.jpg" alt="Multikopter senkrecht über seiner Crew in der Luft, von unten fotografiert"
-          width="413" height="620" style="width:auto; height:290px" loading="lazy">
+          width="413" height="620" class="hoch-290" loading="lazy">
         <figcaption>Wertungslauf aus der Froschperspektive.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-lift-aug-6-12918.jpg" alt="Pfeilförmiger schwarzer Senkrechtstarter steht aufgerichtet im Gras"
-          width="413" height="620" style="width:auto; height:290px" loading="lazy">
+          width="413" height="620" class="hoch-290" loading="lazy">
         <figcaption>Pfeilförmiger Senkrechtstarter in Startposition.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-3-29980.jpg" alt="Fluggerät mit blauer Bespannung ähnlich einem Drachen steht im Gras"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Exot am Boden: Konzept mit blauer Bespannung.</figcaption>
       </figure>
-      <figure class="artikel-bild" style="flex:0 0 auto; margin:0">
+      <figure class="artikel-bild">
         <img src="assets/ratgeber/darpa-lift-dtc-aug-3-10863.jpg" alt="Mehrere Teammitglieder tragen einen großen Multikopter über das Vorfeld"
-          width="930" height="620" style="width:auto; height:290px" loading="lazy">
+          width="930" height="620" class="hoch-290" loading="lazy">
         <figcaption>Trageprobe: ein Großkopter auf dem Weg zur Startlinie.</figcaption>
       </figure>
     </div>
-    <p class="muted" style="font-size:13px">
+    <p class="muted mini">
       Alle Fotos: DARPA | Paul Flacks, aus dem offiziellen Pressebild-Kit zur Lift Challenge.  Verwendung zu informierenden Zwecken gemäß
       <a href="https://www.darpa.mil/policies/usage-policy" target="_blank" rel="noopener">DARPA Usage Policy</a>; die DARPA ist mit Draco Labs nicht verbunden und unterstützt uns nicht.
     </p>
 
-    <h2>Videos: die Challenge aus Sicht der Teams</h2>
+    <h2 id="a11">Videos: die Challenge aus Sicht der Teams</h2>
     <p class="muted">Viele Teilnehmer haben ihren Weg nach Dayton auf eigenen Kanälen dokumentiert, vom ersten Rahmen bis zum Wertungslauf.  Diese neun Videos geben zusammen ein gutes Bild der Woche: sechs von Teilnehmern selbst, drei von Kanälen, die den Wettbewerb begleitet haben.  Alle Player laden erst beim Klick.</p>
     <div class="video-raster">
 
@@ -325,17 +381,17 @@
       </figure>
 
     </div>
-    <p class="muted" style="font-size:13px">
+    <p class="muted mini">
       Alle Videos sind über die offizielle YouTube-Einbettung eingebunden und laufen auf den Servern von YouTube; die Rechte liegen bei den jeweiligen Kanälen.  Die Kanäle und Teams sind mit Draco Labs nicht verbunden.  Wie die Einbettung datenschutzrechtlich funktioniert, steht in unserer
       <a href="datenschutz.html">Datenschutzerklärung</a>.
     </p>
 
-    <p class="muted" style="margin-top:34px; font-size:14px">
+    <p class="muted klein abstand-gross">
       Alle Zahlen und Zitate stammen aus den unten verlinkten Quellen, Stand 14.08.2026.  Alle Angaben ohne Gewähr.
     </p>
 
     <h2>Quellenangaben</h2>
-    <ol class="muted" style="font-size:14px; line-height:1.9; padding-left:20px">
+    <ol class="muted quellen">
       <li><a href="https://www.darpa.mil/research/challenges/lift" target="_blank" rel="noopener">DARPA: Lift Challenge (Programmseite)</a></li>
       <li><a href="https://www.darpa.mil/research/challenges/lift/about" target="_blank" rel="noopener">DARPA: Lift Challenge, About/Regeln</a></li>
       <li><a href="https://www.darpa.mil/news/2026/lift-challenge-awards" target="_blank" rel="noopener">DARPA: Lift Challenge Results (Awards-Meldung, 09.08.2026)</a></li>
@@ -360,32 +416,103 @@
       <li><strong>14.08.2026</strong> · Erstveröffentlichung</li>
     </ul>
 <!-- historie:ende -->
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
+             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
+             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild"
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was die Kamera wirklich misst</div>
+          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
+          Datenblattzahl trägt und welche nichts verspricht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="assets/ratgeber/nutzlast-gimbal-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was der Copter tragen kann“, darüber das Rendering
+             eines 3-Achsen-Gimbals mit Kamera auf einer Dämpferplatte mit vier
+             Gummidämpfern in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was der Copter tragen kann</div>
+          <div class="rg-teaser">Nutzlast und Bildstabilisierung: was ein Gimbal an Gewicht, Strom und Bauhöhe kostet,
+          warum die dritte Achse die teuerste ist und wann ein fester Halter mit
+          Dämpfung das bessere Bild liefert.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="assets/ratgeber/esc-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der Muskel zwischen Akku und Motor“, darüber das
+             Rendering eines 4-in-1-Reglers mit 24 Leistungstransistoren und
+             Akkuleitungen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Der Muskel zwischen Akku und Motor</div>
+          <div class="rg-teaser">Der Regler von der Halbbrücke bis zur Drehzahl-Rückmeldung: warum die Amperezahl eine
+          Prüfbedingung ist und keine Grenze und wo die Wärme wirklich entsteht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 32 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 

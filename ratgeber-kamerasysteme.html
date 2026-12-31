@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
@@ -49,12 +50,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Was die Kamera wirklich misst",
+      "item": "https://dracolabsgermany.com/ratgeber-kamerasysteme.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -62,28 +92,57 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Was die Kamera wirklich misst</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>Was die Kamera wirklich misst</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">RGB, Wärmebild, LiDAR und Multispektral: vier Sensoren, vier völlig verschiedene Messgrößen.  Und vier Datenblattzahlen, die etwas anderes versprechen, als die meisten aus ihnen herauslesen.</p>
-    <p class="muted">Ratgeber · Kamera &amp; Nutzlast · Lesezeit ca. 33 Min · Stand: November 2026</p>
+    <p class="teaser">RGB, Wärmebild, LiDAR und Multispektral: vier Sensoren, vier völlig verschiedene Messgrößen.  Und vier Datenblattzahlen, die etwas anderes versprechen, als die meisten aus ihnen herauslesen.</p>
+    <p class="meta">Ratgeber · Kamera &amp; Nutzlast · Lesezeit ca. 33 Min · Stand: November 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/kamerasysteme-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Vier Systeme, vier Messgrößen</a></li>
+        <li><a href="#k2">2. Das Spektrum als gemeinsame Landkarte</a></li>
+        <li><a href="#k3">3. Die RGB-Kamera und die Frage, was „Megapixel" bedeutet</a></li>
+        <li><a href="#k4">4. Bodenauflösung: die Rechnung, die alle vier Systeme verbindet</a></li>
+        <li><a href="#k5">5. Die Wärmebildkamera: das Mikrobolometer</a></li>
+        <li><a href="#k6">6. NETD und der Verschluss, der das Bild einfrieren lässt</a></li>
+        <li><a href="#k7">7. Warum die Wärmebildkamera keine Temperatur sieht</a></li>
+        <li><a href="#k8">8. LiDAR: Laufzeit statt Bild</a></li>
+        <li><a href="#k9">9. Warum LiDAR ohne IMU und GNSS wertlos ist</a></li>
+        <li><a href="#k10">10. LiDAR gegen Fotogrammetrie</a></li>
+        <li><a href="#k11">11. Multispektralkameras: wenige Bänder, genau platziert</a></li>
+        <li><a href="#k12">12. Warum Multispektral ohne Kalibrierung nur bunte Bilder liefert</a></li>
+        <li><a href="#k13">13. Was das alles für die Drohne bedeutet</a></li>
+        <li><a href="#k14">14. Der Entscheidungsweg</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <p style="margin:0"><strong>Die vier Systeme messen nicht dasselbe in verschiedener Qualität, sondern verschiedene Dinge.</strong>  RGB und Multispektral messen <strong>reflektiertes Sonnenlicht</strong>, die Wärmebildkamera misst die <strong>Eigenstrahlung</strong> des Objekts, LiDAR misst die <strong>Laufzeit seines eigenen Lichtimpulses</strong>.  Die ersten drei sind passiv, das vierte ist aktiv und funktioniert deshalb nachts.<sup><a href="#q1">1</a></sup>  <strong>Bei jedem der vier entscheidet über das Ergebnis etwas, das nicht im Sensor sitzt.</strong>  Eine 640×512-Wärmebildkamera mit 32° Bildwinkel löst aus 50&nbsp;m rund 4,5&nbsp;cm je Pixel auf.  Zuverlässig <em>messen</em> kann sie aber erst Objekte ab etwa 13&nbsp;cm, weil eine Temperaturmessung drei mal drei Pixel braucht (unsere Rechnung).  Eine 60&nbsp;°C heiße, blank polierte Aluminiumfläche zeigt derselben Kamera <strong>22,5&nbsp;°C</strong> an, wenn der Emissionsgrad falsch eingestellt ist (unsere Rechnung).  Ein LiDAR, das auf 2&nbsp;cm genau misst, liefert 5&nbsp;cm Systemgenauigkeit, weil der Rest aus der Lagebestimmung der Drohne kommt.<sup><a href="#q20">20</a></sup>  Und eine Multispektralkamera ohne Sonnenlichtsensor und Kalibrierpanel liefert Bilder, die man <strong>zwischen zwei Flügen nicht vergleichen kann</strong>.<sup><a href="#q29">29</a></sup></p>
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p><strong>Die vier Systeme messen nicht dasselbe in verschiedener Qualität, sondern verschiedene Dinge.</strong>  RGB und Multispektral messen <strong>reflektiertes Sonnenlicht</strong>, die Wärmebildkamera misst die <strong>Eigenstrahlung</strong> des Objekts, LiDAR misst die <strong>Laufzeit seines eigenen Lichtimpulses</strong>.  Die ersten drei sind passiv, das vierte ist aktiv und funktioniert deshalb nachts.<sup><a href="#q1">1</a></sup>  <strong>Bei jedem der vier entscheidet über das Ergebnis etwas, das nicht im Sensor sitzt.</strong>  Eine 640×512-Wärmebildkamera mit 32° Bildwinkel löst aus 50&nbsp;m rund 4,5&nbsp;cm je Pixel auf.  Zuverlässig <em>messen</em> kann sie aber erst Objekte ab etwa 13&nbsp;cm, weil eine Temperaturmessung drei mal drei Pixel braucht (unsere Rechnung).  Eine 60&nbsp;°C heiße, blank polierte Aluminiumfläche zeigt derselben Kamera <strong>22,5&nbsp;°C</strong> an, wenn der Emissionsgrad falsch eingestellt ist (unsere Rechnung).  Ein LiDAR, das auf 2&nbsp;cm genau misst, liefert 5&nbsp;cm Systemgenauigkeit, weil der Rest aus der Lagebestimmung der Drohne kommt.<sup><a href="#q20">20</a></sup>  Und eine Multispektralkamera ohne Sonnenlichtsensor und Kalibrierpanel liefert Bilder, die man <strong>zwischen zwei Flügen nicht vergleichen kann</strong>.<sup><a href="#q29">29</a></sup></p>
     </div>
 
     <p>Der <a href="ratgeber-nutzlast-gimbal.html">Ratgeber zu Nutzlast und Gimbal</a> behandelt die
@@ -606,7 +665,7 @@
     <tr><td>QL3</td><td>20&nbsp;cm</td><td>≤&nbsp;1,41&nbsp;m</td><td>≥&nbsp;0,5&nbsp;Pkt/m²</td></tr>
     </table>
 </div>
-    <p class="muted" style="font-size:14px">Qualitätsstufen nach der Lidar Base Specification des
+    <p class="muted klein">Qualitätsstufen nach der Lidar Base Specification des
     US Geological Survey.<sup><a href="#q22">22</a></sup></p>
 
     <p>Ein letzter Begriff hilft beim Lesen von LiDAR-Berichten.  Die
@@ -901,12 +960,12 @@
     Frage tatsächlich beantwortet, schreib uns über <a href="index.html#kontakt">den Kontakt</a>.
     Eine halbe Stunde Gespräch kostet weniger als eine Nutzlast, die die falsche Größe misst.</p>
 
-    <p class="muted" style="font-size:14px">Dieser Ratgeber ersetzt keine individuelle technische
+    <p class="muted klein">Dieser Ratgeber ersetzt keine individuelle technische
     Prüfung.  Alle Angaben ohne Gewähr.  Wo wir gerechnet statt gemessen haben, steht es
     ausdrücklich dabei.  Die Quellen wurden im August 2026 abgerufen und im November 2026 erneut geprüft.</p>
 
     <h2>Quellenangaben</h2>
-    <ol class="muted" style="font-size:14px; line-height:1.9; padding-left:20px">
+    <ol class="muted quellen">
       <li id="q1">NOAA Coastal Services Center, „Lidar 101: An Introduction to Lidar Technology, Data, and Applications".  Aktive gegen passive Fernerkundung, Definition und Laufzeitprinzip, die drei Größen für eine Punktkoordinate, Nachtbefliegung und Wetterabhängigkeit, Pulsraten, Mehrfachechos bis fünf und 30&nbsp;Prozent Datenzuwachs, Zentimeter-Anforderung an die Flugzeugposition, IMU-Drift und GPS-Stützung, FVA-Formel, Bodenerkennung im Wald:
         <a href="https://coast.noaa.gov/data/digitalcoast/pdf/lidar-101.pdf" rel="noopener" target="_blank">coast.noaa.gov: Lidar 101 (PDF)</a></li>
       <li id="q2">NASA Applied Remote Sensing Training (ARSET), „Fundamentals of Remote Sensing".  Spektrale Auflösung, multispektral 3 bis 10 Bänder gegen hyperspektral Hunderte bis Tausende, radiometrische Auflösung mit den Bittiefen 12&nbsp;Bit / 4.096&nbsp;Stufen und 8&nbsp;Bit / 256&nbsp;Stufen:
@@ -984,10 +1043,9 @@
 <!-- video:start kamera -->
     <h2>Video zum Artikel</h2>
     <p class="muted">Kamerasysteme an der Drohne: RGB, Wärmebild, LiDAR und Multispektral und ihre Messgrößen.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/koG1eHG5Edc" title="Kamerasysteme an der Drohne" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -1060,33 +1118,103 @@
       </a>
     </div>
 <!-- partner:ende -->
-
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="assets/ratgeber/nutzlast-gimbal-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was der Copter tragen kann“, darüber das Rendering
+             eines 3-Achsen-Gimbals mit Kamera auf einer Dämpferplatte mit vier
+             Gummidämpfern in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was der Copter tragen kann</div>
+          <div class="rg-teaser">Nutzlast und Bildstabilisierung: was ein Gimbal an Gewicht, Strom und Bauhöhe kostet,
+          warum die dritte Achse die teuerste ist und wann ein fester Halter mit
+          Dämpfung das bessere Bild liefert.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-carbon-frame.html">
+        <img src="assets/ratgeber/carbon-frame-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Vom Erdöl zum fertigen Rahmen“, darüber das Rendering
+             einer Rolle Carbon-Köpergewebe, deren Bahn sich abwickelt, darauf ein
+             gefräster Arm-Zuschnitt und daneben eine Carbonplatte, in cyanfarbenem
+             Licht.  Mit KI erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Vom Erdöl zum FPV-Frame</div>
+          <div class="rg-teaser">Wie Carbon entsteht, was eine gute Platte von einer schlechten unterscheidet und warum
+          bei 13 Zoll Rohre an die Arme gehören.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 18 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="assets/ratgeber/esc-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der Muskel zwischen Akku und Motor“, darüber das
+             Rendering eines 4-in-1-Reglers mit 24 Leistungstransistoren und
+             Akkuleitungen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Der Muskel zwischen Akku und Motor</div>
+          <div class="rg-teaser">Der Regler von der Halbbrücke bis zur Drehzahl-Rückmeldung: warum die Amperezahl eine
+          Prüfbedingung ist und keine Grenze und wo die Wärme wirklich entsteht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 32 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 

@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
@@ -49,12 +50,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Du und dein Akku",
+      "item": "https://dracolabsgermany.com/ratgeber-akku-13-zoll.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -62,28 +92,52 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Du und dein Akku</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>Du und dein Akku</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">Der richtige LiPo- oder Li-Ion-Akku für 13-Zoll-Long-Range- und Heavy-Lift-Copter, verständlich erklärt.</p>
-    <p class="muted">Ratgeber · Long-Range &amp; Heavy-Lift · Lesezeit ca. 6 Min · Stand: Juli 2026</p>
+    <p class="teaser">Der richtige LiPo- oder Li-Ion-Akku für 13-Zoll-Long-Range- und Heavy-Lift-Copter, verständlich erklärt.</p>
+    <p class="meta">Ratgeber · Long-Range &amp; Heavy-Lift · Lesezeit ca. 6 Min · Stand: Juli 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/akku-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Zellenzahl (S): die Spannung</a></li>
+        <li><a href="#k2">2. Kapazität (mAh): die Flugzeit</a></li>
+        <li><a href="#k3">3. C-Rate: die Belastbarkeit</a></li>
+        <li><a href="#k4">4. Stecker &amp; Anti-Spark</a></li>
+        <li><a href="#k5">5. Sicherheit, Lagerung &amp; Recht</a></li>
+        <li><a href="#a1">Schnellwahl nach Build-Größe</a></li>
+        <li><a href="#a2">Häufige Fragen</a></li>
+        <li><a href="#a3">Technischer Deep-Dive (mit Quellen)</a></li>
+        <li><a href="#a4">Empfehlenswerte Hersteller</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <p style="margin:0">Für 13-Zoll-Copter ist <strong>8S mit 6.000–8.000&nbsp;mAh</strong> der Standard.
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Für 13-Zoll-Copter ist <strong>8S mit 6.000–8.000&nbsp;mAh</strong> der Standard.
       Achte auf <strong>XT90-S-Stecker</strong>, eine ausreichende <strong>C-Rate (15–25C)</strong> und
       den <strong>EU-Lager-Versand</strong> (Akkus sind Gefahrgut).  Für maximale Ausdauer lohnt
       <strong>Li-Ion</strong> statt LiPo.  Alles Weitere steht unten, mit Zahlen und Beispielen.</p>
@@ -96,11 +150,11 @@
     soll; ein zu schwacher bricht unter Last ein.  Dieser Ratgeber führt dich herstellerneutral durch
     die fünf Kenngrößen, die wirklich zählen, und zeigt am Ende eine Schnellwahl nach Build-Größe.</p>
 
-    <p class="muted" style="font-size:14px"><strong>Transparenz:</strong> Einige Produktlinks in
+    <p class="muted klein"><strong>Transparenz:</strong> Einige Produktlinks in
     diesem Artikel sind Affiliate-Links und als (Anzeige) markiert.  Kaufst du darüber, erhalten
     wir eine kleine Vergütung, für dich ändert sich am Preis nichts.  Empfohlen wird nur, was wir
     fachlich begründen können, und die Begründung steht immer im Text.</p>
-    <h2>1. Zellenzahl (S): die Spannung</h2>
+    <h2 id="k1">1. Zellenzahl (S): die Spannung</h2>
 <!-- bild:start akku-zellenzahl -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/akku-zellenzahl.jpg" alt="Schemabild: acht LiPo-Zellen in Reihe ergeben 8S mit 29,6 Volt nominal"
@@ -119,7 +173,7 @@
     Wahl.  Wer flexibel bleiben will, fliegt <strong>2×6S in Serie</strong> (ergibt 12S) oder kombiniert
     zwei kleinere Packs.</p>
 
-    <h2>2. Kapazität (mAh): die Flugzeit</h2>
+    <h2 id="k2">2. Kapazität (mAh): die Flugzeit</h2>
 <!-- bild:start akku-kapazitaet -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/akku-kapazitaet.jpg" alt="Schemabild: Kapazität als Tank, der Akku wiegt höchstens ein Drittel des Abfluggewichts"
@@ -145,7 +199,7 @@
     </table>
 </div>
 
-    <h2>3. C-Rate: die Belastbarkeit</h2>
+    <h2 id="k3">3. C-Rate: die Belastbarkeit</h2>
     <p>Die C-Rate gibt an, wie viel Strom der Akku relativ zu seiner Kapazität dauerhaft liefern kann.
     Ein 8.000-mAh-Pack mit 20C kann theoretisch 8&nbsp;A × 20 = <strong>160&nbsp;A</strong> abgeben.
     Heavy-Lift zieht zwar kurzzeitig hohe Ströme, aber bei diesen großen Kapazitäten reichen
@@ -154,7 +208,7 @@
     Marketing-Zahl ist ein <strong>niedriger Innenwiderstand</strong>: Er entscheidet, wie stark die
     Spannung unter Last einbricht.</p>
 
-    <h2>4. Stecker &amp; Anti-Spark</h2>
+    <h2 id="k4">4. Stecker &amp; Anti-Spark</h2>
 <!-- bild:start akku-stecker -->
     <figure class="artikel-bild">
       <img src="assets/ratgeber/akku-stecker.jpg" alt="Schemabild: XT90-S-Verbindung zwischen 8S-Akku und Copter"
@@ -169,10 +223,10 @@
     vor Abbrand.  Achte darauf, dass Akku und Copter <strong>denselben Steckertyp</strong> nutzen.
     Adapter sind eine häufige Fehlerquelle und Übergangswiderstand.</p>
 
-    <h2>5. Sicherheit, Lagerung &amp; Recht</h2>
+    <h2 id="k5">5. Sicherheit, Lagerung &amp; Recht</h2>
     <p>LiPos sind <strong>Gefahrgut</strong> (UN3480/3481), beim Transport wie bei der Lagerung.
     Ein paar Regeln, die den Unterschied zwischen langem Akkuleben und Wohnungsbrand machen:</p>
-    <ul style="line-height:1.9">
+    <ul class="luftig">
       <li>Auf <strong>Storage-Spannung (~3,8&nbsp;V/Zelle)</strong> lagern, nicht voll geladen.</li>
       <li>In <strong>feuerfesten Beuteln oder Munitionsboxen</strong> aufbewahren, kühl und trocken.</li>
       <li><strong>Nie unbeaufsichtigt laden</strong>, immer auf nicht brennbarer Unterlage.</li>
@@ -184,7 +238,7 @@
     Wer beim Hersteller oder Fachhändler mit EU-Lager kauft, muss sich darum nicht kümmern, und
     umgeht zugleich Zoll, Wartezeit und Gefahrgut-Aufschläge, die bei Direktimport aus China anfallen.</p>
 
-    <h2>Schnellwahl nach Build-Größe</h2>
+    <h2 id="a1">Schnellwahl nach Build-Größe</h2>
     <p>Als grober Startpunkt (die konkrete Wahl hängt immer von <a href="ratgeber-motoren.html">Motoren</a>, Props und Einsatzprofil ab):</p>
     <div data-nosnippet>
 <table>
@@ -201,7 +255,7 @@
     anderer Hersteller eine Option; sie liefern weniger Spitzenstrom, aber mehr Wattstunden pro Gramm.</p>
     <p>Falls der passende Airframe noch fehlt: die Akku-Empfehlungen aus der Tabelle passen
     z.&nbsp;B. auf die X-Class-Frames der Toruk-Serie unseres Partners DarwinFPV (13 und 15 Zoll).</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://collabs.shop/eronj6" rel="sponsored noopener" target="_blank">➜ Toruk 13 Frame Kit bei DarwinFPV ansehen (Anzeige)</a><br>
       <a href="https://collabs.shop/vsorw4" rel="sponsored noopener" target="_blank">➜ Toruk 15 Long-Range Frame Kit bei DarwinFPV ansehen (Anzeige)</a>
     </p>
@@ -226,7 +280,7 @@
     </div>
     <!-- produktbilder:ende -->
 
-    <h2>Häufige Fragen</h2>
+    <h2 id="a2">Häufige Fragen</h2>
     <p><strong>Kann ich einen 6S-Akku an einem 8S-Copter fliegen?</strong><br>
     Nur wenn die Elektronik dafür ausgelegt ist, meist nein.  Die niedrigere Spannung senkt Schub
     und Wirkungsgrad deutlich; im Zweifel bleibst du bei der vom Antrieb vorgesehenen Zellenzahl.</p>
@@ -238,7 +292,7 @@
     Gefahrgut-Versandbeschränkungen und 1–3&nbsp;Wochen Wartezeit kommen, und du im Reklamationsfall
     allein dastehst.  EU-Lager heißt: schneller Versand, deutscher Ansprechpartner, kein Zollrisiko.</p>
 
-    <h2>Technischer Deep-Dive (mit Quellen)</h2>
+    <h2 id="a3">Technischer Deep-Dive (mit Quellen)</h2>
 
     <h3>C-Rate: warum die aufgedruckte Zahl selten stimmt</h3>
 <!-- bild:start akku-c-rate -->
@@ -289,7 +343,7 @@
     aus geprüften Lagern und mit korrekter Kennzeichnung versenden, und warum ein EU-Lager den
     ganzen Zoll- und Gefahrgut-Aufwand für dich erledigt.</p>
 
-    <p class="muted" style="font-size:13px; margin-top:20px">
+    <p class="muted mini abstand">
       <strong>Quellen:</strong><br>
       [1] Oscar Liang / ChinaHobbyLine, LiPo-Guide, C-Rating &amp; Innenwiderstand:
       <a href="https://oscarliang.com/lipo-battery-guide/" rel="noopener" target="_blank">oscarliang.com/lipo-battery-guide</a>,
@@ -301,8 +355,8 @@
       <a href="https://www.gwp.co.uk/guides/un3480-regulations/" rel="noopener" target="_blank">gwp.co.uk: UN3480</a>
     </p>
 
-    <h2>Empfehlenswerte Hersteller</h2>
-    <p class="muted" style="font-size:13px; border-left:3px solid var(--cyan); padding-left:12px; margin-bottom:14px">
+    <h2 id="a4">Empfehlenswerte Hersteller</h2>
+    <p class="muted mini randnotiz">
       <strong>Werbehinweis:</strong> Einige der folgenden Links sind Affiliate-Links.  Kaufst du über
       diese Links, erhalten wir eine Provision vom Anbieter.  Für dich ändert sich der Preis nicht.
     </p>
@@ -338,14 +392,14 @@
       </tr>
     </table>
 </div>
-    <p class="muted" style="font-size:14px">Fairer Hinweis zur Herkunft: „Made in Germany" bezieht sich
+    <p class="muted klein">Fairer Hinweis zur Herkunft: „Made in Germany" bezieht sich
     bei praktisch allen Marken auf <strong>Entwicklung, Qualitätskontrolle, Gewährleistung und
     Support</strong>.  Die eigentlichen Lithium-Zellen kommen bei nahezu allen Herstellern aus Asien.
     Der Mehrwert einer deutschen Firma liegt also im <strong>Ansprechpartner, der Garantieabwicklung
     und dem Gefahrgut-konformen EU-Versand</strong>, nicht in der Zellfertigung selbst.</p>
-    <p style="margin-top:16px">Wir beraten dich gern herstellerneutral zur passenden Konfiguration für
+    <p class="abstand">Wir beraten dich gern herstellerneutral zur passenden Konfiguration für
     deinen nächsten Build.</p>
-    <p style="margin-top:14px">
+    <p class="abstand">
       <a href="https://www.ampow.com/collections/ovonic-roam-series-6s-8s-lipo-battery-for-long-range-drone?dt_id=3341217" rel="sponsored noopener" target="_blank">➜ Ovonic ROAM 8S-Akkus ansehen (Anzeige)</a><br>
       <a href="https://www.hacker-motor-shop.com/" rel="noopener" target="_blank">➜ Hacker TopFuel im Hersteller-Shop</a>
     </p>
@@ -373,12 +427,12 @@
       <a href="index.html#kontakt">➜ Persönliche Beratung zu deinem Build anfragen</a>
     </p>
 
-    <p class="muted" style="margin-top:34px; font-size:14px">
+    <p class="muted klein abstand-gross">
       Dieser Ratgeber ersetzt keine individuelle technische Prüfung.  Alle Angaben ohne Gewähr.
     </p>
 
     <h2>Quellenangaben</h2>
-    <ol class="muted" style="font-size:14px; line-height:1.9; padding-left:20px">
+    <ol class="muted quellen">
       <li>Oscar Liang, „Using LiPo Batteries for FPV Drones: Beginner's Guide":
         <a href="https://oscarliang.com/lipo-battery-guide/" rel="noopener" target="_blank">oscarliang.com/lipo-battery-guide</a></li>
       <li>ChinaHobbyLine, „How Internal Resistance Affects LiPo Performance":
@@ -414,10 +468,9 @@
 <!-- video:start akku_grundlagen -->
     <h2>Video zum Artikel</h2>
     <p class="muted">Die Zahl, die nicht draufsteht: LiPo und Li-Ion für die 13-Zoll-Drohne.  Der Artikel als Video, gesprochen und animiert.</p>
-    <div style="position:relative; padding-top:56.25%; margin:24px 0; border-radius:8px; overflow:hidden">
+    <div class="video-rahmen">
       <iframe src="https://www.youtube-nocookie.com/embed/cqX0PSKBe2I" title="Die Zahl, die nicht draufsteht" loading="lazy" allowfullscreen
-        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        style="position:absolute; inset:0; width:100%; height:100%; border:0"></iframe>
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
     </div>
     <script type="application/ld+json">
 {
@@ -488,32 +541,102 @@
       </a>
     </div>
 <!-- partner:ende -->
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="assets/ratgeber/esc-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der Muskel zwischen Akku und Motor“, darüber das
+             Rendering eines 4-in-1-Reglers mit 24 Leistungstransistoren und
+             Akkuleitungen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Der Muskel zwischen Akku und Motor</div>
+          <div class="rg-teaser">Der Regler von der Halbbrücke bis zur Drehzahl-Rückmeldung: warum die Amperezahl eine
+          Prüfbedingung ist und keine Grenze und wo die Wärme wirklich entsteht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 32 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-propeller.html">
+        <img src="assets/ratgeber/propeller-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der günstigste Schub der Welt“, darüber das Rendering
+             eines 15-Zoll-Carbonpropellers auf seinem Motor in cyanfarbenem Licht.
+             Mit KI erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Der günstigste Schub der Welt</div>
+          <div class="rg-teaser">Propeller für FPV- und Long-Range-Copter: warum Durchmesser mehr bringt als Steigung,
+          wann drei Blätter sinnvoll sind und was die Zahlen auf der Packung wirklich
+          bedeuten.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-motoren.html">
+        <img src="assets/ratgeber/motoren-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Wo der Schub herkommt“, darüber das Rendering eines
+             zerlegten Außenläufer-Motors, links der Stator mit Kupferwicklungen und
+             drei Litzen, rechts die Glocke mit Magnetring, in cyanfarbenem Licht.
+             Mit KI erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Wo der Schub herkommt</div>
+          <div class="rg-teaser">Brushless-Motoren für FPV- und Long-Range-Copter: was Statorgröße, KV und Drehmoment
+          wirklich bedeuten und warum Gramm pro Watt die ehrlichste Zahl ist.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 21 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 

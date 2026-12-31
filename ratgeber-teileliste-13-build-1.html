@@ -28,6 +28,7 @@
 
 <link rel="icon" type="image/png" href="assets/emblem.png">
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 <!-- Strukturierte Daten für Google (Article) -->
 <script type="application/ld+json">
 {
@@ -48,12 +49,41 @@
   "inLanguage": "de-DE"
 }
 </script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html#teilelisten"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Teileliste: 13-Zoll-Build (6S - 8S)",
+      "item": "https://dracolabsgermany.com/ratgeber-teileliste-13-build-1.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
 </head>
 <body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="site">
   <div class="wrap">
-    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem"></a>
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
     <div class="name">Draco Labs <small>Germany</small></div>
     <input type="checkbox" id="menu-auf" class="menu-toggle">
     <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
@@ -61,37 +91,63 @@
     </label>
     <nav>
       <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
       <a href="index.html#neuigkeiten">Neuigkeiten</a>
-      <a href="index.html#ratgeber">Ratgeber</a>
-      <a href="index.html#teilelisten">Teilelisten</a>
-      <a href="index.html#ueber">Über uns</a>
       <a href="aktionen.html">Aktionen</a>
-      <a href="index.html#partner">Partner</a>
+      <a href="index.html#ueber">Über uns</a>
       <a href="index.html#kontakt">Kontakt</a>
     </nav>
     <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
   </div>
 </header>
 
-<main class="legal">
+<main class="legal artikel" id="inhalt">
   <div class="wrap">
-
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html#teilelisten">Ratgeber</a></li><li aria-current="page">Teileliste: 13-Zoll-Build (6S - 8S)</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
     <h1>Teileliste: 13-Zoll-Build (6S - 8S)</h1>
-    <p class="muted" style="font-size:17px; margin-top:-4px">Der 13-Zoll-Long-Range-Build auf 6S bis 8S: Frame, Motoren, Props, Stack, Akku, Ladegerät, Funk und Videoübertragung mit direkten Bezugsquellen.  Kompakter geht es in der <a href="ratgeber-teileliste-10-zoll.html">Teileliste 10-Zoll-Build</a>.</p>
-    <p class="muted">Teileliste · Long-Range &amp; Heavy-Lift · Lesezeit ca. 8 Min · Stand: August 2026</p>
+    <p class="teaser">Der 13-Zoll-Long-Range-Build auf 6S bis 8S: Frame, Motoren, Props, Stack, Akku, Ladegerät, Funk und Videoübertragung mit direkten Bezugsquellen.  Kompakter geht es in der <a href="ratgeber-teileliste-10-zoll.html">Teileliste 10-Zoll-Build</a>.</p>
+    <p class="meta">Teileliste · Long-Range &amp; Heavy-Lift · Lesezeit ca. 8 Min · Stand: August 2026</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/teileliste-13-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#a1">Übersicht</a></li>
+        <li><a href="#k1">1. Frame: die Carbon-Basis</a></li>
+        <li><a href="#k2">2. Motoren</a></li>
+        <li><a href="#k3">3. Props</a></li>
+        <li><a href="#k4">4. Flight Controller &amp; ESC</a></li>
+        <li><a href="#k5">5. Akku</a></li>
+        <li><a href="#k6">6. Ladegerät</a></li>
+        <li><a href="#k7">7. Funk (RC-Link)</a></li>
+        <li><a href="#k8">8. Videoübertragung</a></li>
+        <li><a href="#k9">9. GPS</a></li>
+        <li><a href="#a2">Lieber bauen lassen?</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
 
-    <div data-nosnippet style="background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--cyan); border-radius:10px; padding:18px 20px; margin:22px 0">
-      <p style="margin:0 0 8px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; font-size:13px; color:var(--cyan)">Kurz gesagt</p>
-      <p style="margin:0">Diese Seite ist eine <strong>Beispiel-Einkaufsliste</strong> für einen 13-Zoll-Build, zusammengestellt aus Komponenten, die nach Herstellerangaben zueinander passen und aktuell lieferbar sind: X-Class-Frame, 13-Zoll-Props und eine Elektrik, die durchgehend auf <strong>6S bis 8S</strong> ausgelegt ist.  Sie ist damit ein <strong>Startpunkt, kein garantiert kompatibles Komplett-Set</strong>: Motor-KV, ESC-Strom und Propsteigung müssen zur Zellenzahl passen, und genau das ist der Punkt, an dem die meisten Builds schiefgehen.  Wer neu im FPV ist, spart mit unserer <a href="https://shop.dracolabsgermany.com/products/beratung-einsteiger" target="_blank" rel="noopener">Einsteiger-Beratung</a> vor dem ersten Bestellklick meist mehr, als sie kostet.</p>
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Diese Seite ist eine <strong>Beispiel-Einkaufsliste</strong> für einen 13-Zoll-Build, zusammengestellt aus Komponenten, die nach Herstellerangaben zueinander passen und aktuell lieferbar sind: X-Class-Frame, 13-Zoll-Props und eine Elektrik, die durchgehend auf <strong>6S bis 8S</strong> ausgelegt ist.  Sie ist damit ein <strong>Startpunkt, kein garantiert kompatibles Komplett-Set</strong>: Motor-KV, ESC-Strom und Propsteigung müssen zur Zellenzahl passen, und genau das ist der Punkt, an dem die meisten Builds schiefgehen.  Wer neu im FPV ist, spart mit unserer <a href="https://shop.dracolabsgermany.com/products/beratung-einsteiger" target="_blank" rel="noopener">Einsteiger-Beratung</a> vor dem ersten Bestellklick meist mehr, als sie kostet.</p>
     </div>
 
-    <p class="muted" style="font-size:14px"><strong>Anzeige:</strong> Die mit (Anzeige) markierten Links sind Affiliate-Links zu unseren Partnern.  Kaufst du darüber, erhalten wir eine Provision, für dich ändert sich am Preis nichts.  Empfohlen wird nur, was in unseren Ratgebern fachlich hergeleitet ist.</p>
+    <p class="muted klein"><strong>Anzeige:</strong> Die mit (Anzeige) markierten Links sind Affiliate-Links zu unseren Partnern.  Kaufst du darüber, erhalten wir eine Provision, für dich ändert sich am Preis nichts.  Empfohlen wird nur, was in unseren Ratgebern fachlich hergeleitet ist.</p>
 
-    <p class="muted" style="font-size:14px"><strong>Transparenz:</strong> Einige Produktlinks in
+    <p class="muted klein"><strong>Transparenz:</strong> Einige Produktlinks in
     diesem Artikel sind Affiliate-Links und als (Anzeige) markiert.  Kaufst du darüber, erhalten
     wir eine kleine Vergütung, für dich ändert sich am Preis nichts.  Empfohlen wird nur, was wir
     fachlich begründen können, und die Begründung steht immer im Text.</p>
-    <h2>Übersicht</h2>
+    <h2 id="a1">Übersicht</h2>
     <div data-nosnippet>
 <table>
       <tr><th>Kategorie</th><th>Unsere Auswahl</th><th>Ratgeber dazu</th></tr>
@@ -122,7 +178,7 @@
     </table>
 </div>
 
-    <h2>1. Frame: die Carbon-Basis</h2>
+    <h2 id="k1">1. Frame: die Carbon-Basis</h2>
     <p>Wer nicht auf einen eigenen Custom-Frame wartet, startet mit dem
     <strong>Toruk13</strong> unseres Partners DarwinFPV: True-X-Geometrie mit
     Carbon-Rohrarmen statt reiner Plattenbauweise, ausgelegt für 13-Zoll-Props und
@@ -140,7 +196,7 @@
     Akku statt zwei, deutlich günstigere Packs, weniger Abflugmasse und Komponenten, die
     im deutschen Handel wirklich verfügbar sind.  Der Preis dafür ist Spitzenschub, den
     ein Long-Range-Build ohne schwere Nutzlast ohnehin selten abruft.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://collabs.shop/eronj6" rel="sponsored noopener" target="_blank">➜ Toruk 13 Frame Kit bei DarwinFPV ansehen (Anzeige)</a>
     </p>
     <!-- produktbilder:frames -->
@@ -156,7 +212,7 @@
     </div>
     <!-- produktbilder:ende -->
 
-    <h2>2. Motoren</h2>
+    <h2 id="k2">2. Motoren</h2>
     <p>Bei 13 Zoll entscheidet nicht die Motorgröße allein, sondern das Paar aus KV-Zahl
     und Zellenzahl.  Die Faustformel dahinter: Die Leerlaufdrehzahl ist KV mal
     Akkuspannung, und unter Last bleiben davon rund vier Fünftel übrig.  In T-Motors
@@ -228,7 +284,7 @@
     Welche Kombination zu deiner Abflugmasse passt, rechnen wir in der
     <a href="https://shop.dracolabsgermany.com/products/beratung-custombuild" target="_blank" rel="noopener">Custom-Build-Beratung</a>
     für deinen Build durch.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://collabs.shop/eoovhg" rel="sponsored noopener" target="_blank">➜ DarwinFPV 4320 Motor ansehen (Anzeige)</a><br>
       <a href="https://store.tmotor.com/goods-345-MN4012+KV400.html" rel="noopener" target="_blank">➜ T-Motor MN4012 KV400 (6S) im T-Motor-Store ansehen</a><br>
       <a href="https://store.tmotor.com/product/mn4012-kv340-motor-navigator-type.html" rel="noopener" target="_blank">➜ T-Motor MN4012 KV340 (8S) im T-Motor-Store ansehen</a><br>
@@ -247,7 +303,7 @@
     </div>
     <!-- produktbilder:ende -->
 
-    <h2>3. Props</h2>
+    <h2 id="k3">3. Props</h2>
     <p>Alle drei Kandidaten sind 3-Blatt-Props für 13 Zoll und unterscheiden sich vor
     allem in der Steigung.  Die ist der eigentliche Stellhebel: Mehr Steigung bringt
     Vortrieb und Spitzengeschwindigkeit, weniger Steigung bringt Strom sparen und
@@ -281,13 +337,13 @@
     passt hier also nicht.  Die acht beiliegenden M3x12-Schrauben gehören übrigens zur
     Deckplatte und ausdrücklich nicht an die Motormontage am Rahmen.  Am DarwinFPV 4320
     mit seiner M6-Welle brauchst du gar keinen Adapter.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/hqprop/hqprop-13x10x3-13-zoll-3-blatt-propeller-grau-1cw1ccw?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Option 1: HQProp 13x10x3 (1x CW + 1x CCW) bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/gemfan/gemfan-1308-3-13-zoll-3-blatt-propeller-schwarz-1cw1ccw?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Option 2: Gemfan 1308-3 (13x8x3, 1x CW + 1x CCW) bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://store.tmotor.com/product/polish-carbon-fiber-13x4_4-prop.html" rel="noopener" target="_blank">➜ Option 3: T-Motor P13x4.4 Carbonprop im T-Motor-Store ansehen</a>
     </p>
 
-    <h2>4. Flight Controller &amp; ESC</h2>
+    <h2 id="k4">4. Flight Controller &amp; ESC</h2>
     <div data-nosnippet>
 <table>
       <tr><th>Stack</th><th>Zellenzahl</th><th>Lochbild</th><th>BEC</th><th>Firmware</th></tr>
@@ -320,7 +376,7 @@
     Vielfaches.  Welches Lochbild die Toruk-Platte hat, veröffentlicht DarwinFPV
     nicht.  Wir fragen das gerade beim Hersteller an und tragen die Angabe hier nach,
     sobald sie vorliegt (Stand 16.08.2026).</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://iflight-rc.eu/en/products/blitz-h7-pro-combo-set-e80-pro-4in1-esc" rel="noopener" target="_blank">➜ iFlight BLITZ H7 Pro Combo Set (mit E80 Pro 4in1) im EU-Lager von iFlight ansehen</a><br>
       <a href="https://iflight-rc.eu/en/products/blitz-h7-pro-flight-controller" rel="noopener" target="_blank">➜ BLITZ H7 Pro Flight Controller einzeln ansehen</a><br>
       <a href="https://iflight-rc.eu/en/products/blitz-e80-pro-4in1-esc" rel="noopener" target="_blank">➜ BLITZ E80 Pro 4in1 ESC (2S bis 8S, 80 A) einzeln ansehen</a>
@@ -350,7 +406,7 @@
     und das gilt auf 8S erst recht.  Zweitens sitzt <strong>kein Strommesser</strong> auf
     dem Board, nur die Pads dafür; die Verbrauchsanzeige muss dann vom 4-in-1-Regler
     kommen.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/oddityrc/oddityrc-h743-fc-flight-controller?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Option 2: OddityRC H743 Flight Controller bei FPV24 ansehen (Anzeige)</a>
     </p>
 
@@ -381,11 +437,11 @@
     alte Fassung.  Lass dich dabei vom Anschlussbild nicht irritieren: Die Zeichnungen,
     die im Handel kursieren, zeigen teilweise noch die alte Fassung mit 10&nbsp;V.
     Maßgeblich ist die Beschriftung auf dem Board.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/t-motor/t-motor-velox-f7-se-v70a-8s-fc-flight-controller-esc-stack?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Option 3: T-Motor Velox F7 SE + V70A 8S Stack bei FPV24 ansehen (Anzeige)</a>
     </p>
 
-    <h2>5. Akku</h2>
+    <h2 id="k5">5. Akku</h2>
     <p>Beide Zellenzahlen funktionieren, sie verschieben nur den Arbeitspunkt:
     <strong>6S</strong> ist die günstigere und leichtere Variante und passt zu den
     350er- bis 420er-Motoren oben.  <strong>8S</strong> holt dieselbe Leistung bei
@@ -447,7 +503,7 @@
     einem leeren Pack ein Ausgleichsstrom, den keine Sicherung begrenzt), Adapter mit
     ausreichendem Querschnitt und Anti-Spark, Balancer-Stecker bleiben getrennt, und
     geladen wird immer einzeln.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://collabs.shop/vwf4bn" rel="sponsored noopener" target="_blank">➜ Option 1: Ovonic ROAM 6S 6.500 mAh (150C, XT90-S) bei Ampow ansehen (Anzeige)</a><br>
       <a href="https://collabs.shop/ktncyp" rel="sponsored noopener" target="_blank">➜ Option 2: Ovonic ROAM 6S 8.000 mAh (150C, XT90-S) bei Ampow ansehen (Anzeige)</a><br>
       <a href="https://collabs.shop/7bmzgd" rel="sponsored noopener" target="_blank">➜ Option 3: Ovonic ROAM 8S 5.200 mAh (150C, XT90) bei Ampow ansehen (Anzeige)</a><br>
@@ -491,16 +547,16 @@
     </div>
     <!-- produktbilder:ende -->
 
-    <h2>6. Ladegerät</h2>
+    <h2 id="k6">6. Ladegerät</h2>
     <p>Ein Ladegerät, das 8S wirklich kann, deckt 6S ohnehin mit ab; andersherum wird es
     teuer, weil du zweimal kaufst.  Warum wir zum ISDT Q8 Max raten und welche
     Netzteil-Leistung dahinter stehen muss, erklärt der
     <a href="ratgeber-ladegeraet-8s.html">Ladegerät-Ratgeber</a>.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/isdt/isdt-q8-max-lipo-ladegeraet-1-8s-1000w-30a-dc-xt60-smart-charger?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ ISDT Q8 Max bei FPV24 ansehen (Anzeige)</a>
     </p>
 
-    <h2>7. Funk (RC-Link)</h2>
+    <h2 id="k7">7. Funk (RC-Link)</h2>
     <p>Long Range beginnt beim RC-Link: ExpressLRS als System auf beiden Seiten.  Die
     Herleitung samt Frequenz-Abwägung steht im
     <a href="ratgeber-funk-kommunikation.html">Funk-Ratgeber</a>.</p>
@@ -515,19 +571,19 @@
     <p>Die bewährte Alternative ist die RadioMaster TX16S MKII mit internem ELRS-Modul,
     der Arbeitsstandard: Hall-Gimbals, großes Display, EdgeTX und genug Reserven für alles
     von 10 bis 15 Zoll.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/radiomaster/radiomaster-gx15-max-dual-24ghz-elrs-ag02-fpv-fernsteuerung-schwarz?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Option 1: RadioMaster GX15 MAX (Dual-2,4-GHz-ELRS, AG02) bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/radiomaster/radiomaster-tx16s-mkii-24-ghz-hall-gimbals-v40-elrs-fpv-fernsteuerung?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Option 2: RadioMaster TX16S MKII mit internem ELRS bei FPV24 ansehen (Anzeige)</a>
     </p>
     <h3>Empfänger (RX)</h3>
     <p>Im Copter gehört ein Diversity-Empfänger mit zwei Antennen verbaut; bei Long Range
     entscheidet der Empfänger über die letzte Meile Reichweite.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/hglrc/hglrc-expresslrs-elrs-gemini-rx-dual-receiver-fpv-antennen?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ HGLRC ExpressLRS Gemini Dual-Empfänger mit Antennen bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/radiomaster/radiomaster-rp4td-elrs-24ghz-nano-receiver?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ RadioMaster RP4TD True-Diversity-Empfänger bei FPV24 ansehen (Anzeige)</a>
     </p>
 
-    <h2>8. Videoübertragung</h2>
+    <h2 id="k8">8. Videoübertragung</h2>
     <p>Für digitale Videoübertragung in dieser Klasse ist die DJI O4 Air Unit Pro der
     Standard: Reichweite und Aufnahmequalität (die kleine O4 Lite scheidet aus, sie
     verträgt nur bis 3S).  Eine starke Alternative außerhalb des DJI-Ökosystems ist das
@@ -548,7 +604,7 @@
     7,4&nbsp;V.  Der <strong>Walksnail-VTX</strong> will dagegen mindestens 11,1&nbsp;V
     sehen und gehört damit zwingend an die 12-V-Stellung der neuen Fassung.  Das ist der
     eine Punkt, an dem der Sprung auf 8S wirklich Verkabelungsarbeit macht.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-fpv-lufteinheit-pro?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ DJI O4 Air Unit Pro bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/walksnail/walksnail-avatar-gt2-2w-1080p-hd-fpv-kit?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Walksnail Avatar GT2 Kit (1080p, mit Kamera und zwei LHCP-Antennen) bei FPV24 ansehen (Anzeige)</a>
     </p>
@@ -592,7 +648,7 @@
     I-PEX beziehungsweise MMCX auf SMA-Buchse, das du am Rahmen befestigst.  Bei einem
     13-Zoll-Copter ist das ohnehin die saubere Lösung, weil die Antennen dort hinter die
     Props und weg von den Armen gehören.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/hglrc/hglrc-58g-hammer-dual-antenna-sma-lhcp-fpv-antenne?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ HGLRC 5.8G Hammer Dual (LHCP, SMA) bei FPV24 ansehen, 2 Stück nötig (Anzeige)</a>
     </p>
 
@@ -610,30 +666,30 @@
     SMA-Buchse</strong>.  Beide gibt es von TBS in passender Länge, das MMCX-Kabel auch
     mit gewinkeltem Stecker, was in engen Rahmen die Zugentlastung erleichtert.  Beim
     Bestellen auf die Stückzahl achten: Diese Pigtails werden einzeln verkauft.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/team-blacksheep/tbs-unify-pro-58-ghz-pigtail-ufl-sma?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Für DJI O4: TBS Pigtail U.FL auf SMA-Buchse (65 mm) bei FPV24 ansehen, 2 Stück nötig (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/team-blacksheep/tbs-unify-pro-5g8-sma-pigtail-mmcx?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Für Walksnail: TBS Pigtail MMCX auf SMA-Buchse (7,5 cm) bei FPV24 ansehen, 2 Stück nötig (Anzeige)</a><br>
       <a href="https://www.fpv24.com/de/team-blacksheep/tbs-unify-pro-5g8-sma-90-degree-pigtail-mmcx?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ Alternative: TBS Pigtail MMCX gewinkelt auf SMA (7 cm) bei FPV24 ansehen (Anzeige)</a>
     </p>
 
-    <h2>9. GPS</h2>
+    <h2 id="k9">9. GPS</h2>
     <p>Ohne GPS kein Rescue-Mode und keine Heimkehr bei Failsafe; bei Long Range ist das
     Pflicht, nicht Komfort.  Position und Verkabelung behandelt der
     <a href="ratgeber-funk-kommunikation.html">Funk-Ratgeber</a>.  Sinnvolle Ergänzung:
     Der ViFly GPS Mate versorgt das GPS-Modul unabhängig vom Hauptakku, das bringt einen
     schnelleren Fix beim Start und einen integrierten 90-dB-Buzzer zum Wiederfinden nach
     dem Crash.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://www.fpv24.com/de/hglrc/hglrc-m100-pro-gps-qmc5883l-compass-fpv?aid=U-THvRXn" rel="sponsored noopener" target="_blank">➜ HGLRC M100 Pro GPS mit Kompass bei FPV24 ansehen (Anzeige)</a><br>
       <a href="https://n-factory.de/VIFLY-GPS-Mate-externes-Power-Modul-fuer-GPS" rel="noopener" target="_blank">➜ ViFly GPS Mate bei n-factory.de ansehen</a>
     </p>
 
-    <h2>Lieber bauen lassen?</h2>
+    <h2 id="a2">Lieber bauen lassen?</h2>
     <p>Verkabelung, Stecker, Antennenführung und die Abstimmung aller Komponenten
     aufeinander (KV zur Zellenzahl, Stromreserven, Tuning) sind bewusst nicht Teil dieser
     Liste: genau dort entscheidet sich, ob ein Build zuverlässig fliegt.  Wir stellen dir
     die vollständige Konfiguration zusammen oder bauen den Copter komplett auf.</p>
-    <p style="margin-top:14px; margin-bottom:40px">
+    <p class="schluss">
       <a href="https://shop.dracolabsgermany.com/products/beratung-custombuild" target="_blank" rel="noopener">➜ Beratung für dein Custom-Build buchen</a><br>
       <a href="https://shop.dracolabsgermany.com/products/custombuild-13-15" target="_blank" rel="noopener">➜ Custom-Build 13/15 Zoll: Aufbau nach Beratung buchen</a>
     </p>
@@ -642,7 +698,7 @@
       <a href="index.html#kontakt">➜ Persönliche Beratung zu deinem Build anfragen</a>
     </p>
 
-    <p class="muted" style="margin-top:34px; font-size:14px">
+    <p class="muted klein abstand-gross">
       Diese Teileliste ersetzt keine individuelle technische Prüfung.  Preise und
       Verfügbarkeit ändern sich; alle Angaben ohne Gewähr.
     </p>
@@ -706,32 +762,103 @@
       </a>
     </div>
 <!-- partner:ende -->
-
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
+             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
+             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild"
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was die Kamera wirklich misst</div>
+          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
+          Datenblattzahl trägt und welche nichts verspricht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="assets/ratgeber/nutzlast-gimbal-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was der Copter tragen kann“, darüber das Rendering
+             eines 3-Achsen-Gimbals mit Kamera auf einer Dämpferplatte mit vier
+             Gummidämpfern in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Was der Copter tragen kann</div>
+          <div class="rg-teaser">Nutzlast und Bildstabilisierung: was ein Gimbal an Gewicht, Strom und Bauhöhe kostet,
+          warum die dritte Achse die teuerste ist und wann ein fester Halter mit
+          Dämpfung das bessere Bild liefert.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="assets/ratgeber/esc-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der Muskel zwischen Akku und Motor“, darüber das
+             Rendering eines 4-in-1-Reglers mit 24 Leistungstransistoren und
+             Akkuleitungen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Der Muskel zwischen Akku und Motor</div>
+          <div class="rg-teaser">Der Regler von der Halbbrücke bis zur Drehzahl-Rückmeldung: warum die Amperezahl eine
+          Prüfbedingung ist und keine Grenze und wo die Wärme wirklich entsteht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 32 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
   </div>
 </main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
 
 <footer class="site">
   <div class="wrap">
-    <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
-      <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-      </a>
-      <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
-      </a>
-      <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
-      </a>
-    </nav>
-    <div class="links">
-      <a href="index.html">Startseite</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
-      <a href="ki-info.html">Info für KI-Systeme</a>
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
     </div>
-    <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
-    <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)">
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
   </div>
 </footer>
 
