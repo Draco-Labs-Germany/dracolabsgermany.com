@@ -180,6 +180,13 @@
     dabei.  Für den Fall, dass wir einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
 
     <h2 id="k1">1. Wo das FPV-Board aufhört</h2>
+<!-- bild:start autopilot-wegpunkte -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-wegpunkte.jpg" alt="Render: eine Drohne fliegt eine Reihe von Wegpunkten ab"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Ein Autopilot fragt, wo die Drohne ist, wie schnell sie sich bewegt und wohin sie soll.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-wegpunkte -->
     <!-- bild:start autopilot-grenze -->
     <!-- bild:ende autopilot-grenze -->
 
@@ -210,7 +217,12 @@
 
     <h2 id="k2">2. Mehr Kreise als einer</h2>
     <!-- bild:start autopilot-kaskade -->
-    <!-- bild:ende autopilot-kaskade -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-kaskade.jpg" alt="Render: vier hintereinander geschaltete Blöcke mit Pfeilen als Regelkaskade"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Position, Geschwindigkeit, Lage und Drehrate: jede Stufe gibt der nächsten ihre Vorgabe.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-kaskade -->
 
     <p>PX4 beschreibt die Struktur ausdrücklich als Kaskade, also als Staffelung ineinander
     liegender Regelkreise.  Ein Positionsregler gibt eine Sollgeschwindigkeit vor, ein
@@ -243,6 +255,13 @@
     Feinschliff auf 5 bis 10 zu reduzieren<sup><a href="#q15">15</a></sup>.</p>
 
     <h2 id="k3">3. Warum vierhundert Hertz reichen</h2>
+<!-- bild:start autopilot-takte -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-takte.jpg" alt="Render: zwei Reihen von Takten, eine dicht und eine locker"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Der Kreisel wird häufiger abgetastet, als die Hauptschleife rechnet.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-takte -->
     <!-- bild:start autopilot-looprate -->
     <!-- bild:ende autopilot-looprate -->
 
@@ -291,6 +310,13 @@
     läuft.</p>
 
     <h2 id="k4">4. Der EKF: aus vielen Sensoren eine Lage</h2>
+<!-- bild:start autopilot-schaetzung -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-schaetzung.jpg" alt="Render: vier Sensorbausteine führen in einen gemeinsamen Block"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Der erweiterte Kalman-Filter verrechnet alle Sensoren zu einer Schätzung.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-schaetzung -->
     <!-- bild:start autopilot-ekf -->
     <!-- bild:ende autopilot-ekf -->
 
@@ -322,6 +348,13 @@
     sondern der Kern, um den herum alles andere gebaut ist.</p>
 
     <h2 id="k5">5. Die Firmware entscheidet über die Platine</h2>
+<!-- bild:start autopilot-speicher -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-speicher.jpg" alt="Render: eine kleine und eine große Platine mit unterschiedlich hohen Speicherstapeln"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Nicht jede Funktion passt in den Programmspeicher kleiner Platinen.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-speicher -->
     <!-- bild:start autopilot-firmware -->
     <!-- bild:ende autopilot-firmware -->
 
@@ -353,7 +386,12 @@
 
     <h2 id="k6">6. Der Pixhawk-Standard</h2>
     <!-- bild:start autopilot-pixhawk -->
-    <!-- bild:ende autopilot-pixhawk -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-pixhawk.jpg" alt="Render: ein Autopilot im Gehäuse mit Steckerleisten und Kabeln"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Der Pixhawk-Standard legt Stecker und Schnittstellen fest.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-pixhawk -->
 
     <p>Anders als in der FPV-Welt, in der jeder Hersteller sein eigenes Lochbild pflegt, gibt es
     für Autopiloten einen offenen Hardwarestandard.  Die Pixhawk-Standards beschreiben nicht nur
@@ -402,7 +440,12 @@
 
     <h2 id="k7">7. Redundanz heißt vergleichen</h2>
     <!-- bild:start autopilot-redundanz -->
-    <!-- bild:ende autopilot-redundanz -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-redundanz.jpg" alt="Render: drei getrennte Sensorbausteine auf einer Platine"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Mehrere Sensoren helfen erst, wenn die Software sie vergleicht.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-redundanz -->
 
     <p>Ein einzelner Sensor hat keine Möglichkeit zu bemerken, dass er falsch liegt.  Das ist der
     ganze Grund für Redundanz, und es erklärt auch, warum ein zweiter Sensor mehr bringt als ein
@@ -433,6 +476,13 @@
     Unsinn meldet, und man erfährt es in der Luft.</p>
 
     <h2 id="k8">8. CAN statt Kabelbaum</h2>
+<!-- bild:start autopilot-can -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-can.jpg" alt="Render: ein Autopilot und vier Geräte an einer gemeinsamen Zweidrahtleitung"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Am CAN-Bus teilen sich mehrere Geräte zwei Adern.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-can -->
 
     <p>Im <a href="ratgeber-flight-controller.html#k8">Flight-Controller-Ratgeber</a> steht, woran
     das Aufrüsten eines FPV-Boards praktisch scheitert: an den seriellen Anschlüssen (Fachwort:
@@ -460,6 +510,13 @@
     mehr.</p>
 
     <h2 id="k9">9. Was passiert, wenn etwas ausfällt</h2>
+<!-- bild:start autopilot-rueckkehr -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-rueckkehr.jpg" alt="Render: eine Drohne fliegt in einem Bogen zum Startplatz zurück"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Die Rückkehr zum Start ist eine der wählbaren Reaktionen auf einen Ausfall.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-rueckkehr -->
     <!-- bild:start autopilot-failsafe -->
     <!-- bild:ende autopilot-failsafe -->
 
@@ -494,6 +551,13 @@
     hat, an dem etwas nicht funktioniert.</p>
 
     <h2 id="k10">10. Recht: die offene Kategorie</h2>
+<!-- bild:start autopilot-recht -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-recht.jpg" alt="Render: drei Stufen mit unterschiedlich großen Drohnen"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Die offene Kategorie unterscheidet drei Unterkategorien.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-recht -->
 
     <p>In der EU fliegt ein privat gebauter Copter in aller Regel in der offenen Kategorie, und
     die kennt drei Unterkategorien.  A1 betrifft Geräte unter 250&nbsp;Gramm und die Klassen C0
@@ -519,6 +583,13 @@
     bleibt in A3.</p>
 
     <h2 id="k11">11. Wann sich der Schritt lohnt</h2>
+<!-- bild:start autopilot-wahl -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/autopilot-wahl.jpg" alt="Render: drei Stufen mit FPV-Platine, Zwischenstufe und Autopilot"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Was die Drohne tragen und wo sie fliegen soll, bestimmt die Wahl.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-wahl -->
 
     <p>Aus allem Vorstehenden ergibt sich eine einfache Entscheidungsregel, und sie hat nichts
     mit Können zu tun, sondern mit dem, was der Copter tragen und wo er fliegen soll.</p>
@@ -706,6 +777,7 @@
 <!-- historie:start -->
     <h2>Änderungshistorie</h2>
     <ul class="muted historie">
+      <li><strong>31.12.2026</strong> · Wissensvideo-Serie ergänzt</li>
       <li><strong>31.12.2026</strong> · Veröffentlichung</li>
     </ul>
 <!-- historie:ende -->

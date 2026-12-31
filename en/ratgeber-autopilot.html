@@ -180,6 +180,13 @@
     explicitly.  In case we have made a mistake, feel free to contact us at any time.</p>
 
     <h2 id="k1">1. Where the FPV board ends</h2>
+<!-- bild:start autopilot-wegpunkte -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-wegpunkte.jpg" alt="Render: a drone flying a series of waypoints"
+        width="1200" height="675" loading="lazy">
+      <figcaption>An autopilot asks where the drone is, how fast it is moving and where it should go.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-wegpunkte -->
     <!-- bild:start autopilot-grenze -->
     <!-- bild:ende autopilot-grenze -->
 
@@ -210,7 +217,12 @@
 
     <h2 id="k2">2. More loops than one</h2>
     <!-- bild:start autopilot-kaskade -->
-    <!-- bild:ende autopilot-kaskade -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-kaskade.jpg" alt="Render: four blocks in series, linked by arrows, as a control cascade"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Position, velocity, attitude and rate: each stage gives the next its setpoint.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-kaskade -->
 
     <p>PX4 explicitly describes the structure as a cascade, that is, as a staggered set of control loops nested
     inside one another.  A position controller issues a velocity setpoint, a
@@ -243,6 +255,13 @@
     5 to 10 for fine-tuning<sup><a href="#q15">15</a></sup>.</p>
 
     <h2 id="k3">3. Why four hundred hertz are enough</h2>
+<!-- bild:start autopilot-takte -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-takte.jpg" alt="Render: two rows of clock ticks, one dense and one sparse"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The gyro is sampled more often than the main loop runs.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-takte -->
     <!-- bild:start autopilot-looprate -->
     <!-- bild:ende autopilot-looprate -->
 
@@ -291,6 +310,13 @@
     alongside it.</p>
 
     <h2 id="k4">4. The EKF: one attitude from many sensors</h2>
+<!-- bild:start autopilot-schaetzung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-schaetzung.jpg" alt="Render: four sensor modules feeding one common block"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The extended Kalman filter combines all sensors into one estimate.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-schaetzung -->
     <!-- bild:start autopilot-ekf -->
     <!-- bild:ende autopilot-ekf -->
 
@@ -322,6 +348,13 @@
     but the core around which everything else is built.</p>
 
     <h2 id="k5">5. The firmware decides on the board</h2>
+<!-- bild:start autopilot-speicher -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-speicher.jpg" alt="Render: a small and a large board with memory stacks of different height"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Not every feature fits into the program memory of small boards.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-speicher -->
     <!-- bild:start autopilot-firmware -->
     <!-- bild:ende autopilot-firmware -->
 
@@ -353,7 +386,12 @@
 
     <h2 id="k6">6. The Pixhawk standard</h2>
     <!-- bild:start autopilot-pixhawk -->
-    <!-- bild:ende autopilot-pixhawk -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-pixhawk.jpg" alt="Render: an autopilot in its case with rows of connectors and cables"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The Pixhawk standard defines connectors and interfaces.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-pixhawk -->
 
     <p>Unlike in the FPV world, where every manufacturer maintains its own mounting pattern, there is
     an open hardware standard for autopilots.  The Pixhawk standards describe not only
@@ -402,7 +440,12 @@
 
     <h2 id="k7">7. Redundancy means comparing</h2>
     <!-- bild:start autopilot-redundanz -->
-    <!-- bild:ende autopilot-redundanz -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-redundanz.jpg" alt="Render: three separate sensor modules on one board"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Several sensors only help once the software compares them.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-redundanz -->
 
     <p>A single sensor has no way of noticing that it is wrong.  That is the
     whole reason for redundancy, and it also explains why a second sensor achieves more than a
@@ -433,6 +476,13 @@
     reports nonsense, and you find out in the air.</p>
 
     <h2 id="k8">8. CAN instead of a wiring harness</h2>
+<!-- bild:start autopilot-can -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-can.jpg" alt="Render: an autopilot and four devices on a shared two-wire line"
+        width="1200" height="675" loading="lazy">
+      <figcaption>On the CAN bus several devices share two wires.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-can -->
 
     <p>The <a href="ratgeber-flight-controller.html#k8">flight controller guide</a> explains what
     upgrading an FPV board fails on in practice: the serial ports (technical term:
@@ -460,6 +510,13 @@
     rebuilds.</p>
 
     <h2 id="k9">9. What happens when something fails</h2>
+<!-- bild:start autopilot-rueckkehr -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-rueckkehr.jpg" alt="Render: a drone flying back to its take-off point in an arc"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Return to launch is one of the selectable reactions to a failure.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-rueckkehr -->
     <!-- bild:start autopilot-failsafe -->
     <!-- bild:ende autopilot-failsafe -->
 
@@ -494,6 +551,13 @@
     on which something does not work.</p>
 
     <h2 id="k10">10. Law: the open category</h2>
+<!-- bild:start autopilot-recht -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-recht.jpg" alt="Render: three steps with drones of different size"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The open category distinguishes three subcategories.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-recht -->
 
     <p>In the EU, a privately built copter as a rule flies in the open category, and
     that has three subcategories.  A1 concerns aircraft under 250&nbsp;grams and the classes C0
@@ -519,6 +583,13 @@
     stays in A3.</p>
 
     <h2 id="k11">11. When the step is worth it</h2>
+<!-- bild:start autopilot-wahl -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/autopilot-wahl.jpg" alt="Render: three steps with an FPV board, an intermediate stage and an autopilot"
+        width="1200" height="675" loading="lazy">
+      <figcaption>What the drone has to carry and where it will fly decides the choice.  Still from our explainer video for this article.</figcaption>
+    </figure>
+<!-- bild:ende autopilot-wahl -->
 
     <p>From everything above a simple decision rule follows, and it has nothing
     to do with skill, but with what the copter is supposed to carry and where it is supposed to fly.</p>
@@ -708,6 +779,7 @@
 <!-- historie:start -->
     <h2>Change history</h2>
     <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Explainer video series added</li>
       <li><strong>31 December 2026</strong> · First published</li>
     </ul>
 <!-- historie:ende -->
