@@ -2,9 +2,10 @@
 User-agent: *
 Allow: /
 
-# --- KI-Trainings- und Antwortmaschinen-Crawler: nicht erwuenscht ---
-# Diese Bots nutzen Inhalte fuer Modelltraining oder KI-Antworten, ohne
-# Besucher auf die Seite zu bringen. Das Blocken kostet kein Google-Ranking:
+# --- KI-Trainings- und Datensatz-Crawler: nicht erwuenscht ---
+# Diese Bots sammeln Inhalte vor allem fuer Modelltraining. Die Such-Bots
+# von ChatGPT, Claude und Perplexity sind erlaubt, sie nennen uns als Quelle.
+# Das Blocken kostet kein Google-Ranking:
 # Google-Extended steuert NUR die Gemini-Nutzung, nicht die Suche.
 # Gepflegt wird die Liste in draco-labs/tools/robots_sync.py — dort steht
 # auch, welche Bots bewusst erlaubt bleiben und warum.
@@ -21,14 +22,6 @@ User-agent: GPTBot
 Allow: /ki-info.html
 Disallow: /
 
-User-agent: OAI-SearchBot
-Allow: /ki-info.html
-Disallow: /
-
-User-agent: ChatGPT-User
-Allow: /ki-info.html
-Disallow: /
-
 User-agent: anthropic-ai
 Allow: /ki-info.html
 Disallow: /
@@ -38,18 +31,6 @@ Allow: /ki-info.html
 Disallow: /
 
 User-agent: Claude-Web
-Allow: /ki-info.html
-Disallow: /
-
-User-agent: Claude-SearchBot
-Allow: /ki-info.html
-Disallow: /
-
-User-agent: PerplexityBot
-Allow: /ki-info.html
-Disallow: /
-
-User-agent: Perplexity-User
 Allow: /ki-info.html
 Disallow: /
 
