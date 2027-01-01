@@ -560,3 +560,38 @@ main.legal .rg-karussell .artikel-bild figcaption { max-width: 22rem; }
 
 /* Hinweise, die es nur in einer Uebersetzung gibt (content/glossar-de-en.md) */
 .hero .uebersetzung { margin-top: var(--a3); color: var(--muted); }
+
+/* ---- Podcast: Kassettenspieler (podcast.html) ---------------------------- */
+.pc-deck { max-width: 30rem; margin: var(--a5) auto; padding: var(--a4); background: var(--surface); border: 1px solid var(--line-stark); border-radius: var(--radius-gross); box-shadow: var(--schatten); text-align: center; }
+.pc-deck[hidden], .pc-youtube[hidden], .pc-start[hidden] { display: none; }
+.pc-kassette { background: var(--panel); border: 1px solid var(--line-stark); border-radius: var(--radius-gross); padding: var(--a3); }
+.pc-etikett { background: var(--ink); color: var(--auf-cyan); border-top: 6px solid var(--red); border-radius: var(--radius); padding: var(--a2) var(--a3); min-height: 5.2rem; }
+.pc-etikett .pc-nr { color: var(--auf-cyan); }
+.pc-titel { font-weight: 700; line-height: 1.3; }
+.pc-fenster { display: flex; align-items: center; justify-content: space-between; gap: var(--a3); width: 70%; margin: var(--a3) auto 0; padding: var(--a2) var(--a3); background: var(--bg); border: 1px solid var(--line-stark); border-radius: 40px; }
+.pc-spule { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 6px solid var(--ink); background: repeating-conic-gradient(var(--ink) 0 18deg, var(--bg) 18deg 60deg); }
+.pc-band { flex: 1; height: 3px; background: var(--line-stark); }
+.pc-deck.laeuft .pc-spule { animation: pc-dreh 2.4s linear infinite; }
+@keyframes pc-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pc-deck.laeuft .pc-spule { animation: none; } }
+.pc-lauf { display: flex; align-items: center; gap: var(--a2); margin-top: var(--a3); font-size: var(--text-mini); font-variant-numeric: tabular-nums; }
+.pc-lauf input { flex: 1; min-width: 0; accent-color: var(--cyan); }
+.pc-tasten { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: var(--a3) 0; }
+.pc-tasten button, .pc-start { background: var(--panel); color: var(--ink); border: 1px solid var(--line-stark); border-bottom-width: 4px; border-radius: var(--radius); cursor: pointer; font: inherit; }
+.pc-tasten button { padding: 10px 0; }
+.pc-tasten button:hover, .pc-start:hover { border-color: var(--cyan); }
+.pc-tasten button:active, .pc-start:active { border-bottom-width: 1px; transform: translateY(3px); }
+.pc-youtube { width: 200px; height: 200px; margin: var(--a3) auto 0; border-radius: var(--radius); overflow: hidden; }
+.pc-youtube iframe { display: block; }
+.pc-liste { list-style: none; padding: 0; margin-top: var(--a3); max-width: var(--lesebreite); }
+.pc-folge { display: flex; gap: var(--a3); align-items: flex-start; padding: var(--a3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-gross); margin-bottom: var(--a2); }
+.pc-folge.aktiv { border-color: var(--cyan); }
+.pc-start { flex: none; width: 44px; height: 44px; }
+.pc-info { min-width: 0; }
+.pc-nr { color: var(--muted); font-size: var(--text-mini); letter-spacing: .04em; }
+.pc-info h3 { font-size: var(--h3); }
+.pc-info summary { cursor: pointer; color: var(--cyan); font-size: var(--text-klein); margin-top: 4px; }
+.pc-info details p, .pc-info details ul { margin-top: var(--a2); font-size: var(--text-klein); }
+.pc-info details ul { padding-left: 20px; }
+.pc-korrektur { border-left: 3px solid var(--red); padding-left: 10px; }
+main.podcast h2 { margin-top: var(--a5); }

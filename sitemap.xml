@@ -46,6 +46,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dracolabsgermany.com/podcast.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dracolabsgermany.com/ratgeber-akku-13-zoll.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-akku-13-zoll.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-akku-13-zoll.html"/>
