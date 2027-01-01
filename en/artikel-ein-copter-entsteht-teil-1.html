@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A copter takes shape, part 1: from design to first part | Draco Labs</title>
+<title>A copter takes shape, part 1: from design to first component | Draco Labs</title>
 <meta name="description" content="Build report on the Draco Labs prototype v0.8: how a 13-inch copter takes shape on the computer, vibrates and takes impacts in the simulation, and how the first parts are printed.">
 <meta name="keywords" content="drone build report, 13 inch copter, prototype, CAD, FEM, modal analysis, natural frequency, 3D printing, PA12-CF">
 <!-- ENTWURF: noindex bis zur Freigabe; keine Kachel, kein Eintrag in sitemap.xml -->
@@ -14,7 +14,7 @@
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="A copter takes shape, part 1: from design to first part">
+<meta property="og:title" content="A copter takes shape, part 1: from design to first component">
 <meta property="og:description" content="From the CAD model through the simulation to the first printed part: how our 13-inch copter takes shape before it exists.">
 <meta property="og:url" content="https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-1.html">
 <meta property="og:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
@@ -23,7 +23,7 @@
 
 <!-- Twitter/X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A copter takes shape, part 1: from design to first part">
+<meta name="twitter:title" content="A copter takes shape, part 1: from design to first component">
 <meta name="twitter:description" content="From the CAD model through the simulation to the first printed part: how our 13-inch copter takes shape before it exists.">
 <meta name="twitter:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
 
@@ -36,7 +36,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "A copter takes shape, part 1: from design to first part",
+  "headline": "A copter takes shape, part 1: from design to first component",
   "description": "Build report on the Draco Labs prototype v0.8: how a 13-inch copter takes shape on the computer, vibrates and takes impacts in the simulation, and how the first parts are printed.",
   "image": "https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg",
   "datePublished": "2027-01-01",
@@ -72,7 +72,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "A copter takes shape, part 1: from design to first part",
+      "name": "A copter takes shape, part 1: from design to first component",
       "item": "https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-1.html"
     }
   ]
@@ -108,11 +108,11 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="neuigkeiten.html">News</a></li><li aria-current="page">A copter takes shape, part 1: from design to first part</li></ol></nav>
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="neuigkeiten.html">News</a></li><li aria-current="page">A copter takes shape, part 1: from design to first component</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
-    <h1>A copter takes shape, part 1: from design to first part</h1>
-    <p class="meta">News · Build report · Draco Labs prototype v0.8 · Reading time approx. 13 min · Updated: January 2027</p>
+    <h1>A copter takes shape, part 1: from design to first component</h1>
+    <p class="meta">News · Build report · Draco Labs prototype v0.8 · Reading time approx. 12 min · Updated: January 2027</p>
     </header>
     <div class="artikel-raster">
     <!-- inhalt:start -->
@@ -130,15 +130,14 @@
         <li><a href="#a9">At full throttle, all the arms bend</a></li>
         <li><a href="#a10">The arm also survives an impact</a></li>
         <li><a href="#a11">A hard landing hits the top plate</a></li>
-        <li><a href="#a12">How far we trust the calculation</a></li>
-        <li><a href="#a13">Each plate is made in two halves</a></li>
-        <li><a href="#a14">The arm only fits into the printer diagonally</a></li>
-        <li><a href="#a15">Clamps hold the arms without drilling</a></li>
-        <li><a href="#a16">A motor mount sits at the end of each arm</a></li>
-        <li><a href="#a17">Yellow means soft</a></li>
+        <li><a href="#a12">Each plate is made in two halves</a></li>
+        <li><a href="#a13">The arm only fits into the printer diagonally</a></li>
+        <li><a href="#a14">Clamps hold the arms without drilling</a></li>
+        <li><a href="#a15">A motor mount sits at the end of each arm</a></li>
+        <li><a href="#a16">Yellow means soft</a></li>
+        <li><a href="#a17">With two batteries it flies longer</a></li>
         <li><a href="#a18">What we have learned so far</a></li>
-        <li><a href="#a19">With two batteries it flies longer</a></li>
-        <li><a href="#a20">What comes next</a></li>
+        <li><a href="#a19">What comes next</a></li>
       </ol></nav>
     </details>
     <!-- inhalt:ende -->
@@ -201,18 +200,15 @@
 <p>Things get tougher when the copter catches a branch sideways. The red arrow shows the direction of the impact. We assumed fifty times the acceleration of gravity on the motor and mount. That corresponds to a force as if just under eleven kilograms were pulling sideways on the arm. Here the colour shows how far a spot moves: the arm that was hit gives way, the fuselage stays still.</p>
 <figure><img src="../assets/baubericht/teil-1/teil1-spannung.jpg" alt="Close-up from the simulation: the arm that was hit is bright red where it is clamped at the fuselage" width="1600" height="1067" loading="lazy"></figure>
 <p>In the second picture, the colour shows the stress in the material. The arm works hardest where it disappears into the clamp. Even so, the weakest point is not the tube but the clamp next to it. It is made of PA12-CF, a nylon reinforced with carbon fibres. This material is very strong and stiff for printed parts, but it does not reach the strength of a tube made of pure carbon fibre laminate.</p>
-<p><b>A reserve of around 17 times</b> remains at this clamp. The arm end moves by less than one millimetre; in the animation the movement is greatly magnified.</p></section>
+<p><b>A reserve of around 17 times</b> remains at this clamp. The arm end moves by less than one millimetre; in the animation the movement is greatly magnified.</p>
+<p><b>The clamp is also a predetermined breaking point.</b> If a crash does turn out to be too hard, the printed part should give way first, not the tube. We tested this on the predecessor: the clamp tore in the direction of the load, while the arm remained stable. A clamp is inexpensive, quick to reprint and can be replaced individually. A new carbon fibre tube costs considerably more, and the whole arm has to be taken apart to replace it.</p></section>
 
 <section><h2 id="a11">A hard landing hits the top plate</h2>
 <figure><video src="../assets/baubericht/teil-1/teil1-landung.mp4" poster="../assets/baubericht/teil-1/teil1-landung.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the simulation: four red arrows push the arm ends downwards, the top plate under the battery turns red"></video></figure>
 <p>In the third test the copter touches down hard, at ten times the acceleration of gravity. The fuselage is already on the ground, but the motors and battery want to keep moving down. The arms bend, and the battery presses on the middle of the top plate. That is exactly where it turns red.</p>
 <p><b>A reserve of around 21 times</b> remains for the top plate. The soft landing pads count only as weight in the calculation. The fact that they cushion the touchdown comes on top of that.</p></section>
 
-<section><h2 id="a12">How far we trust the calculation</h2>
-<p>A simulation always delivers a result, even if something was entered incorrectly. That is why we cross-check it. We also calculated the single arm with a textbook formula, and the two methods are only one per cent apart. In addition, we repeated the whole frame with a coarser mesh. The most important vibrations changed by less than one per cent.</p>
-<p>There are still three things the calculation does not know exactly. Right at the edges the reserve is smaller, and how much the screw holes can withstand has not been calculated yet. All screws are treated as perfectly tight, whereas in reality every joint gives a little. And we estimated the stiffness of the carbon fibre tube cautiously, because no retailer states it. What was calculated, moreover, is the carbon fibre frame, not the printed trial model.</p></section>
-
-<section><h2 id="a13">Each plate is made in two halves</h2>
+<section><h2 id="a12">Each plate is made in two halves</h2>
 <figure><video src="../assets/baubericht/teil-1/zeitraffer-platten.mp4" poster="../assets/baubericht/teil-1/zeitraffer-platten.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: four plate halves are created one after the other, layer by layer"></video></figure>
 <p>Now the design becomes the first part you can touch. For the trial build we print the plates from PA12-CF, a nylon reinforced with carbon fibres. The time-lapse shows all four prints one after the other, with one picture for each new layer. Because the frame is longer than the print bed, each plate is made in two halves.</p>
 <p><b>The wide brim is intentional.</b> It can be seen in almost all the time-lapses and is not part of the component. Plastics such as PA12-CF and PA6-CF shrink as they cool, and the corners then tend to lift off the print bed. The extra-wide brim holds them down, so the parts stay flat and true to size. For the same reason, we let every part cool down on the build plate before we remove it. The brim is then taken off.</p>
@@ -220,29 +216,34 @@
 <p>This is what the finished plates look like, each screwed together from its two halves. The printed plates check shape, holes and fit, but not strength. A mistake here costs only another print. In the milled carbon fibre plate it would be considerably more expensive. The seam also disappears there, because each plate is milled from one piece.</p>
 <div class="teile"><b>Parts in this section</b><ul><li><a href="https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg?sca_ref=11859027.qxuEVmIDy7&amp;utm_source=sunluaffiliate&amp;utm_medium=sunluaffiliate&amp;utm_campaign=sunluaffiliate" rel="sponsored noopener" target="_blank">Filament of the printed parts: SUNLU PA12-CF, view at SUNLU (Ad)</a></li></ul></div></section>
 
-<section><h2 id="a14">The arm only fits into the printer diagonally</h2>
+<section><h2 id="a13">The arm only fits into the printer diagonally</h2>
 <figure><video src="../assets/baubericht/teil-1/zeitraffer-arm.mp4" poster="../assets/baubericht/teil-1/zeitraffer-arm.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: an arm tube grows lying down, a round channel stays open inside"></video></figure>
 <p>We also print the four arms for the trial build ourselves. They are so long that they only fit on the print bed diagonally, so each arm is printed separately. At the front end you can see how a round channel stays open in the middle. The motor leads will later run through it.</p>
 <figure><img src="../assets/baubericht/teil-1/2189--90.jpg" alt="The four printed arm tubes side by side" width="1492" height="995" loading="lazy"></figure>
 <p>Here all four arms lie side by side. In the finished copter, square carbon fibre tubes replace these printed parts. The tubes are lighter and above all much stiffer, and it is precisely this stiffness that keeps the vibrations from the simulation above away from the rate of the propellers.</p></section>
 
-<section><h2 id="a15">Clamps hold the arms without drilling</h2>
+<section><h2 id="a14">Clamps hold the arms without drilling</h2>
 <figure><video src="../assets/baubericht/teil-1/zeitraffer-klemmen.mp4" poster="../assets/baubericht/teil-1/zeitraffer-klemmen.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: several clamp shells are created at the same time on one print bed"></video></figure>
 <p>These shells will later clamp the arms firmly between the two fuselage plates. Each clamp consists of a lower and an upper shell, which makes eight pieces for four arms. The wide channel in the middle holds the tube, and the screws go through the holes at the edge.</p>
 <p>Because the shells enclose the tube on all sides, the tube itself needs no hole. That matters with carbon fibre, because every hole cuts through fibres and weakens the tube. After a crash, a single arm can also be released and replaced without taking the whole copter apart.</p></section>
 
-<section><h2 id="a16">A motor mount sits at the end of each arm</h2>
+<section><h2 id="a15">A motor mount sits at the end of each arm</h2>
 <figure><video src="../assets/baubericht/teil-1/zeitraffer-motorhalter.mp4" poster="../assets/baubericht/teil-1/zeitraffer-motorhalter.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: motor mounts grow at the same time, with branching supports inside"></video></figure>
 <p>The motor mount is pushed onto the end of the tube and carries the motor on top. In the time-lapse, several mounts are created at once. The opening for the tube is easy to see, and inside it grow branching structures that look like little trees.</p>
 <p>These are supports. A printer cannot print into thin air, so the ceiling above the opening needs something to rest on during printing. After printing, the supports are broken out. The mounts remain printed parts in the finished copter too, because their intricate shape could hardly be made from carbon fibre plates.</p>
 <p><b>No hole in the carbon fibre tube:</b> The mount is simply pushed on and screwed together on the underside. The screws tighten it all around the tube, so we do not have to drill into the tube itself.</p>
-<p>At first glance the mounts look rather large. They have to be, because they are meant to hold large motors securely even at full thrust and in an impact. We included these parts in the simulation too and then tested them as printed parts. The first mount could still be pulled off the tube. That is why the clamping slot now runs along the whole length, and the mount grips more firmly.</p></section>
+<p>At first glance the mounts look rather large. They have to be, because they are meant to hold large motors securely even at full thrust and in an impact. We included these parts in the simulation too and then tested them as printed parts.</p></section>
 
-<section><h2 id="a17">Yellow means soft</h2>
+<section><h2 id="a16">Yellow means soft</h2>
 <figure><video src="../assets/baubericht/teil-1/zeitraffer-pads.mp4" poster="../assets/baubericht/teil-1/zeitraffer-pads.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: five yellow landing pads with zigzag walls are created at the same time"></video></figure>
 <p>We print everything that should give way from yellow TPU, a rubber-like plastic. Here the five landing pads are being made. Their walls are zigzag-shaped and largely hollow inside. This lets them cushion the touchdown and saves weight at the same time.</p>
 <figure><img src="../assets/baubericht/teil-1/2199--90.jpg" alt="The underside of the fuselage with four yellow landing pads plugged in" width="1600" height="1066" loading="lazy"></figure>
 <p>In this photo, four of the pads are already in the base plate, in the windows of the standard size. Here you can see what the simpler design achieves: the pad is just plugged in and can be replaced individually. The mounts for camera, GPS and antennas are made of the same material.</p></section>
+
+<section><h2 id="a17">With two batteries it flies longer</h2>
+<figure><img src="../assets/baubericht/teil-1/teil1-duo.jpg" alt="CAD model of the prototype seen diagonally from the front, this time with two batteries side by side on the top plate" width="1600" height="1067" loading="lazy"></figure>
+<p>For long flights, two batteries fit side by side on the top plate. The frame stays unchanged; only the second battery is added.</p>
+<p><b>Just under 29 instead of 20 minutes:</b> That is how long the copter should hover with both batteries. In return it weighs around 3,800 grams, a good quarter more. How much thrust is left to spare depends on the size of the propellers: larger propellers produce more thrust with the same motors and make up for part of the extra weight.</p></section>
 
 <section><h2 id="a18">What we have learned so far</h2>
 <ul>
@@ -252,28 +253,8 @@
 <li>The weakest point is not always the one with the highest stress. In the impact it is the printed clamp, not the carbon fibre tube.</li>
 </ul></section>
 
-<section><h2 id="a19">With two batteries it flies longer</h2>
-<figure><img src="../assets/baubericht/teil-1/teil1-duo.jpg" alt="CAD model of the prototype seen diagonally from the front, this time with two batteries side by side on the top plate" width="1600" height="1067" loading="lazy"></figure>
-<p>For long flights, two batteries fit side by side on the top plate. The frame stays unchanged; only the second battery is added.</p>
-<p><b>Just under 29 instead of 20 minutes:</b> That is how long the copter should hover with both batteries. In return it weighs around 3,800 grams, a good quarter more. The motors then have less thrust to spare, and the ratio to the weight drops from 1.9 to around 1.5 to 1. That is enough for calm camera flights; for fast manoeuvres, one battery is the better choice.</p></section>
-
-<section><h2 id="a20">What comes next</h2>
-<p>The parts are printed, and there is a kit on the table. In <a href="../artikel-ein-copter-entsteht-teil-2.html">part 2</a> it becomes the complete copter: we assemble the arms, install the electronics and find out what fitted on the computer but not in the hand.</p></section>
-
-<details><summary>For specialists: the figures behind the pictures</summary>
-<p>The colours at full throttle, in the close-up of the impact and in the landing show the von Mises equivalent stress, scaled to the maximum of each picture. The reserves for carbon fibre are calculated by laminate failure modes, not read off from this colour. The hover speeds are calculated: around 5,290 revolutions per minute at the front and around 4,820 at the rear, because the centre of gravity lies slightly ahead of the middle.</p>
-<table><tr><th>Natural frequency of the frame</th><th>What moves</th></tr>
-<tr><td>45 Hz</td><td>arms up and down in opposition</td></tr>
-<tr><td>113 and 115 Hz</td><td>arms in opposition in the plane of the frame</td></tr>
-<tr><td>117 Hz</td><td>all arms up and down together</td></tr>
-<tr><td>140 Hz</td><td>all arms together in the plane of the frame</td></tr>
-<tr><td>158 Hz</td><td>arms up and down in opposition, second shape</td></tr>
-<tr><td>from 216 Hz</td><td>the plates</td></tr></table>
-<table><tr><th>Load case</th><th>lowest reserve</th><th>Part</th></tr>
-<tr><td>full thrust of all motors</td><td>46 times</td><td>standoff</td></tr>
-<tr><td>sideways impact on the front arm, 50 g</td><td>17 times</td><td>arm clamp</td></tr>
-<tr><td>hard landing, 10 g</td><td>21 times</td><td>top plate</td></tr></table>
-<p>The loads of 50 g and 10 g are assumptions. The reserve applies to 99.5 per cent of each part; peaks at edges and holes are excluded. For the carbon fibre tube we used the lower end of the stiffness range (60 GPa), and screwed joints are calculated as firmly bonded. The 116 Hz for the single arm come from the formula for a beam clamped at one end.</p></details>
+<section><h2 id="a19">What comes next</h2>
+<p>The parts are printed, and there is a kit on the table. In part 2 it becomes the complete copter: we assemble the arms, install the electronics and find out what fitted on the computer but not in the hand.</p></section>
 
 <p class="muted klein">All figures are calculated, not measured. The pictures without a label show the CAD model or the simulation. In the photos marked “AI MODIFIED”, the background was removed with AI; the parts themselves are real. The speed of the time-lapses has been adjusted, partly with computed intermediate frames, and lettering on the print head has been removed.</p>
 

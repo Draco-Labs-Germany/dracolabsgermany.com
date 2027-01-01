@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil | Draco Labs</title>
+<title>Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil | Draco Labs</title>
 <meta name="description" content="Baubericht zum Draco Labs Prototyp v0.8: Wie ein 13-Zoll-Copter am Rechner entsteht, in der Simulation schwingt und Stöße aushält und wie die ersten Teile gedruckt werden.">
 <meta name="keywords" content="Baubericht Drohne, 13 Zoll Copter, Prototyp, CAD, FEM, Modalanalyse, Eigenfrequenz, 3D-Druck, PA12-CF">
 <!-- ENTWURF: noindex bis zur Freigabe; keine Kachel, kein Eintrag in sitemap.xml -->
@@ -14,7 +14,7 @@
 
 <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
 <meta property="og:type" content="article">
-<meta property="og:title" content="Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil">
+<meta property="og:title" content="Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil">
 <meta property="og:description" content="Vom CAD-Modell über die Simulation bis zum ersten Druckteil: So entsteht unser 13-Zoll-Copter, bevor es ihn gibt.">
 <meta property="og:url" content="https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-1.html">
 <meta property="og:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
@@ -23,7 +23,7 @@
 
 <!-- Twitter/X Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil">
+<meta name="twitter:title" content="Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil">
 <meta name="twitter:description" content="Vom CAD-Modell über die Simulation bis zum ersten Druckteil: So entsteht unser 13-Zoll-Copter, bevor es ihn gibt.">
 <meta name="twitter:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
 
@@ -36,7 +36,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil",
+  "headline": "Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil",
   "description": "Baubericht zum Draco Labs Prototyp v0.8: Wie ein 13-Zoll-Copter am Rechner entsteht, in der Simulation schwingt und Stöße aushält und wie die ersten Teile gedruckt werden.",
   "image": "https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg",
   "datePublished": "2027-01-01",
@@ -72,7 +72,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil",
+      "name": "Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil",
       "item": "https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-1.html"
     }
   ]
@@ -108,11 +108,11 @@
 <main class="legal artikel" id="inhalt">
   <div class="wrap">
     <!-- krumen:start -->
-    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="neuigkeiten.html">Neuigkeiten</a></li><li aria-current="page">Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil</li></ol></nav>
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="neuigkeiten.html">Neuigkeiten</a></li><li aria-current="page">Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil</li></ol></nav>
     <!-- krumen:ende -->
     <header class="artikel-kopf">
-    <h1>Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil</h1>
-    <p class="meta">Neuigkeiten · Baubericht · Draco Labs Prototyp v0.8 · Lesezeit ca. 13 Min · Stand: Januar 2027</p>
+    <h1>Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Bauteil</h1>
+    <p class="meta">Neuigkeiten · Baubericht · Draco Labs Prototyp v0.8 · Lesezeit ca. 12 Min · Stand: Januar 2027</p>
     </header>
     <div class="artikel-raster">
     <!-- inhalt:start -->
@@ -130,15 +130,14 @@
         <li><a href="#a9">Bei Vollgas biegen sich alle Arme</a></li>
         <li><a href="#a10">Der Arm hält auch einen Anprall aus</a></li>
         <li><a href="#a11">Die harte Landung trifft die Deckplatte</a></li>
-        <li><a href="#a12">Wie weit wir der Rechnung trauen</a></li>
-        <li><a href="#a13">Jede Platte entsteht in zwei Hälften</a></li>
-        <li><a href="#a14">Der Arm passt nur schräg in den Drucker</a></li>
-        <li><a href="#a15">Klemmen halten die Arme ohne Bohrung</a></li>
-        <li><a href="#a16">Am Ende jedes Arms sitzt ein Motorhalter</a></li>
-        <li><a href="#a17">Gelb heißt weich</a></li>
+        <li><a href="#a12">Jede Platte entsteht in zwei Hälften</a></li>
+        <li><a href="#a13">Der Arm passt nur schräg in den Drucker</a></li>
+        <li><a href="#a14">Klemmen halten die Arme ohne Bohrung</a></li>
+        <li><a href="#a15">Am Ende jedes Arms sitzt ein Motorhalter</a></li>
+        <li><a href="#a16">Gelb heißt weich</a></li>
+        <li><a href="#a17">Mit zwei Akkus fliegt er länger</a></li>
         <li><a href="#a18">Was wir bis hier gelernt haben</a></li>
-        <li><a href="#a19">Mit zwei Akkus fliegt er länger</a></li>
-        <li><a href="#a20">Wie es weitergeht</a></li>
+        <li><a href="#a19">Wie es weitergeht</a></li>
       </ol></nav>
     </details>
     <!-- inhalt:ende -->
@@ -201,18 +200,15 @@
 <p>Härter wird es, wenn der Copter seitlich an einem Ast hängen bleibt.  Der rote Pfeil zeigt die Richtung des Stoßes.  Angesetzt haben wir das Fünfzigfache der Erdbeschleunigung auf Motor und Halter.  Das entspricht einer Kraft, als würden knapp elf Kilogramm quer am Arm ziehen.  Die Farbe zeigt hier, wie weit sich eine Stelle bewegt: Der getroffene Arm gibt nach, der Rumpf bleibt ruhig.</p>
 <figure><img src="assets/baubericht/teil-1/teil1-spannung.jpg" alt="Nahaufnahme aus der Simulation: Der getroffene Arm ist an der Einspannung am Rumpf kräftig rot" width="1600" height="1067" loading="lazy"></figure>
 <p>Im zweiten Bild zeigt die Farbe die Spannung im Material.  Am stärksten arbeitet der Arm dort, wo er in der Klemme verschwindet.  Trotzdem ist nicht das Rohr die schwächste Stelle, sondern die Klemme daneben.  Sie besteht aus PA12-CF, einem mit Kohlefasern verstärkten Nylon.  Dieses Material ist für Druckteile sehr fest und steif, erreicht aber nicht die Festigkeit eines Rohrs aus reinem Kohlefaserlaminat.</p>
-<p><b>Rund 17-fache Reserve</b> bleibt an dieser Klemme.  Das Armende weicht weniger als einen Millimeter aus, in der Animation ist die Bewegung stark vergrößert.</p></section>
+<p><b>Rund 17-fache Reserve</b> bleibt an dieser Klemme.  Das Armende weicht weniger als einen Millimeter aus, in der Animation ist die Bewegung stark vergrößert.</p>
+<p><b>Die Klemme ist auch eine Sollbruchstelle.</b>  Wird ein Absturz doch einmal zu hart, soll zuerst das gedruckte Teil nachgeben und nicht das Rohr.  Beim Vorgänger haben wir das getestet: Die Klemme riss in Richtung der Belastung ein, der Arm blieb stabil.  Eine Klemme ist günstig, schnell nachgedruckt und einzeln getauscht.  Ein neues Kohlefaserrohr kostet deutlich mehr, und für den Tausch muss der ganze Arm zerlegt werden.</p></section>
 
 <section><h2 id="a11">Die harte Landung trifft die Deckplatte</h2>
 <figure><video src="assets/baubericht/teil-1/teil1-landung.mp4" poster="assets/baubericht/teil-1/teil1-landung.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus der Simulation: Vier rote Pfeile drücken die Armenden nach unten, die Deckplatte unter dem Akku färbt sich rot"></video></figure>
 <p>Im dritten Versuch setzt der Copter hart auf, mit dem Zehnfachen der Erdbeschleunigung.  Der Rumpf steht dabei schon am Boden, aber Motoren und Akku wollen weiter nach unten.  Die Arme biegen sich durch, und mitten auf der Deckplatte drückt der Akku.  Genau dort wird sie rot.</p>
 <p><b>Rund 21-fache Reserve</b> bleibt der Deckplatte.  Die weichen Landepads zählen in der Rechnung nur als Gewicht.  Dass sie beim Aufsetzen federn, kommt also noch dazu.</p></section>
 
-<section><h2 id="a12">Wie weit wir der Rechnung trauen</h2>
-<p>Eine Simulation liefert immer ein Ergebnis, auch wenn etwas falsch eingegeben ist.  Deshalb prüfen wir sie gegen.  Den einzelnen Arm haben wir zusätzlich mit einer Formel aus dem Lehrbuch gerechnet, und beide Wege liegen nur ein Prozent auseinander.  Außerdem haben wir den ganzen Rahmen mit einem gröberen Netz wiederholt.  Die wichtigsten Schwingungen änderten sich dabei um weniger als ein Prozent.</p>
-<p>Drei Dinge weiß die Rechnung trotzdem nicht genau.  Direkt an Kanten ist die Reserve kleiner, und wie viel die Schraubenlöcher aushalten, ist noch nicht nachgerechnet.  Alle Schrauben gelten als perfekt fest, in Wirklichkeit gibt jede Verbindung etwas nach.  Und die Steifigkeit des Kohlefaserrohrs haben wir vorsichtig geschätzt, weil kein Händler sie angibt.  Gerechnet ist außerdem der Rahmen aus Kohlefaser, nicht das gedruckte Probemodell.</p></section>
-
-<section><h2 id="a13">Jede Platte entsteht in zwei Hälften</h2>
+<section><h2 id="a12">Jede Platte entsteht in zwei Hälften</h2>
 <figure><video src="assets/baubericht/teil-1/zeitraffer-platten.mp4" poster="assets/baubericht/teil-1/zeitraffer-platten.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Vier Plattenhälften entstehen nacheinander Schicht für Schicht"></video></figure>
 <p>Jetzt wird aus dem Entwurf das erste Teil zum Anfassen.  Für den Probeaufbau drucken wir die Platten aus PA12-CF, einem mit Kohlefasern verstärkten Nylon.  Der Zeitraffer zeigt alle vier Drucke nacheinander, für jede neue Schicht ein Bild.  Weil der Rahmen länger ist als das Druckbett, entsteht jede Platte in zwei Hälften.</p>
 <p><b>Der breite Rand ist Absicht.</b>  Er ist in fast allen Zeitraffern zu sehen und gehört nicht zum Bauteil.  Kunststoffe wie PA12-CF und PA6-CF ziehen sich beim Abkühlen zusammen, und dabei heben sich gern die Ecken vom Druckbett.  Der extra breite Rand hält sie unten, so bleiben die Teile eben und maßhaltig.  Aus demselben Grund lassen wir jedes Teil erst auf der Druckplatte abkühlen, bevor wir es lösen.  Danach wird der Rand entfernt.</p>
@@ -220,29 +216,34 @@
 <p>So sehen die fertigen Platten aus, jede aus ihren zwei Hälften zusammengeschraubt.  Die gedruckten Platten prüfen Form, Bohrungen und Passung, aber nicht die Festigkeit.  Ein Fehler kostet hier nur einen neuen Druck.  In der gefrästen Platte aus Kohlefaser wäre er deutlich teurer.  Dort entfällt auch die Naht, denn jede Platte wird aus einem Stück gefräst.</p>
 <div class="teile"><b>Teile in diesem Abschnitt</b><ul><li><a href="https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg?sca_ref=11859027.qxuEVmIDy7&amp;utm_source=sunluaffiliate&amp;utm_medium=sunluaffiliate&amp;utm_campaign=sunluaffiliate" rel="sponsored noopener" target="_blank">Filament der gedruckten Teile: SUNLU PA12-CF, bei SUNLU ansehen (Anzeige)</a></li></ul></div></section>
 
-<section><h2 id="a14">Der Arm passt nur schräg in den Drucker</h2>
+<section><h2 id="a13">Der Arm passt nur schräg in den Drucker</h2>
 <figure><video src="assets/baubericht/teil-1/zeitraffer-arm.mp4" poster="assets/baubericht/teil-1/zeitraffer-arm.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Ein Armrohr wächst liegend, innen bleibt ein runder Kanal frei"></video></figure>
 <p>Auch die vier Arme drucken wir für den Probeaufbau selbst.  Sie sind so lang, dass sie nur diagonal auf das Druckbett passen, deshalb entsteht jeder Arm in einem eigenen Druck.  Am vorderen Ende sieht man, wie in der Mitte ein runder Kanal frei bleibt.  Durch ihn laufen später die Motorleitungen.</p>
 <figure><img src="assets/baubericht/teil-1/2189--90.jpg" alt="Die vier gedruckten Armrohre nebeneinander" width="1492" height="995" loading="lazy"></figure>
 <p>Hier liegen alle vier Arme nebeneinander.  Im fertigen Copter ersetzen Vierkantrohre aus Kohlefaser diese Druckteile.  Die Rohre sind leichter und vor allem viel steifer, und genau diese Steifigkeit hält die Schwingungen aus der Simulation oben auf Abstand zum Takt der Propeller.</p></section>
 
-<section><h2 id="a15">Klemmen halten die Arme ohne Bohrung</h2>
+<section><h2 id="a14">Klemmen halten die Arme ohne Bohrung</h2>
 <figure><video src="assets/baubericht/teil-1/zeitraffer-klemmen.mp4" poster="assets/baubericht/teil-1/zeitraffer-klemmen.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Mehrere Klemmschalen entstehen gleichzeitig auf einem Druckbett"></video></figure>
 <p>Diese Schalen klemmen die Arme später zwischen den beiden Rumpfplatten fest.  Jede Klemme besteht aus einer unteren und einer oberen Schale, für vier Arme sind das acht Stück.  Die breite Rinne in der Mitte nimmt das Rohr auf, durch die Löcher am Rand gehen die Schrauben.</p>
 <p>Weil die Schalen das Rohr von allen Seiten umfassen, braucht es selbst keine Bohrung.  Das ist bei Kohlefaser wichtig, denn jedes Loch durchtrennt Fasern und schwächt das Rohr.  Nach einem Absturz lässt sich außerdem ein einzelner Arm lösen und tauschen, ohne den ganzen Copter zu zerlegen.</p></section>
 
-<section><h2 id="a16">Am Ende jedes Arms sitzt ein Motorhalter</h2>
+<section><h2 id="a15">Am Ende jedes Arms sitzt ein Motorhalter</h2>
 <figure><video src="assets/baubericht/teil-1/zeitraffer-motorhalter.mp4" poster="assets/baubericht/teil-1/zeitraffer-motorhalter.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Motorhalter wachsen gleichzeitig, im Inneren stehen verzweigte Stützen"></video></figure>
 <p>Der Motorhalter wird auf das Ende des Rohrs geschoben und trägt oben den Motor.  Im Zeitraffer entstehen mehrere Halter gleichzeitig.  Die Öffnung für das Rohr ist dabei gut zu sehen, und darin wachsen verzweigte Gebilde, die an kleine Bäume erinnern.</p>
 <p>Das sind Stützen.  Ein Drucker kann nicht in die Luft drucken, deshalb braucht die Decke über der Öffnung während des Drucks etwas, auf dem sie aufliegt.  Nach dem Druck werden die Stützen herausgebrochen.  Die Halter bleiben auch im fertigen Copter Druckteile, denn ihre verwinkelte Form wäre aus Kohlefaserplatten kaum herzustellen.</p>
 <p><b>Kein Loch im Kohlefaserrohr:</b> Der Halter wird nur aufgeschoben und auf der Unterseite verschraubt.  Die Schrauben ziehen ihn rund um das Rohr fest, ins Rohr selbst müssen wir dafür nicht bohren.</p>
-<p>Auf den ersten Blick wirken die Halter recht groß.  Das müssen sie sein, denn sie sollen große Motoren auch bei vollem Schub und bei einem Stoß sicher halten.  Auch diese Teile haben wir in der Simulation mitgerechnet und danach am gedruckten Teil getestet.  Der erste Halter ließ sich dabei noch vom Rohr ziehen.  Deshalb geht der Klemmschlitz jetzt über die ganze Länge, und der Halter greift fester zu.</p></section>
+<p>Auf den ersten Blick wirken die Halter recht groß.  Das müssen sie sein, denn sie sollen große Motoren auch bei vollem Schub und bei einem Stoß sicher halten.  Auch diese Teile haben wir in der Simulation mitgerechnet und danach am gedruckten Teil getestet.</p></section>
 
-<section><h2 id="a17">Gelb heißt weich</h2>
+<section><h2 id="a16">Gelb heißt weich</h2>
 <figure><video src="assets/baubericht/teil-1/zeitraffer-pads.mp4" poster="assets/baubericht/teil-1/zeitraffer-pads.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Fünf gelbe Landepads mit gezackten Wänden entstehen gleichzeitig"></video></figure>
 <p>Alles, was nachgeben soll, drucken wir aus gelbem TPU, einem gummiartigen Kunststoff.  Hier entstehen die fünf Landepads.  Ihre Wände sind gezackt und innen weitgehend hohl.  Dadurch federn sie beim Aufsetzen und sparen zugleich Gewicht.</p>
 <figure><img src="assets/baubericht/teil-1/2199--90.jpg" alt="Die Unterseite des Rumpfs mit vier eingesteckten gelben Landepads" width="1600" height="1066" loading="lazy"></figure>
 <p>Auf diesem Foto stecken vier der Pads schon in der Bodenplatte, und zwar in den Fenstern mit dem Einheitsmaß.  Hier sieht man, was der einfachere Entwurf bringt: Das Pad wird nur eingesteckt und lässt sich einzeln tauschen.  Aus demselben Material sind die Halter für Kamera, GPS und Antennen.</p></section>
+
+<section><h2 id="a17">Mit zwei Akkus fliegt er länger</h2>
+<figure><img src="assets/baubericht/teil-1/teil1-duo.jpg" alt="CAD-Modell des Prototyps schräg von vorn, diesmal mit zwei Akkus nebeneinander auf der Deckplatte" width="1600" height="1067" loading="lazy"></figure>
+<p>Für lange Flüge passen zwei Akkus nebeneinander auf die Deckplatte.  Der Rahmen bleibt dabei unverändert, es kommt nur der zweite Akku dazu.</p>
+<p><b>Knapp 29 statt 20 Minuten:</b> So lange soll der Copter mit beiden Akkus schweben.  Dafür wiegt er rund 3.800 Gramm, also gut ein Viertel mehr.  Wie viel Schub dabei übrig bleibt, hängt von der Größe der Propeller ab: Größere Propeller erzeugen mit denselben Motoren mehr Schub und gleichen einen Teil des Mehrgewichts aus.</p></section>
 
 <section><h2 id="a18">Was wir bis hier gelernt haben</h2>
 <ul>
@@ -252,28 +253,8 @@
 <li>Die schwächste Stelle ist nicht immer die mit der größten Spannung.  Beim Anprall ist es die gedruckte Klemme, nicht das Kohlefaserrohr.</li>
 </ul></section>
 
-<section><h2 id="a19">Mit zwei Akkus fliegt er länger</h2>
-<figure><img src="assets/baubericht/teil-1/teil1-duo.jpg" alt="CAD-Modell des Prototyps schräg von vorn, diesmal mit zwei Akkus nebeneinander auf der Deckplatte" width="1600" height="1067" loading="lazy"></figure>
-<p>Für lange Flüge passen zwei Akkus nebeneinander auf die Deckplatte.  Der Rahmen bleibt dabei unverändert, es kommt nur der zweite Akku dazu.</p>
-<p><b>Knapp 29 statt 20 Minuten:</b> So lange soll der Copter mit beiden Akkus schweben.  Dafür wiegt er rund 3.800 Gramm, also gut ein Viertel mehr.  Die Motoren haben dann weniger Schub übrig, das Verhältnis zum Gewicht sinkt von 1,9 auf rund 1,5 zu 1. Für ruhige Kameraflüge genügt das, für schnelle Manöver ist ein Akku die bessere Wahl.</p></section>
-
-<section><h2 id="a20">Wie es weitergeht</h2>
-<p>Die Teile sind gedruckt, und auf dem Tisch liegt ein Bausatz.  In <a href="artikel-ein-copter-entsteht-teil-2.html">Teil 2</a> wird daraus der komplette Copter: Wir montieren die Arme, setzen die Elektronik ein und finden heraus, was am Rechner gepasst hat und in der Hand nicht.</p></section>
-
-<details><summary>Für Fachleute: die Zahlen hinter den Bildern</summary>
-<p>Die Farben bei Vollgas, Anprall im Nahbild und Landung zeigen die Vergleichsspannung nach von Mises, je Bild auf den eigenen Höchstwert bezogen.  Die Reserven für Kohlefaser sind nach Versagensarten des Laminats gerechnet, nicht aus dieser Farbe abgelesen.  Die Schwebedrehzahlen sind gerechnet: vorn rund 5.290, hinten rund 4.820 Umdrehungen pro Minute, weil der Schwerpunkt etwas vor der Mitte liegt.</p>
-<table><tr><th>Eigenfrequenz des Rahmens</th><th>Was sich bewegt</th></tr>
-<tr><td>45 Hz</td><td>Arme gegensinnig auf und ab</td></tr>
-<tr><td>113 und 115 Hz</td><td>Arme gegensinnig in der Rahmenebene</td></tr>
-<tr><td>117 Hz</td><td>alle Arme gemeinsam auf und ab</td></tr>
-<tr><td>140 Hz</td><td>alle Arme gemeinsam in der Rahmenebene</td></tr>
-<tr><td>158 Hz</td><td>Arme gegensinnig auf und ab, zweite Form</td></tr>
-<tr><td>ab 216 Hz</td><td>die Platten</td></tr></table>
-<table><tr><th>Lastfall</th><th>kleinste Reserve</th><th>Bauteil</th></tr>
-<tr><td>Vollschub aller Motoren</td><td>46-fach</td><td>Abstandshalter</td></tr>
-<tr><td>Anprall quer am vorderen Arm, 50 g</td><td>17-fach</td><td>Armklemme</td></tr>
-<tr><td>harte Landung, 10 g</td><td>21-fach</td><td>Deckplatte</td></tr></table>
-<p>Die Lasten von 50 g und 10 g sind Annahmen.  Die Reserve gilt für 99,5 Prozent jedes Bauteils, Spitzen an Kanten und Bohrungen sind ausgenommen.  Für das Kohlefaserrohr haben wir die Steifigkeit am unteren Rand angesetzt (60 GPa), Schraubverbindungen sind als fest verbunden gerechnet.  Die 116 Hz für den einzelnen Arm stammen aus der Formel für einen einseitig eingespannten Balken.</p></details>
+<section><h2 id="a19">Wie es weitergeht</h2>
+<p>Die Teile sind gedruckt, und auf dem Tisch liegt ein Bausatz.  In Teil 2 wird daraus der komplette Copter: Wir montieren die Arme, setzen die Elektronik ein und finden heraus, was am Rechner gepasst hat und in der Hand nicht.</p></section>
 
 <p class="muted klein">Alle Zahlen sind gerechnet, nicht gemessen.  Die Bilder ohne Kennzeichnung zeigen das CAD-Modell oder die Simulation.  Bei den Fotos mit dem Hinweis „AI MODIFIED“ wurde der Hintergrund mit KI entfernt, die Teile selbst sind echt.  Die Zeitraffer sind im Tempo angepasst, teils mit berechneten Zwischenbildern, und ein Schriftzug am Druckkopf ist entfernt.</p>
 
