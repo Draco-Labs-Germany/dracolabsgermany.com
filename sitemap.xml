@@ -156,6 +156,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dracolabsgermany.com/ratgeber-pid-filter.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dracolabsgermany.com/ratgeber-propeller.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-propeller.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-propeller.html"/>
