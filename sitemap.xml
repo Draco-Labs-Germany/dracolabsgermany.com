@@ -47,6 +47,8 @@
   </url>
   <url>
     <loc>https://dracolabsgermany.com/podcast.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/podcast.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/podcast.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -255,6 +257,13 @@
     <loc>https://dracolabsgermany.com/en/leistungen.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/leistungen.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/leistungen.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/podcast.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/podcast.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/podcast.html"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -9,6 +9,16 @@
   var regler = document.getElementById("pc-regler");
   var status = document.getElementById("pc-status");
   var aktuell = 0, player = null, bereit = false, laedt = false;
+  var en = document.documentElement.lang === "en";
+  var T = en ? {
+    folge: "Episode ", laden: "Loading player …", spielt: "Playing via YouTube.", halt: "Stopped.",
+    fehler: "This episode cannot be played here. Please open it on YouTube.",
+    netz: "YouTube is unreachable or blocked."
+  } : {
+    folge: "Folge ", laden: "Player wird geladen …", spielt: "Wiedergabe über YouTube.", halt: "Angehalten.",
+    fehler: "Diese Folge lässt sich hier nicht abspielen. Bitte auf YouTube öffnen.",
+    netz: "YouTube ist nicht erreichbar oder wird blockiert."
+  };
 
   deck.hidden = false;
   folgen.forEach(function (f, i) {
@@ -24,7 +34,7 @@
 
   function anzeigen() {
     var f = folgen[aktuell];
-    document.getElementById("pc-nr").textContent = "Folge " + f.dataset.nr;
+    document.getElementById("pc-nr").textContent = T.folge + f.dataset.nr;
     document.getElementById("pc-titel").textContent = f.dataset.titel;
     folgen.forEach(function (x) { x.classList.toggle("aktiv", x === f); });
   }
@@ -49,7 +59,7 @@
     if (bereit) { player.playVideo(); return; }
     if (laedt) return;
     laedt = true;
-    status.textContent = "Player wird geladen …";
+    status.textContent = T.laden;
     window.onYouTubeIframeAPIReady = function () {
       var id = folgen[aktuell].dataset.id;
       player = new window.YT.Player("pc-yt", {
@@ -66,19 +76,19 @@
           onStateChange: function (e) {
             var spielt = e.data === window.YT.PlayerState.PLAYING;
             deck.classList.toggle("laeuft", spielt);
-            status.textContent = spielt ? "Wiedergabe über YouTube." : "Angehalten.";
+            status.textContent = spielt ? T.spielt : T.halt;
             /* Nach dem Ende weiter mit der naechstneueren Folge. */
             if (e.data === window.YT.PlayerState.ENDED && aktuell > 0) {
               waehlen(aktuell - 1, true);
             }
           },
-          onError: function () { status.textContent = "Diese Folge lässt sich hier nicht abspielen. Bitte auf YouTube öffnen."; }
+          onError: function () { status.textContent = T.fehler; }
         }
       });
     };
     var s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api";
-    s.onerror = function () { laedt = false; status.textContent = "YouTube ist nicht erreichbar oder wird blockiert."; };
+    s.onerror = function () { laedt = false; status.textContent = T.netz; };
     document.head.appendChild(s);
   }
 
