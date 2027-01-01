@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A copter takes shape, part 1: from design to first part | Draco Labs</title>
+<meta name="description" content="Build report on the Draco Labs prototype v0.8: how a 13-inch copter takes shape on the computer, vibrates and takes impacts in the simulation, and how the first parts are printed.">
+<meta name="keywords" content="drone build report, 13 inch copter, prototype, CAD, FEM, modal analysis, natural frequency, 3D printing, PA12-CF">
+<!-- ENTWURF: noindex bis zur Freigabe; keine Kachel, kein Eintrag in sitemap.xml -->
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-1.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A copter takes shape, part 1: from design to first part">
+<meta property="og:description" content="From the CAD model through the simulation to the first printed part: how our 13-inch copter takes shape before it exists.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-1.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A copter takes shape, part 1: from design to first part">
+<meta name="twitter:description" content="From the CAD model through the simulation to the first printed part: how our 13-inch copter takes shape before it exists.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A copter takes shape, part 1: from design to first part",
+  "description": "Build report on the Draco Labs prototype v0.8: how a 13-inch copter takes shape on the computer, vibrates and takes impacts in the simulation, and how the first parts are printed.",
+  "image": "https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-1.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "News",
+      "item": "https://dracolabsgermany.com/en/neuigkeiten.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "A copter takes shape, part 1: from design to first part",
+      "item": "https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-1.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="neuigkeiten.html">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com/en" target="_blank" rel="noopener" title="The shop ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="neuigkeiten.html">News</a></li><li aria-current="page">A copter takes shape, part 1: from design to first part</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>A copter takes shape, part 1: from design to first part</h1>
+    <p class="meta">News · Build report · Draco Labs prototype v0.8 · Reading time approx. 13 min · Updated: January 2027</p>
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#a1">This is what it should look like</a></li>
+        <li><a href="#a2">Wide at the front, narrow at the back</a></li>
+        <li><a href="#a3">A quarter of the weight is the battery</a></li>
+        <li><a href="#a4">The second design is simpler</a></li>
+        <li><a href="#a5">The frame becomes a mesh</a></li>
+        <li><a href="#a6">The frame vibrates on the computer first</a></li>
+        <li><a href="#a7">Every rate has its own shape</a></li>
+        <li><a href="#a8">The propellers set the rate</a></li>
+        <li><a href="#a9">At full throttle, all the arms bend</a></li>
+        <li><a href="#a10">The arm also survives an impact</a></li>
+        <li><a href="#a11">A hard landing hits the top plate</a></li>
+        <li><a href="#a12">How far we trust the calculation</a></li>
+        <li><a href="#a13">Each plate is made in two halves</a></li>
+        <li><a href="#a14">The arm only fits into the printer diagonally</a></li>
+        <li><a href="#a15">Clamps hold the arms without drilling</a></li>
+        <li><a href="#a16">A motor mount sits at the end of each arm</a></li>
+        <li><a href="#a17">Yellow means soft</a></li>
+        <li><a href="#a18">What we have learned so far</a></li>
+        <li><a href="#a19">With two batteries it flies longer</a></li>
+        <li><a href="#a20">What comes next</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text bildstrecke">
+<ul class="bau-stand"><li class="jetzt" aria-current="step">Design</li><li>Trial build</li><li>Final build</li><li>First flight</li></ul>
+<p>How do you plan a copter before it exists? Ours takes shape on the computer first, with every part, its weight and its place. Only when the calculation works out do we print the first part.</p>
+<p>In this part we show the path from the design to the finished printed parts. In the second part we use them to assemble the complete copter as a trial, and the third part covers the build in carbon fibre.</p>
+<p class="muted klein"><b>Transparency:</b> The links marked (Ad) are affiliate links to our partners. If you buy through them, we receive a commission; the price stays the same for you.</p>
+
+<section><h2 id="a1">This is what it should look like</h2>
+<figure><img src="../assets/baubericht/teil-1/teil1-copter.jpg" alt="CAD model of the prototype seen diagonally from the front: fuselage and arms in carbon fibre, four motors with propellers, battery on the top plate" width="1600" height="1067" loading="lazy"></figure>
+<p>The Draco Labs prototype v0.8 is a copter for long, calm flights with a camera. Measured diagonally from motor to motor it is around 65 centimetres, and its propellers have a diameter of 13 inches, or about 33 centimetres. Large propellers move a lot of air at low speed and therefore use less power than small, fast ones.</p>
+<p>The picture shows the CAD model, in other words the blueprint in 3D. The fuselage plates and arms will later be made of carbon fibre, while the dark grey mounts and clamps come from the 3D printer. The battery sits on top of the top plate. We have left out electronics, cables and landing pads so that the structure is easier to see.</p></section>
+
+<section><h2 id="a2">Wide at the front, narrow at the back</h2>
+<figure><img src="../assets/baubericht/teil-1/teil1-oben.jpg" alt="Top view with the nose pointing up: the front arms are further apart, and the camera's field of view, marked in light blue, stays clear of propellers" width="1600" height="1067" loading="lazy"></figure>
+<p>The shape of the frame is easiest to see from above. The front arms are further apart than the rear ones and stretch almost straight out to the sides. This layout is called a deadcat, because it resembles a cat lying flat with its legs stretched out.</p>
+<p>The reason is the camera in the nose. The grey circles show where the propellers turn, and the light blue area shows the region in front of the camera that stays clear. On a frame with evenly spaced arms, the front propellers would appear more easily at the edge of the picture. The circles also keep their distance from the fuselage, so that no propeller runs above a plate, where it could hit cables or mounts. An additional safety margin to the batteries on the top plate is included in the calculation.</p></section>
+
+<section><h2 id="a3">A quarter of the weight is the battery</h2>
+<figure><img src="../assets/baubericht/teil-1/teil1-akku.jpg" alt="CAD model of the copter with the battery on the top plate highlighted in colour" width="1600" height="1067" loading="lazy"></figure>
+<p><b>Weight: around 3,020 grams.</b> That is what the copter should weigh ready to fly with one battery. The figure is calculated from a list that holds every part with its weight and position, from the motors down to the screws. The battery alone weighs 777 grams, and the four motors together come to 620 grams.</p>
+<p>The same list tells us how long the copter stays in the air: a calculated 20 minutes or so in hover. A second battery extends the flight time but does not double it, because the copter has to carry it as well. That brings us to just under 29 minutes. The list also shows where the centre of gravity lies. This determines where the battery is strapped down.</p>
+<div class="teile"><b>Parts in this section</b><ul><li><a href="https://store.tmotor.com/product/mn4012-kv400-motor-navigator-type.html" rel="noopener" target="_blank">Motors: T-Motor MN4012 KV400, view at T-Motor (external link)</a></li></ul></div></section>
+
+<section><h2 id="a4">The second design is simpler</h2>
+<figure><img src="../assets/baubericht/teil-1/2184.jpg" alt="Four fuselage plates one above the other: at the top the two new ones with standardised cut-outs, below them the two of the predecessor with electronics and yellow mounts" width="1600" height="1066" loading="lazy"></figure>
+<p>The photo shows two generations, one above the other. The two lower plates belong to the predecessor, which we had already assembled once as a trial. It turned out that the frame had too many different cut-outs. Almost every yellow mount fitted in one single place only.</p>
+<p>The two upper plates are the new design. The cut-outs have been standardised, and the slots for the battery straps are in line. The countersinks for the screws have also become larger, because the heads stood slightly proud on the predecessor.</p>
+<figure><img src="../assets/baubericht/teil-1/teil1-platten.jpg" alt="Top plate and base plate, with seven windows of the same size marked in colour" width="1600" height="1067" loading="lazy"></figure>
+<p><b>Seven windows, one size.</b> The top plate is shown above, the base plate below, and all the windows marked in colour are the same size. A mount can therefore sit in different places, the GPS for example at the rear or on the nose. Only the larger cut-out at the front differs, because that is where the video unit stands upright between the plates.</p></section>
+
+<section><h2 id="a5">The frame becomes a mesh</h2>
+<figure><img src="../assets/baubericht/teil-1/teil1-netz.jpg" alt="The frame with its visible computational mesh of many small triangles" width="1600" height="1067" loading="lazy"></figure>
+<p>Before we have carbon fibre milled, we check the frame on the computer. There is no simple formula for the whole part at once. The program therefore breaks it down into many small pieces whose behaviour it can calculate precisely. This method is called the finite element method, or FEM for short.</p>
+<p><b>Around 320,000 points</b> make up our mesh. Every point is connected to its neighbours, and every piece is given the properties of its material, so carbon fibre, aluminium or carbon-fibre-reinforced nylon. Motors, battery and electronics are included as weight. Then we ask two questions: How does the frame vibrate, and where is it loaded the most?</p></section>
+
+<section><h2 id="a6">The frame vibrates on the computer first</h2>
+<figure><video src="../assets/baubericht/teil-1/teil1-mode.mp4" poster="../assets/baubericht/teil-1/teil1-mode.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the simulation: the four arms rock against each other, two up, two down"></video></figure>
+<p>Every frame can be made to vibrate, much like a ruler that you flick at the edge of a table. It then always vibrates at the same rate, which depends only on shape, material and weight. This rate is called the natural frequency, and the search for it is called modal analysis.</p>
+<p><b>45 vibrations per second:</b> That is how slow the first vibration of our frame is. When the blue arms go up, the red ones go down, and vice versa. The fuselage twists as this happens. The animation shows it in slow motion and greatly exaggerated; the movement would be invisible to the naked eye.</p></section>
+
+<section><h2 id="a7">Every rate has its own shape</h2>
+<div class="vier"><figure><video src="../assets/baubericht/teil-1/teil1-mode9.mp4" poster="../assets/baubericht/teil-1/teil1-mode9.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation from the simulation: 115 times per second: The front and rear arms move against each other in the plane of the frame."></video><figcaption><b>115 times per second:</b> The front and rear arms move against each other in the plane of the frame.</figcaption></figure><figure><video src="../assets/baubericht/teil-1/teil1-mode10.mp4" poster="../assets/baubericht/teil-1/teil1-mode10.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation from the simulation: 117 times per second: All four arms flap up and down together while the plates move the opposite way."></video><figcaption><b>117 times per second:</b> All four arms flap up and down together while the plates move the opposite way.</figcaption></figure><figure><video src="../assets/baubericht/teil-1/teil1-mode11.mp4" poster="../assets/baubericht/teil-1/teil1-mode11.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation from the simulation: 140 times per second: All four arms swing forwards and backwards together."></video><figcaption><b>140 times per second:</b> All four arms swing forwards and backwards together.</figcaption></figure><figure><video src="../assets/baubericht/teil-1/teil1-mode13.mp4" poster="../assets/baubericht/teil-1/teil1-mode13.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation from the simulation: 216 times per second: Now the plates vibrate, and the arms stay almost still."></video><figcaption><b>216 times per second:</b> Now the plates vibrate, and the arms stay almost still.</figcaption></figure></div>
+<p>A frame has not just one natural frequency but many. Each has its own movement, and the faster the rate, the more intricate it becomes. Strong blue or red stands for a lot of movement, grey for little.</p>
+<p>The shapes reveal which part sets the rate. Between 113 and 140 it is mainly the arms that bend, and there a stiffer tube makes the rate noticeably faster. For the slowest vibration at 45 and for the plates at 216, on the other hand, it changes almost nothing. So we know before milling where a change is worthwhile.</p></section>
+
+<section><h2 id="a8">The propellers set the rate</h2>
+<figure class="takt"><svg viewBox="0 0 790 250" role="img" aria-label="Scale from 0 to 250 vibrations per second. Frame: 45, 113, 115, 117, 140, 158, 216 and 219. Propellers in hover: 80 to 88, propeller blades: 161 to 176."><rect x="261" y="40" width="23" height="165" rx="4" fill="#33B1C9" opacity=".45"><title>Propellers: 80 to 88 per second</title></rect><text class="hell" x="273" y="28" text-anchor="middle">Propellers 80–88</text><rect x="502" y="40" width="47" height="165" rx="4" fill="#33B1C9" opacity=".45"><title>Blades: 161 to 176 per second</title></rect><text class="hell" x="525" y="28" text-anchor="middle">Blades 161–176</text><line x1="20.0" y1="205" x2="770.0" y2="205" stroke="#5b6670"/><text x="20" y="230" text-anchor="middle">0</text><text x="170" y="230" text-anchor="middle">50</text><text x="320" y="230" text-anchor="middle">100</text><text x="470" y="230" text-anchor="middle">150</text><text x="620" y="230" text-anchor="middle">200</text><text x="770" y="230" text-anchor="middle">250</text><g><title>Frame: 45 vibrations per second</title><line x1="155.6" y1="110" x2="155.6" y2="205" stroke="#fff" stroke-width="2"/><circle cx="155.6" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 113 vibrations per second</title><line x1="358.4" y1="110" x2="358.4" y2="205" stroke="#fff" stroke-width="2"/><circle cx="358.4" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 115 vibrations per second</title><line x1="366.2" y1="110" x2="366.2" y2="205" stroke="#fff" stroke-width="2"/><circle cx="366.2" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 117 vibrations per second</title><line x1="370.7" y1="110" x2="370.7" y2="205" stroke="#fff" stroke-width="2"/><circle cx="370.7" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 140 vibrations per second</title><line x1="439.1" y1="110" x2="439.1" y2="205" stroke="#fff" stroke-width="2"/><circle cx="439.1" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 158 vibrations per second</title><line x1="495.5" y1="110" x2="495.5" y2="205" stroke="#fff" stroke-width="2"/><circle cx="495.5" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 216 vibrations per second</title><line x1="667.4" y1="110" x2="667.4" y2="205" stroke="#fff" stroke-width="2"/><circle cx="667.4" cy="110" r="5" fill="#fff"/></g><g><title>Frame: 219 vibrations per second</title><line x1="678.5" y1="110" x2="678.5" y2="205" stroke="#fff" stroke-width="2"/><circle cx="678.5" cy="110" r="5" fill="#fff"/></g><text class="hell" x="156" y="94" text-anchor="middle">45</text><text class="hell" x="365" y="94" text-anchor="middle">113–117</text><text class="hell" x="439" y="94" text-anchor="middle">140</text><text class="hell" x="488" y="94" text-anchor="middle">158</text><text class="hell" x="673" y="94" text-anchor="middle">216–219</text></svg></figure>
+<p>A vibration only becomes dangerous when something excites it. In a copter the propellers do that, because none of them is perfectly balanced. If their rate matches a natural frequency, the movement builds up, like a swing that is always pushed at the right moment. The camera picture then becomes unsteady, and the flight controller receives noisy readings.</p>
+<p>The white lines are the natural frequencies of the frame, the blue bands are the rate of the propellers in hover. <b>The most important band is clear:</b> The propellers turn 80 to 88 times per second, and the nearest vibrations are at 45 and 113. The right-hand band exists because every propeller has two blades and pushes air onto the arm twice per revolution. Here one vibration, at 158, lies close to the edge. Whether you notice any of it will only become clear in flight.</p></section>
+
+<section><h2 id="a9">At full throttle, all the arms bend</h2>
+<figure><video src="../assets/baubericht/teil-1/teil1-schub.mp4" poster="../assets/baubericht/teil-1/teil1-schub.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the simulation: four red arrows pull the arm ends upwards, the arms turn red towards the fuselage"></video></figure>
+<p>After the vibrations comes the strength. In the first test, all four motors pull upwards with full force, together just under twice the weight. The redder a spot is, the more the material is stressed there. At the motor the arm is grey, and towards the fuselage it becomes redder and redder, because the leverage is greatest there.</p>
+<p><b>About 0.1 millimetres</b> is how far the arm ends bend upwards. The most heavily loaded part could withstand around 46 times as much. For normal flight, the frame is therefore more than strong enough.</p></section>
+
+<section><h2 id="a10">The arm also survives an impact</h2>
+<figure><video src="../assets/baubericht/teil-1/teil1-crash.mp4" poster="../assets/baubericht/teil-1/teil1-crash.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the simulation: an impact from the side bends the front arm, the fuselage stays still"></video></figure>
+<p>Things get tougher when the copter catches a branch sideways. The red arrow shows the direction of the impact. We assumed fifty times the acceleration of gravity on the motor and mount. That corresponds to a force as if just under eleven kilograms were pulling sideways on the arm. Here the colour shows how far a spot moves: the arm that was hit gives way, the fuselage stays still.</p>
+<figure><img src="../assets/baubericht/teil-1/teil1-spannung.jpg" alt="Close-up from the simulation: the arm that was hit is bright red where it is clamped at the fuselage" width="1600" height="1067" loading="lazy"></figure>
+<p>In the second picture, the colour shows the stress in the material. The arm works hardest where it disappears into the clamp. Even so, the weakest point is not the tube but the clamp next to it. It is made of PA12-CF, a nylon reinforced with carbon fibres. This material is very strong and stiff for printed parts, but it does not reach the strength of a tube made of pure carbon fibre laminate.</p>
+<p><b>A reserve of around 17 times</b> remains at this clamp. The arm end moves by less than one millimetre; in the animation the movement is greatly magnified.</p></section>
+
+<section><h2 id="a11">A hard landing hits the top plate</h2>
+<figure><video src="../assets/baubericht/teil-1/teil1-landung.mp4" poster="../assets/baubericht/teil-1/teil1-landung.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the simulation: four red arrows push the arm ends downwards, the top plate under the battery turns red"></video></figure>
+<p>In the third test the copter touches down hard, at ten times the acceleration of gravity. The fuselage is already on the ground, but the motors and battery want to keep moving down. The arms bend, and the battery presses on the middle of the top plate. That is exactly where it turns red.</p>
+<p><b>A reserve of around 21 times</b> remains for the top plate. The soft landing pads count only as weight in the calculation. The fact that they cushion the touchdown comes on top of that.</p></section>
+
+<section><h2 id="a12">How far we trust the calculation</h2>
+<p>A simulation always delivers a result, even if something was entered incorrectly. That is why we cross-check it. We also calculated the single arm with a textbook formula, and the two methods are only one per cent apart. In addition, we repeated the whole frame with a coarser mesh. The most important vibrations changed by less than one per cent.</p>
+<p>There are still three things the calculation does not know exactly. Right at the edges the reserve is smaller, and how much the screw holes can withstand has not been calculated yet. All screws are treated as perfectly tight, whereas in reality every joint gives a little. And we estimated the stiffness of the carbon fibre tube cautiously, because no retailer states it. What was calculated, moreover, is the carbon fibre frame, not the printed trial model.</p></section>
+
+<section><h2 id="a13">Each plate is made in two halves</h2>
+<figure><video src="../assets/baubericht/teil-1/zeitraffer-platten.mp4" poster="../assets/baubericht/teil-1/zeitraffer-platten.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: four plate halves are created one after the other, layer by layer"></video></figure>
+<p>Now the design becomes the first part you can touch. For the trial build we print the plates from PA12-CF, a nylon reinforced with carbon fibres. The time-lapse shows all four prints one after the other, with one picture for each new layer. Because the frame is longer than the print bed, each plate is made in two halves.</p>
+<p><b>The wide brim is intentional.</b> It can be seen in almost all the time-lapses and is not part of the component. Plastics such as PA12-CF and PA6-CF shrink as they cool, and the corners then tend to lift off the print bed. The extra-wide brim holds them down, so the parts stay flat and true to size. For the same reason, we let every part cool down on the build plate before we remove it. The brim is then taken off.</p>
+<figure><img src="../assets/baubericht/teil-1/2183--90.jpg" alt="The printed base plate and the printed top plate, each made of two halves screwed together" width="1600" height="1067" loading="lazy"></figure>
+<p>This is what the finished plates look like, each screwed together from its two halves. The printed plates check shape, holes and fit, but not strength. A mistake here costs only another print. In the milled carbon fibre plate it would be considerably more expensive. The seam also disappears there, because each plate is milled from one piece.</p>
+<div class="teile"><b>Parts in this section</b><ul><li><a href="https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg?sca_ref=11859027.qxuEVmIDy7&amp;utm_source=sunluaffiliate&amp;utm_medium=sunluaffiliate&amp;utm_campaign=sunluaffiliate" rel="sponsored noopener" target="_blank">Filament of the printed parts: SUNLU PA12-CF, view at SUNLU (Ad)</a></li></ul></div></section>
+
+<section><h2 id="a14">The arm only fits into the printer diagonally</h2>
+<figure><video src="../assets/baubericht/teil-1/zeitraffer-arm.mp4" poster="../assets/baubericht/teil-1/zeitraffer-arm.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: an arm tube grows lying down, a round channel stays open inside"></video></figure>
+<p>We also print the four arms for the trial build ourselves. They are so long that they only fit on the print bed diagonally, so each arm is printed separately. At the front end you can see how a round channel stays open in the middle. The motor leads will later run through it.</p>
+<figure><img src="../assets/baubericht/teil-1/2189--90.jpg" alt="The four printed arm tubes side by side" width="1492" height="995" loading="lazy"></figure>
+<p>Here all four arms lie side by side. In the finished copter, square carbon fibre tubes replace these printed parts. The tubes are lighter and above all much stiffer, and it is precisely this stiffness that keeps the vibrations from the simulation above away from the rate of the propellers.</p></section>
+
+<section><h2 id="a15">Clamps hold the arms without drilling</h2>
+<figure><video src="../assets/baubericht/teil-1/zeitraffer-klemmen.mp4" poster="../assets/baubericht/teil-1/zeitraffer-klemmen.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: several clamp shells are created at the same time on one print bed"></video></figure>
+<p>These shells will later clamp the arms firmly between the two fuselage plates. Each clamp consists of a lower and an upper shell, which makes eight pieces for four arms. The wide channel in the middle holds the tube, and the screws go through the holes at the edge.</p>
+<p>Because the shells enclose the tube on all sides, the tube itself needs no hole. That matters with carbon fibre, because every hole cuts through fibres and weakens the tube. After a crash, a single arm can also be released and replaced without taking the whole copter apart.</p></section>
+
+<section><h2 id="a16">A motor mount sits at the end of each arm</h2>
+<figure><video src="../assets/baubericht/teil-1/zeitraffer-motorhalter.mp4" poster="../assets/baubericht/teil-1/zeitraffer-motorhalter.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: motor mounts grow at the same time, with branching supports inside"></video></figure>
+<p>The motor mount is pushed onto the end of the tube and carries the motor on top. In the time-lapse, several mounts are created at once. The opening for the tube is easy to see, and inside it grow branching structures that look like little trees.</p>
+<p>These are supports. A printer cannot print into thin air, so the ceiling above the opening needs something to rest on during printing. After printing, the supports are broken out. The mounts remain printed parts in the finished copter too, because their intricate shape could hardly be made from carbon fibre plates.</p>
+<p><b>No hole in the carbon fibre tube:</b> The mount is simply pushed on and screwed together on the underside. The screws tighten it all around the tube, so we do not have to drill into the tube itself.</p>
+<p>At first glance the mounts look rather large. They have to be, because they are meant to hold large motors securely even at full thrust and in an impact. We included these parts in the simulation too and then tested them as printed parts. The first mount could still be pulled off the tube. That is why the clamping slot now runs along the whole length, and the mount grips more firmly.</p></section>
+
+<section><h2 id="a17">Yellow means soft</h2>
+<figure><video src="../assets/baubericht/teil-1/zeitraffer-pads.mp4" poster="../assets/baubericht/teil-1/zeitraffer-pads.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Time-lapse from the printer: five yellow landing pads with zigzag walls are created at the same time"></video></figure>
+<p>We print everything that should give way from yellow TPU, a rubber-like plastic. Here the five landing pads are being made. Their walls are zigzag-shaped and largely hollow inside. This lets them cushion the touchdown and saves weight at the same time.</p>
+<figure><img src="../assets/baubericht/teil-1/2199--90.jpg" alt="The underside of the fuselage with four yellow landing pads plugged in" width="1600" height="1066" loading="lazy"></figure>
+<p>In this photo, four of the pads are already in the base plate, in the windows of the standard size. Here you can see what the simpler design achieves: the pad is just plugged in and can be replaced individually. The mounts for camera, GPS and antennas are made of the same material.</p></section>
+
+<section><h2 id="a18">What we have learned so far</h2>
+<ul>
+<li>Fewer different cut-outs make the whole copter simpler, because one mount fits in several places.</li>
+<li>The battery affects the weight more than any other part. A second one brings more flight time, but not twice as much.</li>
+<li>With the arms, stiffness matters most. They have plenty of reserve against breaking in the calculation, whereas the distance to the rate of the propellers is tighter.</li>
+<li>The weakest point is not always the one with the highest stress. In the impact it is the printed clamp, not the carbon fibre tube.</li>
+</ul></section>
+
+<section><h2 id="a19">With two batteries it flies longer</h2>
+<figure><img src="../assets/baubericht/teil-1/teil1-duo.jpg" alt="CAD model of the prototype seen diagonally from the front, this time with two batteries side by side on the top plate" width="1600" height="1067" loading="lazy"></figure>
+<p>For long flights, two batteries fit side by side on the top plate. The frame stays unchanged; only the second battery is added.</p>
+<p><b>Just under 29 instead of 20 minutes:</b> That is how long the copter should hover with both batteries. In return it weighs around 3,800 grams, a good quarter more. The motors then have less thrust to spare, and the ratio to the weight drops from 1.9 to around 1.5 to 1. That is enough for calm camera flights; for fast manoeuvres, one battery is the better choice.</p></section>
+
+<section><h2 id="a20">What comes next</h2>
+<p>The parts are printed, and there is a kit on the table. In <a href="../artikel-ein-copter-entsteht-teil-2.html">part 2</a> it becomes the complete copter: we assemble the arms, install the electronics and find out what fitted on the computer but not in the hand.</p></section>
+
+<details><summary>For specialists: the figures behind the pictures</summary>
+<p>The colours at full throttle, in the close-up of the impact and in the landing show the von Mises equivalent stress, scaled to the maximum of each picture. The reserves for carbon fibre are calculated by laminate failure modes, not read off from this colour. The hover speeds are calculated: around 5,290 revolutions per minute at the front and around 4,820 at the rear, because the centre of gravity lies slightly ahead of the middle.</p>
+<table><tr><th>Natural frequency of the frame</th><th>What moves</th></tr>
+<tr><td>45 Hz</td><td>arms up and down in opposition</td></tr>
+<tr><td>113 and 115 Hz</td><td>arms in opposition in the plane of the frame</td></tr>
+<tr><td>117 Hz</td><td>all arms up and down together</td></tr>
+<tr><td>140 Hz</td><td>all arms together in the plane of the frame</td></tr>
+<tr><td>158 Hz</td><td>arms up and down in opposition, second shape</td></tr>
+<tr><td>from 216 Hz</td><td>the plates</td></tr></table>
+<table><tr><th>Load case</th><th>lowest reserve</th><th>Part</th></tr>
+<tr><td>full thrust of all motors</td><td>46 times</td><td>standoff</td></tr>
+<tr><td>sideways impact on the front arm, 50 g</td><td>17 times</td><td>arm clamp</td></tr>
+<tr><td>hard landing, 10 g</td><td>21 times</td><td>top plate</td></tr></table>
+<p>The loads of 50 g and 10 g are assumptions. The reserve applies to 99.5 per cent of each part; peaks at edges and holes are excluded. For the carbon fibre tube we used the lower end of the stiffness range (60 GPa), and screwed joints are calculated as firmly bonded. The 116 Hz for the single arm come from the formula for a beam clamped at one end.</p></details>
+
+<p class="muted klein">All figures are calculated, not measured. The pictures without a label show the CAD model or the simulation. In the photos marked “AI MODIFIED”, the background was removed with AI; the parts themselves are real. The speed of the time-lapses has been adjusted, partly with computed intermediate frames, and lettering on the print head has been removed.</p>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>1 January 2027</strong> · First published in the News section</li>
+    </ul>
+<!-- historie:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="neuigkeiten.html">News</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil | Draco Labs</title>
+<meta name="description" content="Baubericht zum Draco Labs Prototyp v0.8: Wie ein 13-Zoll-Copter am Rechner entsteht, in der Simulation schwingt und Stöße aushält und wie die ersten Teile gedruckt werden.">
+<meta name="keywords" content="Baubericht Drohne, 13 Zoll Copter, Prototyp, CAD, FEM, Modalanalyse, Eigenfrequenz, 3D-Druck, PA12-CF">
+<!-- ENTWURF: noindex bis zur Freigabe; keine Kachel, kein Eintrag in sitemap.xml -->
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-1.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil">
+<meta property="og:description" content="Vom CAD-Modell über die Simulation bis zum ersten Druckteil: So entsteht unser 13-Zoll-Copter, bevor es ihn gibt.">
+<meta property="og:url" content="https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-1.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil">
+<meta name="twitter:description" content="Vom CAD-Modell über die Simulation bis zum ersten Druckteil: So entsteht unser 13-Zoll-Copter, bevor es ihn gibt.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg">
+
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil",
+  "description": "Baubericht zum Draco Labs Prototyp v0.8: Wie ein 13-Zoll-Copter am Rechner entsteht, in der Simulation schwingt und Stöße aushält und wie die ersten Teile gedruckt werden.",
+  "image": "https://dracolabsgermany.com/assets/baubericht/teil-1/teil1-copter.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-1.html",
+  "inLanguage": "de-DE"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Neuigkeiten",
+      "item": "https://dracolabsgermany.com/neuigkeiten.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil",
+      "item": "https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-1.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="index.html">Start</a>
+      <a href="neuigkeiten.html">Neuigkeiten</a>
+      <a href="aktionen.html">Aktionen</a>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="index.html#ueber">Über uns</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="neuigkeiten.html">Neuigkeiten</a></li><li aria-current="page">Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Ein Copter entsteht, Teil 1: Vom Entwurf zum ersten Teil</h1>
+    <p class="meta">Neuigkeiten · Baubericht · Draco Labs Prototyp v0.8 · Lesezeit ca. 13 Min · Stand: Januar 2027</p>
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#a1">So soll er einmal aussehen</a></li>
+        <li><a href="#a2">Vorne breit, hinten schmal</a></li>
+        <li><a href="#a3">Ein Viertel des Gewichts ist der Akku</a></li>
+        <li><a href="#a4">Der zweite Entwurf ist einfacher</a></li>
+        <li><a href="#a5">Aus dem Rahmen wird ein Netz</a></li>
+        <li><a href="#a6">Erst schwingt der Rahmen am Rechner</a></li>
+        <li><a href="#a7">Jeder Takt hat seine eigene Form</a></li>
+        <li><a href="#a8">Den Takt geben die Propeller vor</a></li>
+        <li><a href="#a9">Bei Vollgas biegen sich alle Arme</a></li>
+        <li><a href="#a10">Der Arm hält auch einen Anprall aus</a></li>
+        <li><a href="#a11">Die harte Landung trifft die Deckplatte</a></li>
+        <li><a href="#a12">Wie weit wir der Rechnung trauen</a></li>
+        <li><a href="#a13">Jede Platte entsteht in zwei Hälften</a></li>
+        <li><a href="#a14">Der Arm passt nur schräg in den Drucker</a></li>
+        <li><a href="#a15">Klemmen halten die Arme ohne Bohrung</a></li>
+        <li><a href="#a16">Am Ende jedes Arms sitzt ein Motorhalter</a></li>
+        <li><a href="#a17">Gelb heißt weich</a></li>
+        <li><a href="#a18">Was wir bis hier gelernt haben</a></li>
+        <li><a href="#a19">Mit zwei Akkus fliegt er länger</a></li>
+        <li><a href="#a20">Wie es weitergeht</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text bildstrecke">
+<ul class="bau-stand"><li class="jetzt" aria-current="step">Entwurf</li><li>Probeaufbau</li><li>Finaler Aufbau</li><li>Erstflug</li></ul>
+<p>Wie plant man einen Copter, bevor es ihn gibt?  Bei uns entsteht er zuerst am Rechner, mit jedem Bauteil, seinem Gewicht und seinem Platz.  Erst wenn die Rechnung aufgeht, wird das erste Teil gedruckt.</p>
+<p>In diesem Teil zeigen wir den Weg vom Entwurf bis zu den fertigen Druckteilen.  Im zweiten Teil bauen wir daraus den kompletten Copter zur Probe auf, und im dritten Teil folgt der Aufbau aus Kohlefaser.</p>
+<p class="muted klein"><b>Transparenz:</b> Die mit (Anzeige) markierten Links sind Affiliate-Links zu unseren Partnern.  Kaufst du darüber, erhalten wir eine Provision, für dich ändert sich am Preis nichts.</p>
+
+<section><h2 id="a1">So soll er einmal aussehen</h2>
+<figure><img src="assets/baubericht/teil-1/teil1-copter.jpg" alt="CAD-Modell des Prototyps schräg von vorn: Rumpf und Arme aus Kohlefaser, vier Motoren mit Propellern, Akku auf der Deckplatte" width="1600" height="1067" loading="lazy"></figure>
+<p>Der Draco Labs Prototyp v0.8 ist ein Copter für lange, ruhige Flüge mit Kamera.  Von Motor zu Motor misst er über die Diagonale rund 65 Zentimeter, und seine Propeller haben einen Durchmesser von 13 Zoll, also etwa 33 Zentimeter.  Große Propeller bewegen viel Luft bei niedriger Drehzahl und brauchen dadurch weniger Strom als kleine, schnelle.</p>
+<p>Das Bild zeigt das CAD-Modell, also den Bauplan in 3D.  Rumpfplatten und Arme werden später aus Kohlefaser gefertigt, die dunkelgrauen Halter und Klemmen kommen aus dem 3D-Drucker.  Der Akku sitzt oben auf der Deckplatte.  Elektronik, Kabel und Landepads haben wir weggelassen, damit man den Aufbau besser erkennt.</p></section>
+
+<section><h2 id="a2">Vorne breit, hinten schmal</h2>
+<figure><img src="assets/baubericht/teil-1/teil1-oben.jpg" alt="Draufsicht mit der Nase nach oben: Die vorderen Arme stehen weiter auseinander, das hellblau markierte Blickfeld der Kamera bleibt frei von Propellern" width="1600" height="1067" loading="lazy"></figure>
+<p>Von oben sieht man die Form des Rahmens am besten.  Die vorderen Arme stehen weiter auseinander als die hinteren und sind fast gerade zur Seite gestreckt.  Diese Bauform heißt Deadcat, weil sie an eine flach ausgestreckte Katze erinnert.</p>
+<p>Der Grund dafür ist die Kamera in der Nase.  Die grauen Kreise zeigen, wo sich die Propeller drehen, und die hellblaue Fläche zeigt den Bereich, der vor der Kamera frei bleibt.  Bei einem Rahmen mit gleichmäßig verteilten Armen würden die vorderen Propeller leichter am Bildrand auftauchen.  Außerdem halten die Kreise Abstand zum Rumpf, damit kein Propeller über einer Platte läuft und dort Kabel oder Halter treffen kann.  Zu den Akkus auf der Deckplatte ist ein zusätzlicher Sicherheitsabstand eingerechnet.</p></section>
+
+<section><h2 id="a3">Ein Viertel des Gewichts ist der Akku</h2>
+<figure><img src="assets/baubericht/teil-1/teil1-akku.jpg" alt="CAD-Modell des Copters, der Akku auf der Deckplatte ist farbig hervorgehoben" width="1600" height="1067" loading="lazy"></figure>
+<p><b>Gewicht: rund 3.020 Gramm.</b>  So viel soll der flugfertige Copter mit einem Akku wiegen.  Gerechnet ist das aus einer Liste, in der jedes Teil mit Gewicht und Position steht, von den Motoren bis zu den Schrauben.  Allein der Akku wiegt 777 Gramm, die vier Motoren kommen zusammen auf 620 Gramm.</p>
+<p>Aus derselben Liste folgt, wie lange der Copter in der Luft bleibt: gerechnet rund 20 Minuten im Schwebeflug.  Ein zweiter Akku verlängert die Flugzeit, aber nicht auf das Doppelte, denn der Copter muss ihn mittragen.  Wir kommen dann auf knapp 29 Minuten.  Die Liste zeigt auch, wo der Schwerpunkt liegt.  Danach richtet sich, an welcher Stelle der Akku festgeschnallt wird.</p>
+<div class="teile"><b>Teile in diesem Abschnitt</b><ul><li><a href="https://store.tmotor.com/product/mn4012-kv400-motor-navigator-type.html" rel="noopener" target="_blank">Motoren: T-Motor MN4012 KV400, bei T-Motor ansehen (externer Link)</a></li></ul></div></section>
+
+<section><h2 id="a4">Der zweite Entwurf ist einfacher</h2>
+<figure><img src="assets/baubericht/teil-1/2184.jpg" alt="Vier Rumpfplatten übereinander: oben die beiden neuen mit einheitlichen Ausschnitten, darunter die beiden des Vorgängers mit Elektronik und gelben Haltern" width="1600" height="1066" loading="lazy"></figure>
+<p>Auf dem Foto liegen zwei Generationen übereinander.  Die beiden unteren Platten gehören zum Vorgänger, den wir schon einmal zur Probe aufgebaut hatten.  Dabei zeigte sich, dass der Rahmen zu viele verschiedene Ausschnitte hatte.  Fast jeder gelbe Halter passte nur an eine einzige Stelle.</p>
+<p>Die beiden oberen Platten sind der neue Entwurf.  Die Ausschnitte sind vereinheitlicht, und die Schlitze für die Akkugurte liegen auf einer Linie.  Auch die Senkungen für die Schrauben sind größer geworden, weil die Köpfe beim Vorgänger leicht überstanden.</p>
+<figure><img src="assets/baubericht/teil-1/teil1-platten.jpg" alt="Deckplatte und Bodenplatte nebeneinander, sieben gleich große Fenster sind farbig markiert" width="1600" height="1067" loading="lazy"></figure>
+<p><b>Sieben Fenster, ein Maß.</b>  Oben liegt die Deckplatte, darunter die Bodenplatte, und alle farbig markierten Fenster sind gleich groß.  So kann ein Halter an verschiedenen Stellen sitzen, das GPS zum Beispiel am Heck oder an der Nase.  Nur der größere Ausschnitt vorn weicht ab, denn dort steht die Videoeinheit hochkant zwischen den Platten.</p></section>
+
+<section><h2 id="a5">Aus dem Rahmen wird ein Netz</h2>
+<figure><img src="assets/baubericht/teil-1/teil1-netz.jpg" alt="Der Rahmen mit sichtbarem Rechennetz aus vielen kleinen Dreiecken" width="1600" height="1067" loading="lazy"></figure>
+<p>Bevor wir Kohlefaser fräsen lassen, prüfen wir den Rahmen am Rechner.  Für das ganze Bauteil auf einmal gibt es keine einfache Formel.  Deshalb zerlegt ihn das Programm in viele kleine Stücke, deren Verhalten es genau berechnen kann.  Dieses Verfahren heißt Finite-Elemente-Methode, kurz FEM.</p>
+<p><b>Rund 320.000 Punkte</b> hat unser Netz.  Jeder Punkt hängt an seinen Nachbarn, und jedes Stück bekommt die Eigenschaften seines Materials, also Kohlefaser, Aluminium oder kohlefaserverstärktes Nylon.  Motoren, Akku und Elektronik zählen als Gewicht mit.  Danach stellen wir zwei Fragen: Wie schwingt der Rahmen, und wo wird er am stärksten belastet?</p></section>
+
+<section><h2 id="a6">Erst schwingt der Rahmen am Rechner</h2>
+<figure><video src="assets/baubericht/teil-1/teil1-mode.mp4" poster="assets/baubericht/teil-1/teil1-mode.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus der Simulation: Die vier Arme wippen gegeneinander, zwei nach oben, zwei nach unten"></video></figure>
+<p>Jeder Rahmen lässt sich zum Schwingen bringen, ähnlich wie ein Lineal, das man an der Tischkante anschlägt.  Er schwingt dann immer im selben Takt, der nur von Form, Material und Gewicht abhängt.  Diesen Takt nennt man Eigenfrequenz, und die Suche danach heißt Modalanalyse.</p>
+<p><b>45 Schwingungen pro Sekunde:</b> So langsam ist die erste Schwingung unseres Rahmens.  Gehen die blauen Arme nach oben, gehen die roten nach unten, und umgekehrt.  Der Rumpf verdreht sich dabei in sich.  Die Animation zeigt das in Zeitlupe und stark übertrieben, mit bloßem Auge wäre die Bewegung nicht zu sehen.</p></section>
+
+<section><h2 id="a7">Jeder Takt hat seine eigene Form</h2>
+<div class="vier"><figure><video src="assets/baubericht/teil-1/teil1-mode9.mp4" poster="assets/baubericht/teil-1/teil1-mode9.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation aus der Simulation: 115-mal pro Sekunde: Die vorderen und die hinteren Arme bewegen sich in der Ebene gegeneinander."></video><figcaption><b>115-mal pro Sekunde:</b> Die vorderen und die hinteren Arme bewegen sich in der Ebene gegeneinander.</figcaption></figure><figure><video src="assets/baubericht/teil-1/teil1-mode10.mp4" poster="assets/baubericht/teil-1/teil1-mode10.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation aus der Simulation: 117-mal pro Sekunde: Alle vier Arme schlagen gemeinsam auf und ab, die Platten halten dagegen."></video><figcaption><b>117-mal pro Sekunde:</b> Alle vier Arme schlagen gemeinsam auf und ab, die Platten halten dagegen.</figcaption></figure><figure><video src="assets/baubericht/teil-1/teil1-mode11.mp4" poster="assets/baubericht/teil-1/teil1-mode11.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation aus der Simulation: 140-mal pro Sekunde: Alle vier Arme schwenken gemeinsam nach vorn und hinten."></video><figcaption><b>140-mal pro Sekunde:</b> Alle vier Arme schwenken gemeinsam nach vorn und hinten.</figcaption></figure><figure><video src="assets/baubericht/teil-1/teil1-mode13.mp4" poster="assets/baubericht/teil-1/teil1-mode13.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Animation aus der Simulation: 216-mal pro Sekunde: Jetzt schwingen die Platten, und die Arme bleiben fast ruhig."></video><figcaption><b>216-mal pro Sekunde:</b> Jetzt schwingen die Platten, und die Arme bleiben fast ruhig.</figcaption></figure></div>
+<p>Ein Rahmen hat nicht nur eine Eigenfrequenz, sondern viele.  Zu jeder gehört eine eigene Bewegung, und je schneller der Takt, desto verwickelter wird sie.  Kräftiges Blau oder Rot steht für viel Bewegung, Grau für wenig.</p>
+<p>Die Formen verraten, welches Bauteil den Takt bestimmt.  Zwischen 113 und 140 biegen sich vor allem die Arme, dort macht ein steiferes Rohr den Takt deutlich schneller.  Bei der langsamsten Schwingung mit 45 und bei den Platten mit 216 ändert es dagegen fast nichts.  So wissen wir vor dem Fräsen, an welcher Stelle sich eine Änderung lohnt.</p></section>
+
+<section><h2 id="a8">Den Takt geben die Propeller vor</h2>
+<figure class="takt"><svg viewBox="0 0 790 250" role="img" aria-label="Skala von 0 bis 250 Schwingungen pro Sekunde.  Rahmen: 45, 113, 115, 117, 140, 158, 216 und 219. Propeller im Schwebeflug: 80 bis 88, Propellerblätter: 161 bis 176."><rect x="261" y="40" width="23" height="165" rx="4" fill="#33B1C9" opacity=".45"><title>Propeller: 80 bis 88 pro Sekunde</title></rect><text class="hell" x="273" y="28" text-anchor="middle">Propeller 80–88</text><rect x="502" y="40" width="47" height="165" rx="4" fill="#33B1C9" opacity=".45"><title>Blätter: 161 bis 176 pro Sekunde</title></rect><text class="hell" x="525" y="28" text-anchor="middle">Blätter 161–176</text><line x1="20.0" y1="205" x2="770.0" y2="205" stroke="#5b6670"/><text x="20" y="230" text-anchor="middle">0</text><text x="170" y="230" text-anchor="middle">50</text><text x="320" y="230" text-anchor="middle">100</text><text x="470" y="230" text-anchor="middle">150</text><text x="620" y="230" text-anchor="middle">200</text><text x="770" y="230" text-anchor="middle">250</text><g><title>Rahmen: 45 Schwingungen pro Sekunde</title><line x1="155.6" y1="110" x2="155.6" y2="205" stroke="#fff" stroke-width="2"/><circle cx="155.6" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 113 Schwingungen pro Sekunde</title><line x1="358.4" y1="110" x2="358.4" y2="205" stroke="#fff" stroke-width="2"/><circle cx="358.4" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 115 Schwingungen pro Sekunde</title><line x1="366.2" y1="110" x2="366.2" y2="205" stroke="#fff" stroke-width="2"/><circle cx="366.2" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 117 Schwingungen pro Sekunde</title><line x1="370.7" y1="110" x2="370.7" y2="205" stroke="#fff" stroke-width="2"/><circle cx="370.7" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 140 Schwingungen pro Sekunde</title><line x1="439.1" y1="110" x2="439.1" y2="205" stroke="#fff" stroke-width="2"/><circle cx="439.1" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 158 Schwingungen pro Sekunde</title><line x1="495.5" y1="110" x2="495.5" y2="205" stroke="#fff" stroke-width="2"/><circle cx="495.5" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 216 Schwingungen pro Sekunde</title><line x1="667.4" y1="110" x2="667.4" y2="205" stroke="#fff" stroke-width="2"/><circle cx="667.4" cy="110" r="5" fill="#fff"/></g><g><title>Rahmen: 219 Schwingungen pro Sekunde</title><line x1="678.5" y1="110" x2="678.5" y2="205" stroke="#fff" stroke-width="2"/><circle cx="678.5" cy="110" r="5" fill="#fff"/></g><text class="hell" x="156" y="94" text-anchor="middle">45</text><text class="hell" x="365" y="94" text-anchor="middle">113–117</text><text class="hell" x="439" y="94" text-anchor="middle">140</text><text class="hell" x="488" y="94" text-anchor="middle">158</text><text class="hell" x="673" y="94" text-anchor="middle">216–219</text></svg></figure>
+<p>Gefährlich wird eine Schwingung erst, wenn sie jemand anstößt.  Im Copter tun das die Propeller, denn keiner ist perfekt ausgewuchtet.  Trifft ihr Takt eine Eigenfrequenz, schaukelt sich die Bewegung auf, wie bei einer Schaukel, die man immer im richtigen Moment anschubst.  Dann wird das Kamerabild unruhig, und die Flugsteuerung bekommt verrauschte Messwerte.</p>
+<p>Die weißen Linien sind die Eigenfrequenzen des Rahmens, die blauen Streifen der Takt der Propeller im Schwebeflug. <b>Der wichtigste Streifen ist frei:</b> Die Propeller drehen sich 80- bis 88-mal pro Sekunde, und die nächsten Schwingungen liegen bei 45 und 113. Der rechte Streifen entsteht, weil jeder Propeller zwei Blätter hat und pro Umdrehung zweimal Luft auf den Arm drückt.  Hier liegt eine Schwingung mit 158 dicht am Rand.  Ob man davon etwas merkt, zeigt erst der Flug.</p></section>
+
+<section><h2 id="a9">Bei Vollgas biegen sich alle Arme</h2>
+<figure><video src="assets/baubericht/teil-1/teil1-schub.mp4" poster="assets/baubericht/teil-1/teil1-schub.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus der Simulation: Vier rote Pfeile ziehen die Armenden nach oben, die Arme färben sich zum Rumpf hin rot"></video></figure>
+<p>Nach den Schwingungen kommt die Festigkeit.  Im ersten Versuch ziehen alle vier Motoren mit voller Kraft nach oben, zusammen knapp das Doppelte des Gewichts.  Je röter eine Stelle ist, desto stärker wird das Material dort beansprucht.  Am Motor ist der Arm grau, zum Rumpf hin wird er immer röter, denn dort wirkt der längste Hebel.</p>
+<p><b>Etwa 0,1 Millimeter</b> biegen sich die Armenden dabei nach oben.  Das am stärksten belastete Bauteil könnte rund das 46-Fache aushalten.  Für den normalen Flug ist der Rahmen damit mehr als fest genug.</p></section>
+
+<section><h2 id="a10">Der Arm hält auch einen Anprall aus</h2>
+<figure><video src="assets/baubericht/teil-1/teil1-crash.mp4" poster="assets/baubericht/teil-1/teil1-crash.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus der Simulation: Ein Stoß von der Seite biegt den vorderen Arm, der Rumpf bleibt ruhig"></video></figure>
+<p>Härter wird es, wenn der Copter seitlich an einem Ast hängen bleibt.  Der rote Pfeil zeigt die Richtung des Stoßes.  Angesetzt haben wir das Fünfzigfache der Erdbeschleunigung auf Motor und Halter.  Das entspricht einer Kraft, als würden knapp elf Kilogramm quer am Arm ziehen.  Die Farbe zeigt hier, wie weit sich eine Stelle bewegt: Der getroffene Arm gibt nach, der Rumpf bleibt ruhig.</p>
+<figure><img src="assets/baubericht/teil-1/teil1-spannung.jpg" alt="Nahaufnahme aus der Simulation: Der getroffene Arm ist an der Einspannung am Rumpf kräftig rot" width="1600" height="1067" loading="lazy"></figure>
+<p>Im zweiten Bild zeigt die Farbe die Spannung im Material.  Am stärksten arbeitet der Arm dort, wo er in der Klemme verschwindet.  Trotzdem ist nicht das Rohr die schwächste Stelle, sondern die Klemme daneben.  Sie besteht aus PA12-CF, einem mit Kohlefasern verstärkten Nylon.  Dieses Material ist für Druckteile sehr fest und steif, erreicht aber nicht die Festigkeit eines Rohrs aus reinem Kohlefaserlaminat.</p>
+<p><b>Rund 17-fache Reserve</b> bleibt an dieser Klemme.  Das Armende weicht weniger als einen Millimeter aus, in der Animation ist die Bewegung stark vergrößert.</p></section>
+
+<section><h2 id="a11">Die harte Landung trifft die Deckplatte</h2>
+<figure><video src="assets/baubericht/teil-1/teil1-landung.mp4" poster="assets/baubericht/teil-1/teil1-landung.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus der Simulation: Vier rote Pfeile drücken die Armenden nach unten, die Deckplatte unter dem Akku färbt sich rot"></video></figure>
+<p>Im dritten Versuch setzt der Copter hart auf, mit dem Zehnfachen der Erdbeschleunigung.  Der Rumpf steht dabei schon am Boden, aber Motoren und Akku wollen weiter nach unten.  Die Arme biegen sich durch, und mitten auf der Deckplatte drückt der Akku.  Genau dort wird sie rot.</p>
+<p><b>Rund 21-fache Reserve</b> bleibt der Deckplatte.  Die weichen Landepads zählen in der Rechnung nur als Gewicht.  Dass sie beim Aufsetzen federn, kommt also noch dazu.</p></section>
+
+<section><h2 id="a12">Wie weit wir der Rechnung trauen</h2>
+<p>Eine Simulation liefert immer ein Ergebnis, auch wenn etwas falsch eingegeben ist.  Deshalb prüfen wir sie gegen.  Den einzelnen Arm haben wir zusätzlich mit einer Formel aus dem Lehrbuch gerechnet, und beide Wege liegen nur ein Prozent auseinander.  Außerdem haben wir den ganzen Rahmen mit einem gröberen Netz wiederholt.  Die wichtigsten Schwingungen änderten sich dabei um weniger als ein Prozent.</p>
+<p>Drei Dinge weiß die Rechnung trotzdem nicht genau.  Direkt an Kanten ist die Reserve kleiner, und wie viel die Schraubenlöcher aushalten, ist noch nicht nachgerechnet.  Alle Schrauben gelten als perfekt fest, in Wirklichkeit gibt jede Verbindung etwas nach.  Und die Steifigkeit des Kohlefaserrohrs haben wir vorsichtig geschätzt, weil kein Händler sie angibt.  Gerechnet ist außerdem der Rahmen aus Kohlefaser, nicht das gedruckte Probemodell.</p></section>
+
+<section><h2 id="a13">Jede Platte entsteht in zwei Hälften</h2>
+<figure><video src="assets/baubericht/teil-1/zeitraffer-platten.mp4" poster="assets/baubericht/teil-1/zeitraffer-platten.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Vier Plattenhälften entstehen nacheinander Schicht für Schicht"></video></figure>
+<p>Jetzt wird aus dem Entwurf das erste Teil zum Anfassen.  Für den Probeaufbau drucken wir die Platten aus PA12-CF, einem mit Kohlefasern verstärkten Nylon.  Der Zeitraffer zeigt alle vier Drucke nacheinander, für jede neue Schicht ein Bild.  Weil der Rahmen länger ist als das Druckbett, entsteht jede Platte in zwei Hälften.</p>
+<p><b>Der breite Rand ist Absicht.</b>  Er ist in fast allen Zeitraffern zu sehen und gehört nicht zum Bauteil.  Kunststoffe wie PA12-CF und PA6-CF ziehen sich beim Abkühlen zusammen, und dabei heben sich gern die Ecken vom Druckbett.  Der extra breite Rand hält sie unten, so bleiben die Teile eben und maßhaltig.  Aus demselben Grund lassen wir jedes Teil erst auf der Druckplatte abkühlen, bevor wir es lösen.  Danach wird der Rand entfernt.</p>
+<figure><img src="assets/baubericht/teil-1/2183--90.jpg" alt="Die gedruckte Bodenplatte und die gedruckte Deckplatte, jede aus zwei verschraubten Hälften" width="1600" height="1067" loading="lazy"></figure>
+<p>So sehen die fertigen Platten aus, jede aus ihren zwei Hälften zusammengeschraubt.  Die gedruckten Platten prüfen Form, Bohrungen und Passung, aber nicht die Festigkeit.  Ein Fehler kostet hier nur einen neuen Druck.  In der gefrästen Platte aus Kohlefaser wäre er deutlich teurer.  Dort entfällt auch die Naht, denn jede Platte wird aus einem Stück gefräst.</p>
+<div class="teile"><b>Teile in diesem Abschnitt</b><ul><li><a href="https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg?sca_ref=11859027.qxuEVmIDy7&amp;utm_source=sunluaffiliate&amp;utm_medium=sunluaffiliate&amp;utm_campaign=sunluaffiliate" rel="sponsored noopener" target="_blank">Filament der gedruckten Teile: SUNLU PA12-CF, bei SUNLU ansehen (Anzeige)</a></li></ul></div></section>
+
+<section><h2 id="a14">Der Arm passt nur schräg in den Drucker</h2>
+<figure><video src="assets/baubericht/teil-1/zeitraffer-arm.mp4" poster="assets/baubericht/teil-1/zeitraffer-arm.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Ein Armrohr wächst liegend, innen bleibt ein runder Kanal frei"></video></figure>
+<p>Auch die vier Arme drucken wir für den Probeaufbau selbst.  Sie sind so lang, dass sie nur diagonal auf das Druckbett passen, deshalb entsteht jeder Arm in einem eigenen Druck.  Am vorderen Ende sieht man, wie in der Mitte ein runder Kanal frei bleibt.  Durch ihn laufen später die Motorleitungen.</p>
+<figure><img src="assets/baubericht/teil-1/2189--90.jpg" alt="Die vier gedruckten Armrohre nebeneinander" width="1492" height="995" loading="lazy"></figure>
+<p>Hier liegen alle vier Arme nebeneinander.  Im fertigen Copter ersetzen Vierkantrohre aus Kohlefaser diese Druckteile.  Die Rohre sind leichter und vor allem viel steifer, und genau diese Steifigkeit hält die Schwingungen aus der Simulation oben auf Abstand zum Takt der Propeller.</p></section>
+
+<section><h2 id="a15">Klemmen halten die Arme ohne Bohrung</h2>
+<figure><video src="assets/baubericht/teil-1/zeitraffer-klemmen.mp4" poster="assets/baubericht/teil-1/zeitraffer-klemmen.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Mehrere Klemmschalen entstehen gleichzeitig auf einem Druckbett"></video></figure>
+<p>Diese Schalen klemmen die Arme später zwischen den beiden Rumpfplatten fest.  Jede Klemme besteht aus einer unteren und einer oberen Schale, für vier Arme sind das acht Stück.  Die breite Rinne in der Mitte nimmt das Rohr auf, durch die Löcher am Rand gehen die Schrauben.</p>
+<p>Weil die Schalen das Rohr von allen Seiten umfassen, braucht es selbst keine Bohrung.  Das ist bei Kohlefaser wichtig, denn jedes Loch durchtrennt Fasern und schwächt das Rohr.  Nach einem Absturz lässt sich außerdem ein einzelner Arm lösen und tauschen, ohne den ganzen Copter zu zerlegen.</p></section>
+
+<section><h2 id="a16">Am Ende jedes Arms sitzt ein Motorhalter</h2>
+<figure><video src="assets/baubericht/teil-1/zeitraffer-motorhalter.mp4" poster="assets/baubericht/teil-1/zeitraffer-motorhalter.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Motorhalter wachsen gleichzeitig, im Inneren stehen verzweigte Stützen"></video></figure>
+<p>Der Motorhalter wird auf das Ende des Rohrs geschoben und trägt oben den Motor.  Im Zeitraffer entstehen mehrere Halter gleichzeitig.  Die Öffnung für das Rohr ist dabei gut zu sehen, und darin wachsen verzweigte Gebilde, die an kleine Bäume erinnern.</p>
+<p>Das sind Stützen.  Ein Drucker kann nicht in die Luft drucken, deshalb braucht die Decke über der Öffnung während des Drucks etwas, auf dem sie aufliegt.  Nach dem Druck werden die Stützen herausgebrochen.  Die Halter bleiben auch im fertigen Copter Druckteile, denn ihre verwinkelte Form wäre aus Kohlefaserplatten kaum herzustellen.</p>
+<p><b>Kein Loch im Kohlefaserrohr:</b> Der Halter wird nur aufgeschoben und auf der Unterseite verschraubt.  Die Schrauben ziehen ihn rund um das Rohr fest, ins Rohr selbst müssen wir dafür nicht bohren.</p>
+<p>Auf den ersten Blick wirken die Halter recht groß.  Das müssen sie sein, denn sie sollen große Motoren auch bei vollem Schub und bei einem Stoß sicher halten.  Auch diese Teile haben wir in der Simulation mitgerechnet und danach am gedruckten Teil getestet.  Der erste Halter ließ sich dabei noch vom Rohr ziehen.  Deshalb geht der Klemmschlitz jetzt über die ganze Länge, und der Halter greift fester zu.</p></section>
+
+<section><h2 id="a17">Gelb heißt weich</h2>
+<figure><video src="assets/baubericht/teil-1/zeitraffer-pads.mp4" poster="assets/baubericht/teil-1/zeitraffer-pads.jpg" width="960" height="540" autoplay muted loop playsinline aria-label="Zeitraffer aus dem Drucker: Fünf gelbe Landepads mit gezackten Wänden entstehen gleichzeitig"></video></figure>
+<p>Alles, was nachgeben soll, drucken wir aus gelbem TPU, einem gummiartigen Kunststoff.  Hier entstehen die fünf Landepads.  Ihre Wände sind gezackt und innen weitgehend hohl.  Dadurch federn sie beim Aufsetzen und sparen zugleich Gewicht.</p>
+<figure><img src="assets/baubericht/teil-1/2199--90.jpg" alt="Die Unterseite des Rumpfs mit vier eingesteckten gelben Landepads" width="1600" height="1066" loading="lazy"></figure>
+<p>Auf diesem Foto stecken vier der Pads schon in der Bodenplatte, und zwar in den Fenstern mit dem Einheitsmaß.  Hier sieht man, was der einfachere Entwurf bringt: Das Pad wird nur eingesteckt und lässt sich einzeln tauschen.  Aus demselben Material sind die Halter für Kamera, GPS und Antennen.</p></section>
+
+<section><h2 id="a18">Was wir bis hier gelernt haben</h2>
+<ul>
+<li>Weniger verschiedene Ausschnitte machen den ganzen Copter einfacher, weil ein Halter an mehrere Stellen passt.</li>
+<li>Der Akku bestimmt das Gewicht stärker als jedes andere Teil.  Ein zweiter bringt mehr Flugzeit, aber nicht doppelt so viel.</li>
+<li>Bei den Armen zählt vor allem die Steifigkeit.  Gegen einen Bruch haben sie in der Rechnung viel Reserve, der Abstand zum Takt der Propeller ist dagegen knapper.</li>
+<li>Die schwächste Stelle ist nicht immer die mit der größten Spannung.  Beim Anprall ist es die gedruckte Klemme, nicht das Kohlefaserrohr.</li>
+</ul></section>
+
+<section><h2 id="a19">Mit zwei Akkus fliegt er länger</h2>
+<figure><img src="assets/baubericht/teil-1/teil1-duo.jpg" alt="CAD-Modell des Prototyps schräg von vorn, diesmal mit zwei Akkus nebeneinander auf der Deckplatte" width="1600" height="1067" loading="lazy"></figure>
+<p>Für lange Flüge passen zwei Akkus nebeneinander auf die Deckplatte.  Der Rahmen bleibt dabei unverändert, es kommt nur der zweite Akku dazu.</p>
+<p><b>Knapp 29 statt 20 Minuten:</b> So lange soll der Copter mit beiden Akkus schweben.  Dafür wiegt er rund 3.800 Gramm, also gut ein Viertel mehr.  Die Motoren haben dann weniger Schub übrig, das Verhältnis zum Gewicht sinkt von 1,9 auf rund 1,5 zu 1. Für ruhige Kameraflüge genügt das, für schnelle Manöver ist ein Akku die bessere Wahl.</p></section>
+
+<section><h2 id="a20">Wie es weitergeht</h2>
+<p>Die Teile sind gedruckt, und auf dem Tisch liegt ein Bausatz.  In <a href="artikel-ein-copter-entsteht-teil-2.html">Teil 2</a> wird daraus der komplette Copter: Wir montieren die Arme, setzen die Elektronik ein und finden heraus, was am Rechner gepasst hat und in der Hand nicht.</p></section>
+
+<details><summary>Für Fachleute: die Zahlen hinter den Bildern</summary>
+<p>Die Farben bei Vollgas, Anprall im Nahbild und Landung zeigen die Vergleichsspannung nach von Mises, je Bild auf den eigenen Höchstwert bezogen.  Die Reserven für Kohlefaser sind nach Versagensarten des Laminats gerechnet, nicht aus dieser Farbe abgelesen.  Die Schwebedrehzahlen sind gerechnet: vorn rund 5.290, hinten rund 4.820 Umdrehungen pro Minute, weil der Schwerpunkt etwas vor der Mitte liegt.</p>
+<table><tr><th>Eigenfrequenz des Rahmens</th><th>Was sich bewegt</th></tr>
+<tr><td>45 Hz</td><td>Arme gegensinnig auf und ab</td></tr>
+<tr><td>113 und 115 Hz</td><td>Arme gegensinnig in der Rahmenebene</td></tr>
+<tr><td>117 Hz</td><td>alle Arme gemeinsam auf und ab</td></tr>
+<tr><td>140 Hz</td><td>alle Arme gemeinsam in der Rahmenebene</td></tr>
+<tr><td>158 Hz</td><td>Arme gegensinnig auf und ab, zweite Form</td></tr>
+<tr><td>ab 216 Hz</td><td>die Platten</td></tr></table>
+<table><tr><th>Lastfall</th><th>kleinste Reserve</th><th>Bauteil</th></tr>
+<tr><td>Vollschub aller Motoren</td><td>46-fach</td><td>Abstandshalter</td></tr>
+<tr><td>Anprall quer am vorderen Arm, 50 g</td><td>17-fach</td><td>Armklemme</td></tr>
+<tr><td>harte Landung, 10 g</td><td>21-fach</td><td>Deckplatte</td></tr></table>
+<p>Die Lasten von 50 g und 10 g sind Annahmen.  Die Reserve gilt für 99,5 Prozent jedes Bauteils, Spitzen an Kanten und Bohrungen sind ausgenommen.  Für das Kohlefaserrohr haben wir die Steifigkeit am unteren Rand angesetzt (60 GPa), Schraubverbindungen sind als fest verbunden gerechnet.  Die 116 Hz für den einzelnen Arm stammen aus der Formel für einen einseitig eingespannten Balken.</p></details>
+
+<p class="muted klein">Alle Zahlen sind gerechnet, nicht gemessen.  Die Bilder ohne Kennzeichnung zeigen das CAD-Modell oder die Simulation.  Bei den Fotos mit dem Hinweis „AI MODIFIED“ wurde der Hintergrund mit KI entfernt, die Teile selbst sind echt.  Die Zeitraffer sind im Tempo angepasst, teils mit berechneten Zwischenbildern, und ein Schriftzug am Druckkopf ist entfernt.</p>
+
+<!-- historie:start -->
+    <h2>Änderungshistorie</h2>
+    <ul class="muted historie">
+      <li><strong>01.01.2027</strong> · Erstveröffentlichung in der Rubrik Neuigkeiten</li>
+    </ul>
+<!-- historie:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="neuigkeiten.html">Neuigkeiten</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

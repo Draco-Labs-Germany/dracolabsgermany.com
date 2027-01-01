@@ -618,3 +618,20 @@ main.legal .bildstrecke section h2 { margin: 0 0 var(--a3); padding: 0; border: 
 .bildstrecke .teile { max-width: var(--lesebreite); margin-top: var(--a4); padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-gross); }
 main.legal .bildstrecke .teile ul { margin: var(--a2) 0 0; }
 @media (max-width: 760px) { .bildstrecke section { margin: var(--a6) 0; } }
+/* Teil 1: vier Animationen im Raster, Frequenzgrafik, aufklappbarer Teil fuer Fachleute */
+.bildstrecke .vier { display: grid; grid-template-columns: 1fr 1fr; gap: var(--a4); margin-top: var(--a4); }
+.bildstrecke .vier figure { margin: 0; background: none; border-radius: 0; }
+.bildstrecke .vier video { border-radius: var(--radius-gross); }
+.bildstrecke .vier figcaption { margin: var(--a2) 0 0; font-size: var(--text-klein); line-height: 1.5; }
+.bildstrecke figure.takt { padding: var(--a3); background: var(--surface); border: 1px solid var(--line); overflow-x: auto; }
+.bildstrecke .takt svg { display: block; width: 100%; height: auto; }
+.bildstrecke .takt text { fill: var(--muted); font-size: 17px; }
+.bildstrecke .takt text.hell { fill: var(--ink); font-weight: 600; }
+.bildstrecke > details { max-width: var(--lesebreite); margin: var(--a6) 0; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-gross); }
+.bildstrecke > details summary { cursor: pointer; font-weight: 600; }
+main.legal .bildstrecke > details table { margin: var(--a3) 0; }
+@media (max-width: 760px) {
+  .bildstrecke .vier { grid-template-columns: 1fr; }
+  .bildstrecke .takt svg { min-width: 620px; }
+  .bildstrecke > details { overflow-x: auto; }
+}
