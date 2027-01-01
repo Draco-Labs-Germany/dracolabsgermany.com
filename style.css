@@ -562,9 +562,9 @@ main.legal .rg-karussell .artikel-bild figcaption { max-width: 22rem; }
 .hero .uebersetzung { margin-top: var(--a3); color: var(--muted); }
 
 /* ---- Podcast: Kassettenspieler (podcast.html) ---------------------------- */
-.pc-deck { max-width: 30rem; margin: var(--a5) auto; padding: var(--a4); background: var(--surface); border: 1px solid var(--line-stark); border-radius: var(--radius-gross); box-shadow: var(--schatten); text-align: center; }
+.pc-deck { position: relative; max-width: 30rem; margin: var(--a5) auto; padding: var(--a4); background: var(--surface); border: 1px solid var(--line-stark); border-radius: var(--radius-gross); box-shadow: var(--schatten); text-align: center; }
 .pc-deck[hidden], .pc-youtube[hidden], .pc-start[hidden] { display: none; }
-.pc-ki { display: block; width: auto; height: 26px; margin: -8px -8px 8px auto; }
+.pc-ki { position: absolute; top: 7px; right: 9px; width: 57px; height: 18px; }
 .pc-kassette { background: var(--panel); border: 1px solid var(--line-stark); border-radius: var(--radius-gross); padding: var(--a3); }
 .pc-etikett { background: var(--ink); color: var(--auf-cyan); border-top: 6px solid var(--red); border-radius: var(--radius); padding: var(--a2) var(--a3); min-height: 5.2rem; }
 /* Handbeschriftung: Caveat (OFL), vom eigenen Server, kein Abruf bei Google. */
