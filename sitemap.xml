@@ -32,6 +32,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://dracolabsgermany.com/artikel-neujahr-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-neujahr-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-neujahr-2027.html"/>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://dracolabsgermany.com/ki-info.html</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ki-info.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ki-info.html"/>
@@ -236,6 +244,14 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-exportbeschraenkungen.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-exportbeschraenkungen.html"/>
     <lastmod>2026-08-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://dracolabsgermany.com/en/artikel-neujahr-2027.html</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/artikel-neujahr-2027.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/artikel-neujahr-2027.html"/>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
