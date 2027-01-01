@@ -124,4 +124,19 @@ Allow: /ki-info.html
 Allow: /en/ki-info.html
 Disallow: /
 
+# --- KI-Suche: erlaubt, nur unveroeffentlichte Entwuerfe nicht ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Disallow: /artikel-ein-copter-entsteht-teil-1
+Disallow: /en/artikel-ein-copter-entsteht-teil-1
+Disallow: /assets/baubericht/teil-1/
+Disallow: /artikel-ein-copter-entsteht-teil-2
+Disallow: /en/artikel-ein-copter-entsteht-teil-2
+Disallow: /assets/baubericht/teil-2/
+Allow: /
+
 Sitemap: https://dracolabsgermany.com/sitemap.xml
