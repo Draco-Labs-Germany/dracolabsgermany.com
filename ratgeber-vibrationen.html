@@ -44,7 +44,7 @@
   "description": "Vibrationen am Multicopter messen, die Ursache aus dem Spektrum ablesen und abstellen: Propeller, Motorlager, Rahmen, Schrauben, Dämpfung. Jede Zahl mit Quelle.",
   "image": "https://dracolabsgermany.com/assets/ratgeber/vibrationen-hook.jpg",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "author": { "@type": "Organization", "name": "Draco Labs Germany" },
   "publisher": {
     "@type": "Organization",
@@ -117,7 +117,7 @@
     <header class="artikel-kopf">
     <h1>Vibrationen finden: Was die Frequenz verrät</h1>
     <p class="teaser">Eine Drohne, die vibriert, sagt dir meist selbst, was ihr fehlt.  Die Antwort steht im Log, man muss sie nur lesen können.</p>
-    <p class="meta">Ratgeber · Elektronik &amp; Steuerung · Lesezeit ca. 19 Min · Stand: Dezember 2026</p>
+    <p class="meta">Ratgeber · Elektronik &amp; Steuerung · Lesezeit ca. 19 Min · Stand: Januar 2027</p>
     <!-- aufmacher:start -->
     <figure class="aufmacher"><img src="assets/ratgeber/vibrationen-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
     <!-- aufmacher:ende -->
@@ -172,6 +172,11 @@
 
     <h2 id="k1">1. Was Vibration anrichtet</h2>
 <!-- bild:start vibrationen-folgen -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-folgen.jpg" alt="Render: zwei Motoren, der rechte glüht rot"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Verstärktes Zittern geht als Befehl an die Motoren und macht sie heiß.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-folgen -->
     <p>Ein Multicopter hält sich nur in der Luft, weil Sensoren viele Male je Sekunde melden, wie er sich bewegt.  Der Kreisel misst die Drehung, der Beschleunigungssensor die Beschleunigung, und beide sitzen auf dem Flight Controller, also auf der Steuerplatine.  Deshalb messen sie auch jedes Zittern dieser Platine mit.</p>
     <p>Beim Beschleunigungssensor trifft es zuerst die Höhe und die Position.  Die Flugsoftware ArduPilot, die vor allem auf Autopiloten für Vermessung und Nutzlast läuft, verrechnet seine Werte mit Luftdruck und GPS zu einer Schätzung, wo der Copter ist.  Starke Vibration verfälscht diese Schätzung, und alle Flugmodi, die Höhe oder Position halten sollen, werden schlecht<sup><a href="#q1">1</a></sup>.  Im schweren Fall läuft der Sensor in seine Messgrenze, sodass die Software die Steigrate nicht mehr richtig berechnen und der Copter mit Vollgas nach oben steigen kann<sup><a href="#q2">2</a></sup>.</p>
@@ -181,6 +186,11 @@
 
     <h2 id="k2">2. Zwei Messwerte, die du schon hast</h2>
 <!-- bild:start vibrationen-messwerte -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-messwerte.jpg" alt="Render: eine Welle, die oben und unten an rote Begrenzungen stößt"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Stößt der Sensor an seine Grenze, zählt ArduPilot eine Übersteuerung.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-messwerte -->
     <p>ArduPilot rechnet die Vibration während des Fluges aus und schreibt sie ins Log, also in die Flugaufzeichnung.  Dafür entfernt die Software zuerst die langsame Bewegung des Copters und bildet dann die Standardabweichung der Beschleunigung, getrennt für alle drei Achsen<sup><a href="#q1">1</a></sup>.  Die Standardabweichung sagt, wie stark die Werte um ihren Mittelwert streuen, und heraus kommt ein Wert in Metern je Sekunde zum Quadrat (m/s²).</p>
     <div data-nosnippet>
@@ -198,6 +208,11 @@
 
     <h2 id="k3">3. Jede Quelle hat ihre Frequenz</h2>
 <!-- bild:start vibrationen-frequenzen -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-frequenzen.jpg" alt="Render: ein Propellerblatt streicht über den Ausleger, Pfeile zeigen den Luftstoß"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Jedes Blatt gibt dem Ausleger beim Überstreichen einen Stoß.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-frequenzen -->
     <p>Der Vibrationswert sagt, <em>ob</em> etwas nicht stimmt.  Woher es kommt, verrät erst die Frequenz, also die Zahl der Schwingungen je Sekunde in Hertz (Hz).  Zwei Frequenzen kannst du selbst ausrechnen, bevor du das erste Log öffnest.</p>
     <p><strong>Die Drehfrequenz.</strong>  Teile die Drehzahl je Minute durch 60, mehr ist nicht nötig.  Nehmen wir einen angenommenen Copter mit 13-Zoll-Propellern, der im Schwebeflug 5.000&nbsp;Umdrehungen je Minute dreht: Seine Drehfrequenz liegt bei rund 83&nbsp;Hz (unsere Rechnung).  Mit dieser Frequenz rüttelt alles, was einmal je Umdrehung passiert, vor allem eine Unwucht.</p>
@@ -208,6 +223,11 @@
 
     <h2 id="k4">4. So zeichnest du richtig auf</h2>
 <!-- bild:start vibrationen-aufzeichnen -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-aufzeichnen.jpg" alt="Render: zwei gleiche Wellen, eine dicht und eine mit wenigen Punkten abgetastet"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Nur eine schnelle Aufzeichnung bildet die Schwingung richtig ab.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-aufzeichnen -->
     <p>Für ein Frequenzbild muss der Flight Controller schnell genug mitschreiben.  Die Grenze ist hart: Eine Auswertung zeigt keine Frequenz oberhalb der halben Abtastrate<sup><a href="#q5">5</a></sup>.  Wer 1.000-mal je Sekunde aufzeichnet, sieht also höchstens bis 500&nbsp;Hz.</p>
     <p><strong>Betaflight.</strong>  Die Aufzeichnung heißt Blackbox.  Für eine genaue Auswertung empfiehlt die Dokumentation 2&nbsp;Kilohertz, für den allgemeinen Gebrauch reicht 1&nbsp;Kilohertz.  Bei der niedrigsten Rate erkennst du grobe Fehler, aber keine Vibration mehr<sup><a href="#q7">7</a></sup>.  Mit 2&nbsp;Kilohertz werden Schwingungen bis 1&nbsp;Kilohertz sichtbar<sup><a href="#q8">8</a></sup>.  Ausgewertet wird das Log in der Betaflight App, in der das frühere Einzelprogramm Blackbox Explorer aufgegangen ist<sup><a href="#q7">7</a></sup>.  Dort lässt sich das Spektrum auch über der Gasstellung anzeigen<sup><a href="#q8">8</a></sup>.</p>
@@ -219,6 +239,11 @@
 
     <h2 id="k5">5. Das Spektrum lesen: wandert es mit?</h2>
 <!-- bild:start vibrationen-spektrum -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-spektrum.jpg" alt="Render: vier Frequenzbilder hintereinander, eine graue Spitze wandert, eine rote bleibt stehen"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Die graue Spitze wandert mit dem Gas, die rote bleibt stehen und gehört zu einem Bauteil.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-spektrum -->
     <p>Ein Spektrum zeigt auf der waagerechten Achse die Frequenz und nach oben die Stärke.  Jede Spitze ist eine Schwingung.  Die wichtigste Frage an jede Spitze lautet: <strong>Wandert sie, wenn du mehr Gas gibst?</strong></p>
     <p><strong>Sie wandert mit.</strong>  Dann hängt sie an der Drehzahl und kommt von Propeller oder Motor.  Liegt sie bei der Drehfrequenz, denke zuerst an Unwucht, denn deren Kraft läuft genau einmal je Umdrehung um<sup><a href="#q11">11</a></sup>.  Liegt sie bei der Blattfolgefrequenz, denke an die Blätter, die über den Ausleger streichen<sup><a href="#q5">5</a></sup>.</p>
@@ -243,6 +268,11 @@
 
     <h2 id="k6">6. Die Achse als zweiter Hinweis</h2>
 <!-- bild:start vibrationen-achsen -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-achsen.jpg" alt="Render: eine Drohne mit drei Achsenpfeilen"
+        width="1200" height="675" loading="lazy">
+      <figcaption>X in Flugrichtung, Y zur Seite, Z in der Hochachse.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-achsen -->
     <p>ArduPilot gibt die Vibration für drei Achsen aus: X in Flugrichtung, Y zur Seite, Z in der Hochachse.  Schon das Verhältnis der drei Werte grenzt die Suche ein, ganz ohne Spektrum.</p>
     <ul>
@@ -255,6 +285,11 @@
 
     <h2 id="k7">7. Propeller: die erste Verdächtige</h2>
 <!-- bild:start vibrationen-propeller -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-propeller.jpg" alt="Render: ein Propeller mit fehlender Spitze, ein roter Pfeil zeigt die umlaufende Kraft"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Fehlt an einer Blattspitze Masse, zerrt eine umlaufende Kraft am Ausleger.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-propeller -->
     <p>Warum schon ein kleiner Schaden so viel ausmacht, zeigt die Formel der Unwuchtkraft.  Sie ist das Produkt aus der überschüssigen Masse, ihrem Abstand zur Drehachse und dem Quadrat der Winkelgeschwindigkeit<sup><a href="#q11">11</a></sup>.  Das Quadrat ist der entscheidende Teil: Doppelte Drehzahl bedeutet vierfache Kraft.</p>
     <p>Rechnen wir unser Beispiel durch.  Fehlt an der Spitze eines 13-Zoll-Blattes ein Zehntelgramm, wirkt bei 5.000&nbsp;Umdrehungen je Minute eine umlaufende Kraft von rund 4,5&nbsp;Newton (unsere Rechnung).  Das entspricht dem Gewicht von etwa 460&nbsp;Gramm, das 83-mal je Sekunde im Kreis am Ausleger zerrt.  Bei doppelter Drehzahl wären es 18&nbsp;Newton (unsere Rechnung).</p>
@@ -273,6 +308,11 @@
 
     <h2 id="k8">8. Motor und Lager</h2>
 <!-- bild:start vibrationen-motor -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-motor.jpg" alt="Render: ein Motor mit Pfeilen für Drehen, Kippen und Anheben"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Drehen, kippen, anheben: So prüfst du einen Motor von Hand.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-motor -->
     <p>Bleibt die Spitze nach dem Propellertausch, ist der Motor an der Reihe.  Er trägt zwar deutlich weniger zur Vibration bei als der Propeller<sup><a href="#q13">13</a></sup>, lässt sich aber ohne Propeller schnell und gründlich prüfen.</p>
     <p><strong>Von Hand.</strong>  Nimm den Akku ab und drehe jede Glocke langsam mit den Fingern: Sie soll zwischen den Rastpunkten der Magnete weich laufen und nicht kratzen.  Danach versuchst du, sie zu kippen und nach oben zu ziehen.  Spiel nach oben ist genau der Fehler, den ArduPilot hinter hohen Werten auf der Z-Achse vermutet<sup><a href="#q1">1</a></sup>.  Der Vergleich mit den anderen Motoren sagt mehr als jeder Einzeleindruck.</p>
@@ -285,6 +325,11 @@
 
     <h2 id="k9">9. Rahmen: wenn ein Arm mitsingt</h2>
 <!-- bild:start vibrationen-rahmen -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-rahmen.jpg" alt="Render: ein eingespannter Ausleger mit rot gezeigten Ausschlägen nach oben und unten"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Trifft der Antrieb die Eigenfrequenz des Auslegers, schaukelt sich die Schwingung auf.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-rahmen -->
     <p>Jedes Bauteil hat eine Frequenz, mit der es von selbst schwingt, wenn man es anstößt: seine Eigenfrequenz.  Trifft der Antrieb genau diese Frequenz, schaukelt sich die Schwingung auf (Fachwort: Resonanz), und eine kleine Unwucht genügt für einen großen Ausschlag.</p>
     <p>Ein Ausleger ist mechanisch ein Balken, der auf einer Seite fest eingespannt ist und am anderen Ende eine Masse trägt, den Motor.  Für diesen Fall gibt es eine einfache Näherungsformel<sup><a href="#q17">17</a></sup>.  Vier Größen stehen darin: die Steifigkeit des Werkstoffs, die Form des Querschnitts, die Masse am Ende und die Länge.  Drei Folgerungen genügen für die Praxis:</p>
@@ -305,6 +350,11 @@
 
     <h2 id="k10">10. Schrauben und alles, was lose ist</h2>
 <!-- bild:start vibrationen-schrauben -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-schrauben.jpg" alt="Render: ein Schraubenkopf mit Farbstrich, rote Pfeile zeigen seitliches Gleiten"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Schrauben lösen sich vor allem durch seitliches Gleiten.  Der Farbstrich macht es sichtbar.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-schrauben -->
     <p>Auf der Liste von PX4 steht an erster Stelle, noch vor dem Wuchten, alles fest zu verschrauben: Landegestell, GPS-Mast und jedes andere Anbauteil<sup><a href="#q19">19</a></sup>.  Ein loses Teil schwingt nicht nur selbst, es schlägt auch gegen den Rahmen und regt damit andere Frequenzen an.</p>
     <p>Warum lösen sich Schrauben überhaupt?  Die häufigste Ursache ist nicht das Rütteln an sich, sondern ein seitliches Gleiten zwischen Schraubenkopf und Bauteil.  Solange dort nichts rutscht, löst sich die Schraube auch unter starker Vibration nicht<sup><a href="#q20">20</a></sup>.  Verhindert wird das Rutschen durch genügend Klemmkraft.</p>
@@ -318,6 +368,11 @@
 
     <h2 id="k11">11. Dämpfen: weicher ist nicht besser</h2>
 <!-- bild:start vibrationen-daempfung -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-daempfung.jpg" alt="Render: eine Kurve mit rotem Bereich der Verstärkung und hellblauem Bereich der Dämpfung"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Im roten Bereich verstärkt die Lagerung, erst rechts davon dämpft sie.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-daempfung -->
     <p>Erst wenn die Quellen in Ordnung sind, lohnt die Dämpfung des Flight Controllers.  Eine weiche Lagerung ist eine Feder mit einer Masse darauf, und dieses Paar hat wieder eine Eigenfrequenz.  Drei Bereiche sind zu unterscheiden<sup><a href="#q22">22</a></sup>:</p>
     <ul>
@@ -339,6 +394,11 @@
 
     <h2 id="k12">12. Was Filter können und was nicht</h2>
 <!-- bild:start vibrationen-filter -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-filter.jpg" alt="Render: eine rote Spitze, davor eine Fläche mit schmaler Kerbe und ein ruhiges Signal"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Ein Kerbfilter nimmt die Störung aus dem Signal, nicht aus dem Rahmen.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-filter -->
     <p>Moderne Flugsoftware entfernt einen großen Teil des Motorrauschens rechnerisch.  Meldet der Motorregler (ESC) die Drehzahl zurück, legt Betaflight schmale Kerbfilter genau auf die Störfrequenzen.  Die Motoren bleiben kühler, und selbst leicht verbogene Propeller stören weniger<sup><a href="#q6">6</a></sup>.</p>
     <p>Das verleitet dazu, die Mechanik zu überspringen, aber drei Gründe sprechen dagegen.</p>
@@ -349,6 +409,11 @@
 
     <h2 id="k13">13. Der Ablauf in der richtigen Reihenfolge</h2>
 <!-- bild:start vibrationen-ablauf -->
+    <figure class="artikel-bild">
+      <img src="assets/ratgeber/vibrationen-ablauf.jpg" alt="Render: acht Stufen in einer Reihe, die letzte ist grau"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Acht Schritte in fester Reihenfolge, die Filter kommen zuletzt.  Standbild aus unserem Wissensvideo zum Artikel.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-ablauf -->
     <p>Zum Schluss alles als Arbeitsliste.  Ändere immer nur <strong>eine</strong> Sache und fliege danach denselben Testflug noch einmal, denn wer drei Dinge gleichzeitig tauscht, weiß hinterher nicht, was geholfen hat.</p>
     <ol>
@@ -424,6 +489,7 @@
 <!-- historie:start -->
     <h2>Änderungshistorie</h2>
     <ul class="muted historie">
+      <li><strong>01.01.2027</strong> · Wissensvideo-Serie ergänzt</li>
       <li><strong>31.12.2026</strong> · Veröffentlichung</li>
     </ul>
 <!-- historie:ende -->

@@ -44,7 +44,7 @@
   "description": "Measure vibration on a multicopter, read the cause from the spectrum and fix it: propellers, motor bearings, frame, screws, damping. Every number with a source.",
   "image": "https://dracolabsgermany.com/assets/ratgeber/en/vibrationen-hook.jpg",
   "datePublished": "2026-12-31",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "author": { "@type": "Organization", "name": "Draco Labs Germany" },
   "publisher": {
     "@type": "Organization",
@@ -117,7 +117,7 @@
     <header class="artikel-kopf">
     <h1>Finding vibration: what the frequency reveals</h1>
     <p class="teaser">A drone that vibrates usually tells you itself what is wrong with it. The answer is in the log, you just have to be able to read it.</p>
-    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 19 min · Updated: December 2026</p>
+    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 19 min · Updated: January 2027</p>
     <!-- aufmacher:start -->
     <figure class="aufmacher"><img src="../assets/ratgeber/vibrationen-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
     <!-- aufmacher:ende -->
@@ -172,6 +172,11 @@
 
     <h2 id="k1">1. What vibration does</h2>
 <!-- bild:start vibrationen-folgen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-folgen.jpg" alt="Render: two motors, the right one glowing red"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Amplified vibration reaches the motors as a command and heats them up.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-folgen -->
     <p>A multicopter only stays in the air because sensors report many times per second how it is moving. The gyro measures rotation, the accelerometer measures acceleration, and both sit on the flight controller, that is, on the control board. That is why they also pick up every tremor of this board.</p>
     <p>With the accelerometer, altitude and position are hit first. The flight software ArduPilot, which runs mainly on autopilots for surveying and payload work, combines its values with barometer and GPS data into an estimate of where the copter is. Strong vibration distorts this estimate, and all flight modes that are supposed to hold altitude or position get worse<sup><a href="#q1">1</a></sup>. In severe cases the sensor runs into its measuring limit, so that the software can no longer calculate the climb rate correctly and the copter may climb at full throttle<sup><a href="#q2">2</a></sup>.</p>
@@ -181,6 +186,11 @@
 
     <h2 id="k2">2. Two readings you already have</h2>
 <!-- bild:start vibrationen-messwerte -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-messwerte.jpg" alt="Render: a wave hitting red limits at the top and bottom"
+        width="1200" height="675" loading="lazy">
+      <figcaption>When the sensor hits its limit, ArduPilot counts a clipping event.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-messwerte -->
     <p>ArduPilot calculates the vibration during the flight and writes it to the log, that is, the flight recording. To do so, the software first removes the slow movement of the copter and then takes the standard deviation of the acceleration, separately for all three axes<sup><a href="#q1">1</a></sup>. The standard deviation says how widely the values scatter around their mean, and the result is a value in metres per second squared (m/s²).</p>
     <div data-nosnippet>
@@ -198,6 +208,11 @@
 
     <h2 id="k3">3. Every source has its frequency</h2>
 <!-- bild:start vibrationen-frequenzen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-frequenzen.jpg" alt="Render: a propeller blade sweeping over the arm, arrows show the burst of air"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Each blade gives the arm a push as it sweeps over it.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-frequenzen -->
     <p>The vibration value tells you <em>whether</em> something is wrong. Where it comes from is only revealed by the frequency, the number of oscillations per second in hertz (Hz). You can work out two frequencies yourself before you open the first log.</p>
     <p><strong>The rotation frequency.</strong> Divide the revolutions per minute by 60, that is all it takes. Let us take an assumed copter with 13-inch propellers that turns at 5,000&nbsp;revolutions per minute in hover: its rotation frequency is around 83&nbsp;Hz (our calculation). Everything that happens once per revolution shakes at this frequency, above all an imbalance.</p>
@@ -208,6 +223,11 @@
 
     <h2 id="k4">4. How to record properly</h2>
 <!-- bild:start vibrationen-aufzeichnen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-aufzeichnen.jpg" alt="Render: two identical waves, one sampled densely and one with only a few points"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Only a fast recording reproduces the vibration correctly.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-aufzeichnen -->
     <p>For a frequency plot, the flight controller has to log fast enough. The limit is a hard one: an analysis shows no frequency above half the sampling rate<sup><a href="#q5">5</a></sup>. If you record 1,000 times per second, you see up to 500&nbsp;Hz at most.</p>
     <p><strong>Betaflight.</strong> The recording is called Blackbox. For detailed analysis the documentation recommends 2&nbsp;kilohertz, for general use 1&nbsp;kilohertz is enough. At the lowest rate you can spot gross faults, but no longer vibration<sup><a href="#q7">7</a></sup>. With 2&nbsp;kilohertz, vibrations up to 1&nbsp;kilohertz become visible<sup><a href="#q8">8</a></sup>. The log is evaluated in the Betaflight App, which has absorbed the former stand-alone program Blackbox Explorer<sup><a href="#q7">7</a></sup>. There the spectrum can also be displayed against throttle position<sup><a href="#q8">8</a></sup>.</p>
@@ -219,6 +239,11 @@
 
     <h2 id="k5">5. Reading the spectrum: does it move along?</h2>
 <!-- bild:start vibrationen-spektrum -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-spektrum.jpg" alt="Render: four spectra one behind the other, a grey peak moves, a red one stays in place"
+        width="1200" height="675" loading="lazy">
+      <figcaption>The grey peak moves with the throttle; the red one stays in place and belongs to a component.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-spektrum -->
     <p>A spectrum shows frequency on the horizontal axis and strength upwards. Every peak is a vibration. The most important question to ask of every peak is: <strong>does it move when you add throttle?</strong></p>
     <p><strong>It moves along.</strong> Then it depends on the rotational speed and comes from the propeller or motor. If it sits at the rotation frequency, think of imbalance first, because its force rotates exactly once per revolution<sup><a href="#q11">11</a></sup>. If it sits at the blade passing frequency, think of the blades sweeping over the arm<sup><a href="#q5">5</a></sup>.</p>
@@ -243,6 +268,11 @@
 
     <h2 id="k6">6. The axis as a second clue</h2>
 <!-- bild:start vibrationen-achsen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-achsen.jpg" alt="Render: a drone with three axis arrows"
+        width="1200" height="675" loading="lazy">
+      <figcaption>X in the direction of flight, Y to the side, Z along the vertical axis.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-achsen -->
     <p>ArduPilot reports the vibration for three axes: X in the direction of flight, Y to the side, Z along the vertical axis. The ratio of the three values alone narrows down the search, entirely without a spectrum.</p>
     <ul>
@@ -255,6 +285,11 @@
 
     <h2 id="k7">7. Propeller: the prime suspect</h2>
 <!-- bild:start vibrationen-propeller -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-propeller.jpg" alt="Render: a propeller with a missing tip, a red arrow shows the rotating force"
+        width="1200" height="675" loading="lazy">
+      <figcaption>If mass is missing at a blade tip, a rotating force pulls at the arm.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-propeller -->
     <p>The formula for the imbalance force shows why even slight damage matters so much. It is the product of the excess mass, its distance from the axis of rotation and the square of the angular velocity<sup><a href="#q11">11</a></sup>. The square is the decisive part: twice the rotational speed means four times the force.</p>
     <p>Let us work through our example. If a tenth of a gram is missing at the tip of a 13-inch blade, a rotating force of around 4.5&nbsp;newtons acts at 5,000&nbsp;revolutions per minute (our calculation). That corresponds to the weight of about 460&nbsp;grams, tugging at the arm in a circle 83 times per second. At twice the rotational speed it would be 18&nbsp;newtons (our calculation).</p>
@@ -273,6 +308,11 @@
 
     <h2 id="k8">8. Motor and bearings</h2>
 <!-- bild:start vibrationen-motor -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-motor.jpg" alt="Render: a motor with arrows for turning, tilting and lifting"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Turn, tilt, lift: how to check a motor by hand.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-motor -->
     <p>If the peak remains after the propeller swap, it is the motor's turn. It contributes much less to the vibration than the propeller<sup><a href="#q13">13</a></sup>, but without a propeller it can be checked quickly and thoroughly.</p>
     <p><strong>By hand.</strong> Disconnect the battery and slowly turn each bell with your fingers: it should run smoothly between the detents of the magnets and not scrape. Then try to tilt it and pull it upwards. Vertical play is exactly the fault that ArduPilot suspects behind high values on the Z axis<sup><a href="#q1">1</a></sup>. The comparison with the other motors says more than any single impression.</p>
@@ -285,6 +325,11 @@
 
     <h2 id="k9">9. Frame: when an arm sings along</h2>
 <!-- bild:start vibrationen-rahmen -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-rahmen.jpg" alt="Render: a clamped arm with its upward and downward deflection shown in red"
+        width="1200" height="675" loading="lazy">
+      <figcaption>If the drive hits the natural frequency of the arm, the vibration builds up.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-rahmen -->
     <p>Every component has a frequency at which it vibrates by itself when struck: its natural frequency. If the drive hits exactly this frequency, the vibration builds up (technical term: resonance), and a small imbalance is enough for a large amplitude.</p>
     <p>Mechanically, an arm is a beam that is firmly clamped at one end and carries a mass at the other, the motor. There is a simple approximation formula for this case<sup><a href="#q17">17</a></sup>. It contains four quantities: the stiffness of the material, the shape of the cross-section, the mass at the end and the length. Three conclusions are enough for practical purposes:</p>
@@ -305,6 +350,11 @@
 
     <h2 id="k10">10. Screws and everything that is loose</h2>
 <!-- bild:start vibrationen-schrauben -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-schrauben.jpg" alt="Render: a screw head with a paint mark, red arrows show sideways slip"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Screws come loose mainly through sideways slip.  The paint mark makes it visible.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-schrauben -->
     <p>First on the PX4 list, even before balancing, is attaching everything firmly: landing gear, GPS mast and every other attachment<sup><a href="#q19">19</a></sup>. A loose part does not only vibrate itself, it also knocks against the frame and thereby excites other frequencies.</p>
     <p>Why do screws come loose at all? The most frequent cause is not the shaking as such, but sideways sliding between the screw head and the component. As long as nothing slips there, the screw does not come loose even under severe vibration<sup><a href="#q20">20</a></sup>. Slipping is prevented by sufficient clamping force.</p>
@@ -318,6 +368,11 @@
 
     <h2 id="k11">11. Damping: softer is not better</h2>
 <!-- bild:start vibrationen-daempfung -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-daempfung.jpg" alt="Render: a curve with a red region of amplification and a light blue region of damping"
+        width="1200" height="675" loading="lazy">
+      <figcaption>In the red region the mount amplifies; only to the right of it does it damp.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-daempfung -->
     <p>Damping the flight controller is only worthwhile once the sources are in order. A soft mount is a spring with a mass on it, and this pair in turn has a natural frequency. Three ranges need to be distinguished<sup><a href="#q22">22</a></sup>:</p>
     <ul>
@@ -339,6 +394,11 @@
 
     <h2 id="k12">12. What filters can and cannot do</h2>
 <!-- bild:start vibrationen-filter -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-filter.jpg" alt="Render: a red peak, in front of it a surface with a narrow notch and a calm signal"
+        width="1200" height="675" loading="lazy">
+      <figcaption>A notch filter removes the disturbance from the signal, not from the frame.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-filter -->
     <p>Modern flight software removes a large part of the motor noise mathematically. If the electronic speed controller (ESC) reports the rotational speed back, Betaflight places narrow notch filters exactly on the disturbing frequencies. The motors stay cooler, and even slightly bent propellers cause less trouble<sup><a href="#q6">6</a></sup>.</p>
     <p>That tempts people to skip the mechanics, but three reasons speak against it.</p>
@@ -349,6 +409,11 @@
 
     <h2 id="k13">13. The procedure in the right order</h2>
 <!-- bild:start vibrationen-ablauf -->
+    <figure class="artikel-bild">
+      <img src="../assets/ratgeber/en/vibrationen-ablauf.jpg" alt="Render: eight steps in a row, the last one grey"
+        width="1200" height="675" loading="lazy">
+      <figcaption>Eight steps in a fixed order, with the filters last.  Still from our explainer video for this article.</figcaption>
+    </figure>
 <!-- bild:ende vibrationen-ablauf -->
     <p>Finally, everything as a work list. Only ever change <strong>one</strong> thing and then fly the same test flight again, because anyone who swaps three things at once does not know afterwards what helped.</p>
     <ol>
@@ -426,6 +491,7 @@
 <!-- historie:start -->
     <h2>Change history</h2>
     <ul class="muted historie">
+      <li><strong>1 January 2027</strong> · Explainer video series added</li>
       <li><strong>31 December 2026</strong> · Published</li>
     </ul>
 <!-- historie:ende -->
