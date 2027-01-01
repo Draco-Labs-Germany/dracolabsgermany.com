@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuning PID and filters: calm first, then sharp — PID and filter guide | Draco Labs</title>
+<meta name="description" content="Tuning PID and filters on a multicopter: order, safe test flight, notch filter, low-pass, thrust curve, P, I and D, AutoTune. Every number with a source.">
+<meta name="keywords" content="drone PID tuning, multicopter PID tuning, Betaflight filter setup, ArduPilot AutoTune, PX4 Autotune, notch filter, D term hot motors, thrust curve MOT_THST_EXPO, feedforward, INAV EZ-Tune, Betaflight Autotune">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/ratgeber-pid-filter.html">
+<!-- sprachen:start -->
+<link rel="alternate" hreflang="de" href="https://dracolabsgermany.com/ratgeber-pid-filter.html">
+<link rel="alternate" hreflang="en" href="https://dracolabsgermany.com/en/ratgeber-pid-filter.html">
+<link rel="alternate" hreflang="x-default" href="https://dracolabsgermany.com/ratgeber-pid-filter.html">
+<!-- sprachen:ende -->
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tuning PID and filters: calm first, then sharp">
+<meta property="og:description" content="Tuning PID and filters on a multicopter: order, safe test flight, notch filter, low-pass, thrust curve, P, I and D, AutoTune. Every number with a source.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/ratgeber-pid-filter.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/en/pid-filter-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tuning PID and filters: calm first, then sharp">
+<meta name="twitter:description" content="Tuning PID and filters on a multicopter: order, safe test flight, notch filter, low-pass, thrust curve, P, I and D, AutoTune. Every number with a source.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/en/pid-filter-hook.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Tuning PID and filters: calm first, then sharp",
+  "description": "Tuning PID and filters on a multicopter: order, safe test flight, notch filter, low-pass, thrust curve, P, I and D, AutoTune. Every number with a source.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/en/pid-filter-hook.jpg",
+  "datePublished": "2026-12-31",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/ratgeber-pid-filter.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://dracolabsgermany.com/en/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Tuning PID and filters: calm first, then sharp",
+      "item": "https://dracolabsgermany.com/en/ratgeber-pid-filter.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="neuigkeiten.html">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <div class="sprache" role="group" aria-label="Language"><a href="../ratgeber-pid-filter.html" hreflang="de" lang="de">DE</a><span aria-current="true">EN</span></div>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com/en" target="_blank" rel="noopener" title="The shop ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="ratgeber.html">Guides</a></li><li aria-current="page">Tuning PID and filters: calm first, then sharp</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Tuning PID and filters: calm first, then sharp</h1>
+    <p class="teaser">The order in which the major projects tune, and why the filters come before the controller.</p>
+    <p class="meta">Guide · Electronics &amp; control · Reading time approx. 21 min · Updated: January 2027</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="../assets/ratgeber/pid-filter-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#k1">1. Before you touch a value</a></li>
+        <li><a href="#k2">2. Two controllers, one on top of the other</a></li>
+        <li><a href="#k3">3. Why the filters come before the controller</a></li>
+        <li><a href="#k4">4. The order used by the projects</a></li>
+        <li><a href="#k5">5. Before the first flight: the thrust curve</a></li>
+        <li><a href="#k6">6. The safe test flight</a></li>
+        <li><a href="#k7">7. Filters, first step: the motor frequency</a></li>
+        <li><a href="#k8">8. Filters, second step: the low-pass</a></li>
+        <li><a href="#k9">9. P and D by hand</a></li>
+        <li><a href="#k10">10. I term, yaw and feedforward</a></li>
+        <li><a href="#k11">11. Letting it tune automatically</a></li>
+        <li><a href="#k12">12. Checking whether it is right</a></li>
+        <li><a href="#k13">13. The procedure at a glance</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">In short</p>
+      <p>Controller and filters depend on each other: every filter delays the signal, and <strong>delay
+      limits how tight the controller can be</strong>.  That is why the mechanics come first, then the thrust curve, then the filters and only after that P, I and D.  Wherever possible, change <strong>only one thing per flight</strong>, in small steps and with a finger on the motor after landing.
+      ArduPilot and PX4 can <strong>determine the controller values themselves</strong>, but to do so they require
+      a copter that already flies reasonably well.  And the D term is the only one of the three terms that can destroy motors.</p>
+    </div>
+
+    <p>What the three letters mean and how a filter works is covered in the
+    <a href="ratgeber-flight-controller.html#k6">flight controller guide, chapters 6 and 7</a>.
+    Where the rotational speed for the RPM filter comes from is explained in the
+    <a href="ratgeber-esc.html#k9">ESC (electronic speed controller) guide, chapter 9</a>.  This article starts where
+    both of them stop: with the question of the order and the method you use
+    to set the values.</p>
+
+    <p><strong>What this article does not cover:</strong> the search for mechanical causes of
+    vibration.  It belongs before tuning and is covered in the
+    <a href="ratgeber-vibrationen.html">vibration guide</a>.  Also not covered
+    are position and altitude controllers, navigation and stick feel via rates and expo.</p>
+
+    <p><strong>Note:</strong> every number in this text has a footnote that points to a verifiable
+    source.  Where we calculated instead of measured, this is stated explicitly.  In case
+    we have made a mistake, please feel free to contact us at any time.</p>
+
+    <h2 id="k1">1. Before you touch a value</h2>
+<!-- bild:start pid-filter-ausgangslage -->
+<!-- bild:ende pid-filter-ausgangslage -->
+    <p>The most important question first: do you need to tune at all?  The major projects ship default values with which a typical copter flies.  Betaflight, the widely used flight software for FPV drones, writes about version 4.3 that it already flies well with the defaults or a suitable preset (technical term: preset)<sup><a href="#q1">1</a></sup>.  The series of these tuning notes has no more recent entry<sup><a href="#q29">29</a></sup>.  In ArduPilot, the software of many autopilots for surveying and payload work, the defaults are considered mostly safe for the first hover flights<sup><a href="#q2">2</a></sup>.</p>
+    <p>In PX4, the third major project, the default values are deliberately set low for safety reasons, and for a good response you have to raise them<sup><a href="#q3">3</a></sup>.  Tuning is worthwhile there for every new build, because even different motors or ESCs change the best values<sup><a href="#q4">4</a></sup>.</p>
+    <p>In INAV, the flight software for distance and mission flying, you choose a preset for the type of build after flashing, and this switches on the simplified tuning EZ-Tune<sup><a href="#q23">23</a></sup>.  The project points out that these presets do not always fit, because frame, motors, propellers and battery influence the tuning<sup><a href="#q23">23</a></sup>.</p>
+    <h3>Three things that have to be done beforehand</h3>
+    <ul>
+      <li><strong>The mechanics are right.</strong>  PX4 explicitly warns against repairing a strongly vibrating aircraft through the filters and instead requires you to put the build in order<sup><a href="#q5">5</a></sup>.  ArduPilot counts heavy gyro noise, flexible frames and dampers that are too soft among the reasons that can prevent a good automatic tune<sup><a href="#q6">6</a></sup>.  INAV gives this reason: filters delay the signal and only remove noise to a limited extent, so it is always better to put the mechanics in order first<sup><a href="#q23">23</a></sup>.</li>
+      <li><strong>The starting state is backed up.</strong>  Betaflight advises backing up the settings before every change, because a saved preset cannot easily be undone<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>The copter is light.</strong>  ArduPilot tunes first in the most agile configuration, so as a rule with the lowest take-off weight and a fully charged battery<sup><a href="#q7">7</a></sup>.  Before AutoTune, the gimbal and everything else that can wobble also comes off<sup><a href="#q6">6</a></sup>.</li>
+    </ul>
+
+    <h2 id="k2">2. Two controllers, one on top of the other</h2>
+<!-- bild:start pid-filter-kaskade -->
+<!-- bild:ende pid-filter-kaskade -->
+    <p>In a multicopter several controllers work in layers, and each one gives the one below it its setpoint.  Right at the bottom sits the rate controller, which sets the rotation speed about each axis<sup><a href="#q3">3</a></sup>.  Above it is the attitude controller, which turns a desired angle into a rotation speed<sup><a href="#q3">3</a></sup>, and above that come velocity and position<sup><a href="#q4">4</a></sup>.</p>
+    <p>Tuning goes from the bottom up, because the rate controller influences all the other controllers<sup><a href="#q4">4</a></sup>.  The rate controller is the most important one: if it is tuned well, the others often need no changes or only small ones<sup><a href="#q4">4</a></sup>.  A badly tuned rate controller shows up in every flight mode, for example as twitching in position mode<sup><a href="#q3">3</a></sup>.</p>
+    <p>ArduPilot's automatic tuning sets both layers, the rate controller and the attitude controller<sup><a href="#q6">6</a></sup>.</p>
+    <p>Large copters show a fault pattern of their own here.  If the aircraft oscillates slowly, that is at most once per second, then according to PX4 the attitude controller is often too fast for the rate controller.  This is said to occur frequently on large platforms, and the remedy is a smaller P value in the attitude controller<sup><a href="#q8">8</a></sup>.</p>
+    <p>As a reminder, the three terms in one sentence each.  P reacts to the current error and makes the response fast.  I adds up the error and holds against everything that pushes permanently.  D reacts to the change and damps; control engineering describes it as a prediction of the error<sup><a href="#q9">9</a></sup>.</p>
+
+    <h2 id="k3">3. Why the filters come before the controller</h2>
+<!-- bild:start pid-filter-verzoegerung -->
+<!-- bild:ende pid-filter-verzoegerung -->
+    <p>The D term has a property that determines the whole procedure.  An ideal D term amplifies high frequencies especially strongly, so that high-frequency measurement noise produces large swings in the control signal.  Control engineering solves this by filtering the signal before differentiating it<sup><a href="#q9">9</a></sup>.  According to Betaflight, the D term can amplify high-frequency noise by ten to a hundred times<sup><a href="#q10">10</a></sup>.  A guide on the project's pages therefore calls D the only one of the three terms that burns out motors if you are not careful<sup><a href="#q11">11</a></sup>.</p>
+    <p>So filters are mandatory, but they cost time.  For the gyro low-pass, PX4 states a delay of around 8&nbsp;milliseconds at a cut-off frequency of 30&nbsp;hertz, 3.8&nbsp;milliseconds at 60&nbsp;hertz and 1.9&nbsp;milliseconds at 120&nbsp;hertz<sup><a href="#q5">5</a></sup>.  If a copter rotates at 100&nbsp;degrees per second, then at 30&nbsp;hertz the controller sees an attitude that is already 0.8&nbsp;degrees old (our calculation).</p>
+    <p>This delay limits the controller directly.  According to PX4, less delay allows a higher P value and therefore better flight behaviour, and even one millisecond of difference can have a noticeable effect<sup><a href="#q5">5</a></sup>.  ArduPilot describes the same thing from the other side: a low-pass set low creates a lot of phase lag and limits how tight the tune can become before it oscillates<sup><a href="#q12">12</a></sup>.</p>
+    <p>The order follows from this.  Anyone who first pushes up P and D and then changes the filters has shifted the basis of their values and starts again from the beginning.  Too much filtering is no safe haven either: the additional delay can itself trigger oscillations below 100&nbsp;hertz, because the correction arrives too late<sup><a href="#q13">13</a></sup>.</p>
+
+    <h2 id="k4">4. The order used by the projects</h2>
+<!-- bild:start pid-filter-reihenfolge -->
+<!-- bild:ende pid-filter-reihenfolge -->
+    <p>The projects describe their procedure in varying detail, but at the core it is the same.  The most precise is ArduPilot with seven steps<sup><a href="#q7">7</a></sup>:</p>
+    <ol>
+      <li>set parameters for the first tuning flights</li>
+      <li>first flight with the aim of a stable, not necessarily optimised tune</li>
+      <li>assess this tune</li>
+      <li>set up notch filters against motor noise</li>
+      <li>tune roll and pitch by hand, use the QuikTune script, or both</li>
+      <li>fly AutoTune</li>
+      <li>set the stick feel</li>
+    </ol>
+    <p>Step&nbsp;5 is explicitly a prerequisite for step&nbsp;6<sup><a href="#q7">7</a></sup>.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Project</th><th>First</th><th>Then</th><th>Last</th></tr>
+      <tr><td>ArduPilot</td><td>parameters and a stable first flight<sup><a href="#q7">7</a></sup></td><td>notch filter, rough tuning by hand<sup><a href="#q7">7</a></sup></td><td>AutoTune, then the stick feel<sup><a href="#q7">7</a></sup></td></tr>
+      <tr><td>PX4</td><td>cautious controller tuning with deliberately low P and D<sup><a href="#q5">5</a></sup></td><td>filters based on logs<sup><a href="#q5">5</a></sup></td><td>Autotune or fine tuning by hand (inferred from the filter guide)</td></tr>
+      <tr><td>Betaflight</td><td>defaults or a suitable preset<sup><a href="#q1">1</a></sup></td><td>RPM filter, notches, low-pass (order according to FPV author Oscar Liang)<sup><a href="#q13">13</a></sup></td><td>sliders for P and I, for D and for feedforward<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>UAV Tech guide</td><td>filters<sup><a href="#q22">22</a></sup></td><td>ratio of P to D, then raise both together<sup><a href="#q22">22</a></sup></td><td>feedforward, yaw and I<sup><a href="#q22">22</a></sup></td></tr>
+    </table>
+    </div>
+    <p>The apparent contradiction with PX4 is quickly resolved.  The controller values should be set low before filter tuning, so that no controller oscillation looks like noise in the log<sup><a href="#q5">5</a></sup>.  It follows that fine tuning comes after the filters there too.</p>
+    <p>Mark Spatz, who publishes tunes under the name UAV Tech and by his own account contributes to Betaflight<sup><a href="#q27">27</a></sup>, teaches the same order.  His guide begins with the filters, because the controller cannot work well as long as it is fighting vibration in the gyro signal<sup><a href="#q22">22</a></sup>.  Then follow the ratio of P to D, the common level of both values and feedforward<sup><a href="#q22">22</a></sup>.  According to him, the principles apply to every flight software with a PID controller, explicitly including INAV<sup><a href="#q22">22</a></sup>.</p>
+
+    <h2 id="k5">5. Before the first flight: the thrust curve</h2>
+<!-- bild:start pid-filter-schubkennlinie -->
+<!-- bild:ende pid-filter-schubkennlinie -->
+    <p>A controller assumes that twice the command gives twice the thrust.  If that is not true, values that are good in the hover no longer fit at full throttle.  ArduPilot puts it clearly: with a strongly curved thrust curve you will never get a good tune, and in the worst case the aircraft becomes unstable and crashes<sup><a href="#q2">2</a></sup>.</p>
+    <p>The project names three causes: the battery voltage, which sags under load, wrongly set endpoints of the signal to the ESC and the curve of the combination of propeller, ESC and motor itself<sup><a href="#q2">2</a></sup>.</p>
+    <h3>Compensating for voltage</h3>
+    <p>Enter the highest and the lowest battery voltage.  For common lithium polymer batteries, ArduPilot calculates with 4.2&nbsp;volts per cell for full and 3.3&nbsp;volts for empty<sup><a href="#q2">2</a></sup>.  With six cells that gives 25.2 and 19.8&nbsp;volts (our calculation).  Betaflight has a similar function in its voltage sag compensation<sup><a href="#q10">10</a></sup>.</p>
+    <h3>Straightening the curve</h3>
+    <p>For the hobby sector, ArduPilot estimates the correction value by propeller size: 0.55 for 5&nbsp;inches, 0.65 for 10&nbsp;inches and 0.75 for 20&nbsp;inches and larger<sup><a href="#q2">2</a></sup>.  You should only go above 0.75 if your own thrust stand measurements require it, and manufacturers' thrust curve data is said to be frequently inaccurate<sup><a href="#q2">2</a></sup>.</p>
+    <p>PX4 uses a similar factor between 0 for a straight and 1 for a quadratic curve, with typical values of 0.3 to 0.5<sup><a href="#q3">3</a></sup>.  Without a thrust stand you start at 0.3 and increase in steps of 0.1<sup><a href="#q3">3</a></sup>.  The fault pattern shows the direction: if the value is too high, the copter oscillates at low throttle; if it is too low, it oscillates at high throttle<sup><a href="#q3">3</a></sup>.</p>
+    <p>A second adjustment against oscillation at full throttle is the throttle-dependent reduction of the controller values (technical term: TPA).  INAV explains it with an example: with 50&nbsp;per cent reduction from a throttle position of 1,500, the values are reduced by around a quarter at 1,750 and by half at full throttle<sup><a href="#q14">14</a></sup>.</p>
+
+    <h2 id="k6">6. The safe test flight</h2>
+<!-- bild:start pid-filter-testflug -->
+<!-- bild:ende pid-filter-testflug -->
+    <p>ArduPilot calls the first take-off of an untuned multicopter the most dangerous seconds in the life of the aircraft<sup><a href="#q15">15</a></sup>.  It can leap into the air when you open the throttle or be barely controllable in the air.  The precautions of the projects are very similar.</p>
+    <ul>
+      <li><strong>A switch for emergencies.</strong>  ArduPilot advises a configured and tested motor stop switch<sup><a href="#q15">15</a></sup>, PX4 requires an emergency switch (technical term: kill switch)<sup><a href="#q4">4</a></sup>.</li>
+      <li><strong>The simplest flight mode.</strong>  After every larger change you fly in Stabilize mode in ArduPilot, because it leaves you considerably more control if the controllers are unstable<sup><a href="#q15">15</a></sup>.</li>
+      <li><strong>Calm weather.</strong>  Little wind, no rain and 15 to 25&nbsp;degrees Celsius are recommended<sup><a href="#q15">15</a></sup>.</li>
+      <li><strong>Distance.</strong>  Spectators and pilot stand at a safe distance<sup><a href="#q15">15</a></sup>.</li>
+    </ul>
+    <h3>The first seconds</h3>
+    <p>Open the throttle slowly and watch for oscillation.  As soon as the copter lifts off, set it down again and think about what you have seen<sup><a href="#q15">15</a></sup>.  Only then do you hover at a height of about one metre and give small inputs of 5&nbsp;degrees on roll and pitch<sup><a href="#q15">15</a></sup>.  If the copter oscillates, land immediately and halve P, I and D for roll and pitch, as often as needed until it hovers calmly<sup><a href="#q15">15</a></sup>.  In this state it may respond sluggishly, so move the sticks only sparingly<sup><a href="#q15">15</a></sup>.</p>
+    <h3>Rules for every further flight</h3>
+    <ul>
+      <li><strong>Land before every change.</strong>  Afterwards open the throttle slowly and watch for oscillation again<sup><a href="#q3">3</a></sup>.</li>
+      <li><strong>Small steps.</strong>  PX4 names 20 to 30&nbsp;per cent per pass and 5 to 10&nbsp;per cent for the fine adjustment<sup><a href="#q3">3</a></sup>.  So a value of 0.10 becomes at most 0.13 in the first step (our calculation).</li>
+      <li><strong>Change filters one at a time.</strong>  Betaflight advises changing filters one at a time and hovering and flying briefly after each change<sup><a href="#q16">16</a></sup>.</li>
+      <li><strong>Touch the motors.</strong>  After increasing D you fly for only 10 to 30&nbsp;seconds, land and check the motors.  If you can keep a finger on them, they are not too hot<sup><a href="#q11">11</a></sup>.</li>
+    </ul>
+
+    <h2 id="k7">7. Filters, first step: the motor frequency</h2>
+<!-- bild:start pid-filter-kerbfilter -->
+<!-- bild:ende pid-filter-kerbfilter -->
+    <p>According to ArduPilot, on multicopters practically all vibration comes from the rotation frequency of the motors<sup><a href="#q12">12</a></sup>.  If you remove exactly this frequency with a narrow notch filter (technical term: notch), you can set the low-pass behind it higher and tune more tightly<sup><a href="#q12">12</a></sup>.  The only question is how the filter knows the frequency.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Frequency source</th><th>Assessment</th></tr>
+      <tr><td>rotational speed from the ESC</td><td>in ArduPilot generally the best source, because it adapts to changing payload and is the easiest to set up<sup><a href="#q12">12</a></sup></td></tr>
+      <tr><td>throttle position</td><td>second-best solution without delay, but more work, and has to be set up again with every change of payload<sup><a href="#q12">12</a></sup></td></tr>
+      <tr><td>in-flight frequency analysis</td><td>finds the strongest disturbance itself and, according to ArduPilot, is probably the best solution if the autopilot supports it and has enough computing power<sup><a href="#q12">12</a></sup></td></tr>
+    </table>
+    </div>
+    <p>So the page gives two verdicts: it calls the rotational speed from the ESC the generally best source, and frequency analysis the probably best one, provided the autopilot can compute it<sup><a href="#q12">12</a></sup>.</p>
+    <p>In Betaflight the RPM filter is the recommended solution<sup><a href="#q1">1</a></sup>.  The dynamic notches, which search for disturbances themselves, keep running alongside it: with the RPM filter one or two per axis are enough, without it four or five are recommended<sup><a href="#q10">10</a></sup>.  Fewer notches mean less delay, but can make the motors warmer<sup><a href="#q10">10</a></sup>.</p>
+    <p>For UAV Tech the RPM filter has two advantages in every size class: it hits the motor frequency more accurately, and the dynamic notch becomes free for frame resonances and other disturbances<sup><a href="#q22">22</a></sup>.  Chris Rosser, author of the AOS UL10 preset in the Betaflight directory, calls it mandatory there<sup><a href="#q28">28</a></sup>.</p>
+    <p>INAV comes with its own dynamic notch, the Matrix filter, which is switched on by default<sup><a href="#q23">23</a></sup>.  The RPM filter is off by default there and works with the telemetry of the ESC<sup><a href="#q23">23</a></sup>.  The project advises using a few good filters rather than all the available ones, because each further one increases the delay and often improves nothing<sup><a href="#q23">23</a></sup>.</p>
+    <p>Resonances of frame or propeller show up as a strong line at a fixed frequency, and the RPM filter does not remove them.  Betaflight leaves the dynamic notch active for this<sup><a href="#q16">16</a></sup>.  With a strong resonance at a fixed frequency, an additional narrow static notch may be necessary<sup><a href="#q1">1</a></sup>.  ArduPilot keeps eight of them ready, intended against resonances of the frame<sup><a href="#q12">12</a></sup>.  Betaflight advises placing static notches below 100&nbsp;hertz only in special cases and keeping them as narrow as possible<sup><a href="#q10">10</a></sup>.</p>
+    <p>Be sparing with the number of notches.  Each one costs computing time, and in ArduPilot an octocopter with rotational speed from the ESC and three multiples per motor already has 24&nbsp;filters<sup><a href="#q12">12</a></sup>.  The project recommends switching on only as many as are needed<sup><a href="#q12">12</a></sup>.</p>
+
+    <h2 id="k8">8. Filters, second step: the low-pass</h2>
+<!-- bild:start pid-filter-tiefpass -->
+<!-- bild:ende pid-filter-tiefpass -->
+    <p>The low-pass clears up what the notches leave behind.  For it, ArduPilot gives starting values by propeller size.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Propeller</th><th>Gyro low-pass</th><th>Filter in the rate controller</th></tr>
+      <tr><td>5&nbsp;inches</td><td>80&nbsp;Hz<sup><a href="#q2">2</a></sup></td><td>40&nbsp;Hz (our calculation)</td></tr>
+      <tr><td>10&nbsp;inches</td><td>40&nbsp;Hz<sup><a href="#q2">2</a></sup></td><td>20&nbsp;Hz (our calculation)</td></tr>
+      <tr><td>20&nbsp;inches and larger</td><td>20&nbsp;Hz<sup><a href="#q2">2</a></sup></td><td>10&nbsp;Hz (our calculation)</td></tr>
+    </table>
+    </div>
+    <p>The right-hand column follows a fixed rule: the filters in the rate controller for roll and pitch are set to half of the gyro low-pass<sup><a href="#q2">2</a></sup>.  For 13&nbsp;inches the page gives no value of its own; it lies between the rows for 10 and 20&nbsp;inches.  Before an AutoTune flight, ArduPilot recommends for propellers from 13&nbsp;inches setting the rate filters of roll and pitch to 10&nbsp;hertz<sup><a href="#q6">6</a></sup>.</p>
+    <h3>How to find the right value</h3>
+    <p>PX4 describes a method for this.  You fly the same short manoeuvre several times in a row: hovering with gentle rolling and pitching in all directions and a few phases with more throttle, for which 30&nbsp;seconds in total are enough<sup><a href="#q5">5</a></sup>.  Between the flights you raise the cut-off frequency of the gyro low-pass by 10&nbsp;hertz each time, while the D term filter stays low at 30&nbsp;hertz<sup><a href="#q5">5</a></sup>.</p>
+    <p>Then you compare the frequency plots of the logs and take the last value before the noise increases noticeably<sup><a href="#q5">5</a></sup>.  After that you repeat the whole thing for the D term filter<sup><a href="#q5">5</a></sup>.  The D term tolerates more filtering than the rest, because it reacts most sensitively to noise and a little more delay hardly harms it<sup><a href="#q5">5</a></sup>.</p>
+    <p>Betaflight combines the low-pass filters in two sliders, one for the gyro and one for the D term.  For the gyro, moving to the right means less filtering but more noise in P and D, up to burnt-out motors<sup><a href="#q10">10</a></sup>.  You go to the left with frame resonances, bad bearings, damaged propellers or hot motors<sup><a href="#q10">10</a></sup>.  Moving the D term slider to the right is not recommended<sup><a href="#q10">10</a></sup>.  The D term needs at least two simple low-pass filters or one second-order filter<sup><a href="#q10">10</a></sup>.</p>
+    <p>Unlike Betaflight, UAV Tech pushes both low-pass sliders up together in small steps, flies in between with full throttle and hard manoeuvres and checks the motor temperature every time<sup><a href="#q22">22</a></sup>.  If the flight behaviour gets worse, go back one step<sup><a href="#q22">22</a></sup>.  His note on this: the motors can stay cool and the flight can still get worse with less filtering<sup><a href="#q22">22</a></sup>.</p>
+    <p>PX4 lists what too much noise on the motors does: motors and ESCs get hot to the point of damage, flight time drops and the copter twitches visibly<sup><a href="#q5">5</a></sup>.</p>
+
+    <h2 id="k9">9. P and D by hand</h2>
+<!-- bild:start pid-filter-handabstimmung -->
+<!-- bild:ende pid-filter-handabstimmung -->
+    <p>There are four documented methods for tuning by hand.  All of them feel their way towards a limit at which oscillation or overshoot begins, and two name a fixed proportion for the way back.</p>
+    <h3>ArduPilot: D first, then P</h3>
+    <p>If an axis is already oscillating, you first lower P, I and D in steps of 50&nbsp;per cent until it is calm<sup><a href="#q17">17</a></sup>.  After that, for each axis:</p>
+    <ol>
+      <li>raise D in steps of 50&nbsp;per cent until an oscillation occurs<sup><a href="#q17">17</a></sup></li>
+      <li>lower D in steps of 10&nbsp;per cent until it disappears<sup><a href="#q17">17</a></sup></li>
+      <li>reduce D by a further 25&nbsp;per cent<sup><a href="#q17">17</a></sup></li>
+      <li>the same three steps for P<sup><a href="#q17">17</a></sup></li>
+      <li>after every change of P, set the I value equal to P<sup><a href="#q17">17</a></sup></li>
+    </ol>
+    <p>An example: if the oscillation disappears at a D value of 0.0040, you enter 0.0030 (our calculation).  If it starts to oscillate, move the sticks only slowly and a little and gently take the throttle back<sup><a href="#q17">17</a></sup>.</p>
+    <h3>PX4: as much P as possible, as little D as necessary</h3>
+    <p>PX4 produces a step input by having you push the stick quickly to the side and return it quickly.  The copter should follow the command immediately, without oscillating and without overshooting the target<sup><a href="#q3">3</a></sup>.  You set P as high as possible without oscillations arising, and D only as high as is needed against the overshoot<sup><a href="#q3">3</a></sup>.</p>
+    <h3>Betaflight: two sliders</h3>
+    <p>The fastest method pushes P and D to the right together until the motors get hot or the copter sounds bad in fast turns and when arming, and then takes a little back<sup><a href="#q1">1</a></sup>.  The older guide raises P until fast oscillations are visible and audible at full throttle, and then sets the value to around 70&nbsp;per cent of that<sup><a href="#q11">11</a></sup>.  So 60 becomes 42 (our calculation).  D is added afterwards only as far as it reduces bounce-back after a roll or oscillations after a fast descent<sup><a href="#q11">11</a></sup>.</p>
+    <p>How much D a copter tolerates depends above all on how cleanly it is built: good bearings, balanced motors, a stiff frame and stiff propellers<sup><a href="#q1">1</a></sup>.</p>
+    <h3>UAV Tech: first the ratio, then the level</h3>
+    <p>Mark Spatz separates two questions.  First he looks for the ratio of P to D that belongs to exactly this copter.  To do this he raises P until the copter overshoots after sharp stick movements, and then takes the value back a little<sup><a href="#q22">22</a></sup>.  This ratio then remains untouched<sup><a href="#q22">22</a></sup>.</p>
+    <p>In the second step, P and D rise together.  His example: with P&nbsp;60 and D&nbsp;35 the ratio is 1.71, and anyone raising D to 40 sets P to 68<sup><a href="#q22">22</a></sup>.  High D values can warm the motors in the process<sup><a href="#q22">22</a></sup>.  At some point the behaviour in the copter's own turbulence (technical term: propwash) stops improving.  He calls this point motor saturation: it is the goal, and beyond it only mechanical changes help<sup><a href="#q22">22</a></sup>.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>What you observe</th><th>Probable cause</th></tr>
+      <tr><td>fast oscillation</td><td>P too high<sup><a href="#q3">3</a></sup></td></tr>
+      <tr><td>sluggish response to inputs</td><td>P too low<sup><a href="#q3">3</a></sup></td></tr>
+      <tr><td>motors twitch and may get hot</td><td>D too high, because D amplifies the noise<sup><a href="#q3">3</a></sup></td></tr>
+      <tr><td>overshoot after a fast input</td><td>D too low<sup><a href="#q3">3</a></sup></td></tr>
+      <tr><td>slow oscillation</td><td>I too high<sup><a href="#q3">3</a></sup></td></tr>
+      <tr><td>attitude slowly drifts away</td><td>I too low<sup><a href="#q14">14</a></sup></td></tr>
+    </table>
+    </div>
+
+    <h2 id="k10">10. I term, yaw and feedforward</h2>
+<!-- bild:start pid-filter-ianteil -->
+<!-- bild:ende pid-filter-ianteil -->
+    <p><strong>The I term</strong> holds the attitude against everything that pushes permanently.  PX4 describes a simple test: tilt the copter in acro mode by about 45&nbsp;degrees and hold it there.  If the angle stays, the value is right; if the copter drifts back, it needs more I<sup><a href="#q3">3</a></sup>.  ArduPilot's AutoTune takes an easier route and sets I equal to P for roll and pitch, and for yaw to a tenth of P<sup><a href="#q6">6</a></sup>.</p>
+    <p>The I term has a well-known weakness.  If the actuator can deliver no more because it is at its limit, the I term keeps adding up, and afterwards the controller needs a long time to find its way back.  Control engineering calls this integrator windup (technical term: windup)<sup><a href="#q9">9</a></sup>.  Betaflight has a related measure: it suppresses the accumulation during fast movements, which reduces bounce-back after rolls and flips<sup><a href="#q10">10</a></sup>.  INAV also damps the I term during fast stick movements and can limit it when the motors are at their limit<sup><a href="#q24">24</a></sup>.</p>
+    <p><strong>The yaw axis</strong>, that is rotation about the vertical axis, is the least demanding.  In PX4, D can stay at zero there<sup><a href="#q3">3</a></sup>, and for yaw Betaflight describes comparatively high values for P and I with little D as usual<sup><a href="#q11">11</a></sup>.  The reason is that a copter naturally has less control authority about this axis than about roll and pitch<sup><a href="#q11">11</a></sup>.  UAV Tech adds that yaw acts mainly through the inertia of motors and propellers and therefore as a rule does not overshoot<sup><a href="#q22">22</a></sup>.</p>
+    <p><strong>Feedforward</strong> (technical term: feedforward) does not wait for an error but follows the speed of the stick.  Unlike P, it cannot trigger an oscillation, however high it is set<sup><a href="#q18">18</a></sup>.  You recognise too much of it by overshoot at the start of a flip and by twitching with unsteady stick handling<sup><a href="#q18">18</a></sup>.  According to Betaflight it is not well suited to smooth camera runs<sup><a href="#q18">18</a></sup>.  In ArduPilot, AutoTune switches on feedforward for roll and pitch itself<sup><a href="#q6">6</a></sup>.  INAV calls it Control Derivative and describes it as the counterpart to Betaflight's feedforward<sup><a href="#q24">24</a></sup>.</p>
+
+    <h2 id="k11">11. Letting it tune automatically</h2>
+<!-- bild:start pid-filter-autotune -->
+<!-- bild:ende pid-filter-autotune -->
+    <p>ArduPilot and PX4 can determine the controller values themselves in flight, and PX4 recommends this for most users because it is faster and easier than tuning by hand<sup><a href="#q4">4</a></sup>.  But both methods require a copter that already flies.</p>
+    <h3>ArduPilot: AutoTune</h3>
+    <p>AutoTune makes the copter twitch deliberately and measures the response.  It sets the attitude controller, P and D of the rate controller and the maximum rotational accelerations<sup><a href="#q6">6</a></sup>.  The project's warning is clear: the method does not always find a good tune and can deliver values with which the aircraft is no longer flyable and crashes<sup><a href="#q6">6</a></sup>.</p>
+    <ul>
+      <li><strong>Beforehand:</strong> set up the notch filter and check the tune using the project's method<sup><a href="#q6">6</a></sup>.  For this you give inputs of 5&nbsp;degrees, increase up to full deflection and let the sticks snap back.  If the copter then oscillates or overshoots clearly, manual work may be needed first<sup><a href="#q19">19</a></sup>.</li>
+      <li><strong>Preparation:</strong> take off the gimbal and everything that can wobble, and wait for a windless day on a large open area<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Aggressiveness:</strong> the parameter AUTOTUNE_AGGR ranges from 0.05 for a weak to 0.10 for an aggressive tune; it is usual to start with 0.075<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>In flight:</strong> with the default values the copter tilts by up to about 15&nbsp;degrees on roll and pitch.  You can bring it back with the sticks at any time, and the procedure then pauses<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Reserve:</strong> AutoTune looks for the highest values that each axis tolerates and then, by default, reduces them by 25&nbsp;per cent as a safety margin<sup><a href="#q6">6</a></sup>.</li>
+    </ul>
+    <p>If the copter then feels too nervous, ArduPilot advises against lowering the values found by hand.  It is better to filter the pilot's inputs more softly or to increase the safety margin and fly again<sup><a href="#q6">6</a></sup>.</p>
+    <h3>ArduPilot: QuikTune</h3>
+    <p>The QuikTune script takes a gentler approach.  It raises each value slowly until it detects an oscillation, and then lowers it by 60&nbsp;per cent<sup><a href="#q20">20</a></sup>.  So 0.010 becomes 0.004 (our calculation).  The copter does not have to twitch for this, which makes the method safer.  However, it does not find the maximum rotational accelerations<sup><a href="#q20">20</a></sup>.</p>
+    <h3>PX4: Autotune</h3>
+    <p>Before the start there is a pre-test.  You hover at a height of one metre and tip the copter with the roll stick to the left, to the right and back to centre.  If it recovers within two oscillations from up to about 20&nbsp;degrees of tilt, you repeat the test on the pitch axis.  If it passes that too, it is ready<sup><a href="#q8">8</a></sup>.  The procedure itself takes around 40&nbsp;seconds, according to the page between 19 and 68, at a height of 4 to 20&nbsp;metres<sup><a href="#q8">8</a></sup>.  On large multicopters it may be necessary to lengthen the desired rise time, which takes some trial and error<sup><a href="#q8">8</a></sup>.</p>
+    <h3>Betaflight: presets and Autotune</h3>
+    <p>Betaflight relies on presets for particular types of build.  If one fits your own hardware well, then according to the project the copter mostly flies with it without further changes<sup><a href="#q1">1</a></sup>.</p>
+    <p>For large copters the Betaflight directory holds dedicated presets.  The one by UAV Tech for 10&nbsp;inches and 1,400 to 1,700&nbsp;grams lowers the master slider to 80 and raises feedforward to 200<sup><a href="#q27">27</a></sup>, while the default for both is 100<sup><a href="#q30">30</a></sup>.  The one by Chris Rosser for the AOS UL10, a build with six cells, sets P, I and D for roll to 35, 63 and 30<sup><a href="#q28">28</a></sup>.  The default is 45, 80 and 30<sup><a href="#q30">30</a></sup>.  For safety reasons Rosser leaves the master slider at its starting value and advises raising it carefully<sup><a href="#q28">28</a></sup>.</p>
+    <p>Since version 2026.6 the Betaflight configuration interface has had an Autotune tab, which the project described as experimental when it was introduced and which only appears in expert mode<sup><a href="#q25">25</a></sup>.  It evaluates a log with a frequency sweep (technical term: chirp) and from it proposes values for the sliders<sup><a href="#q25">25</a></sup>.  With version 2026.12 you choose between three targets from aggressive to cautious, and applying the values requires a confirmation<sup><a href="#q26">26</a></sup>.</p>
+    <h3>INAV: EZ-Tune</h3>
+    <p>INAV makes tuning multicopters easier with EZ-Tune, which is switched on with the preset.  If you want to tune yourself, switch it off<sup><a href="#q23">23</a></sup>.  According to INAV, a copter with a lot of thrust relative to its weight often needs less than the default for some values, because the controller corrects errors faster<sup><a href="#q23">23</a></sup>.  The controller values are scaled like those of Betaflight, but the mechanics behind them are different, and the controller can behave differently<sup><a href="#q24">24</a></sup>.</p>
+
+    <h2 id="k12">12. Checking whether it is right</h2>
+<!-- bild:start pid-filter-pruefen -->
+<!-- bild:ende pid-filter-pruefen -->
+    <p>A tune is only finished once it has been checked.  PX4 describes the goal in one sentence: the measured curve should follow the setpoint curve as closely as possible, that is respond quickly and not overshoot<sup><a href="#q4">4</a></sup>.  In acro mode a well-tuned copter holds its attitude for many seconds without you correcting<sup><a href="#q3">3</a></sup>.</p>
+    <ul>
+      <li><strong>Step response.</strong>  Give quick, short inputs and look at setpoint and actual value in the log<sup><a href="#q3">3</a></sup>.  For filter tuning, Betaflight names a recording at 2&nbsp;kilohertz<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Motor temperature.</strong>  If after landing you cannot hold the motor bell between your fingers for longer than a few seconds, it is too hot, and the setting is probably too sharp<sup><a href="#q13">13</a></sup>.</li>
+      <li><strong>Full throttle.</strong>  What is calm in the hover can oscillate at high throttle.  In this case PX4 readjusts the thrust curve from chapter&nbsp;5<sup><a href="#q3">3</a></sup>.</li>
+      <li><strong>Motor reserves.</strong>  If the motors run into their limit during a manoeuvre, the copter reacts unpredictably.  So it needs enough power and control reserve on all axes<sup><a href="#q21">21</a></sup>.</li>
+      <li><strong>With payload.</strong>  You have tuned the light copter.  A notch filter based on motor RPM follows a changed payload by itself, whereas a filter based on throttle position has to be set up again<sup><a href="#q12">12</a></sup>.</li>
+    </ul>
+    <p>If AutoTune reports an error, the cause is usually already in the message.  If the method does not manage to calm the copter between two tests, this is often due to wind or to poor starting values.  If determining P or D fails, ArduPilot names four common reasons: heavy gyro noise, flexibility of frame or mounts, a value for AUTOTUNE_AGGR that is too low or one for AUTOTUNE_MIN_D that is too high<sup><a href="#q6">6</a></sup>.  The first two lead back to the mechanics.</p>
+
+    <h2 id="k13">13. The procedure at a glance</h2>
+<!-- bild:start pid-filter-ablauf -->
+<!-- bild:ende pid-filter-ablauf -->
+    <p>The following list sums up the article.  At its core it follows the ArduPilot procedure.  In PX4, Betaflight and INAV the tools have different names, and not every step has a counterpart there.</p>
+    <ol>
+      <li><strong>Put the mechanics in order</strong> and make the copter light.</li>
+      <li><strong>Back up the settings.</strong></li>
+      <li><strong>Enter the thrust curve</strong> and the voltage limits.</li>
+      <li><strong>First flight</strong> in the simplest mode with an emergency switch.  If it oscillates, halve the controller values.</li>
+      <li><strong>Record a log</strong> and read off the motor frequency.</li>
+      <li><strong>Set the notch filter</strong> to the motor frequency, ideally via the rotational speed from the ESC.</li>
+      <li><strong>Raise the low-pass</strong> step by step until the noise increases, then go back one step.</li>
+  
+      <li><strong>Set P and D</strong> roughly by hand, bring I along.</li>
+      <li><strong>Fly the automatic tune</strong> if the software has one.</li>
+      <li><strong>Check:</strong> step response, motor temperature, full throttle, payload.</li>
+    </ol>
+    <p>If a step does not succeed, it is worth looking at the step before it.  A low-pass that cannot be raised may point to a missing notch filter or to the mechanics.  A P value that cannot be raised may point to too much delay in the filters.</p>
+    <p>Which components fit together is shown in the parts lists for a <a href="ratgeber-teileliste-10-zoll.html">10-inch build</a> and a <a href="ratgeber-teileliste-13-build-1.html">13-inch build</a>.  And if you get stuck with a tune, write to us via <a href="index.html#kontakt">the contact form</a>.</p>
+
+    <p class="muted klein abstand-gross">This guide does not replace an individual technical
+    inspection.  All information is provided without guarantee.  Where we calculated instead of measured, this
+    is stated explicitly.  All sources were retrieved and checked in December 2026 and January 2027.</p>
+
+    <p class="muted klein uebersetzung"><strong>About quotations:</strong> this page is a translation of the German original.  Quotations from English-language sources are given in the wording of the source.  Quotations from German-language sources are our translation; the linked sources are authoritative.</p>
+
+    <h2>Sources</h2>
+    <ol class="muted quellen">
+      <li id="q1">Betaflight, “4.3 Tuning Notes”.  Default values and presets as a starting point, backup before every preset, sliders for P and I, for D and for feedforward, quick method with both sliders, cleanliness of the build limits D, 2 kHz recording for filter tuning, narrow static notch for a strong fixed resonance:
+        <a href="https://betaflight.com/docs/wiki/tuning/4-3-Tuning-Notes" rel="noopener" target="_blank">betaflight.com, 4.3 Tuning Notes</a></li>
+      <li id="q2">ArduPilot, “Setting the Aircraft Up for Tuning”.  Three causes of a curved thrust curve, voltage limits 4.2 and 3.3 V per cell, MOT_THST_EXPO 0.55 / 0.65 / 0.75 for 5, 10 and 20 inches, gyro low-pass 80 / 40 / 20 Hz, rate filter as half of that, default values mostly safe for first hover flights:
+        <a href="https://ardupilot.org/copter/docs/setting-up-for-tuning.html" rel="noopener" target="_blank">ardupilot.org, Setting the Aircraft Up for Tuning</a></li>
+      <li id="q3">PX4, “Multicopter PID Tuning Guide (Manual/Advanced)”.  Default values low for safety reasons, steps of 20 to 30 % and finally 5 to 10 %, land before every change, fault patterns for P, I and D, hold test at 45 degrees, yaw without D, thrust curve THR_MDL_FAC:
+        <a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter" rel="noopener" target="_blank">docs.px4.io, PID Tuning Guide (Advanced)</a></li>
+      <li id="q4">PX4, “Multicopter PID Tuning Guide (Manual/Basic)”.  Autotune recommended for most users, controllers in layers, rate controller first and most important, the goal is a fast response without overshoot, effect of P, I and D, emergency switch:
+        <a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter_basic" rel="noopener" target="_blank">docs.px4.io, PID Tuning Guide (Basic)</a></li>
+      <li id="q5">PX4, “MC Filter Tuning &amp; Control Latency”.  Low-pass delay of around 8 / 3.8 / 1.9 ms at 30 / 60 / 120 Hz, even 1 ms is noticeable, a cautious controller tune first, do not filter away vibration, procedure in steps of 10 Hz, consequences of noise on the motors:
+        <a href="https://docs.px4.io/main/en/config_mc/filter_tuning" rel="noopener" target="_blank">docs.px4.io, Filter Tuning</a></li>
+      <li id="q6">ArduPilot, “AutoTune”.  Prerequisites and warning, disturbances, AUTOTUNE_AGGR 0.05 to 0.10, rate filter 10 Hz from 13 inches, tilt up to about 15 degrees with default values, reduction of the values found, by default 25 %, I equal to P and yaw I a tenth, error messages:
+        <a href="https://ardupilot.org/copter/docs/autotune.html" rel="noopener" target="_blank">ardupilot.org, AutoTune</a></li>
+      <li id="q7">ArduPilot, “Tuning Process Instructions”.  Seven steps from parameter preparation to stick feel, tuning in the most agile configuration with the lowest take-off weight and a full battery:
+        <a href="https://ardupilot.org/copter/docs/tuning-process-instructions.html" rel="noopener" target="_blank">ardupilot.org, Tuning Process Instructions</a></li>
+      <li id="q8">PX4, “Auto-tuning (Multicopter)”.  Pre-test with at most two oscillations up to about 20 degrees, duration around 40 seconds (19 to 68), hovering at 4 to 20 m, slow oscillations on large aircraft and their remedy:
+        <a href="https://docs.px4.io/main/en/config/autotune_mc" rel="noopener" target="_blank">docs.px4.io, Auto-tuning</a></li>
+      <li id="q9">K. J. Åström, R. M. Murray, “Feedback Systems”, chapter 10 “PID Control”.  D term as prediction, high gain of the D term with high-frequency measurement noise and the remedy by filtering, windup of the I term with a limited actuator:
+        <a href="https://www.cds.caltech.edu/~murray/books/AM08/pdf/am08-pid_04Mar10.pdf" rel="noopener" target="_blank">cds.caltech.edu (PDF)</a></li>
+      <li id="q10">Betaflight, “PID Tuning Tab”.  Meaning of the filter sliders, static notches not below 100 Hz, dynamic notches 1 to 2 with and 4 to 5 without the RPM filter, at least two simple low-pass filters for D, suppression of the I term during fast movements, voltage sag compensation, D amplifies noise by ten to a hundred times:
+        <a href="https://betaflight.com/docs/wiki/app/pid-tuning-tab" rel="noopener" target="_blank">betaflight.com, PID Tuning Tab</a></li>
+      <li id="q11">Betaflight, “PID Tuning Guide”.  Raise P until oscillation and take it back to about 70 %, D only as far as necessary, check motors after 10 to 30 seconds of flight, D as the only term that burns out motors, yaw with little D:
+        <a href="https://betaflight.com/docs/wiki/guides/current/PID-Tuning-Guide" rel="noopener" target="_blank">betaflight.com, PID Tuning Guide</a></li>
+      <li id="q12">ArduPilot, “Managing Gyro Noise with the Dynamic Harmonic Notch Filters”.  Almost all vibration comes from the motor rotation frequency, notch filters allow a higher low-pass and tighter tuning, ESC telemetry as the best frequency source, throttle position as second best, eight static notches against frame resonances:
+        <a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html" rel="noopener" target="_blank">ardupilot.org, Dynamic Harmonic Notch Filters</a></li>
+      <li id="q13">Oscar Liang, “How to Tune FPV Drone Filters &amp; PID with Blackbox”.  Order of RPM filter, dynamic notches, low-pass, excessive filtering can itself produce oscillations below 100 Hz, rule of thumb on motor temperature:
+        <a href="https://oscarliang.com/pid-filter-tuning-blackbox/" rel="noopener" target="_blank">oscarliang.com, PID and filter tuning</a></li>
+      <li id="q14">INAV, “PID tuning”.  Effect of P, I and D, throttle-dependent reduction of the controller values (TPA) with an example of 50 % from throttle position 1,500:
+        <a href="https://github.com/iNavFlight/inav/blob/master/docs/PID%20tuning.md" rel="noopener" target="_blank">github.com/iNavFlight, PID tuning</a></li>
+      <li id="q15">ArduPilot, “Initial Tuning Flight”.  First take-off as the most dangerous moment, Stabilize flight mode, motor stop switch, little wind and 15 to 25 °C, hovering at 1 m height with inputs of 5 degrees, halving the controller values on oscillation:
+        <a href="https://ardupilot.org/copter/docs/initial-tuning-flight.html" rel="noopener" target="_blank">ardupilot.org, Initial Tuning Flight</a></li>
+      <li id="q16">Betaflight, “DShot RPM Filtering”.  With the RPM filter, low-pass filters can be set higher, change filters only one at a time, hover after every change and check the motor temperature, resonances of frame or propeller remain a matter for the dynamic notch:
+        <a href="https://betaflight.com/docs/wiki/guides/current/DSHOT-RPM-Filtering" rel="noopener" target="_blank">betaflight.com, DShot RPM Filtering</a></li>
+      <li id="q17">ArduPilot, “Manual tuning of Roll and Pitch”.  Raise D in steps of 50 % until oscillation, lower in steps of 10 %, then reduce by a further 25 %, the same for P, set I equal to P:
+        <a href="https://ardupilot.org/copter/docs/ac_rollpitchtuning.html" rel="noopener" target="_blank">ardupilot.org, Manual tuning of Roll and Pitch</a></li>
+      <li id="q18">Betaflight, “Feed Forward 2.0”.  Feedforward follows stick speed and cannot trigger an oscillation, consequences of values that are too high, not well suited to smooth camera runs:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Feed-Forward-2-0" rel="noopener" target="_blank">betaflight.com, Feed Forward 2.0</a></li>
+      <li id="q19">ArduPilot, “Evaluating the aircraft tune”.  Check before AutoTune with inputs from 5 degrees up to full deflection and releasing the sticks, abort in case of clear overshoot:
+        <a href="https://ardupilot.org/copter/docs/evaluating-the-aircraft-tune.html" rel="noopener" target="_blank">ardupilot.org, Evaluating the aircraft tune</a></li>
+      <li id="q20">ArduPilot, “QuikTune”.  Script raises the values slowly until oscillation and then lowers them by 60 %, no twitching of the copter needed, does not find the maximum rotational accelerations:
+        <a href="https://ardupilot.org/copter/docs/quiktune.html" rel="noopener" target="_blank">ardupilot.org, QuikTune</a></li>
+      <li id="q21">Betaflight, “Freestyle Tuning Principles”.  If the motors run into their limit during a manoeuvre, the copter reacts unpredictably:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Freestyle-Tuning-Principles" rel="noopener" target="_blank">betaflight.com, Freestyle Tuning Principles</a></li>
+      <li id="q22">UAV Tech (Mark Spatz), “PID Tuning Principles (applied to quadcopters)”, written as of Betaflight 4.1.  Order of filters, ratio of P to D, common level, feedforward, yaw and I, advantages of the RPM filter, raising the low-pass sliders step by step, example 60 to 35 equals 1.71, motor saturation as the goal, validity for every flight software with a PID controller:
+        <a href="https://theuavtech.com/wp-content/uploads/2020/10/UAV-Tech-PID-Tuning-Principles.pdf" rel="noopener" target="_blank">theuavtech.com (PDF)</a></li>
+      <li id="q23">INAV, “Multirotor Setup Guide” (version 9.1).  Preset with EZ-Tune, presets do not always fit, copters with a lot of thrust often need lower values, Matrix filter on by default, RPM filter off by default, rather a few good filters, mechanics first:
+        <a href="https://inavflight.github.io/docs/getting-started/mr-gettingstarted/" rel="noopener" target="_blank">inavflight.github.io, Multirotor Setup Guide</a></li>
+      <li id="q24">INAV, “INAV PID Controller”.  Scaling as in Betaflight with different mechanics, damping of the I term during fast stick movements, limiting with saturated motors, Control Derivative as the counterpart to feedforward:
+        <a href="https://github.com/iNavFlight/inav/blob/master/docs/INAV%20PID%20Controller.md" rel="noopener" target="_blank">github.com/iNavFlight, INAV PID Controller</a></li>
+      <li id="q25">Betaflight, “2026.6 Release Notes”.  Experimental Autotune tab in expert mode, evaluation of a log with a frequency sweep, proposal for the sliders:
+        <a href="https://betaflight.com/docs/wiki/release/Betaflight-2026-6-Release-Notes" rel="noopener" target="_blank">betaflight.com, 2026.6 Release Notes</a></li>
+      <li id="q26">Betaflight, “2026.12 Release Notes”.  Autotune with three targets for the phase margin, confirmation before applying the values:
+        <a href="https://betaflight.com/docs/wiki/release/Betaflight-2026-12-Release-Notes" rel="noopener" target="_blank">betaflight.com, 2026.12 Release Notes</a></li>
+      <li id="q27">Betaflight, preset directory, “UAV Tech - 10" (1400-1700g | 31xx motors)” by Mark Spatz.  Master slider 80, feedforward 200, author by his own account contributes to Betaflight:
+        <a href="https://github.com/betaflight/firmware-presets/blob/master/presets/2026.12/tune/uav_tech/UAV_tech_10in.txt" rel="noopener" target="_blank">github.com/betaflight, UAV_tech_10in.txt</a></li>
+      <li id="q28">Betaflight, preset directory, “AOS UL10 tune by Chris Rosser”.  Build with six cells, P, I and D for roll 35, 63 and 30, master slider at its starting value for safety reasons, RPM filter mandatory:
+        <a href="https://github.com/betaflight/firmware-presets/blob/master/presets/2026.12/tune/aos_rc/aos_ul10_tune.txt" rel="noopener" target="_blank">github.com/betaflight, aos_ul10_tune.txt</a></li>
+      <li id="q29">Betaflight, overview “Tuning Notes”.  The most recent entry in the series is version 4.3:
+        <a href="https://betaflight.com/docs/category/tuning-notes" rel="noopener" target="_blank">betaflight.com, Tuning Notes</a></li>
+      <li id="q30">Betaflight, preset directory, default values of version 2026.12.  Sliders at 100, P, I and D for roll 45, 80 and 30:
+        <a href="https://github.com/betaflight/firmware-presets/blob/master/presets/2026.12/tune/defaults.txt" rel="noopener" target="_blank">github.com/betaflight, defaults.txt</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>31 December 2026</strong> · Published</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- partner:start -->
+    <h2>Partners &amp; recommendations</h2>
+    <p class="muted"><strong>Ad:</strong> equipment we use ourselves and can
+    recommend.  The following links are affiliate links; if you buy through them,
+    we receive a commission, and the price stays the same for you.  We only
+    recommend what convinces us technically.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D printing filament (PLA, PETG, TPU), filament dryers and accessories; we
+          print our prototypes and mounts with it.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">German FPV specialist retailer with fast shipping and support; batteries,
+          chargers (including ISDT) and FPV components that we use in our builds.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Manufacturer of FPV frames, motors and components; our partner for
+          X-class frames of the Toruk series for long-range builds.</div>
+          <div class="partner-coupon">Coupon code at checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="../assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store of the LiPo brand Ovonic; our partner for flight batteries for FPV
+          and long-range builds.  With 6S and 8S packs up to 8,000&nbsp;mAh, the ROAM
+          series covers exactly the classes we prefer, from 10 to 15 inches.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Read on</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-flight-controller.html">
+        <img src="../assets/ratgeber/en/flight-controller-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Flight controller: Eight thousand decisions per second</div>
+          <div class="rg-teaser">The flight controller is the only component on the copter that moves nothing and still
+          decides everything. What really happens on this board, which datasheet figure
+          counts and which one only looks good.</div>
+          <div class="rg-meta">Guide · Reading time approx. 25 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-autopilot.html">
+        <img src="../assets/ratgeber/en/autopilot-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Autopilot: Three gyros that distrust each other</div>
+          <div class="rg-teaser">An FPV board controls a rotation rate, and does so superbly. An autopilot does something
+          else: it claims to know where it is. What that takes, and how you can tell
+          that you need it.</div>
+          <div class="rg-meta">Guide · Reading time approx. 16 min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-vibrationen.html">
+        <img src="../assets/ratgeber/en/vibrationen-hook.jpg" alt=""
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Finding vibration: what the frequency reveals</div>
+          <div class="rg-teaser">A drone that vibrates usually tells you itself what is wrong with it. The answer is in
+          the log, you just have to be able to read it.</div>
+          <div class="rg-meta">Guide · Reading time approx. 19 min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="neuigkeiten.html">News</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
