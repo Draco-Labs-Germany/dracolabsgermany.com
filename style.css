@@ -599,3 +599,22 @@ main.legal .rg-karussell .artikel-bild figcaption { max-width: 22rem; }
 .pc-info details ul { padding-left: 20px; }
 .pc-korrektur { border-left: 3px solid var(--red); padding-left: 10px; }
 main.podcast h2 { margin-top: var(--a5); }
+
+/* ---- Baubericht als Bildstrecke (tools/baubericht_seite.py) -------------- */
+main.legal .bau-stand { display: flex; gap: 4px; margin: 0 0 var(--a4); padding: 0; list-style: none; }
+main.legal .bau-stand li { flex: 1; margin: 0; padding-top: 6px; border-top: 4px solid var(--line); color: var(--muted); font-size: var(--text-klein); }
+main.legal .bau-stand li.jetzt { border-color: var(--cyan); color: var(--ink); font-weight: 600; }
+/* Verzeichnis links wie im Ratgeber, die Bilder fuellen die ganze restliche Breite */
+.artikel-raster:has(> .bildstrecke) { grid-template-columns: 210px minmax(0, 1fr); gap: var(--a5); }
+@media (max-width: 1000px) { .artikel-raster:has(> .bildstrecke) { grid-template-columns: minmax(0, 1fr); } }
+main.legal .bildstrecke p { max-width: var(--lesebreite); margin: var(--a3) 0; }
+main.legal .bildstrecke p.klein { font-size: var(--text-klein); }
+.bildstrecke section { margin: var(--a7) 0; }
+main.legal .bildstrecke section h2 { margin: 0 0 var(--a3); padding: 0; border: 0; color: var(--ink); font-size: clamp(1.4rem, 1rem + 2vw, 2.2rem); }
+.bildstrecke figure { margin: var(--a4) 0 0; background: #fff; border-radius: var(--radius-gross); overflow: hidden; }
+.bildstrecke figure img, .bildstrecke figure video { display: block; width: 100%; height: auto; }
+.bildstrecke .paar { display: grid; gap: var(--a4); }
+.bildstrecke .paar b { display: block; margin-top: var(--a2); color: var(--muted); font-weight: 600; }
+.bildstrecke .teile { max-width: var(--lesebreite); margin-top: var(--a4); padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-gross); }
+main.legal .bildstrecke .teile ul { margin: var(--a2) 0 0; }
+@media (max-width: 760px) { .bildstrecke section { margin: var(--a6) 0; } }

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ein Copter entsteht, Teil 2: Probeaufbau | Draco Labs</title>
+<meta name="description" content="Baubericht zum Draco Labs Prototyp v0.8: Wie wir einen 13-Zoll-Copter aus gedruckten Teilen zur Probe aufbauen, bevor der Rahmen aus Kohlefaser gefräst wird.">
+<meta name="keywords" content="Baubericht Drohne, 13 Zoll Copter, Prototyp, Probeaufbau, PA12-CF, TPU Halter, T-Motor MN4012">
+<!-- ENTWURF: noindex bis zur Freigabe; keine Kachel, kein Eintrag in sitemap.xml -->
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-2.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ein Copter entsteht, Teil 2: Probeaufbau">
+<meta property="og:description" content="Der 13-Zoll-Copter steht zum ersten Mal komplett: gedruckter Rahmen, echte Elektronik und ein Fehler, den erst der Probeaufbau gezeigt hat.">
+<meta property="og:url" content="https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-2.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/baubericht/teil-2/2192.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ein Copter entsteht, Teil 2: Probeaufbau">
+<meta name="twitter:description" content="Der 13-Zoll-Copter steht zum ersten Mal komplett: gedruckter Rahmen, echte Elektronik und ein Fehler, den erst der Probeaufbau gezeigt hat.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/baubericht/teil-2/2192.jpg">
+
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ein Copter entsteht, Teil 2: Probeaufbau",
+  "description": "Baubericht zum Draco Labs Prototyp v0.8: Wie wir einen 13-Zoll-Copter aus gedruckten Teilen zur Probe aufbauen, bevor der Rahmen aus Kohlefaser gefräst wird.",
+  "image": "https://dracolabsgermany.com/assets/baubericht/teil-2/2192.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-2.html",
+  "inLanguage": "de-DE"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Neuigkeiten",
+      "item": "https://dracolabsgermany.com/neuigkeiten.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ein Copter entsteht, Teil 2: Probeaufbau",
+      "item": "https://dracolabsgermany.com/artikel-ein-copter-entsteht-teil-2.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="index.html">Start</a>
+      <a href="neuigkeiten.html">Neuigkeiten</a>
+      <a href="aktionen.html">Aktionen</a>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="index.html#ueber">Über uns</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="neuigkeiten.html">Neuigkeiten</a></li><li aria-current="page">Ein Copter entsteht, Teil 2: Probeaufbau</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Ein Copter entsteht, Teil 2: Probeaufbau</h1>
+    <p class="meta">Neuigkeiten · Baubericht · Draco Labs Prototyp v0.8 · Lesezeit ca. 8 Min · Stand: Januar 2027</p>
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#a1">Vier Arme, vier fertige Einheiten</a></li>
+        <li><a href="#a2">Die Elektronik liegt zwischen den Platten</a></li>
+        <li><a href="#a3">Alles wird nachgemessen</a></li>
+        <li><a href="#a4">Das GPS bekommt einen eigenen Akku</a></li>
+        <li><a href="#a5">Erst offen, dann geschlossen</a></li>
+        <li><a href="#a6">Von der Seite sieht man, wie eng es zugeht</a></li>
+        <li><a href="#a7">Auf diesen Pads landet der Copter</a></li>
+        <li><a href="#a8">Hier wird der Empfänger gequetscht</a></li>
+        <li><a href="#a9">Der Rahmen steht</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text bildstrecke">
+<ul class="bau-stand"><li>Entwurf</li><li class="jetzt" aria-current="step">Probeaufbau</li><li>Finaler Aufbau</li><li>Erstflug</li></ul>
+<p>Der Rahmen unseres 13-Zoll-Copters wird später aus Kohlefaser gefräst.  Fräsen kostet Zeit und Geld, und ein Fehler in der Zeichnung fällt oft erst beim Zusammenbau auf.  Deshalb bauen wir den Copter vorher mindestens einmal komplett aus gedruckten Teilen auf.  Der Vorgang wird wiederholt, bis die Qualitätskontrolle eine Freigabe erteilt.</p>
+<p>Die Platten und Halter bestehen hier aus PA12-CF, einem Kunststoff mit Kohlefaseranteil.  Motoren, Elektronik, Kabel und Schrauben sind bereits die echten Teile.  So sehen wir, ob alles seinen Platz findet und ob sich der Copter sinnvoll montieren lässt.</p>
+<p class="muted klein"><b>Transparenz:</b> Die mit (Anzeige) markierten Links sind Affiliate-Links zu unseren Partnern.  Kaufst du darüber, erhalten wir eine Provision, für dich ändert sich am Preis nichts.</p>
+
+<section><h2 id="a1">Vier Arme, vier fertige Einheiten</h2>
+<figure><img src="assets/baubericht/teil-2/2182.jpg" alt="Alle Teile der vier Arme ausgelegt: Schrauben, Motorhalter, Motoren mit Leitungen, Armrohre und Armklemmen" width="1600" height="1066" loading="lazy"></figure>
+<p>Jeder Arm entsteht als eigene Einheit, bevor er an den Rumpf kommt.  Auf dem Foto liegen die Teile für alle vier bereit: oben die Motorhalter, darunter die Motoren mit ihren Leitungen und die vier Armrohre.  Als Motoren verwenden wir den MN4012 von T-Motor in der Ausführung KV400. Er ist für große, langsam drehende Propeller gebaut und passt damit gut zu einem 13-Zoll-Copter, der lange in der Luft bleiben soll.  Rechts liegen die Hälften der Armklemmen, links die Schrauben und Muttern.</p>
+<figure><video src="assets/baubericht/teil-2/arm-montage.mp4" poster="assets/baubericht/teil-2/arm-montage.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus dem CAD-Modell: Motor, Halter, Armrohr und Armklemme fügen sich zu einem Arm zusammen"></video></figure>
+<p>Die Animation zeigt die Reihenfolge.  Zuerst wird der Motor von unten mit dem Halter verschraubt, dann schiebt sich der Halter auf das Rohr und wird mit zwei Querbolzen festgezogen.  Zum Schluss schließen sich die beiden Hälften der Armklemme um das innere Ende des Rohrs.  Mit dieser Art der Befestigung stellen wir sicher, dass wir keine Löcher in die Carbonrohre bohren müssen.  Jede Bohrung würde Fasern durchtrennen und das Rohr an dieser Stelle schwächen.</p>
+<figure><img src="assets/baubericht/teil-2/2192.jpg" alt="Vier fertig montierte Arme mit Motor, Halter, Rohr und Armklemme nebeneinander" width="1600" height="1066" loading="lazy"></figure>
+<p>So sehen die vier fertigen Arme aus.  Die drei Motorleitungen laufen durch das Rohr nach innen und sind dort geschützt.  Die Armklemme liegt später zwischen den beiden Rumpfplatten und wird mit vier Bolzen und Sicherungsmuttern verschraubt.  Der Vorteil dieser Bauweise zeigt sich nach einem Absturz: Bei einem beschädigten Arm lassen sich alle Bauteile einzeln tauschen, ohne den Rumpf zu zerlegen.</p>
+<div class="teile"><b>Teile in diesem Abschnitt</b><ul><li><a href="https://store.tmotor.com/product/mn4012-kv400-motor-navigator-type.html" rel="noopener" target="_blank">Motoren: T-Motor MN4012 KV400, bei T-Motor ansehen (externer Link)</a></li><li><a href="https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg?sca_ref=11859027.qxuEVmIDy7&amp;utm_source=sunluaffiliate&amp;utm_medium=sunluaffiliate&amp;utm_campaign=sunluaffiliate" rel="sponsored noopener" target="_blank">Filament der gedruckten Teile: SUNLU PA12-CF, bei SUNLU ansehen (Anzeige)</a></li></ul></div></section>
+
+<section><h2 id="a2">Die Elektronik liegt zwischen den Platten</h2>
+<figure><img src="assets/baubericht/teil-2/2188--90.jpg" alt="Untere Rumpfplatte von oben mit Motorregler in der Mitte, gelben TPU-Haltern und vier Leitungsbündeln zu den Motoren" width="1600" height="1066" loading="lazy"></figure>
+<p>Das Foto zeigt die untere Rumpfplatte ohne Deckel.  In der Mitte sitzt der Motorregler.  Er verteilt den Strom aus dem Akku auf die vier Motoren und stellt ein, wie schnell sich jeder einzelne dreht.  Die Flugsteuerung fehlt auf dem Foto noch, sie wird im nächsten Schritt direkt darüber montiert.  Wir verwenden die OddityRC H743. Ihr H7-Prozessor gehört zu den schnellsten, die es für Flugsteuerungen gibt, und lässt genug Reserve für GPS, Kompass und automatische Flugfunktionen.</p>
+<p>Die Steuerbefehle kommen über den Funkempfänger, einen JHEMCU RP4-TD.  Er arbeitet mit ELRS auf 2,4 GHz, einem Funksystem mit großer Reichweite und kurzer Verzögerung.  Der Empfänger hat zwei Antennen mit je einem eigenen Empfangsteil.  Ist eine Antenne gerade ungünstig ausgerichtet oder vom Rahmen verdeckt, empfängt die andere weiter.  Deshalb sitzen die beiden Antennen am Heck jeweils um 45 Grad geneigt und stehen damit im rechten Winkel zueinander.  So zeigt in keiner Fluglage das schwache Ende beider Antennen gleichzeitig zum Sender.  Damit die Winkel auch nach einer harten Landung stimmen, fertigen wir dafür eigene Halter aus weichem TPU.</p>
+<p>Die dicken Leitungen in Rot und Schwarz führen zum Akkuanschluss am Heck.  Nach außen gehen vier Leitungsbündel mit gelben Steckern, eines für jeden Motor.  Die gelben Halter sind aus TPU gedruckt, einem weichen, gummiartigen Kunststoff.  Er gibt bei einem Stoß nach und schützt so empfindliche Teile wie die Kamera vorne und die Antennen am Heck.  Beim Entwurf aller TPU-Teile, auch der Landepads, stand die Gewichtsreduktion im Vordergrund.  Die ersten Teile wogen mit voller Materialfüllung zusammen über 200 Gramm.</p>
+<figure><img src="assets/baubericht/teil-2/2207-90.jpg" alt="Seitenansicht des geschlossenen Rumpfs, Kamera links, zwei Videoantennen am Heck rechts" width="1600" height="1066" loading="lazy"></figure>
+<figure><img src="assets/baubericht/teil-2/2208-90.jpg" alt="Seitenansicht des Rumpfs von der anderen Seite, Videoantennen am Heck links, Kamera rechts" width="1600" height="1066" loading="lazy"></figure>
+<p>Die beiden Seitenansichten zeigen, wie die Elektronik später im geschlossenen Rumpf liegt, einmal von der einen und einmal von der anderen Seite.  Die Deckplatte schützt sie von oben, die Bodenplatte von unten, und an den Seiten bleibt es offen, damit Luft durchströmen kann.  Am Heck stehen die zwei schwarzen Antennen der Videoübertragung nach außen.  Dort haben sie Abstand zu Motorregler und Stromkabeln, die den Funk stören können.  Verbaut ist die TrueRC Matchstick Carbon in der 200 mm langen Ausführung.</p>
+<p>Die Videoeinheit steht im vorderen Teil des Rumpfs hochkant in ihrem TPU-Halter.  Läge sie flach, wären der USB-Anschluss und die Speicherkarte bei einem Rahmen dieser Größe nur schwer zu erreichen.  So kommt man von oben an die Speicherkarte und von unten an den USB-Anschluss, ohne den Rumpf zu öffnen.</p>
+<div class="teile"><b>Teile in diesem Abschnitt</b><ul><li><a href="https://www.fpv24.com/de/oddityrc/oddityrc-s-90-am32-90a-4in1-612s-esc?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Motorregler: OddityRC S90 AM32, 90 A, 4-in-1, bei FPV24 ansehen (Anzeige)</a></li><li><a href="https://www.fpv24.com/de/oddityrc/oddityrc-h743-fc-flight-controller?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Flugsteuerung: OddityRC H743 (H7-Prozessor), bei FPV24 ansehen (Anzeige)</a></li><li><a href="https://www.fpv24.com/de/radiomaster/radiomaster-rp4td-elrs-24ghz-nano-receiver?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Empfänger, vergleichbar mit unserem JHEMCU RP4-TD: RadioMaster RP4TD, bei FPV24 ansehen (Anzeige)</a></li><li><a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-fpv-lufteinheit-pro?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Kamera und Videosender: DJI O4 Air Unit Pro, bei FPV24 ansehen (Anzeige)</a></li><li><a href="https://www.fpv24.com/de/truerc/truerc-matchstick-carbon-edition-58ghz-fpv-antenne-sma-regular-lhcp?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Videoantenne: TrueRC Matchstick Carbon, SMA, LHCP, hier in der Ausführung mit 70 mm (verbaut sind 200 mm), bei FPV24 ansehen (Anzeige)</a></li></ul></div></section>
+
+<section><h2 id="a3">Alles wird nachgemessen</h2>
+<figure><img src="assets/baubericht/teil-2/2185-2186.jpg" alt="Zwei Nahaufnahmen: Ein Messschieber misst die überstehenden Schrauben am Motorregler" width="1600" height="1066" loading="lazy"></figure>
+<p>Bevor es weitergeht, messen wir nach.  Auf den beiden Fotos misst der Messschieber, wie weit die Schrauben am Motorregler nach oben herausstehen.  Auf dieselben Schrauben kommt später noch die Flugsteuerung, deshalb muss genug Gewinde übrig bleiben.</p>
+<p>Ist eine Schraube zu kurz, greift die Mutter nicht richtig und kann sich durch die Vibrationen im Flug lösen.  Ist sie zu lang, stößt sie an die Deckplatte oder kommt einem Kabel zu nahe.  Im Rechenmodell passt alles auf den Zehntelmillimeter, doch gedruckte Teile, Gummitüllen und Lötstellen bringen kleine Abweichungen mit.  Deshalb zählt am Ende, was der Messschieber zeigt.</p></section>
+
+<section><h2 id="a4">Das GPS bekommt einen eigenen Akku</h2>
+<figure><img src="assets/baubericht/teil-2/2194-90.jpg" alt="GPS-Empfänger im gelben TPU-Halter, daneben der GPS-Mate mit eigenem Akku" width="790" height="527" loading="lazy"></figure>
+<p>Links sitzt das GPS in seinem gelben Halter aus TPU.  Es bestimmt die Position des Copters und hat einen Kompass eingebaut, damit er auch weiß, in welche Richtung er zeigt.  Beides braucht er zum Beispiel, um von selbst zum Startpunkt zurückzufliegen.</p>
+<p>Rechts hängt der GPS-Mate von ViFly, ein kleines Modul mit eigenem Akku.  Nach dem Einschalten muss ein GPS erst genügend Satelliten finden, und das kann dauern.  Mit dem GPS-Mate läuft die Suche schon, bevor der große Akku angesteckt ist, und beim Akkuwechsel bleibt das GPS an.  Außerdem ist ein Summer eingebaut.  Er hilft beim Suchen, falls der Copter im hohen Gras landet und der Flugakku dabei abgefallen ist.</p>
+<p>Der GPS-Mate wird unterhalb des GPS-Empfängers fest in das TPU-Bauteil eingesteckt.  Ein Kabel mit Stecker verbindet ihn mit der Flugsteuerung, damit sich die Einheit einfach wieder ausbauen lässt.  Das GPS-Bauteil kann auch an der Front sitzen, anstelle eines möglichen zusätzlichen Kamerahalters.</p>
+<div class="teile"><b>Teile in diesem Abschnitt</b><ul><li><a href="https://www.fpv24.com/de/hglrc/hglrc-m100-pro-gps-qmc5883l-compass-fpv?aid=U-THvRXn" rel="sponsored noopener" target="_blank">GPS mit Kompass: HGLRC M100 Pro, bei FPV24 ansehen (Anzeige)</a></li></ul></div></section>
+
+<section><h2 id="a5">Erst offen, dann geschlossen</h2>
+<div class="paar"><div><figure><img src="assets/baubericht/teil-2/2193--90.jpg" alt="Offener Rumpf ohne Deckplatte, die Flugsteuerung sitzt über dem Motorregler" width="1600" height="1066" loading="lazy"></figure><b>Ohne Deckplatte: die Elektronik liegt frei</b></div><div><figure><img src="assets/baubericht/teil-2/2215-90.jpg" alt="Copter von oben mit Deckplatte und vier montierten Armen, Motorleitungen seitlich am Rumpf gesteckt" width="1600" height="1066" loading="lazy"></figure><b>Deckplatte und Arme montiert</b></div></div>
+<p>Oben liegt die Elektronik noch offen auf der unteren Platte.  Über dem Motorregler sitzt jetzt auch die Flugsteuerung.  Sie berechnet aus den Sensordaten, wie schnell sich jeder Motor drehen soll.  In diesem Zustand wird gelötet, verkabelt und geprüft, denn später kommt man nur noch schwer an die Bauteile heran.  Erst wenn alles funktioniert, kommt die Deckplatte darauf.</p>
+<p>Unten ist der Rumpf geschlossen.  Abstandshalter aus Aluminium halten die beiden Platten auf Abstand und machen den Rumpf zu einem steifen Kasten.  Die vier Arme sind zwischen den Platten geklemmt, und ihre Motorleitungen werden außen am Rumpf über die gelben Stecker verbunden.  Die vorderen Arme stehen weiter auseinander als die hinteren, damit die Propeller nicht im Bild der Kamera erscheinen.</p></section>
+
+<section><h2 id="a6">Von der Seite sieht man, wie eng es zugeht</h2>
+<figure><img src="assets/baubericht/teil-2/2197.jpg" alt="Seitenansicht des Rumpfs ohne Arme, zwischen den Platten liegen Videoeinheit, Flugsteuerung und Kondensatoren" width="1600" height="1066" loading="lazy"></figure>
+<p>Die Seitenansicht zeigt den Rumpf ohne Arme.  Links sitzt die Kamera in ihrer gelben Halterung, dahinter die Videoeinheit in einem Gitter, durch das Luft zum Kühlen strömt.  In der Mitte liegen Motorregler und Flugsteuerung übereinander, rechts daneben die Kondensatoren, die Spannungsspitzen abfangen.  Oben auf dem Heck sitzt das GPS, möglichst weit weg von den starken Strömen.</p>
+<p>In dieser Ansicht fällt auch am ehesten auf, ob ein Kabel eingeklemmt wird oder ein Bauteil an die Deckplatte stößt.</p></section>
+
+<section><h2 id="a7">Auf diesen Pads landet der Copter</h2>
+<figure><img src="assets/baubericht/teil-2/2211--90.jpg" alt="Unterseite des Rumpfs mit fünf gelben Landepads und der Naht der gedruckten Platte" width="1600" height="1066" loading="lazy"></figure>
+<p>Jetzt liegt der Copter auf dem Rücken, und man sieht die Bodenplatte.  Die gelben Blöcke sind die Landepads.  Auf ihnen steht der Copter, damit Schraubenköpfe, Kabel und Platte nicht den Boden berühren.  Vier Pads tragen den Rumpf, ein weiteres sitzt vorn unter der Nase und schützt den Bereich der Kamera.</p>
+<p>Auch die Pads sind aus weichem TPU gedruckt.  Von der Seite erkennt man ihre gezackten Wände, die beim Aufsetzen wie kleine Federn nachgeben.  So kommt ein harter Stoß nicht ungebremst im Rahmen an.  Die Pads stecken in Ausschnitten der Bodenplatte und lassen sich einzeln tauschen, wenn eines verschlissen ist.  Durch das gelb eingefasste Fenster dazwischen kommt man an den USB-Anschluss der Videoeinheit, ohne den Rumpf zu öffnen.</p>
+<p><b>Die Naht quer über die Platte gibt es nur beim Probeaufbau.</b>  Der Rahmen ist zu groß, um die Platten am Stück zu drucken.  Deshalb haben wir Boden- und Deckplatte für den Druck in zwei Hälften geteilt und mit einem aufgesetzten Verbinder verschraubt.  Beim fertigen Rahmen werden keine Carbonplatten zusammengeschraubt: Dort wird jede Platte aus einem Stück gefräst, ohne Naht und ohne Verbinder.</p></section>
+
+<section><h2 id="a8">Hier wird der Empfänger gequetscht</h2>
+<figure><img src="assets/baubericht/teil-2/2200.jpg" alt="Nahaufnahme am Heck, ein roter Kreis markiert den gequetschten Halter des Funkempfängers" width="1600" height="1066" loading="lazy"></figure>
+<p>Auch beim zweiten Probeaufbau passt nicht alles, und dieser Fehler ist uns direkt beim Zusammenbauen aufgefallen.  Im roten Kreis sitzt der Halter für den Funkempfänger, der die Steuerbefehle von der Fernsteuerung annimmt.  Unter der Deckplatte ist an dieser Stelle zu wenig Platz.  Sobald die Platte festgeschraubt ist, wird der Halter zusammengedrückt und verbiegt sich.</p>
+<p>So kann das nicht bleiben, denn ein Empfänger unter Druck kann Schaden nehmen, und ohne Empfänger lässt sich der Copter nicht mehr steuern.  Der Halter wird deshalb nachgearbeitet und danach noch einmal zur Probe eingebaut.  Genau dafür ist der Probeaufbau da: Ein gedrucktes Teil ist schnell geändert und neu gedruckt.</p></section>
+
+<section><h2 id="a9">Der Rahmen steht</h2>
+<figure><video src="assets/baubericht/teil-2/rahmen-montage.mp4" poster="assets/baubericht/teil-2/rahmen-montage.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation aus dem CAD-Modell: Bodenplatte, Abstandshalter, vier Arme und Deckplatte fügen sich zum Rahmen zusammen, danach dreht sich der Rahmen einmal um sich selbst"></video></figure>
+<p>Die Animation zeigt, wie sich der Rahmen zusammensetzt.  Auf die Bodenplatte kommen zuerst die Abstandshalter, dann schieben sich die vier fertigen Arme an ihren Platz.  Zum Schluss schließt die Deckplatte den Rumpf und wird von oben verschraubt.  Elektronik und TPU-Teile sind hier weggelassen, damit man den Aufbau besser erkennt.</p>
+<figure><img src="assets/baubericht/teil-2/2220-90.jpg" alt="Der fertige Probeaufbau von oben, Nase nach oben, ohne Akku und ohne Propeller" width="1600" height="1066" loading="lazy"></figure>
+<p><b>Gewicht: 2.030 Gramm.</b>  So viel wiegt der fertige Probeaufbau, hier von oben gesehen, ohne Akku und ohne Propeller.  Der Wert ist gewogen und gilt nur für den Aufbau aus gedruckten Teilen.  Mit Platten und Armen aus Kohlefaser wird sich das Gewicht noch ändern.</p>
+<p>Wichtiger als das Gewicht ist, was der Probeaufbau gezeigt hat: wo Kabel zu kurz sind, wo ein Schraubenkopf im Weg sitzt und welches Teil sich schlecht montieren lässt.  Diese Punkte fließen in die Zeichnung ein, bevor gefräst wird.  Was der Copter aus Kohlefaser wirklich wiegt, zeigt Teil 3.</p></section>
+
+    <p class="muted klein">Die Fotos sind freigestellt und mit KI-Unterstützung bearbeitet, erkennbar am Zeichen „AI MODIFIED“.  Die beiden Animationen stammen aus unserem CAD-Modell.</p>
+
+<!-- historie:start -->
+    <h2>Änderungshistorie</h2>
+    <ul class="muted historie">
+      <li><strong>01.01.2027</strong> · Erstveröffentlichung in der Rubrik Neuigkeiten</li>
+    </ul>
+<!-- historie:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="neuigkeiten.html">Neuigkeiten</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

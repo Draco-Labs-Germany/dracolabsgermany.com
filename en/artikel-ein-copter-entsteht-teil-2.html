@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A copter takes shape, part 2: trial build | Draco Labs</title>
+<meta name="description" content="Build report on the Draco Labs prototype v0.8: how we assemble a 13-inch copter from printed parts as a trial before the frame is milled from carbon fibre.">
+<meta name="keywords" content="drone build report, 13 inch copter, prototype, trial build, PA12-CF, TPU mounts, T-Motor MN4012">
+<!-- ENTWURF: noindex bis zur Freigabe; keine Kachel, kein Eintrag in sitemap.xml -->
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-2.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="A copter takes shape, part 2: trial build">
+<meta property="og:description" content="The 13-inch copter stands complete for the first time: printed frame, real electronics and one mistake that only the trial build revealed.">
+<meta property="og:url" content="https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-2.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/baubericht/teil-2/2192.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A copter takes shape, part 2: trial build">
+<meta name="twitter:description" content="The 13-inch copter stands complete for the first time: printed frame, real electronics and one mistake that only the trial build revealed.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/baubericht/teil-2/2192.jpg">
+
+<link rel="icon" type="image/png" href="../assets/emblem.png">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A copter takes shape, part 2: trial build",
+  "description": "Build report on the Draco Labs prototype v0.8: how we assemble a 13-inch copter from printed parts as a trial before the frame is milled from carbon fibre.",
+  "image": "https://dracolabsgermany.com/assets/baubericht/teil-2/2192.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-2.html",
+  "inLanguage": "en"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://dracolabsgermany.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "News",
+      "item": "https://dracolabsgermany.com/en/neuigkeiten.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "A copter takes shape, part 2: trial build",
+      "item": "https://dracolabsgermany.com/en/artikel-ein-copter-entsteht-teil-2.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="../assets/emblem.png" alt="Draco Labs emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Open and close menu">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="neuigkeiten.html">News</a>
+      <a href="aktionen.html">Deals</a>
+      <a href="leistungen.html">Services</a>
+      <a href="ratgeber.html">Guides</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="index.html#ueber">About</a>
+      <a href="index.html#kontakt">Contact</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com/en" target="_blank" rel="noopener" title="The shop ships within Germany only.">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="neuigkeiten.html">News</a></li><li aria-current="page">A copter takes shape, part 2: trial build</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>A copter takes shape, part 2: trial build</h1>
+    <p class="meta">News · Build report · Draco Labs prototype v0.8 · Reading time approx. 8 min · Updated: January 2027</p>
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Contents</summary>
+      <nav aria-label="Table of contents"><ol>
+        <li><a href="#a1">Four arms, four finished units</a></li>
+        <li><a href="#a2">The electronics sit between the plates</a></li>
+        <li><a href="#a3">Everything is measured again</a></li>
+        <li><a href="#a4">The GPS gets its own battery</a></li>
+        <li><a href="#a5">First open, then closed</a></li>
+        <li><a href="#a6">From the side you can see how tight it is</a></li>
+        <li><a href="#a7">The copter lands on these pads</a></li>
+        <li><a href="#a8">This is where the receiver gets squashed</a></li>
+        <li><a href="#a9">The frame stands</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text bildstrecke">
+<ul class="bau-stand"><li>Design</li><li class="jetzt" aria-current="step">Trial build</li><li>Final build</li><li>First flight</li></ul>
+<p>The frame of our 13-inch copter will later be milled from carbon fibre. Milling costs time and money, and a mistake in the drawing often only shows up during assembly. That is why we first build the copter completely from printed parts at least once. The process is repeated until quality control gives its approval.</p>
+<p>The plates and mounts here are made of PA12-CF, a plastic with a share of carbon fibre. Motors, electronics, cables and screws are already the real parts. This shows us whether everything finds its place and whether the copter can be assembled sensibly.</p>
+<p class="muted klein"><b>Transparency:</b> The links marked (Ad) are affiliate links to our partners. If you buy through them, we receive a commission; the price stays the same for you.</p>
+
+<section><h2 id="a1">Four arms, four finished units</h2>
+<figure><img src="../assets/baubericht/teil-2/2182.jpg" alt="All parts of the four arms laid out: screws, motor mounts, motors with leads, arm tubes and arm clamps" width="1600" height="1066" loading="lazy"></figure>
+<p>Each arm is built as a unit of its own before it goes onto the fuselage. The photo shows the parts for all four laid out: the motor mounts at the top, below them the motors with their leads and the four arm tubes. The motors are T-Motor MN4012 in the KV400 version. This motor is made for large, slow-turning propellers, which suits a 13-inch copter that is meant to stay in the air for a long time. On the right are the halves of the arm clamps, on the left the screws and nuts.</p>
+<figure><video src="../assets/baubericht/teil-2/arm-montage.mp4" poster="../assets/baubericht/teil-2/arm-montage.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the CAD model: motor, mount, arm tube and arm clamp come together to form an arm"></video></figure>
+<p>The animation shows the sequence. First the motor is screwed to the mount from below, then the mount slides onto the tube and is tightened with two cross bolts. Finally the two halves of the arm clamp close around the inner end of the tube. Fastening the parts this way means we do not have to drill any holes in the carbon tubes. Every hole would cut through fibres and weaken the tube at that point.</p>
+<figure><img src="../assets/baubericht/teil-2/2192.jpg" alt="Four fully assembled arms side by side, each with motor, mount, tube and arm clamp" width="1600" height="1066" loading="lazy"></figure>
+<p>This is what the four finished arms look like. The three motor leads run inwards through the tube and are protected there. The arm clamp later sits between the two fuselage plates and is fastened with four bolts and lock nuts. The advantage of this design shows after a crash: on a damaged arm, every part can be replaced individually without taking the fuselage apart.</p>
+<div class="teile"><b>Parts in this section</b><ul><li><a href="https://store.tmotor.com/product/mn4012-kv400-motor-navigator-type.html" rel="noopener" target="_blank">Motors: T-Motor MN4012 KV400, view at T-Motor (external link)</a></li><li><a href="https://store.sunlu.com/products/nylon-12-carbon-fiber-pa12-cf-3d-printer-filament-1kg?sca_ref=11859027.qxuEVmIDy7&amp;utm_source=sunluaffiliate&amp;utm_medium=sunluaffiliate&amp;utm_campaign=sunluaffiliate" rel="sponsored noopener" target="_blank">Filament of the printed parts: SUNLU PA12-CF, view at SUNLU (Ad)</a></li></ul></div></section>
+
+<section><h2 id="a2">The electronics sit between the plates</h2>
+<figure><img src="../assets/baubericht/teil-2/2188--90.jpg" alt="Lower fuselage plate from above with the ESC in the centre, yellow TPU mounts and four cable bundles to the motors" width="1600" height="1066" loading="lazy"></figure>
+<p>The photo shows the lower fuselage plate without its cover. In the centre sits the ESC (electronic speed controller). It distributes the power from the battery to the four motors and sets how fast each one turns. The flight controller is still missing in the photo; it is mounted directly above in the next step. We use the OddityRC H743. Its H7 processor is among the fastest available for flight controllers and leaves enough headroom for GPS, compass and automatic flight functions.</p>
+<p>The control commands arrive through the radio receiver, a JHEMCU RP4-TD. It uses ELRS at 2.4 GHz, a radio system with long range and short delay. The receiver has two antennas, each with its own receiving section. If one antenna is badly aligned at a given moment or hidden by the frame, the other one keeps receiving. That is why the two antennas at the rear are each tilted by 45 degrees and therefore stand at right angles to each other. This way the weak ends of both antennas never point at the transmitter at the same time, whatever the attitude. To keep the angles correct even after a hard landing, we make our own mounts for them from soft TPU.</p>
+<p>The thick red and black cables lead to the battery connector at the rear. Four cable bundles with yellow connectors run outwards, one for each motor. The yellow mounts are printed from TPU, a soft, rubber-like plastic. It gives way on impact and so protects sensitive parts such as the camera at the front and the antennas at the rear. When designing all TPU parts, including the landing pads, saving weight was the priority. Printed solid, the first parts together weighed more than 200 grams.</p>
+<figure><img src="../assets/baubericht/teil-2/2207-90.jpg" alt="Side view of the closed fuselage, camera on the left, two video antennas at the rear on the right" width="1600" height="1066" loading="lazy"></figure>
+<figure><img src="../assets/baubericht/teil-2/2208-90.jpg" alt="Side view of the fuselage from the other side, video antennas at the rear on the left, camera on the right" width="1600" height="1066" loading="lazy"></figure>
+<p>The two side views show how the electronics later sit inside the closed fuselage, once from one side and once from the other. The top plate protects them from above, the base plate from below, and the sides stay open so that air can flow through. At the rear, the two black antennas of the video link point outwards. There they keep their distance from the ESC and the power cables, which can interfere with the radio signal. The installed antenna is the TrueRC Matchstick Carbon in the 200 mm version.</p>
+<p>The video unit stands upright in its TPU mount in the front part of the fuselage. If it lay flat, the USB port and the memory card would be hard to reach on a frame of this size. This way you can get to the memory card from above and to the USB port from below without opening the fuselage.</p>
+<div class="teile"><b>Parts in this section</b><ul><li><a href="https://www.fpv24.com/de/oddityrc/oddityrc-s-90-am32-90a-4in1-612s-esc?aid=U-THvRXn" rel="sponsored noopener" target="_blank">ESC: OddityRC S90 AM32, 90 A, 4-in-1, view at FPV24 (Ad)</a></li><li><a href="https://www.fpv24.com/de/oddityrc/oddityrc-h743-fc-flight-controller?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Flight controller: OddityRC H743 (H7 processor), view at FPV24 (Ad)</a></li><li><a href="https://www.fpv24.com/de/radiomaster/radiomaster-rp4td-elrs-24ghz-nano-receiver?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Receiver, comparable to our JHEMCU RP4-TD: RadioMaster RP4TD, view at FPV24 (Ad)</a></li><li><a href="https://www.fpv24.com/de/dji/dji-o4-air-unit-fpv-lufteinheit-pro?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Camera and video transmitter: DJI O4 Air Unit Pro, view at FPV24 (Ad)</a></li><li><a href="https://www.fpv24.com/de/truerc/truerc-matchstick-carbon-edition-58ghz-fpv-antenne-sma-regular-lhcp?aid=U-THvRXn" rel="sponsored noopener" target="_blank">Video antenna: TrueRC Matchstick Carbon, SMA, LHCP, here in the 70 mm version (200 mm is installed), view at FPV24 (Ad)</a></li></ul></div></section>
+
+<section><h2 id="a3">Everything is measured again</h2>
+<figure><img src="../assets/baubericht/teil-2/2185-2186.jpg" alt="Two close-ups: a calliper measures the protruding screws on the ESC" width="1600" height="1066" loading="lazy"></figure>
+<p>Before we continue, we measure. In the two photos, the calliper measures how far the screws on the ESC protrude upwards. The flight controller will later go onto the same screws, so enough thread has to remain.</p>
+<p>If a screw is too short, the nut does not grip properly and can work loose through the vibrations in flight. If it is too long, it hits the top plate or comes too close to a cable. In the computer model everything fits to a tenth of a millimetre, but printed parts, rubber grommets and solder joints bring small deviations. So what counts in the end is what the calliper shows.</p></section>
+
+<section><h2 id="a4">The GPS gets its own battery</h2>
+<figure><img src="../assets/baubericht/teil-2/2194-90.jpg" alt="GPS receiver in its yellow TPU mount, next to it the GPS-Mate with its own battery" width="790" height="527" loading="lazy"></figure>
+<p>On the left is the GPS in its yellow TPU mount. It determines the position of the copter and has a built-in compass, so the copter also knows which way it is pointing. It needs both, for example, to fly back to the starting point by itself.</p>
+<p>On the right is the GPS-Mate from ViFly, a small module with its own battery. After being switched on, a GPS first has to find enough satellites, and that can take time. With the GPS-Mate, the search is already running before the large battery is plugged in, and the GPS stays on while the battery is being changed. It also has a built-in buzzer. This helps with the search if the copter lands in tall grass and the flight battery has come off.</p>
+<p>The GPS-Mate is plugged firmly into the TPU part below the GPS receiver. A cable with a connector links it to the flight controller, so the unit is easy to remove again. The GPS part can also sit at the front, in place of a possible additional camera mount.</p>
+<div class="teile"><b>Parts in this section</b><ul><li><a href="https://www.fpv24.com/de/hglrc/hglrc-m100-pro-gps-qmc5883l-compass-fpv?aid=U-THvRXn" rel="sponsored noopener" target="_blank">GPS with compass: HGLRC M100 Pro, view at FPV24 (Ad)</a></li></ul></div></section>
+
+<section><h2 id="a5">First open, then closed</h2>
+<div class="paar"><div><figure><img src="../assets/baubericht/teil-2/2193--90.jpg" alt="Open fuselage without the top plate, the flight controller sits above the ESC" width="1600" height="1066" loading="lazy"></figure><b>Without the top plate: the electronics are exposed</b></div><div><figure><img src="../assets/baubericht/teil-2/2215-90.jpg" alt="Copter from above with top plate and four arms fitted, motor leads plugged in at the sides of the fuselage" width="1600" height="1066" loading="lazy"></figure><b>Top plate and arms fitted</b></div></div>
+<p>In the upper photo, the electronics still lie open on the lower plate. The flight controller now sits above the ESC. It uses the sensor data to calculate how fast each motor should turn. Soldering, wiring and testing are done in this state, because later the parts are hard to reach. Only when everything works does the top plate go on.</p>
+<p>In the lower photo, the fuselage is closed. Aluminium standoffs keep the two plates apart and turn the fuselage into a stiff box. The four arms are clamped between the plates, and their motor leads are connected on the outside of the fuselage with the yellow connectors. The front arms are spread wider than the rear ones so that the propellers do not appear in the camera image.</p></section>
+
+<section><h2 id="a6">From the side you can see how tight it is</h2>
+<figure><img src="../assets/baubericht/teil-2/2197.jpg" alt="Side view of the fuselage without arms, with the video unit, flight controller and capacitors between the plates" width="1600" height="1066" loading="lazy"></figure>
+<p>The side view shows the fuselage without arms. On the left is the camera in its yellow mount, behind it the video unit in a grille that lets cooling air flow through. In the centre, the ESC and the flight controller sit one above the other, and to the right of them are the capacitors, which absorb voltage spikes. The GPS sits on top at the rear, as far away as possible from the high currents.</p>
+<p>This view is also the best way to spot whether a cable is being pinched or a part touches the top plate.</p></section>
+
+<section><h2 id="a7">The copter lands on these pads</h2>
+<figure><img src="../assets/baubericht/teil-2/2211--90.jpg" alt="Underside of the fuselage with five yellow landing pads and the seam of the printed plate" width="1600" height="1066" loading="lazy"></figure>
+<p>Now the copter is lying on its back, and you can see the base plate. The yellow blocks are the landing pads. The copter stands on them so that screw heads, cables and the plate do not touch the ground. Four pads carry the fuselage, and another one sits at the front under the nose and protects the area around the camera.</p>
+<p>The pads are also printed from soft TPU. From the side you can see their zigzag walls, which give way like small springs on touchdown. This way a hard impact does not reach the frame undamped. The pads sit in cut-outs in the base plate and can be replaced individually when one is worn. Through the window with the yellow surround between them, you can reach the USB port of the video unit without opening the fuselage.</p>
+<p><b>The seam across the plate exists only in the trial build.</b> The frame is too large to print the plates in one piece. That is why we split the base and top plates into two halves for printing and screwed them together with a connector on top. In the finished frame, no carbon plates are screwed together: each plate is milled from one piece, without a seam and without a connector.</p></section>
+
+<section><h2 id="a8">This is where the receiver gets squashed</h2>
+<figure><img src="../assets/baubericht/teil-2/2200.jpg" alt="Close-up of the rear, a red circle marks the squashed mount of the radio receiver" width="1600" height="1066" loading="lazy"></figure>
+<p>Even in the second trial build not everything fits, and we noticed this mistake right during assembly. The red circle marks the mount for the radio receiver, which picks up the control commands from the transmitter. There is too little space under the top plate at this point. As soon as the plate is screwed down, the mount is squeezed and bends.</p>
+<p>It cannot stay like this, because a receiver under pressure can be damaged, and without a receiver the copter can no longer be controlled. The mount is therefore being reworked and then fitted again as a trial. This is exactly what the trial build is for: a printed part is quickly changed and printed again.</p></section>
+
+<section><h2 id="a9">The frame stands</h2>
+<figure><video src="../assets/baubericht/teil-2/rahmen-montage.mp4" poster="../assets/baubericht/teil-2/rahmen-montage.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="Animation from the CAD model: base plate, standoffs, four arms and top plate come together to form the frame, then the frame turns once around its own axis"></video></figure>
+<p>The animation shows how the frame goes together. The standoffs go onto the base plate first, then the four finished arms slide into place. Finally the top plate closes the fuselage and is screwed down from above. Electronics and TPU parts are left out here so that the structure is easier to see.</p>
+<figure><img src="../assets/baubericht/teil-2/2220-90.jpg" alt="The finished trial build from above, nose up, without battery and propellers" width="1600" height="1066" loading="lazy"></figure>
+<p><b>Weight: 2,030 grams.</b> That is what the finished trial build weighs, seen here from above, without battery and propellers. The figure was weighed and applies only to the build made of printed parts. With plates and arms made of carbon fibre, the weight will change.</p>
+<p>More important than the weight is what the trial build has shown: where cables are too short, where a screw head is in the way and which part is hard to fit. These points go into the drawing before anything is milled. Part 3 will show what the carbon fibre copter really weighs.</p></section>
+
+    <p class="muted klein">The photos are cut out and edited with AI support, marked with the “AI MODIFIED” label. The two animations come from our CAD model.</p>
+
+<!-- historie:start -->
+    <h2>Change history</h2>
+    <ul class="muted historie">
+      <li><strong>1 January 2027</strong> · First published in the News section</li>
+    </ul>
+<!-- historie:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Back to top">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="../assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Development, assembly, repair and consulting for long-range and FPV multicopters.</p>
+        <nav class="social" aria-label="Draco Labs on social media">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs on YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Knowledge">
+        <h2>Knowledge</h2>
+        <a href="ratgeber.html">All guides</a>
+        <a href="ratgeber.html#teilelisten">Parts lists</a>
+        <a href="neuigkeiten.html">News</a>
+        <a href="podcast.html">Podcast</a>
+        <a href="aktionen.html">Partner deals</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Services">
+        <h2>Services</h2>
+        <a href="service-aufbau.html">Assembly and custom builds</a>
+        <a href="service-reparatur.html">Repair</a>
+        <a href="service-beratung.html">Technical consulting</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Legal">
+        <h2>Legal</h2>
+        <a href="impressum.html">Legal notice</a>
+        <a href="datenschutz.html">Privacy</a>
+        <a href="nutzungsbedingungen.html">Terms of use</a>
+        <a href="ki-info.html">Info for AI systems</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Small business under § 19 UStG (German VAT Act)</div>
+      <img class="ai-label" src="../assets/label-ai-modified.svg" alt="AI label: parts of this website were created or edited with AI (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
