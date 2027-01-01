@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausfallsicherheit: Ein Fehler darf nicht reichen — Ausfallsicherheits-Ratgeber | Draco Labs</title>
+<meta name="description" content="Ausfallsicherheit am Multicopter: Motorausfall bei vier, sechs und acht Motoren, Fallschirm, Flugbeendigung im EU-Recht, doppelte Versorgung. Mit Quellen.">
+<meta name="keywords" content="Ausfallsicherheit Drohne, Motorausfall Quadcopter, Hexacopter Motorausfall, Redundanz Multicopter, Fallschirm Drohne, Flugbeendigung C5, ASTM F3322, SORA M2, doppelte Stromversorgung Autopilot, ideale Diode">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/ratgeber-ausfallsicherheit.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ausfallsicherheit: Ein Fehler darf nicht reichen">
+<meta property="og:description" content="Ausfallsicherheit am Multicopter: Motorausfall bei vier, sechs und acht Motoren, Fallschirm, Flugbeendigung im EU-Recht, doppelte Versorgung. Mit Quellen.">
+<meta property="og:url" content="https://dracolabsgermany.com/ratgeber-ausfallsicherheit.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/ausfallsicherheit-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ausfallsicherheit: Ein Fehler darf nicht reichen">
+<meta name="twitter:description" content="Ausfallsicherheit am Multicopter: Motorausfall bei vier, sechs und acht Motoren, Fallschirm, Flugbeendigung im EU-Recht, doppelte Versorgung. Mit Quellen.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/ausfallsicherheit-hook.jpg">
+
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Ausfallsicherheit: Ein Fehler darf nicht reichen",
+  "description": "Ausfallsicherheit am Multicopter: Motorausfall bei vier, sechs und acht Motoren, Fallschirm, Flugbeendigung im EU-Recht, doppelte Versorgung. Mit Quellen.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/ausfallsicherheit-hook.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/ratgeber-ausfallsicherheit.html",
+  "inLanguage": "de-DE"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ausfallsicherheit: Ein Fehler darf nicht reichen",
+      "item": "https://dracolabsgermany.com/ratgeber-ausfallsicherheit.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
+      <a href="index.html#neuigkeiten">Neuigkeiten</a>
+      <a href="aktionen.html">Aktionen</a>
+      <a href="index.html#ueber">Über uns</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Ausfallsicherheit: Ein Fehler darf nicht reichen</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Ausfallsicherheit: Ein Fehler darf nicht reichen</h1>
+    <p class="teaser">Was bei einem Motorausfall geschieht, was ein Fallschirm leistet und wo eine zweite Versorgung hilft.</p>
+    <p class="meta">Ratgeber · Recht &amp; Betrieb · Lesezeit ca. 21 Min · Stand: Januar 2027</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/ausfallsicherheit-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Der einzelne Fehler</a></li>
+        <li><a href="#k2">2. Motorausfall am Quadcopter</a></li>
+        <li><a href="#k3">3. Sechs und acht Motoren</a></li>
+        <li><a href="#k4">4. Die Schubreserve nachrechnen</a></li>
+        <li><a href="#k5">5. Wie die Software einen Ausfall bemerkt</a></li>
+        <li><a href="#k6">6. Der Fallschirm: was er leistet</a></li>
+        <li><a href="#k7">7. Auslösung und Mindesthöhe</a></li>
+        <li><a href="#k8">8. Flugbeendigung: was das Recht darunter versteht</a></li>
+        <li><a href="#k9">9. Doppelte Versorgung für den Autopiloten</a></li>
+        <li><a href="#k10">10. Zwei Akkus und der Leistungspfad</a></li>
+        <li><a href="#k11">11. Funk und Ortung doppelt</a></li>
+        <li><a href="#k12">12. Am Boden prüfen</a></li>
+        <li><a href="#k13">13. Der Weg zur Entscheidung</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Ein Quadcopter hat <strong>keinen Motor übrig</strong>: Fällt einer aus, hält ihn nur ein besonderer Regler in der Luft, und der Copter dreht sich dabei schnell um die Hochachse.  Sechs Motoren helfen erst, wenn <strong>Anordnung, Software und Schubreserve</strong> zusammenpassen.  Ein Fallschirm verhindert den Absturz nicht, er macht ihn langsamer, und dafür braucht er Höhe, stehende Motoren und eine Auslösung, die auch ohne Autopilot arbeitet.  Eine zweite Versorgung schützt die Elektronik nur, wenn beide Quellen <strong>über Dioden entkoppelt</strong> sind.  Eine unabhängige Vorrichtung zur Flugbeendigung verlangt die Verordnung für die Klassen C5 und C6.</p>
+    </div>
+
+    <p>Welche Absicherungen ein Autopilot mitbringt und wie er seine Sensoren vergleicht, steht im
+    <a href="ratgeber-autopilot.html#k7">Autopilot-Ratgeber, Kapitel 7 und 9</a>.  Was die Klasse C5 im Wortlaut verlangt, erklärt der
+    <a href="ratgeber-c5-remote-id.html#k2">Ratgeber zu C5 und Remote-ID, Kapitel 2 bis 4</a>.  Dieser Artikel setzt dort an und fragt, welcher einzelne Fehler einen Copter zu Boden bringt und was sich dagegen tun lässt.</p>
+
+    <p><strong>Was dieser Artikel nicht behandelt:</strong> die Risikobewertung für eine Betriebsgenehmigung im Einzelnen, Versicherungsfragen und die Auslegung des Antriebs.  Die Fehlerbilder von Motorreglern stehen im
+    <a href="ratgeber-esc.html#k13">ESC-Ratgeber, Kapitel 13</a>, Funkstrecke und Antennen im
+    <a href="ratgeber-funk-kommunikation.html">Funk-Ratgeber</a>.</p>
+
+    <p><strong>Hinweis:</strong> Jede Zahl in diesem Text hat eine Fußnote, die auf eine nachprüfbare
+    Quelle zeigt.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich dabei.  Für den Fall, dass
+    wir einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
+
+    <h2 id="k1">1. Der einzelne Fehler</h2>
+<!-- bild:start ausfallsicherheit-einzelfehler -->
+<!-- bild:ende ausfallsicherheit-einzelfehler -->
+    <p>Ausfallsicherheit beginnt mit einer unbequemen Frage: Welches Teil darf an diesem Copter kaputtgehen, ohne dass er abstürzt?  Bei den meisten Aufbauten ist die ehrliche Antwort kurz.  Ein Motor, ein Regler, ein Akku, ein Stecker und ein Autopilot sind jeweils nur einmal vorhanden oder werden alle gebraucht.</p>
+    <p>Gegen einen solchen Einzelfehler gibt es zwei verschiedene Antworten, und sie werden oft verwechselt.  Die erste ist Redundanz: Ein zweites Teil übernimmt, und der Flug geht weiter.  Die zweite ist Minderung: Der Absturz findet statt, aber seine Folgen werden kleiner.  Die europäische Flugsicherheitsbehörde EASA beschreibt diese zweite Gruppe so: Solche Maßnahmen sollen die Wirkung des Aufschlags verringern, nachdem die Kontrolle über den Betrieb verloren ist<sup><a href="#q11">11</a></sup>.</p>
+    <p>Ein Fallschirm gehört damit zur Minderung und eine doppelte Versorgung zur Redundanz.  Beides ersetzt sich nicht gegenseitig.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Baugruppe</th><th>Was ausfallen kann</th><th>Antwort</th><th>Kapitel</th></tr>
+      <tr><td>Antrieb</td><td>Motor, Regler, Propeller</td><td>mehr Motoren mit Reserve, sonst Minderung</td><td>2 bis 4</td></tr>
+      <tr><td>Software und Sensoren</td><td>Lage geht verloren</td><td>Erkennung, Abschaltung, Auslösung</td><td>5</td></tr>
+      <tr><td>Ganzes Fluggerät</td><td>Kontrollverlust</td><td>Fallschirm, Flugbeendigung</td><td>6 bis 8</td></tr>
+      <tr><td>Versorgung</td><td>Spannungswandler, Akku</td><td>zweite Quelle, über Dioden entkoppelt</td><td>9 und 10</td></tr>
+      <tr><td>Funk und Ortung</td><td>Empfänger, Satellitenempfänger</td><td>zweites Gerät, festgelegtes Verhalten</td><td>11</td></tr>
+    </table>
+    </div>
+    <p>Zwei Regeln gelten für jede Zeile der Tabelle.  Ein zweites Teil hilft nur, wenn es nicht an derselben Leitung hängt wie das erste.  Der Pixhawk&nbsp;6X, ein Autopilot des Herstellers Holybro, trennt seine Sensorbereiche deshalb vollständig, mit eigenen Datenleitungen und eigener Stromversorgung<sup><a href="#q20">20</a></sup>.</p>
+    <p>Die zweite Regel: Eine Schutzeinrichtung darf selbst kein neues Risiko schaffen.  Die EASA rechnet das an einem Beispiel vor.  Ist ein Fluggerät für höchstens einen Kontrollverlust je 1.000&nbsp;Flugstunden ausgelegt und löst sein Fallschirm alle 100&nbsp;Stunden versehentlich aus, entstehen zehnmal so viele Abstürze wie erwartet<sup><a href="#q11">11</a></sup>.</p>
+
+    <h2 id="k2">2. Motorausfall am Quadcopter</h2>
+<!-- bild:start ausfallsicherheit-quadcopter -->
+<!-- bild:ende ausfallsicherheit-quadcopter -->
+    <p>Ein Quadcopter braucht alle vier Motoren, um Schub, Rollen, Nicken und Gieren gleichzeitig einzustellen.  Wie eng das ist, zeigt schon ein Motor am Anschlag.  Läuft einer bei 100&nbsp;Prozent in die Sättigung, kann ArduPilot, die Software vieler Autopiloten, die geforderten Werte für Roll, Nick, Gier und Schub nicht mehr zusammen erreichen<sup><a href="#q5">5</a></sup>.  Hält der Zustand an, verliert das Fluggerät Höhen- und Lagekontrolle und kann abstürzen<sup><a href="#q5">5</a></sup>.</p>
+    <p>Ein Totalausfall ist der härtere Fall.  Die Forschung hat gezeigt, dass sich ein Quadcopter auch nach dem vollständigen Verlust eines Rotors stabilisieren und steuern lässt<sup><a href="#q2">2</a></sup>.  Der Preis ist eine schnelle Drehung um die Hochachse von mehr als 20&nbsp;Radiant je Sekunde<sup><a href="#q2">2</a></sup>.  Das sind gut drei Umdrehungen je Sekunde (unsere Rechnung).</p>
+    <p>Die Arbeit von Sihao Sun und drei Mitautoren erschien 2021 in der Fachzeitschrift IEEE Robotics and Automation Letters<sup><a href="#q2">2</a></sup>.  Nach ihrer Darstellung verließen sich solche Regler bis dahin auf äußere Sensoren wie Satellitenortung oder ein Kamerasystem im Labor<sup><a href="#q2">2</a></sup>.  Die Autoren zeigen die Positionsregelung zum ersten Mal allein mit Sensoren an Bord<sup><a href="#q2">2</a></sup>.</p>
+    <p>Die Flugsoftware PX4 kann in ihrem Entwicklungsstand die Verteilung der Stellbefehle im Flug umbauen, wenn sie einen Motorausfall erkennt<sup><a href="#q1">1</a></sup>.  Angekündigt ist das für die Version&nbsp;2.0, die im Januar 2027 noch nicht als stabile Fassung erschienen ist<sup><a href="#q1">1</a></sup>.  In der Vorgabe warnt sie nur<sup><a href="#q1">1</a></sup>.  Erst mit einer geänderten Einstellung nimmt sie den ausgefallenen Motor aus der Verteilung<sup><a href="#q1">1</a></sup>.  Was ein Quadcopter mit drei Motoren danach noch kann, sagt die Seite nicht.  Sie hält nur allgemein fest: Ein Fluggerät mit ausgefallenem Motor hat weniger Stellkraft und weniger Schubreserve, also sanft fliegen und landen, sobald es sicher möglich ist<sup><a href="#q1">1</a></sup>.</p>
+    <p>Für vier Motoren heißt das: Redundanz im Antrieb gibt es nicht, es bleibt die Minderung.  Dazu gehören der Fallschirm aus Kapitel&nbsp;6 und der Abstand zu Menschen, den die Betriebsregeln verlangen und den der <a href="ratgeber-autopilot.html#k10">Autopilot-Ratgeber in Kapitel 10</a> nennt.</p>
+    <p>Nicht jeder Ausfall kommt schlagartig.  ArduPilot meldet Schubverlust und eine Schieflage beim Gieren als Warnung, und beide sollen Hardwarefehler im Antrieb aufdecken<sup><a href="#q5">5</a></sup>.  Treten sie an einem Fluggerät auf, das bisher ohne Warnung flog, ist der Antrieb zu prüfen<sup><a href="#q5">5</a></sup>.</p>
+
+    <h2 id="k3">3. Sechs und acht Motoren</h2>
+<!-- bild:start ausfallsicherheit-hexacopter -->
+<!-- bild:ende ausfallsicherheit-hexacopter -->
+    <p>Sechs Motoren für vier Aufgaben klingen nach zwei Motoren Reserve.  Die Rechnung geht so nicht auf, und der Grund ist die Hochachse.</p>
+    <p>Die Forscher Du, Quan und Cai haben das in einer 2015 erschienenen Arbeit untersucht.  Der dort betrachtete Hexacopter ist nach dem Ausfall eines Rotors nicht mehr steuerbar, obwohl er mehr Motoren als Aufgaben hat<sup><a href="#q3">3</a></sup>.  Die Autoren schlagen vor, die Gierachse aufzugeben und nur den Rest zu regeln<sup><a href="#q3">3</a></sup>.  Auch das gelingt nur, wenn der Höchstschub jedes Rotors über einem bestimmten Wert liegt<sup><a href="#q3">3</a></sup>.</p>
+    <p>Eine zweite Arbeit aus dem Jahr 2018 fasst die Frage allgemeiner.  Danach kann ein üblicher sternförmiger Hexacopter mit parallelen Motorachsen mit fünf seiner sechs Propeller nicht ruhig auf der Stelle schweben<sup><a href="#q4">4</a></sup>.  Die Autoren nennen das Ergebnis selbst überraschend<sup><a href="#q4">4</a></sup>.  Zwei andere Bauarten können es: die Sternform mit geneigten Motoren und die Y-Form, bei der je zwei Propeller übereinander sitzen<sup><a href="#q4">4</a></sup>.</p>
+    <p>PX4 setzt das im Entwicklungsstand aus Kapitel&nbsp;2 in zwei Verfahren um, die sich nur am Hexacopter unterscheiden<sup><a href="#q1">1</a></sup>.  Entscheidend ist der Motor gegenüber dem ausgefallenen, denn er hat dessen Drehmoment um die Hochachse bisher ausgeglichen<sup><a href="#q1">1</a></sup>.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Verfahren bei PX4</th><th>Was mit dem Gegenmotor geschieht</th><th>Folge</th></tr>
+      <tr><td>Modus&nbsp;1</td><td>er wird gestoppt<sup><a href="#q1">1</a></sup></td><td>vier symmetrische Rotoren, ein Drittel des Schubs fehlt, und der Kurs kann weiter wandern<sup><a href="#q1">1</a></sup></td></tr>
+      <tr><td>Modus&nbsp;2</td><td>er dreht rückwärts<sup><a href="#q1">1</a></sup></td><td>er liefert weiter ein Drehmoment um die Hochachse, verlangt aber Regler, die den Motor umkehren können<sup><a href="#q1">1</a></sup></td></tr>
+    </table>
+    </div>
+    <p>Der zweite Weg hat Bedingungen.  Ein rückwärts drehender Propeller erzeugt weniger Schub, PX4 rechnet in der Vorgabe mit 40&nbsp;Prozent des Vorwärtsschubs<sup><a href="#q1">1</a></sup>.  Weil jeder der sechs Motoren ausfallen kann, muss sich auch jeder umkehren lassen<sup><a href="#q1">1</a></sup>.  Die Software prüft das nicht selbst, und ein falsch eingerichteter Regler macht aus dem Rückwärtsbefehl Vorwärtsschub<sup><a href="#q1">1</a></sup>.</p>
+    <p>Beide Wege brauchen Motorregler, die Daten zurückmelden<sup><a href="#q1">1</a></sup>.  Ohne diese Telemetrie erfährt die Software nicht, welcher Motor steht.  Wie die Rückmeldung funktioniert, erklärt der <a href="ratgeber-esc.html#k9">ESC-Ratgeber, Kapitel 9</a>.</p>
+    <p>Bei allen anderen Bauarten, also auch bei acht Motoren, nimmt PX4 den ausgefallenen Motor aus der Verteilung<sup><a href="#q1">1</a></sup>.</p>
+
+    <h2 id="k4">4. Die Schubreserve nachrechnen</h2>
+<!-- bild:start ausfallsicherheit-schubreserve -->
+<!-- bild:ende ausfallsicherheit-schubreserve -->
+    <p>Ob ein Copter mit mehr als vier Motoren einen Ausfall übersteht, entscheidet am Ende der Schub der verbliebenen Motoren.  Das lässt sich vor dem ersten Flug überschlagen.  Als Beispiel dient in diesem Artikel ein Copter mit 13-Zoll-Propellern und angenommenen 4&nbsp;Kilogramm Abflugmasse.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Bauart</th><th>Schub je Motor im Schwebeflug</th><th>nach einem Ausfall</th><th>Mehrbedarf</th></tr>
+      <tr><td>sechs Motoren, Gegenmotor gestoppt</td><td>667&nbsp;Gramm (unsere Rechnung)</td><td>1.000&nbsp;Gramm auf vier Motoren (unsere Rechnung)</td><td>50&nbsp;Prozent (unsere Rechnung)</td></tr>
+      <tr><td>acht Motoren</td><td>500&nbsp;Gramm (unsere Rechnung)</td><td>im Mittel 571&nbsp;Gramm auf sieben Motoren (unsere Rechnung)</td><td>rund 14&nbsp;Prozent (unsere Rechnung)</td></tr>
+    </table>
+    </div>
+    <p>Die Zeile für sechs Motoren folgt dem Modus&nbsp;1 von PX4, bei dem ein Drittel des Schubs wegfällt<sup><a href="#q1">1</a></sup>.  Bei acht Motoren ist der Wert ein Mittel über die sieben verbliebenen, denn gleich verteilt ist die Last nach einem Ausfall nicht zwingend.</p>
+    <p>Schweben allein genügt nicht.  Der Copter muss mit dem verbliebenen Schub auch steuern, und genau hier wird es eng.  Läuft ein Motor in die Sättigung, verliert der Regler die Fähigkeit, alle vier Größen zu halten<sup><a href="#q5">5</a></sup>.  ArduPilot nennt zwei Umstände, unter denen die Warnung vor Schubverlust häufiger kommt: große Nutzlast und starker oder böiger Wind<sup><a href="#q5">5</a></sup>.  Tritt sie schon im ruhigen Schwebeflug auf, muss das Verhältnis von Schub zu Gewicht steigen, durch einen anderen Antrieb oder durch weniger Masse<sup><a href="#q5">5</a></sup>.</p>
+    <p>Die Rechnung gehört deshalb in den ungünstigsten Zustand, also mit voller Nutzlast und mit Reserve für Wind.  Wie sich der Schub eines Motors aus Messdaten ablesen lässt, steht im <a href="ratgeber-motoren.html#k5">Motoren-Ratgeber, Kapitel 5</a>.</p>
+
+    <h2 id="k5">5. Wie die Software einen Ausfall bemerkt</h2>
+<!-- bild:start ausfallsicherheit-erkennung -->
+<!-- bild:ende ausfallsicherheit-erkennung -->
+    <p>Jede Reaktion setzt voraus, dass der Ausfall erkannt wird.  Die beiden großen Projekte für Autopiloten gehen dabei verschieden weit.</p>
+    <h3>PX4: vier Auslöser</h3>
+    <p>PX4 fasst die Erkennung in einem Baustein zusammen, der auf ein unerwartetes Umkippen, auf einen Motorausfall oder auf ein äußeres Gerät reagieren kann<sup><a href="#q6">6</a></sup>.</p>
+    <ul>
+      <li><strong>Lage.</strong>  Weicht die Neigung länger als eine eingestellte Zeit um mehr als einen Grenzwinkel vom Sollwert ab, löst die Erkennung aus.  Die Vorgabe für die Zeit ist eine Sekunde<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Höhenverlust.</strong>  Seit Version&nbsp;1.18 kann PX4 auslösen, wenn ein Copter in einem Modus mit geregelter Steigrate zu weit unter seine Bezugshöhe sinkt<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Drehrate.</strong>  Im Entwicklungsstand zur Version&nbsp;2.0 erkennt PX4 auch, wenn das Fluggerät seinen Sollwerten für Roll- und Nickrate nicht folgt, etwa nach dem Verlust eines Motors.  Das braucht keine Telemetrie der Motorregler, ist in der Vorgabe aber ausgeschaltet<sup><a href="#q6">6</a></sup>.</li>
+      <li><strong>Motorstrom.</strong>  Liegt der Strom eines Motors zu lange außerhalb des erwarteten Bereichs, gilt der Motor als ausgefallen.  Das verlangt Regler, die den Strom je Motor melden, und Schwellen, die für genau diesen Aufbau eingestellt sind<sup><a href="#q6">6</a></sup>.</li>
+    </ul>
+    <p>Im Flug kann die Erkennung die Flugbeendigung auslösen, die dann einen Fallschirm starten kann<sup><a href="#q6">6</a></sup>.  <strong>Ab Werk ist diese Reaktion abgeschaltet</strong> und muss erst über eine Einstellung freigegeben werden<sup><a href="#q6">6</a></sup>.  Beim Start schaltet sie nach einem Umkippen nur die Motoren ab, ohne Fallschirm<sup><a href="#q6">6</a></sup>.  Vor dem Abheben kann der Entwicklungsstand außerdem prüfen, ob jeder angesteuerte Motor nach dem Scharfschalten anläuft, wofür die Regler die Drehzahl melden müssen<sup><a href="#q6">6</a></sup>.</p>
+    <h3>ArduPilot: Warnung, Absturzprüfung, Wachhund</h3>
+    <p>ArduPilot warnt bei Schubverlust mit der Nummer des betroffenen Motors<sup><a href="#q5">5</a></sup>.  Die zweite Warnung misst, wie hart der Copter für das Gieren arbeitet, und nennt einen Prozentwert.  Bei 100&nbsp;Prozent ist die Stellgröße gesättigt, und im schlimmsten Fall dreht sich das Fluggerät schnell<sup><a href="#q5">5</a></sup>.  Steigt der Wert ohne Gierbefehl des Piloten, ist sofort zu landen<sup><a href="#q5">5</a></sup>.</p>
+    <p>Die Absturzprüfung schaltet die Motoren ab, wenn der Copter wahrscheinlich außer Kontrolle ist und den Boden berührt hat<sup><a href="#q7">7</a></sup>.  Sie greift unter anderem nur dann, wenn zwei volle Sekunden lang die Lage um mehr als 30&nbsp;Grad vom Sollwert abweicht und der Copter mit höchstens 3&nbsp;Metern je Sekunde im Quadrat beschleunigt<sup><a href="#q7">7</a></sup>.  Das verringert Schäden am Gerät und die Gefahr für Menschen in der Nähe<sup><a href="#q7">7</a></sup>.  Eine Rettung im Flug ist sie nicht.</p>
+    <p>Gegen hängende Software läuft ein unabhängiger Wachhund im Prozessor, der den Autopiloten neu startet.  ArduPilot schreibt dazu nüchtern, das rette ein fliegendes Gerät vielleicht, vielleicht auch nicht<sup><a href="#q26">26</a></sup>.</p>
+    <h3>Der Schalter, der nicht rettet</h3>
+    <p>Der Notschalter von PX4 (Fachwort: Kill Switch) stoppt sofort alle Motoren, und ein fliegendes Gerät beginnt zu fallen<sup><a href="#q6">6</a></sup>.  Wird er binnen 5&nbsp;Sekunden zurückgenommen, laufen die Motoren wieder an<sup><a href="#q6">6</a></sup>.  Gebremst wird der Fall dadurch nicht.</p>
+
+    <h2 id="k6">6. Der Fallschirm: was er leistet</h2>
+<!-- bild:start ausfallsicherheit-fallschirm -->
+<!-- bild:ende ausfallsicherheit-fallschirm -->
+    <p>Ein Fallschirm ist die verbreitetste Minderung, und seine Aufgabe ist eng umrissen.  Die amerikanische Normungsorganisation ASTM beschreibt sie in ihrer Norm F3322: Das Rettungssystem soll die Aufprallenergie verringern, wenn das Fluggerät den normalen, stabilen Flug nicht mehr halten kann<sup><a href="#q12">12</a></sup>.  PX4 stellt eine Warnung voran: Ein Fallschirm garantiert nicht, dass das Fluggerät heil bleibt oder niemand zu Schaden kommt<sup><a href="#q9">9</a></sup>.</p>
+    <h3>Sinkgeschwindigkeit und Energie</h3>
+    <p>Wie schnell ein Körper am Schirm sinkt, folgt aus einem Gleichgewicht: Der Luftwiderstand ist so groß wie das Gewicht.  Eine größere Fläche oder ein höherer Widerstandsbeiwert bedeutet deshalb langsameres Sinken<sup><a href="#q13">13</a></sup>.  ArduPilot nennt als Ziel einen Schirm, der das Sinken auf weniger als 5&nbsp;Meter je Sekunde bremst<sup><a href="#q8">8</a></sup>.</p>
+    <p>Was das bringt, zeigt die Bewegungsenergie.  Die EASA rechnet sie als halbe Masse mal Geschwindigkeit im Quadrat und führt eine Aufprallenergie unter 175&nbsp;Joule als Beispiel für ein weniger gefährliches Fluggerät<sup><a href="#q11">11</a></sup>.  Für den Beispielcopter mit 4&nbsp;Kilogramm ergibt das:</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Zustand</th><th>Geschwindigkeit</th><th>Energie</th></tr>
+      <tr><td>am Schirm, ohne Wind</td><td>5&nbsp;Meter je Sekunde<sup><a href="#q8">8</a></sup></td><td>50&nbsp;Joule (unsere Rechnung)</td></tr>
+      <tr><td>Schwelle der EASA</td><td>9,4&nbsp;Meter je Sekunde (unsere Rechnung)</td><td>175&nbsp;Joule<sup><a href="#q11">11</a></sup></td></tr>
+      <tr><td>nach einer Sekunde im freien Fall</td><td>9,8&nbsp;Meter je Sekunde (unsere Rechnung)</td><td>192&nbsp;Joule (unsere Rechnung)</td></tr>
+    </table>
+    </div>
+    <p>Die letzte Zeile rechnet ohne Luftwiderstand mit der Fallbeschleunigung von 9,8&nbsp;Metern je Sekunde im Quadrat<sup><a href="#q14">14</a></sup>.  Sie zeigt, wie wenig Zeit bleibt: Ein Copter dieser Masse überschreitet die Schwelle schon nach etwa einer Sekunde Fall.</p>
+    <h3>Der Wind fliegt mit</h3>
+    <p>Ein Copter am Schirm treibt mit dem Wind, und das zählt für die Energie mit.  Die EASA verlangt in ihrem Beispiel für Schirme, dass Sinkrate und Wind zusammen einen Geschwindigkeitsvektor von höchstens 10&nbsp;Metern je Sekunde ergeben<sup><a href="#q11">11</a></sup>.  Bei 5&nbsp;Metern je Sekunde Sinkrate bleibt damit ein zulässiger Wind von 8,7&nbsp;Metern je Sekunde, Böen nicht eingerechnet<sup><a href="#q11">11</a></sup> (unsere Rechnung nach der Formel des Dokuments).  Mit diesem Wind trägt der Beispielcopter 200&nbsp;Joule (unsere Rechnung) und damit mehr als die 175&nbsp;Joule aus der Tabelle.  Beide Werte sind getrennte Beispiele: Die Grenze für Schirme begründet die EASA mit Aufpralltests<sup><a href="#q11">11</a></sup>.</p>
+    <h3>Die Motoren müssen stehen</h3>
+    <p>Ein Schirm über laufenden Propellern hilft nicht.  ArduPilot stoppt deshalb mit dem Auslösen die Motoren<sup><a href="#q8">8</a></sup>, und PX4 setzt bei der Flugbeendigung alle Ausgänge auf Werte, die die Motoren abschalten<sup><a href="#q9">9</a></sup>.  Fertige Rettungssysteme bringen die Abschaltung mit.  Drone Rescue Systems, ein Hersteller aus Graz, beschreibt für sein System eine eingebaute Flugbeendigung, die die Motoren stoppt<sup><a href="#q16">16</a></sup>.</p>
+    <h3>Auswurf, Masse und Nebenwirkungen</h3>
+    <p>Der Schirm muss schnell aus dem Behälter.  Der Fallschirmhersteller Fruity Chutes nennt Systeme mit Kohlendioxid oder Pyrotechnik Auswürfe mit hoher Energie<sup><a href="#q15">15</a></sup>.  Drone Rescue Systems arbeitet mit einem Gummiband und ohne Pyrotechnik und gibt Systemmassen ab 290&nbsp;Gramm an<sup><a href="#q16">16</a></sup>.  Diese Masse fehlt der Nutzlast und gehört in die Rechnung aus Kapitel&nbsp;4.</p>
+    <p>PX4 nennt drei Dinge, die gern übersehen werden.  Ein Schirm wirkt nur, wenn er richtig gefaltet ist.  Er kann auslösen, während der Copter auf dem Rücken liegt, was das Abbremsen verlängert und den Schirm zusammenfallen lassen kann.  Und er löst nur aus, solange der Autopilot versorgt ist und läuft, es sei denn, die Auslösung ist unabhängig<sup><a href="#q9">9</a></sup>.  ArduPilot ergänzt, dass schon der Auswurf gefährlich sein kann<sup><a href="#q8">8</a></sup>.</p>
+
+    <h2 id="k7">7. Auslösung und Mindesthöhe</h2>
+<!-- bild:start ausfallsicherheit-ausloesung -->
+<!-- bild:ende ausfallsicherheit-ausloesung -->
+    <p>Drei Wege führen zum Auswurf: der Autopilot, der Pilot und ein eigenes Gerät.</p>
+    <h3>Der Autopilot löst aus</h3>
+    <p>ArduPilot wirft den Schirm selbsttätig aus, wenn der Copter die Lagekontrolle verloren hat und fällt.  Dafür müssen mehrere Bedingungen eine volle Sekunde lang zugleich gelten<sup><a href="#q8">8</a></sup>:</p>
+    <ul>
+      <li>die Motoren sind scharf, und der Copter ist nicht gelandet<sup><a href="#q8">8</a></sup></li>
+      <li>er fliegt weder im Modus Acro noch im Modus Flip<sup><a href="#q8">8</a></sup></li>
+      <li>Roll- oder Nickwinkel liegen 30&nbsp;Grad neben der Soll-Lage<sup><a href="#q8">8</a></sup></li>
+      <li>der Luftdrucksensor zeigt, dass der Copter nicht steigt<sup><a href="#q8">8</a></sup></li>
+      <li>der Copter ist über der eingestellten Mindesthöhe, wenn der Kontrollverlust zum ersten Mal erkannt wird<sup><a href="#q8">8</a></sup></li>
+    </ul>
+    <p>Zwei Einschränkungen nennt die Seite selbst.  Bei schnellem Sinken kann der Auswurf unterhalb der Mindesthöhe erfolgen, und starkes Rauschen des Luftdrucksensors kann ihn in manchen Fällen verhindern<sup><a href="#q8">8</a></sup>.  Zusätzlich lässt sich eine Sinkrate einstellen, bei der der Schirm auslöst<sup><a href="#q8">8</a></sup>.  Der Pilot kann außerdem über einen Schalter am Sender oder über die Bodenstation auslösen, mit dem Schalter aber nur oberhalb der Mindesthöhe und bei scharfen Motoren<sup><a href="#q8">8</a></sup>.</p>
+    <h3>Warum die Höhe zählt</h3>
+    <p>Die Wartezeit kostet Höhe.  In einer Sekunde freiem Fall verliert ein Körper ohne Luftwiderstand 4,9&nbsp;Meter, in zwei Sekunden 19,6&nbsp;Meter (unsere Rechnung mit der Fallbeschleunigung<sup><a href="#q14">14</a></sup>).  Danach muss sich der Schirm erst noch öffnen.  Die EASA führt deshalb eine Mindestflughöhe als Betriebsgrenze, die sich nach der kleinsten Auslösehöhe des Schirms aus der Norm richtet<sup><a href="#q11">11</a></sup>.  Unterhalb dieser Höhe ist nicht gesichert, dass der Schirm rechtzeitig trägt.</p>
+    <h3>Das eigene Auslösegerät</h3>
+    <p>Eine Auslösung durch den Autopiloten fällt mit dem Autopiloten aus.  PX4 schreibt das deutlich: Die Flugbeendigung der Software ist kein unabhängiges System.  Fällt die Versorgung weg oder stürzt der Autopilot vollständig ab, werden die Schutzeinrichtungen nicht ausgelöst<sup><a href="#q10">10</a></sup>.</p>
+    <p>Die Abhilfe ist ein Auslösegerät mit eigenen Sensoren, das den Schirm selbst auslöst.  Nach Angabe von PX4 verlangt die Norm ASTM&nbsp;F3322 in der Fassung von 2018 ein äußeres Gerät<sup><a href="#q6">6</a></sup>.  In der Anleitung von PX4 meldet es allerdings nur an den Autopiloten, der dann auslöst<sup><a href="#q6">6</a></sup>.  So angeschlossen bleibt die Abhängigkeit bestehen.  Fruity Chutes beschreibt eines mit eigenem Lagesensor: Es unterscheidet das harmlose Drehen um die Hochachse von gefährlichen Drehungen um die beiden anderen Achsen<sup><a href="#q15">15</a></sup>.  Als gefährlich gilt typischerweise eine Drehung von 360&nbsp;Grad oder mehr in höchstens zwei Sekunden<sup><a href="#q15">15</a></sup>.  Den freien Fall erkennt das Gerät über die Beschleunigung<sup><a href="#q15">15</a></sup>.</p>
+    <p>Auch der Auswurf braucht Strom.  PX4 weist darauf hin, dass das Servo des Fallschirms wahrscheinlich eine eigene Versorgung braucht, zum Beispiel einen Spannungswandler für 5&nbsp;Volt (Fachwort: BEC) an der Servoschiene<sup><a href="#q9">9</a></sup>.</p>
+    <h3>Wie zuverlässig muss es sein?</h3>
+    <p>Die EASA beziffert das für die mittlere Nachweisstufe.  Das System muss nach der Auslösung mit mindestens 90&nbsp;Prozent Zuverlässigkeit wirken<sup><a href="#q11">11</a></sup>.  Der allgemeine Weg sieht dafür mindestens 30 repräsentative Auslöseversuche vor, die alle gelingen sollen, mindestens einer davon in einem repräsentativen Flugzustand<sup><a href="#q11">11</a></sup>.  Betriebserfahrung kann Versuche ersetzen, und bei einem Schirm nach ASTM&nbsp;F3322 tritt die Prüfreihe der Norm an ihre Stelle<sup><a href="#q11">11</a></sup>.</p>
+
+    <h2 id="k8">8. Flugbeendigung: was das Recht darunter versteht</h2>
+<!-- bild:start ausfallsicherheit-recht -->
+<!-- bild:ende ausfallsicherheit-recht -->
+    <p>Im Alltag heißt vieles Flugabbruch, vom Motorstopp bis zur Rückkehr zum Startpunkt.  Die Verordnungen der EU sind genauer, und sie unterscheiden nach der Klasse des Fluggeräts.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Klasse</th><th>Was der Anhang der Delegierten Verordnung (EU) 2019/945 verlangt</th></tr>
+      <tr><td>C1, C2, C3</td><td>bei Verlust der Steuerverbindung eine zuverlässige und berechenbare Funktion, die die Verbindung wiederherstellt oder den Flug so beendet, dass die Auswirkungen auf Dritte in der Luft oder am Boden verringert werden<sup><a href="#q17">17</a></sup></td></tr>
+      <tr><td>C5</td><td>Vorrichtungen, mit denen der Fernpilot den Flug beenden kann.  Sie sind zuverlässig, vorhersehbar und unabhängig vom automatischen Flugsteuerungs- und Flugführungssystem, auch in der Aktivierung.  Sie zwingen zum Sinkflug, verhindern angetriebene Horizontalbewegung und reduzieren die Wirkung der Aufprallenergie<sup><a href="#q17">17</a></sup></td></tr>
+      <tr><td>C6</td><td>dieselbe Unabhängigkeit, zusätzlich auch von den Vorrichtungen, die das Gerät in seinen Betriebsgrenzen halten, dazu erzwungener Sinkflug und keine angetriebene Horizontalbewegung.  Die Verringerung der Aufprallenergie steht dort nicht<sup><a href="#q17">17</a></sup></td></tr>
+    </table>
+    </div>
+    <p>Für gefesselte Fluggeräte der Klassen C2, C3 und C5 gilt die jeweilige Forderung nicht<sup><a href="#q17">17</a></sup>.</p>
+    <p>Der Unterschied zwischen den Zeilen ist das Wort unabhängig.  In der Forderung für C1 bis C3 steht es nicht, in der für C5 und C6 steht es ausdrücklich, und es gilt dort auch für die Auslösung<sup><a href="#q17">17</a></sup>.  Bei C6 muss der Hersteller zusätzlich angeben, welche Strecke das Fluggerät nach der Aktivierung voraussichtlich noch zurücklegt<sup><a href="#q17">17</a></sup>.  Den ganzen Wortlaut zu C5 und den Weg über einen Zusatzbausatz behandelt der <a href="ratgeber-c5-remote-id.html#k2">C5-Ratgeber</a>.</p>
+    <h3>Was für Eigenbauten gilt</h3>
+    <p>Diese Anforderungen richten sich an Geräte, die mit einem Klassenkennzeichen in Verkehr gebracht werden.  Privat hergestellte Fluggeräte nimmt die Verordnung davon aus<sup><a href="#q17">17</a></sup>.  Das Luftfahrt-Bundesamt schreibt dazu: Sie müssen nicht mit einer C-Klasse versehen werden, dürfen in der offenen Kategorie aber nur in der Unterkategorie A1 unter 250&nbsp;Gramm oder in der Unterkategorie A3 betrieben werden<sup><a href="#q19">19</a></sup>.</p>
+    <p>Pflichten hat der Fernpilot trotzdem.  Vor dem Flug stellt er sicher, dass das Fluggerät in einem für den Flug sicheren Zustand ist<sup><a href="#q18">18</a></sup>.  Während des Flugs muss er die Kontrolle aufrechterhalten können, sofern nicht die Datenverbindung verloren geht<sup><a href="#q18">18</a></sup>.</p>
+    <h3>Standardszenario und Risikobewertung</h3>
+    <p>Im Standardszenario STS-01 wird der Ausfall zum Prüfungsstoff.  Der Betreiber muss zeigen, dass seine Verfahren für Störungen und Notfälle angemessen sind, durch eigens dafür geflogene Testflüge oder durch eine repräsentative Simulation<sup><a href="#q18">18</a></sup>.  Zur praktischen Ausbildung gehört, einen teilweisen oder vollständigen Stromausfall des Antriebssystems zu beherrschen und dabei die Sicherheit Dritter am Boden zu gewährleisten<sup><a href="#q18">18</a></sup>.</p>
+    <p>In der speziellen Kategorie zählt der Fallschirm in der Risikobewertung.  Die EASA hat dafür im Juli 2023 ein Nachweisverfahren veröffentlicht.  Eine Minderung mittlerer Stufe senkt danach die Bodenrisikoklasse um einen Punkt, und das Ziel ist eine Verringerung des Bodenrisikos um rund 90&nbsp;Prozent<sup><a href="#q11">11</a></sup>.  Als ersten Beispielweg nennt das Dokument einen Schirm nach ASTM&nbsp;F3322 in der Fassung von 2018 an einem Fluggerät bis 25&nbsp;Kilogramm<sup><a href="#q11">11</a></sup>.  Der Betreiber legt der Behörde dazu unter anderem Einbau- und Wartungsanweisungen und eine Beschreibung der Schulung seiner Besatzung vor<sup><a href="#q11">11</a></sup>.</p>
+    <p>Die Norm selbst nennt denselben Zweck: Sie soll einen Antragsteller unterstützen, der von einer Luftfahrtbehörde die Erlaubnis für Flüge über Menschen erhalten will<sup><a href="#q12">12</a></sup>.  Ob ein bestimmter Aufbau eine dieser Forderungen erfüllt, entscheidet die zuständige Stelle und nicht dieser Text.</p>
+
+    <h2 id="k9">9. Doppelte Versorgung für den Autopiloten</h2>
+<!-- bild:start ausfallsicherheit-versorgung -->
+<!-- bild:ende ausfallsicherheit-versorgung -->
+    <p>Fällt die Versorgung des Autopiloten weg, fällt alles weg, auch die Auslösung eines Schirms aus Kapitel&nbsp;7.  Zwei verbreitete Autopiloten zeigen, wie eine zweite Quelle dazukommt.</p>
+    <p>Der Pixhawk&nbsp;6X ist dreifach redundant versorgt, wenn drei Quellen angeschlossen sind: zwei Eingänge für Versorgungsmodule und der USB-Anschluss<sup><a href="#q20">20</a></sup>.  Die Quellen werden in dieser Reihenfolge genutzt<sup><a href="#q20">20</a></sup>.  Im Normalbetrieb erwarten die beiden Hauptanschlüsse 4,9 bis 5,5&nbsp;Volt<sup><a href="#q20">20</a></sup>.</p>
+    <p>Für den ursprünglichen Pixhawk beschreibt ArduPilot einen zweiten Weg über die Servoschiene.  Eine einzelne Quelle genügt zum Fliegen, ist aber nicht redundant<sup><a href="#q21">21</a></sup>.  Als Reserve dient ein Spannungswandler für 5&nbsp;Volt an der Servoschiene.  Fällt die Hauptquelle aus, schaltet der Autopilot selbsttätig um<sup><a href="#q21">21</a></sup>.  Eine Zenerdiode, die selbst ergänzt werden muss, begrenzt die Spannung der Schiene dabei auf weniger als 5,7&nbsp;Volt<sup><a href="#q21">21</a></sup>.</p>
+    <p>Allein aus der Servoschiene sollte der Autopilot nicht leben.  ArduPilot nennt das gefährlich, besonders mit digitalen Servos, weil sie Spannungsspitzen auf die Schiene bringen können<sup><a href="#q21">21</a></sup>.</p>
+    <h3>Zwei Quellen nie einfach zusammenklemmen</h3>
+    <p>Der häufigste Fehler ist gut gemeint: zwei Spannungswandler parallel an derselben Schiene.  ArduPilot warnt davor.  Zwei Wandler halten nie genau dieselbe Spannung, also trägt der mit der höchsten Spannung die ganze Last, während die anderen dagegen arbeiten<sup><a href="#q21">21</a></sup>.  Manche Wandler beginnen dabei zu schwingen, und die Störungen können Satellitenempfang und Fernsteuerung beeinträchtigen<sup><a href="#q21">21</a></sup>.</p>
+    <p>Haben mehrere Motorregler je einen Wandler, bleibt deshalb nur an einem die rote Versorgungsader angeschlossen<sup><a href="#q21">21</a></sup>.  Wer eine redundante Versorgung braucht, führt die Quellen über Dioden zusammen, statt sie parallel zu schalten<sup><a href="#q21">21</a></sup>.</p>
+
+    <h2 id="k10">10. Zwei Akkus und der Leistungspfad</h2>
+<!-- bild:start ausfallsicherheit-dioden -->
+<!-- bild:ende ausfallsicherheit-dioden -->
+    <p>Dieselbe Regel gilt eine Ebene höher, wenn zwei Akkus oder ein Akku und eine Reserve denselben Verbraucher speisen.  Der Halbleiterhersteller Texas Instruments beschreibt den Aufbau im Datenblatt eines dafür gebauten Bausteins.  Eine redundante Versorgung besteht aus zwei oder mehr Quellen, die eine Last speisen<sup><a href="#q22">22</a></sup>.  In der einfachsten Form schützen Schottky-Dioden das System vor dem Ausfall einer Quelle<sup><a href="#q22">22</a></sup>.  Das ist günstig und braucht wenige Bauteile, aber der Spannungsabfall an den Dioden kostet dauerhaft Wirkungsgrad<sup><a href="#q22">22</a></sup>.</p>
+    <p>Die neuere Lösung ist ein Baustein, der einen Transistor so ansteuert, dass er sich wie eine ideale Diode verhält.  Der Baustein aus dem Datenblatt regelt den Spannungsabfall auf 20&nbsp;Millivolt<sup><a href="#q22">22</a></sup>.  Bei angenommenen 40&nbsp;Ampere wären das im besten Fall 0,8&nbsp;Watt Verlust (unsere Rechnung).</p>
+    <p>Zwei weitere Eigenschaften zählen für die Redundanz.  Fließt Strom rückwärts in eine eingebrochene Quelle, sperrt der Baustein in weniger als 0,75&nbsp;Mikrosekunden<sup><a href="#q22">22</a></sup>.  Und er schützt die Last vor einer verpolten Eingangsspannung bis 65&nbsp;Volt<sup><a href="#q22">22</a></sup>.</p>
+    <h3>Jeden Akku einzeln überwachen</h3>
+    <p>Zwei Akkus helfen nur, wenn die Software beide sieht.  ArduPilot unterstützt bis zu 16 Akkus oder Messmodule, in der üblichen Ausführung der Software sind es 9<sup><a href="#q23">23</a></sup>.  Jeder kann eine eigene Absicherung mit eigenen Schwellen und eigener Reaktion auslösen<sup><a href="#q23">23</a></sup>.</p>
+    <p>Die Absicherung greift, wenn die Spannung länger als 10&nbsp;Sekunden unter der Schwelle liegt oder die geschätzte Restkapazität unter einen Grenzwert fällt<sup><a href="#q23">23</a></sup>.  Als guten Grenzwert nennt ArduPilot 20&nbsp;Prozent der vollen Kapazität<sup><a href="#q23">23</a></sup>.  Eine zweite, tiefere Stufe kann eine schärfere Reaktion auslösen, zum Beispiel erst die Rückkehr und dann das Landen<sup><a href="#q23">23</a></sup>.  Die Reaktion Motoren abschalten nennt das Projekt gefährlich und für die meisten Fälle ungeeignet<sup><a href="#q23">23</a></sup>.</p>
+    <p>Ein zweiter Akku schützt nicht vor einem Ausfall im Antrieb.  Ob vier einzelne Regler oder ein Regler mit vier Kanälen verbaut sind, behandelt der <a href="ratgeber-esc.html#k12">ESC-Ratgeber, Kapitel 12</a>.</p>
+
+    <h2 id="k11">11. Funk und Ortung doppelt</h2>
+<!-- bild:start ausfallsicherheit-funk -->
+<!-- bild:ende ausfallsicherheit-funk -->
+    <p>Auch die Verbindung zum Piloten und die Ortung lassen sich doppelt auslegen.  Die Grundlagen stehen im <a href="ratgeber-funk-kommunikation.html#k9">Funk-Ratgeber, Kapitel 9 und 11</a>, hier geht es nur um das zweite Gerät.</p>
+    <p><strong>Zwei Empfänger.</strong>  ArduPilot kann mehrere Empfänger der Fernsteuerung nutzen.  Liefert der erste keine gültigen Signale mehr, schaltet der Autopilot auf den zweiten und später wieder zurück<sup><a href="#q24">24</a></sup>.  Das setzt einen Autopiloten mit eigenem Ein- und Ausgabeprozessor voraus<sup><a href="#q24">24</a></sup>.  Das Projekt rät zu Empfängern gleicher Bauart<sup><a href="#q24">24</a></sup>.  Eine Nebenwirkung nennt es ebenfalls: Zwei Geräte mit eingebautem Sender im selben Band können sich gegenseitig die Reichweite nehmen<sup><a href="#q24">24</a></sup>.</p>
+    <p><strong>Zwei Satellitenempfänger.</strong>  Mit zwei Empfängern sinkt nach ArduPilot die Gefahr, dass ein Ausreißer der Ortung das Fluggerät stört<sup><a href="#q25">25</a></sup>.  Die Software kann beide Messungen mischen oder jeweils den besseren Empfänger nutzen, gemessen an der Genauigkeit, die er selbst meldet<sup><a href="#q25">25</a></sup>.</p>
+    <h3>Was bei Funkverlust geschieht</h3>
+    <p>Fällt die Verbindung ganz aus, entscheidet die Einstellung.  Betaflight, die verbreitete Flugsoftware für FPV-Drohnen, arbeitet in zwei Stufen.  Die erste dauert in Version&nbsp;4.5 bis zu 1,5&nbsp;Sekunden<sup><a href="#q27">27</a></sup>.  In der zweiten schaltet der Copter in der Vorgabe sofort ab und fällt<sup><a href="#q27">27</a></sup>.  Wählbar sind stattdessen ein Landemodus oder die Rückkehr mit Satellitenortung<sup><a href="#q27">27</a></sup>.</p>
+    <p>INAV, die Flugsoftware für Strecken- und Missionsflug, kennt vier Verfahren: fallen lassen, landen, zum Startpunkt zurückkehren oder nichts tun<sup><a href="#q28">28</a></sup>.  Beim Landen sinkt der Copter geregelt, sofern die Höhensensoren arbeiten, und sonst mit fest eingestelltem Gas<sup><a href="#q28">28</a></sup>.  Wie ein Autopilot denselben Fall behandelt, steht im <a href="ratgeber-autopilot.html#k9">Autopilot-Ratgeber, Kapitel 9</a>.</p>
+
+    <h2 id="k12">12. Am Boden prüfen</h2>
+<!-- bild:start ausfallsicherheit-pruefen -->
+<!-- bild:ende ausfallsicherheit-pruefen -->
+    <p>Eine Absicherung, die nie ausgelöst hat, ist eine Vermutung.  Die Projekte beschreiben deshalb Prüfungen, die ohne Flug auskommen.</p>
+    <ul>
+      <li><strong>Fallschirm.</strong>  ArduPilot prüft den Auswurf am Boden, und zwar ohne Schirm und ohne Propeller, soweit das passt<sup><a href="#q8">8</a></sup>.  Die Mindesthöhe wird dafür auf null gesetzt.  Dann wird der scharfe Copter um mindestens 30&nbsp;Grad gekippt und dabei abgesenkt.  Nach einer Sekunde sollen die Motoren stoppen, und das Servo soll sich bewegen<sup><a href="#q8">8</a></sup>.  Danach kommt die Mindesthöhe zurück auf ihren Wert<sup><a href="#q8">8</a></sup>.</li>
+      <li><strong>Motorausfall.</strong>  PX4 kann zum Test einen Regler per Befehl als ausgefallen melden und so die ganze Kette durchlaufen<sup><a href="#q1">1</a></sup>.  Vor einem Flug mit rückwärts drehendem Gegenmotor ist auf der Werkbank zu bestätigen, dass jeder Motor rückwärts läuft<sup><a href="#q1">1</a></sup>.</li>
+      <li><strong>Empfänger.</strong>  Für die Umschaltung müssen alle Empfänger so eingestellt sein, dass sie bei Funkverlust keine Signale mehr ausgeben<sup><a href="#q24">24</a></sup>.  Vor dem Flug gehört ein Reichweitentest am Boden dazu<sup><a href="#q24">24</a></sup>.</li>
+      <li><strong>Flugbeendigung.</strong>  Bei PX4 gibt es nach dem Auslösen keinen Weg zurück.  Der Akku ist so bald wie möglich abzuziehen, und das Fluggerät braucht einen Neustart<sup><a href="#q10">10</a></sup>.</li>
+      <li><strong>Akkuwarnung.</strong>  Hat die Akku-Absicherung von ArduPilot einmal ausgelöst, lässt sie sich erst nach einem Neustart des Autopiloten zurücksetzen<sup><a href="#q23">23</a></sup>.</li>
+      <li><strong>Absturzprotokoll.</strong>  Hat der Wachhund eine Absturzdatei geschrieben, verweigert ArduPilot ab Version&nbsp;4.5.1 das Scharfschalten und warnt<sup><a href="#q26">26</a></sup>.</li>
+    </ul>
+
+    <h2 id="k13">13. Der Weg zur Entscheidung</h2>
+<!-- bild:start ausfallsicherheit-entscheidung -->
+<!-- bild:ende ausfallsicherheit-entscheidung -->
+    <p>Die folgende Reihenfolge fasst den Artikel zusammen.  Sie ist kein Bauvorschlag, sondern eine Folge von Fragen.</p>
+    <ol>
+      <li><strong>Einzelfehler aufschreiben.</strong>  Für jede Baugruppe: Was geschieht, wenn genau dieses Teil ausfällt?</li>
+      <li><strong>Redundanz oder Minderung wählen.</strong>  Bei vier Motoren bleibt für den Antrieb nur die Minderung.</li>
+      <li><strong>Schubreserve rechnen.</strong>  Bei sechs oder acht Motoren mit voller Nutzlast und für den Zustand nach dem Ausfall.</li>
+      <li><strong>Erkennung einrichten.</strong>  Ohne Telemetrie der Regler erfährt die Software nicht, welcher Motor steht.</li>
+      <li><strong>Fallschirm auslegen.</strong>  Sinkrate, Masse, Mindesthöhe und Wind gehören zusammen.</li>
+      <li><strong>Auslösung trennen.</strong>  Was mit dem Autopiloten ausfällt, ist nicht unabhängig.</li>
+      <li><strong>Versorgung entkoppeln.</strong>  Zwei Quellen über Dioden, nie parallel.</li>
+      <li><strong>Am Boden prüfen</strong> und die Prüfung nach jedem Umbau wiederholen.</li>
+    </ol>
+    <p>Ein Rechenbeispiel mit angenommenen Zahlen zeigt, wie die Schritte ineinandergreifen.  Ein Hexacopter mit 4&nbsp;Kilogramm braucht nach einem Ausfall 1.000&nbsp;Gramm Schub auf jedem der vier verbliebenen Motoren, allein zum Schweben (unsere Rechnung).  Ein Rettungssystem mit 290&nbsp;Gramm<sup><a href="#q16">16</a></sup> hebt die Abflugmasse auf 4,29&nbsp;Kilogramm und den Bedarf auf rund 1.073&nbsp;Gramm je Motor (unsere Rechnung).  Die Minderung kostet also Reserve bei der Redundanz, und beides ist zusammen zu rechnen.</p>
+    <p>Welche Bauteile zusammenpassen, zeigen die Teilelisten für einen <a href="ratgeber-teileliste-10-zoll.html">10-Zoll-Aufbau</a> und einen <a href="ratgeber-teileliste-13-build-1.html">13-Zoll-Aufbau</a>.  Und wenn du bei der Absicherung eines Aufbaus nicht weiterkommst, schreib uns über <a href="index.html#kontakt">das Kontaktformular</a>.</p>
+
+    <p class="muted klein abstand-gross">Dieser Ratgeber ersetzt keine individuelle technische
+    Prüfung und keine Rechtsberatung.  Alle Angaben ohne Gewähr.  Wo wir gerechnet statt gemessen haben, steht es
+    ausdrücklich dabei.  Alle Quellen wurden im Januar 2027 abgerufen und geprüft.</p>
+
+    <h2>Quellenangaben</h2>
+    <ol class="muted quellen">
+      <li id="q1">PX4, „Motor Failure Recovery“.  Umbau der Stellverteilung im Flug im Entwicklungsstand zur Version 2.0, Vorgabe nur Warnung, Modus 1 und 2 am Hexacopter, ein Drittel des Schubs fehlt, Rückwärtsschub 40 % in der Vorgabe, Regler-Telemetrie nötig, Prüfung auf der Werkbank, Testbefehl, sanft fliegen und landen:
+        <a href="https://docs.px4.io/main/en/config/motor_failure_recovery" rel="noopener" target="_blank">docs.px4.io, Motor Failure Recovery</a></li>
+      <li id="q2">S. Sun, G. Cioffi, C. de Visser, D. Scaramuzza, „Autonomous Quadrotor Flight despite Rotor Failure with Onboard Vision Sensors: Frames vs. Events“, IEEE Robotics and Automation Letters 6 (2), 2021.  Stabilisierung trotz Totalausfall eines Rotors, bisher mit äußeren Sensoren, Gierdrehung über 20 rad/s, erste Positionsregelung nur mit Sensoren an Bord:
+        <a href="https://arxiv.org/abs/2102.13406" rel="noopener" target="_blank">arxiv.org, 2102.13406</a></li>
+      <li id="q3">G.-X. Du, Q. Quan, K.-Y. Cai, „Controllability Analysis and Degraded Control for a Class of Hexacopters Subject to Rotor Failures“, Journal of Intelligent &amp; Robotic Systems 78 (1), 2015.  Hexacopter nach Ausfall eines Rotors nicht steuerbar, Regelung ohne Gierachse, Bedingung an den Höchstschub je Rotor:
+        <a href="https://arxiv.org/abs/1307.0276" rel="noopener" target="_blank">arxiv.org, 1307.0276</a></li>
+      <li id="q4">G. Michieletto, M. Ryll, A. Franchi, „Fundamental Actuation Properties of Multirotors: Force-Moment Decoupling and Fail-Safe Robustness“, IEEE Transactions on Robotics 34 (3), 2018.  Sternförmiger Hexacopter mit parallelen Achsen schwebt mit fünf Propellern nicht ruhig, geneigte Sternform und Y-Form können es:
+        <a href="https://automatica.dei.unipd.it/old/tl_files/utenti2/michieletto/08359200.pdf" rel="noopener" target="_blank">automatica.dei.unipd.it (PDF)</a></li>
+      <li id="q5">ArduPilot, „Thrust Loss and Yaw Imbalance Warnings“.  Motor in der Sättigung bei 100 %, Roll, Nick, Gier und Schub nicht mehr zusammen erreichbar, möglicher Absturz, Warnungen decken Hardwarefehler im Antrieb auf, häufiger bei Nutzlast und Wind, Abhilfe über das Verhältnis von Schub zu Gewicht, Gierwarnung in Prozent:
+        <a href="https://ardupilot.org/copter/docs/thrust_loss_yaw_imbalance.html" rel="noopener" target="_blank">ardupilot.org, Thrust Loss and Yaw Imbalance Warnings</a></li>
+      <li id="q6">PX4, „Safety Configuration (Failsafes)“.  Fehlererkennung über Lage, Höhenverlust, Drehrate und Motorstrom, Reaktion im Flug ab Werk abgeschaltet, Vorgabe 1 s, Verhalten beim Start und im Flug, Anlaufprüfung der Motoren, äußeres Auslösegerät nach ASTM F3322-18, Notschalter mit 5 s Rücknahme:
+        <a href="https://docs.px4.io/main/en/config/safety" rel="noopener" target="_blank">docs.px4.io, Safety Configuration</a></li>
+      <li id="q7">ArduPilot, „Crash Check“.  Abschalten der Motoren nach 2 s bei mehr als 30 Grad Lageabweichung und höchstens 3 m/s² Beschleunigung, Zweck:
+        <a href="https://ardupilot.org/copter/docs/crash_check.html" rel="noopener" target="_blank">ardupilot.org, Crash Check</a></li>
+      <li id="q8">ArduPilot, „Parachute“.  Sinken unter 5 m/s, Bedingungen der selbsttätigen Auslösung über 1 s, 30 Grad, Mindesthöhe, Einschränkungen, Sinkrate als Auslöser, Auslösung durch Pilot und Bodenstation, Motorstopp, Gefahr beim Auswurf, Prüfung am Boden:
+        <a href="https://ardupilot.org/copter/docs/common-parachute.html" rel="noopener" target="_blank">ardupilot.org, Parachute</a></li>
+      <li id="q9">PX4, „Parachute“.  Keine Garantie, richtiges Falten, Auslösung in Rückenlage, Abhängigkeit vom laufenden Autopiloten, Ausgänge schalten die Motoren ab, eigene Versorgung des Servos:
+        <a href="https://docs.px4.io/main/en/peripherals/parachute" rel="noopener" target="_blank">docs.px4.io, Parachute</a></li>
+      <li id="q10">PX4, „Flight Termination Configuration“.  Kein unabhängiges System zur Flugbeendigung, keine Auslösung bei Stromausfall oder Absturz des Autopiloten, kein Weg zurück, Akku abziehen und neu starten:
+        <a href="https://docs.px4.io/main/en/advanced_config/flight_termination" rel="noopener" target="_blank">docs.px4.io, Flight Termination</a></li>
+      <li id="q11">EASA, „Means of Compliance with Light-UAS.2512 / Means of compliance with SORA M2 (medium robustness)“, MOC Light-UAS.2512-01, Ausgabe 1 vom 06.07.2023.  Zweck der Minderung, Ziel 90 %, ein Punkt der Bodenrisikoklasse, Zuverlässigkeit 90 % und 30 Auslöseversuche, Beispiel mit Schirm nach ASTM F3322-18 bis 25 kg, Sinkrate und Wind höchstens 10 m/s, Mindestflughöhe, 175 Joule und Formel der Bewegungsenergie, Beispiel zur versehentlichen Auslösung, Unterlagen des Betreibers:
+        <a href="https://www.easa.europa.eu/sites/default/files/dfu/Means_of_compliance_for_mitigation_means_M2_adopted.pdf" rel="noopener" target="_blank">easa.europa.eu (PDF)</a></li>
+      <li id="q12">ASTM International, „F3322-22 Standard Specification for Small Unmanned Aircraft System (sUAS) Parachutes“, Anwendungsbereich.  Rettungssystem soll die Aufprallenergie verringern, Unterstützung eines Antrags auf Flüge über Menschen:
+        <a href="https://store.astm.org/f3322-22.html" rel="noopener" target="_blank">store.astm.org, F3322-22</a></li>
+      <li id="q13">NASA Glenn Research Center, „Terminal Velocity“.  Gleichgewicht von Widerstand und Gewicht, größere Fläche oder höherer Widerstandsbeiwert bedeutet langsameres Fallen:
+        <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/termvel/" rel="noopener" target="_blank">grc.nasa.gov, Terminal Velocity</a></li>
+      <li id="q14">NASA Glenn Research Center, „Free Falling Objects“.  Fallbeschleunigung 9,8 m/s², Bewegung ohne Luftwiderstand:
+        <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/free-falling-objects/" rel="noopener" target="_blank">grc.nasa.gov, Free Falling Objects</a></li>
+      <li id="q15">Fruity Chutes, „Sentinel Automatic Trigger System“.  Eigener Lagesensor, Unterscheidung von Gieren und gefährlicher Drehung, 360 Grad in höchstens 2 s, Erkennung des freien Falls, Auswurf mit Kohlendioxid oder Pyrotechnik als hohe Energie:
+        <a href="https://fruitychutes.com/uav_rpv_drone_recovery_parachutes/sentinel-automatic-trigger-system" rel="noopener" target="_blank">fruitychutes.com, Sentinel Automatic Trigger System</a></li>
+      <li id="q16">Drone Rescue Systems, Herstellerseite.  Eingebaute Flugbeendigung stoppt die Motoren, Auswurf mit Gummiband ohne Pyrotechnik, Systemmassen ab 290 g:
+        <a href="https://www.dronerescue.com/" rel="noopener" target="_blank">dronerescue.com</a></li>
+      <li id="q17">Europäische Union, „Delegierte Verordnung (EU) 2019/945, konsolidierte Fassung vom 24.06.2025“.  Artikel 2 (privat hergestellte UAS ausgenommen), Anhang Teile 2 bis 4 (C1 bis C3: Funktion bei Verlust des Steuerungs- und Kontrolllinks), Teil 16 Nummer 5 (C5: Vorrichtungen zur Beendigung des Flugs), Teil 17 Nummern 5 und 8 (C6):
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02019R0945-20250624" rel="noopener" target="_blank">eur-lex.europa.eu, 02019R0945</a></li>
+      <li id="q18">Europäische Union, „Durchführungsverordnung (EU) 2019/947, konsolidierte Fassung vom 01.05.2025“.  UAS.OPEN.060 (sicherer Zustand vor dem Flug, Kontrolle im Flug), UAS.STS-01.030 (Nachweis der Verfahren durch Testflüge oder Simulation), praktische Ausbildung für Standardszenarien (Ausfall des Antriebs):
+        <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:02019R0947-20250501" rel="noopener" target="_blank">eur-lex.europa.eu, 02019R0947</a></li>
+      <li id="q19">Luftfahrt-Bundesamt, „Bestandsgeräte (ohne C-Klassifizierung) und privat hergestellte UAS“.  Privat hergestellte UAS ohne C-Klasse, Betrieb nur in A1 unter 250 g oder in A3:
+        <a href="https://www.lba.de/DE/Drohnen/Marktueberwachung/Bestands_UAS/Bestands_UAS_node.html" rel="noopener" target="_blank">lba.de, Bestands-UAS</a></li>
+      <li id="q20">PX4, „Holybro Pixhawk 6X“.  Getrennte Sensorbereiche mit eigenen Bussen und eigener Stromversorgung, dreifach redundante Versorgung über zwei Eingänge und USB, Reihenfolge, 4,9 bis 5,5 V:
+        <a href="https://docs.px4.io/main/en/flight_controller/pixhawk6x" rel="noopener" target="_blank">docs.px4.io, Pixhawk 6X</a></li>
+      <li id="q21">ArduPilot, „Powering the Pixhawk“.  Reserve über einen 5-V-Wandler an der Servoschiene, selbsttätige Umschaltung, Zenerdiode und 5,7 V, Gefahr der alleinigen Versorgung über die Servoschiene, keine zwei Quellen parallel, Zusammenführung über Dioden:
+        <a href="https://ardupilot.org/copter/docs/common-powering-the-pixhawk.html" rel="noopener" target="_blank">ardupilot.org, Powering the Pixhawk</a></li>
+      <li id="q22">Texas Instruments, Datenblatt „LM74700-Q1 Low IQ Reverse Battery Protection Ideal Diode Controller“ (SNOSD17G).  Redundante Versorgung aus zwei oder mehr Quellen, Schottky-Dioden als einfachste Form und ihr Nachteil, Spannungsabfall auf 20 mV geregelt, Sperren des Rückstroms in weniger als 0,75 µs, Schutz vor Eingangsspannungen bis −65 V:
+        <a href="https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf" rel="noopener" target="_blank">ti.com, LM74700-Q1 (PDF)</a></li>
+      <li id="q23">ArduPilot, „Battery Failsafe“.  Bis zu 16 Akkus oder Messmodule, 9 in der üblichen Ausführung, eigene Absicherung je Akku, 10 s unter der Schwelle, 20 % Restkapazität, zweite Stufe, Abschalten als gefährliche Reaktion, Rücksetzen erst nach Neustart:
+        <a href="https://ardupilot.org/copter/docs/failsafe-battery.html" rel="noopener" target="_blank">ardupilot.org, Battery Failsafe</a></li>
+      <li id="q24">ArduPilot, „Multiple Radio Control Receivers“.  Umschaltung auf den zweiten Empfänger und zurück, Voraussetzung Ein- und Ausgabeprozessor, gleiche Bauart, Reichweitenverlust bei zwei Sendern im selben Band, Einstellung ohne Signale bei Funkverlust, Reichweitentest:
+        <a href="https://ardupilot.org/copter/docs/common-multiple-rx.html" rel="noopener" target="_blank">ardupilot.org, Multiple Radio Control Receivers</a></li>
+      <li id="q25">ArduPilot, „GPS Blending (aka Dual GPS)“.  Zwei Empfänger verringern die Wirkung von Ausreißern, Mischen oder Wahl des besseren nach gemeldeter Genauigkeit:
+        <a href="https://ardupilot.org/copter/docs/common-gps-blending.html" rel="noopener" target="_blank">ardupilot.org, GPS Blending</a></li>
+      <li id="q26">ArduPilot, „Independent Watchdog and Crash Dump“.  Neustart des Prozessors bei hängender Software, rettet das Fluggerät vielleicht, Sperre des Scharfschaltens ab Version 4.5.1:
+        <a href="https://ardupilot.org/copter/docs/common-watchdog.html" rel="noopener" target="_blank">ardupilot.org, Independent Watchdog</a></li>
+      <li id="q27">Betaflight, „Failsafe“.  Stufe 1 bis zu 1,5 s in Version 4.5, Stufe 2 in der Vorgabe abschalten und fallen, wahlweise Landemodus oder Rückkehr mit Satellitenortung:
+        <a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" rel="noopener" target="_blank">betaflight.com, Failsafe</a></li>
+      <li id="q28">INAV, „Failsafe“.  Vier Verfahren, geregeltes Sinken beim Landen mit Höhensensoren, sonst festes Gas:
+        <a href="https://github.com/iNavFlight/inav/blob/master/docs/Failsafe.md" rel="noopener" target="_blank">github.com/iNavFlight, Failsafe</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Änderungshistorie</h2>
+    <ul class="muted historie">
+      <li><strong>01.01.2027</strong> · Erstveröffentlichung</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- partner:start -->
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-c5-remote-id.html">
+        <img src="assets/ratgeber/c5-remote-id-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Deine Drohne sendet.  Nur hört sie keiner“, darüber das
+             Rendering eines kleinen Remote-ID-Sendemoduls mit Stabantenne neben einem
+             gravierten Schild mit Platzhalter-Kennung „DEU-OP-XXXXXXXX“ in
+             cyanfarbenem Licht.  Mit KI erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">C5 und Remote-ID: Das Kennzeichen entscheidet, nicht die Drohne</div>
+          <div class="rg-teaser">C5 und Remote-ID im Wortlaut: was Teil 16 verlangt, wann der Zusatzbausatz greift, wer
+          senden muss und was die harmonisierte Norm nicht abdeckt.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 19 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-kamerasysteme.html">
+        <img src="assets/ratgeber/kamerasysteme-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was die Kamera wirklich misst“, darüber das Rendering
+             von vier Sensorköpfen nebeneinander: Kamera, Wärmebildkamera,
+             Multispektralkamera und LiDAR in cyanfarbenem Licht.  Mit KI erstellt,
+             Label „AI GENERATED“ im Bild"
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Kamerasysteme: Was die Kamera wirklich misst</div>
+          <div class="rg-teaser">RGB, Wärmebild, LiDAR und Multispektral: was jeder Sensor physikalisch misst, welche
+          Datenblattzahl trägt und welche nichts verspricht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 33 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-nutzlast-gimbal.html">
+        <img src="assets/ratgeber/nutzlast-gimbal-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Was der Copter tragen kann“, darüber das Rendering
+             eines 3-Achsen-Gimbals mit Kamera auf einer Dämpferplatte mit vier
+             Gummidämpfern in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Nutzlast und Gimbal: Was der Copter tragen kann</div>
+          <div class="rg-teaser">Nutzlast und Bildstabilisierung: was ein Gimbal an Gewicht, Strom und Bauhöhe kostet,
+          warum die dritte Achse die teuerste ist und wann ein fester Halter mit
+          Dämpfung das bessere Bild liefert.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

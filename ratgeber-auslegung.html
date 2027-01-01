@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copter auslegen: Gewicht, Schub, Flugzeit — Auslegungs-Ratgeber | Draco Labs</title>
+<meta name="description" content="Multicopter auslegen: Massenbilanz, Schub-Gewichts-Verhältnis, Schwebeleistung und Flugzeit Schritt für Schritt berechnen. Mit Rechenbeispiel, jede Zahl belegt.">
+<meta name="keywords" content="Copter auslegen, Drohne berechnen, Schub-Gewichts-Verhältnis, Abflugmasse berechnen, Flugzeit berechnen Drohne, Schwebeleistung, Schubtabelle lesen, Akku Flugzeit Multicopter, Massenbilanz Drohne, Strahltheorie Propeller">
+<meta name="robots" content="noindex, nofollow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="author" content="Draco Labs Germany">
+<link rel="canonical" href="https://dracolabsgermany.com/ratgeber-auslegung.html">
+
+<!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="Copter auslegen: Gewicht, Schub, Flugzeit">
+<meta property="og:description" content="Multicopter auslegen: Massenbilanz, Schub-Gewichts-Verhältnis, Schwebeleistung und Flugzeit Schritt für Schritt berechnen. Mit Rechenbeispiel, jede Zahl belegt.">
+<meta property="og:url" content="https://dracolabsgermany.com/ratgeber-auslegung.html">
+<meta property="og:image" content="https://dracolabsgermany.com/assets/ratgeber/auslegung-hook.jpg">
+<meta property="og:site_name" content="Draco Labs Germany">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter/X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copter auslegen: Gewicht, Schub, Flugzeit">
+<meta name="twitter:description" content="Multicopter auslegen: Massenbilanz, Schub-Gewichts-Verhältnis, Schwebeleistung und Flugzeit Schritt für Schritt berechnen. Mit Rechenbeispiel, jede Zahl belegt.">
+<meta name="twitter:image" content="https://dracolabsgermany.com/assets/ratgeber/auslegung-hook.jpg">
+
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+
+<!-- Strukturierte Daten für Google (Article) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Copter auslegen: Gewicht, Schub, Flugzeit",
+  "description": "Multicopter auslegen: Massenbilanz, Schub-Gewichts-Verhältnis, Schwebeleistung und Flugzeit Schritt für Schritt berechnen. Mit Rechenbeispiel, jede Zahl belegt.",
+  "image": "https://dracolabsgermany.com/assets/ratgeber/auslegung-hook.jpg",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "author": { "@type": "Organization", "name": "Draco Labs Germany" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Draco Labs Germany",
+    "logo": { "@type": "ImageObject", "url": "https://dracolabsgermany.com/assets/logo.png" }
+  },
+  "mainEntityOfPage": "https://dracolabsgermany.com/ratgeber-auslegung.html",
+  "inLanguage": "de-DE"
+}
+</script>
+<!-- krumen-daten:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://dracolabsgermany.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Ratgeber",
+      "item": "https://dracolabsgermany.com/ratgeber.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Copter auslegen: Gewicht, Schub, Flugzeit",
+      "item": "https://dracolabsgermany.com/ratgeber-auslegung.html"
+    }
+  ]
+}
+</script>
+<!-- krumen-daten:ende -->
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="site">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/emblem.png" alt="Draco Labs Emblem" width="44" height="44"></a>
+    <div class="name">Draco Labs <small>Germany</small></div>
+    <input type="checkbox" id="menu-auf" class="menu-toggle">
+    <label for="menu-auf" class="burger" aria-label="Menü öffnen und schließen">
+      <span></span><span></span><span></span>
+    </label>
+    <nav>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="ratgeber.html">Ratgeber</a>
+      <a href="ratgeber.html#teilelisten">Teilelisten</a>
+      <a href="index.html#neuigkeiten">Neuigkeiten</a>
+      <a href="aktionen.html">Aktionen</a>
+      <a href="index.html#ueber">Über uns</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a class="shop-btn" href="https://shop.dracolabsgermany.com" target="_blank" rel="noopener">Shop →</a>
+  </div>
+</header>
+
+<main class="legal artikel" id="inhalt">
+  <div class="wrap">
+    <!-- krumen:start -->
+    <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="index.html">Startseite</a></li><li><a href="ratgeber.html">Ratgeber</a></li><li aria-current="page">Copter auslegen: Gewicht, Schub, Flugzeit</li></ol></nav>
+    <!-- krumen:ende -->
+    <header class="artikel-kopf">
+    <h1>Copter auslegen: Gewicht, Schub, Flugzeit</h1>
+    <p class="teaser">Wie aus einer Massenliste ein Schub-Gewichts-Verhältnis, eine Schwebeleistung und eine Flugzeit werden, und wo die Rechnung endet.</p>
+    <p class="meta">Ratgeber · Antrieb &amp; Effizienz · Lesezeit ca. 19 Min · Stand: Januar 2027</p>
+    <!-- aufmacher:start -->
+    <figure class="aufmacher"><img src="assets/ratgeber/auslegung-banner.jpg" alt="" width="1600" height="356" fetchpriority="high"></figure>
+    <!-- aufmacher:ende -->
+    </header>
+    <div class="artikel-raster">
+    <!-- inhalt:start -->
+    <details class="verzeichnis" open>
+      <summary>Inhalt</summary>
+      <nav aria-label="Inhaltsverzeichnis"><ol>
+        <li><a href="#k1">1. Auslegung ist ein Kreislauf</a></li>
+        <li><a href="#k2">2. Die Massenbilanz: alles, was abhebt</a></li>
+        <li><a href="#k3">3. Das Schub-Gewichts-Verhältnis</a></li>
+        <li><a href="#k4">4. Die Schubtabelle richtig lesen</a></li>
+        <li><a href="#k5">5. Was vom Tabellenschub im Flug bleibt</a></li>
+        <li><a href="#k6">6. Der Schwebepunkt</a></li>
+        <li><a href="#k7">7. Die Schwebeleistung aus der Tabelle</a></li>
+        <li><a href="#k8">8. Die Schwebeleistung aus der Physik</a></li>
+        <li><a href="#k9">9. Was der Akku wirklich hergibt</a></li>
+        <li><a href="#k10">10. Die Flugzeit abschätzen</a></li>
+        <li><a href="#k11">11. Mehr Akku, mehr Flugzeit?</a></li>
+        <li><a href="#k12">12. Strom und Dauerlast gegenprüfen</a></li>
+        <li><a href="#k13">13. Im Flug nachmessen</a></li>
+        <li><a href="#k14">14. Der Rechenweg auf einen Blick</a></li>
+      </ol></nav>
+    </details>
+    <!-- inhalt:ende -->
+    <div class="artikel-text">
+
+    <div class="kurz" data-nosnippet>
+      <p class="kurz-titel">Kurz gesagt</p>
+      <p>Die Auslegung ist ein <strong>Kreislauf</strong>: Die Masse bestimmt den nötigen Schub, der Schub die Leistung, die Leistung den Akku, und der Akku verändert wieder die Masse.  Gerechnet wird in vier Schritten: <strong>alles wiegen</strong>, den Gesamtschub durch die Abflugmasse teilen, die Leistung im Schwebepunkt aus der Schubtabelle lesen und die nutzbare Akkuenergie durch diese Leistung teilen.  Ein größerer Akku bringt dabei weniger, als seine Kapazität verspricht, weil die Schwebeleistung <strong>schneller wächst als die Masse</strong>.  Und jede Zahl aus einer Herstellertabelle ist ein Prüfstandswert, den erst der Flug bestätigt.</p>
+    </div>
+
+    <p>Dieser Artikel zeigt den Rechenweg, nicht die Bauteilwahl.  Welcher Motor zu welcher Baugröße passt, steht im
+    <a href="ratgeber-motoren.html">Motoren-Ratgeber</a>, was Durchmesser und Steigung bewirken, im
+    <a href="ratgeber-propeller.html">Propeller-Ratgeber</a>.  Zellenzahl, Kapazität und Belastbarkeit erklärt der
+    <a href="ratgeber-akku-13-zoll.html">Akku-Ratgeber</a>, die Strombemessung des Motorreglers der
+    <a href="ratgeber-esc.html#k5">ESC-Ratgeber, Kapitel 5</a>.</p>
+
+    <p><strong>Was dieser Artikel nicht behandelt:</strong> Reichweite und Vorwärtsflug, Wind, Anordnungen mit zwei Propellern übereinander und die Festigkeit des Rahmens.  Ab welcher Masse welche Regeln gelten, steht im
+    <a href="ratgeber-c5-remote-id.html">Ratgeber zu C5 und Remote ID</a>.  Alle Beispiele bleiben bei einem Copter mit vier Motoren und 13-Zoll-Propellern.</p>
+
+    <p><strong>Hinweis:</strong> Jede Zahl in diesem Text hat eine Fußnote, die auf eine nachprüfbare
+    Quelle zeigt.  Wo wir gerechnet statt gemessen haben, steht es ausdrücklich dabei.  Die Massen des Beispiels sind Annahmen und als solche bezeichnet.  Für den Fall, dass
+    wir einen Fehler gemacht haben, kontaktiert uns gerne jederzeit.</p>
+
+    <h2 id="k1">1. Auslegung ist ein Kreislauf</h2>
+<!-- bild:start auslegung-kreislauf -->
+<!-- bild:ende auslegung-kreislauf -->
+    <p>Wer einen Copter plant, sucht meist zuerst nach Bauteilen.  Die Auslegung beginnt eine Stufe davor, bei drei Fragen: Wie schwer wird er, wie viel Schub hat er, und wie lange bleibt er in der Luft?  Die Antworten hängen aneinander, und deshalb lässt sich keine von ihnen einzeln festlegen.</p>
+    <p>Tyto Robotics, ein Hersteller von Prüfständen für Motoren und Propeller, beschreibt den Bau deshalb als Kreislauf, der sich wiederholt, während man seine Bauteile kennenlernt<sup><a href="#q1">1</a></sup>.  Ein größerer Akku hat mehr Kapazität und kann die Flugzeit verlängern, er wiegt aber auch mehr<sup><a href="#q1">1</a></sup>.  Mehr Masse verlangt mehr Schub, und mehr Schub kostet mehr Leistung.  Damit hat sich die Grundlage der Rechnung verschoben, mit der man begonnen hat.</p>
+    <p>Für die Praxis heißt das: Eine Auslegung ist nie in einem Durchgang fertig.  Du rechnest mit geschätzten Massen, wählst Bauteile, trägst deren echte Massen ein und rechnest noch einmal.  Der Rechenweg in diesem Artikel hat vier Schritte, und er wird im Beispiel zweimal durchlaufen.</p>
+    <ol>
+      <li><strong>Masse:</strong> alles zusammenzählen, was abhebt.</li>
+      <li><strong>Schub:</strong> den Gesamtschub bei Vollgas durch die Abflugmasse teilen.</li>
+      <li><strong>Leistung:</strong> bestimmen, was der Antrieb im Schwebeflug aufnimmt.</li>
+      <li><strong>Flugzeit:</strong> die nutzbare Energie des Akkus durch diese Leistung teilen.</li>
+    </ol>
+
+    <h2 id="k2">2. Die Massenbilanz: alles, was abhebt</h2>
+<!-- bild:start auslegung-massenbilanz -->
+<!-- bild:ende auslegung-massenbilanz -->
+    <p>Die Abflugmasse ist die Summe aller Teile, die den Boden verlassen.  Oscar Liang, Autor einer verbreiteten Wissensseite für FPV-Piloten, zählt dafür ausdrücklich alles auf: Rahmen, Flugsteuerung, Motorregler, Motoren, Propeller, Empfänger, Videosender, Antennen, Akku und Kamera<sup><a href="#q2">2</a></sup>.  Sein Rat für die Schätzung: lieber zu schwer ansetzen und Leistung übrig haben, als zu knapp planen und beim Start kämpfen<sup><a href="#q2">2</a></sup>.</p>
+    <p>Die Liste unten zeigt eine solche Bilanz für einen angenommenen Copter mit 13-Zoll-Propellern.  Nur eine Zeile stammt aus einem Datenblatt: T-Motor, ein Hersteller von Motoren und Propellern für Multicopter, nennt für den Motor MN4012 eine Masse von 155&nbsp;Gramm mit Kabeln<sup><a href="#q3">3</a></sup>.  Vier Stück wiegen also 620&nbsp;Gramm (unsere Rechnung).  Alle anderen Zeilen sind Annahmen für dieses Beispiel und keine Messwerte.</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Posten</th><th>Masse</th><th>Herkunft</th></tr>
+      <tr><td>Rahmen mit Schrauben und Haltern</td><td>620&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td>vier Motoren</td><td>620&nbsp;g</td><td>Datenblatt<sup><a href="#q3">3</a></sup>, unsere Rechnung</td></tr>
+      <tr><td>vier Propeller</td><td>100&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td>Flugsteuerung und Motorregler</td><td>90&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td>Empfänger, Satellitenempfänger, Videosender, Flugkamera, Antennen</td><td>180&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td>Kabel, Stecker, Kleinteile</td><td>110&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td>Akku, sechs Zellen, 8.000&nbsp;mAh</td><td>1.040&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td>Nutzlast, zum Beispiel eine zweite Kamera</td><td>200&nbsp;g</td><td>angenommen</td></tr>
+      <tr><td><strong>Abflugmasse</strong></td><td><strong>2.960&nbsp;g</strong></td><td>unsere Rechnung</td></tr>
+    </table>
+    </div>
+    <p>Drei Dinge machen eine solche Liste belastbar.  Erstens zählt jedes Teil, auch Kabel, Schrauben und Klettband, denn die Summe der Kleinteile ist im Beispiel schwerer als die vier Propeller.  Zweitens wird jede Annahme durch eine Wägung ersetzt, sobald das Teil auf dem Tisch liegt.  Drittens steht der Akku als eigene Zeile da, weil er später die Stellschraube ist, an der du drehst.</p>
+
+    <h2 id="k3">3. Das Schub-Gewichts-Verhältnis</h2>
+<!-- bild:start auslegung-verhaeltnis -->
+<!-- bild:ende auslegung-verhaeltnis -->
+    <p>Die erste Prüfzahl jeder Auslegung teilt den Gesamtschub aller Motoren bei Vollgas durch die Abflugmasse.  Im Schwebeflug ist der gemeinsame Schub der Propeller gleich dem Gewicht des Copters<sup><a href="#q1">1</a></sup>.  Alles darüber ist Reserve zum Steigen, zum Steuern und gegen den Wind.</p>
+    <p>Als untere Grenze nennt Oscar Liang das Doppelte: Der Höchstschub aller Motoren soll mindestens zweimal so groß sein wie das Gesamtgewicht<sup><a href="#q2">2</a></sup>.  Tyto Robotics formuliert dasselbe vom Schwebepunkt aus, dort soll der erreichbare Höchstschub etwa das Doppelte des Schwebeschubs betragen<sup><a href="#q1">1</a></sup>.</p>
+    <p>Darüber hängt das Verhältnis am Einsatz.  Für Luftaufnahmen rät Liang zu mindestens 4&nbsp;zu&nbsp;1, was auch Raum für Nutzlast und Wind lässt, und für Freestyle zu mindestens 6&nbsp;zu&nbsp;1<sup><a href="#q2">2</a></sup>.  Bei Rennen seien 10&nbsp;zu&nbsp;1 oder sogar 14&nbsp;zu&nbsp;1 nicht ungewöhnlich<sup><a href="#q2">2</a></sup>.  Das sind Empfehlungen eines Praktikers und keine Norm, sie zeigen aber die Richtung: je unruhiger der Einsatz, desto mehr Reserve.</p>
+    <h3>Das Verhältnis am Beispiel</h3>
+    <p>Für das Beispiel dient die Messreihe von T-Motor für den MN4012 mit 400&nbsp;KV, also 400&nbsp;Umdrehungen je Minute und Volt.  Mit dem hauseigenen Carbon-Propeller 13×4.4 liefert er bei 22,2&nbsp;Volt und Vollgas 1.450&nbsp;Gramm Schub<sup><a href="#q3">3</a></sup>.  Vier Motoren kommen damit auf 5.800&nbsp;Gramm (unsere Rechnung).</p>
+    <p>Geteilt durch die 2.960&nbsp;Gramm aus der Massenbilanz ergibt das ein Verhältnis von 1,96 (unsere Rechnung).  Der angenommene Copter liegt also knapp unter der unteren Grenze, obwohl jede einzelne Zeile der Bilanz harmlos aussah.</p>
+    <p>Die Rechnung lässt sich auch umdrehen.  Bei 2&nbsp;zu&nbsp;1 darf dieser Antrieb höchstens 2.900&nbsp;Gramm tragen, bei 4&nbsp;zu&nbsp;1 nur noch 1.450&nbsp;Gramm (unsere Rechnung).  Schon vier Motoren und ein Akku aus der Liste oben wiegen zusammen mehr.  Wer mehr Reserve braucht, als der Antrieb hergibt, ändert deshalb zuerst den Antrieb oder die Masse.</p>
+
+    <h2 id="k4">4. Die Schubtabelle richtig lesen</h2>
+<!-- bild:start auslegung-schubtabelle -->
+<!-- bild:ende auslegung-schubtabelle -->
+    <p>Die Zahlen für Schub und Leistung stammen aus der Schubtabelle des Motorherstellers.  Sie nennt für eine feste Spannung und einen bestimmten Propeller je Gasstellung den Strom, die elektrische Leistung, den Schub, die Drehzahl und die Effizienz in Gramm Schub je Watt.  Für das Beispiel sieht sie so aus<sup><a href="#q3">3</a></sup>:</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Gasstellung</th><th>Strom</th><th>Leistung</th><th>Schub</th><th>Effizienz</th></tr>
+      <tr><td>50&nbsp;%</td><td>3,7&nbsp;A</td><td>82,14&nbsp;W</td><td>740&nbsp;g</td><td>9,01&nbsp;g/W</td></tr>
+      <tr><td>65&nbsp;%</td><td>4,8&nbsp;A</td><td>106,56&nbsp;W</td><td>850&nbsp;g</td><td>7,98&nbsp;g/W</td></tr>
+      <tr><td>75&nbsp;%</td><td>6,0&nbsp;A</td><td>133,20&nbsp;W</td><td>1.040&nbsp;g</td><td>7,81&nbsp;g/W</td></tr>
+      <tr><td>85&nbsp;%</td><td>7,9&nbsp;A</td><td>175,38&nbsp;W</td><td>1.260&nbsp;g</td><td>7,18&nbsp;g/W</td></tr>
+      <tr><td>100&nbsp;%</td><td>9,4&nbsp;A</td><td>208,68&nbsp;W</td><td>1.450&nbsp;g</td><td>6,95&nbsp;g/W</td></tr>
+    </table>
+    </div>
+    <p>Vier Eigenschaften dieser Tabelle musst du kennen, bevor du mit ihr rechnest.</p>
+    <ul>
+      <li><strong>Sie gilt für genau eine Kombination.</strong>  Die Effizienz in Gramm je Watt ist nach Tyto Robotics das Produkt aus der Effizienz des Propellers und der des Motors, und schon ein anderer Motorregler verändert sie<sup><a href="#q5">5</a></sup>.  Ein Wert gilt außerdem nur für einen einzigen Lastpunkt<sup><a href="#q5">5</a></sup>.</li>
+      <li><strong>Sie ist im Stand gemessen.</strong>  Schubdaten entstehen üblicherweise mit einem fest montierten Motor<sup><a href="#q2">2</a></sup>, also ohne Fahrtwind und ohne Rahmen im Luftstrom.</li>
+      <li><strong>Sie beginnt nicht bei null.</strong>  Die erste Zeile dieser Messreihe steht bei 50&nbsp;Prozent Gas und 740&nbsp;Gramm Schub<sup><a href="#q3">3</a></sup>.  Ein leichter Copter schwebt darunter, und für diesen Bereich nennt die Tabelle nichts.</li>
+      <li><strong>Gas ist nicht Schub.</strong>  Bei den meisten Reglern und Motoren wächst der Schub nicht geradlinig mit dem Signal<sup><a href="#q8">8</a></sup>.  In dieser Messreihe passt es zufällig fast: 50&nbsp;Prozent Gas liefern 51&nbsp;Prozent des Höchstschubs, 75&nbsp;Prozent Gas aber nur 72&nbsp;Prozent (unsere Rechnung).</li>
+    </ul>
+    <p>Die letzte Spalte trägt die wichtigste Aussage für die Flugzeit.  Von der ersten zur letzten Zeile fällt die Effizienz von 9,01 auf 6,95&nbsp;Gramm je Watt<sup><a href="#q3">3</a></sup>, also um 23&nbsp;Prozent (unsere Rechnung).  Je höher ein Copter im Gasbereich schwebt, desto mehr Leistung zahlt er für jedes Gramm.</p>
+
+    <h2 id="k5">5. Was vom Tabellenschub im Flug bleibt</h2>
+<!-- bild:start auslegung-spannung -->
+<!-- bild:ende auslegung-spannung -->
+    <p>Eine Schubtabelle ist ein Prüfstandswert, und ArduPilot, die Software vieler Autopiloten für Vermessung und Nutzlast, geht mit solchen Werten streng um.  Für die Form der Schubkennlinie rät das Projekt, Herstellerdaten nicht zu vertrauen, weil sie häufig ungenau seien<sup><a href="#q4">4</a></sup>.  Für eine erste Auslegung bleibt die Tabelle trotzdem die beste verfügbare Zahl, solange du weißt, in welche Richtung sie abweicht.</p>
+    <p>Der wichtigste Unterschied ist die Spannung.  Die Messreihe entstand bei festen 22,2&nbsp;Volt<sup><a href="#q3">3</a></sup>, bei sechs Zellen sind das 3,7&nbsp;Volt je Zelle (unsere Rechnung).  Ein Akku hält diese Spannung nicht: Voll geladen liegt er darüber, gegen Ende des Fluges darunter.  PX4, ein weiteres großes Projekt für Flugsoftware, erklärt den Grund: Sobald Strom fließt, fällt am Innenwiderstand Spannung ab, und die messbare Spannung sinkt<sup><a href="#q6">6</a></sup>.  ArduPilot nennt diesen Spannungseinbruch bei steigendem Gas als eine der Ursachen dafür, dass der Schub dem Befehl nicht geradlinig folgt<sup><a href="#q4">4</a></sup>.</p>
+    <p>Wie weit die Spannung im Flug sinkt, zeigen die Richtwerte von PX4 für Lithium-Polymer-Akkus.  Als voll gilt dort eine Zelle bei 4,05&nbsp;Volt, als vorsichtige Untergrenze ohne Last 3,7&nbsp;Volt und als tatsächliches Minimum unter Last 3,5&nbsp;Volt<sup><a href="#q6">6</a></sup>.  Unter 3,0&nbsp;Volt droht nach PX4 ein Schaden am Akku<sup><a href="#q6">6</a></sup>.</p>
+    <p>Sechs Zellen liegen bei 3,5&nbsp;Volt nur noch bei 21,0&nbsp;Volt und damit rund 5&nbsp;Prozent unter der Spannung der Messreihe (unsere Rechnung).  Am Ende des Fluges und bei Vollgas steht also weniger Schub bereit, als die Tabelle nennt.  Einen festen Prozentsatz dafür belegt keine der hier ausgewerteten Quellen, deshalb rechnet dieser Artikel keinen Abschlag ein.  Die Folgerung daraus: Ein Verhältnis, das auf dem Papier gerade 2&nbsp;zu&nbsp;1 erreicht, hat diese Grenze im Flug nicht sicher.</p>
+
+    <h2 id="k6">6. Der Schwebepunkt</h2>
+<!-- bild:start auslegung-schwebepunkt -->
+<!-- bild:ende auslegung-schwebepunkt -->
+    <p>Der Schwebepunkt ist die Stelle der Schubtabelle, an der der Copter die meiste Zeit verbringt.  Du findest ihn, indem du die Abflugmasse durch die Zahl der Motoren teilst.  Im Beispiel muss jeder der vier Motoren 740&nbsp;Gramm tragen (unsere Rechnung), und das ist genau die erste Zeile der Tabelle, also 50&nbsp;Prozent Gas<sup><a href="#q3">3</a></sup>.</p>
+    <p>Wo dieser Punkt liegen soll, beantworten die Quellen aus zwei Richtungen.  ArduPilot lernt die Gasstellung im Schwebeflug selbst und nennt als üblichen Bereich Werte zwischen 0,2 und 0,6, bei sehr kräftigen Coptern auch darunter<sup><a href="#q7">7</a></sup>.  KDE Direct, ein Hersteller von Motoren und Reglern für Multicopter, bezeichnet 45 bis 55&nbsp;Prozent als besten Bereich für das Schweben und 30&nbsp;Prozent als zu niedrig<sup><a href="#q9">9</a></sup>.  Der Hersteller begründet das mit der Temperatur der Regler, die bei niedriger Gasstellung im Schwebeflug höher ausfalle<sup><a href="#q9">9</a></sup>.</p>
+    <p>Hier stehen zwei Ziele gegeneinander.  Ein tiefer Schwebepunkt bedeutet viel Reserve und nach der Tabelle eine gute Effizienz.  Ein Schwebepunkt um die Mitte bedeutet nach KDE Direct kühlere Regler, lässt aber nur das Doppelte als Reserve.  Die Tabelle des Beispiels kann diese Abwägung unterhalb von 50&nbsp;Prozent Gas nicht mit Zahlen stützen, weil sie dort endet.</p>
+
+    <h2 id="k7">7. Die Schwebeleistung aus der Tabelle</h2>
+<!-- bild:start auslegung-schwebeleistung -->
+<!-- bild:ende auslegung-schwebeleistung -->
+    <p>Liegt der Schwebepunkt auf einer Tabellenzeile, ist die Leistung schnell abgelesen.  Bei 740&nbsp;Gramm nimmt ein Motor 82,14&nbsp;Watt auf und zieht 3,7&nbsp;Ampere<sup><a href="#q3">3</a></sup>.  Vier Motoren brauchen im Schwebeflug also rund 329&nbsp;Watt und 14,8&nbsp;Ampere (unsere Rechnung).  Der Verbrauch der Flugsteuerung kommt hinzu, er ist nach einer Studie der Universität Zürich gegenüber dem der Motoren meist vernachlässigbar<sup><a href="#q13">13</a></sup>.</p>
+    <p>Derselbe Wert folgt aus der Effizienz.  Tyto Robotics rechnet die Leistung als Gesamtgewicht geteilt durch die Effizienz in Gramm je Watt<sup><a href="#q1">1</a></sup>.  2.960&nbsp;Gramm geteilt durch 9,01&nbsp;Gramm je Watt ergeben ebenfalls rund 329&nbsp;Watt (unsere Rechnung).</p>
+    <h3>Zwischen und unter den Zeilen</h3>
+    <p>Meist liegt der Schwebepunkt nicht auf einer Zeile.  Dann hilft eine Regel aus der Physik, die Kapitel&nbsp;8 herleitet: Die Leistung wächst mit dem Schub hoch 1,5<sup><a href="#q12">12</a></sup>.  Du nimmst die nächste Tabellenzeile und rechnest sie mit dieser Regel auf den gesuchten Schub um.</p>
+    <p>Wie gut das trägt, lässt sich an der Tabelle selbst prüfen.  Von der Zeile bei 740&nbsp;Gramm aus sagt die Regel für 1.040&nbsp;Gramm rund 137&nbsp;Watt voraus, gemessen sind 133,20<sup><a href="#q3">3</a></sup>.  Für 1.450&nbsp;Gramm sagt sie rund 225&nbsp;Watt voraus, gemessen sind 208,68<sup><a href="#q3">3</a></sup>.  Die Abweichung liegt bei 3 und bei 8&nbsp;Prozent (unsere Rechnung).  Für eine erste Auslegung reicht das, für die letzte Entscheidung ersetzt es keine Messung.</p>
+
+    <h2 id="k8">8. Die Schwebeleistung aus der Physik</h2>
+<!-- bild:start auslegung-strahltheorie -->
+<!-- bild:ende auslegung-strahltheorie -->
+    <p>Woher kommt die Regel mit dem Exponenten 1,5?  Die einfachste Beschreibung eines Propellers behandelt ihn als Scheibe, durch die Luft strömt und dabei beschleunigt wird.  Die US-Raumfahrtbehörde NASA nennt dieses Modell die einfache Impulstheorie (auch Strahltheorie) und hält es für einen guten ersten Ansatz, der sich für einen Vorentwurf eignet<sup><a href="#q10">10</a></sup>.</p>
+    <p>Aus dem Modell folgt eine Formel für die Leistung, die ein Propeller ohne Fahrtwind mindestens an die Luft abgeben muss.  Sie lautet: Schub hoch 1,5, geteilt durch die Wurzel aus zweimal Luftdichte mal Kreisfläche<sup><a href="#q12">12</a></sup>.  Drei Folgerungen stecken darin.</p>
+    <ul>
+      <li><strong>Masse ist teuer.</strong>  Doppelter Schub verlangt nicht die doppelte, sondern rund die 2,8-fache Leistung (unsere Rechnung).</li>
+      <li><strong>Fläche ist günstig.</strong>  Bei gleichem Schub sinkt die Leistung mit wachsender Kreisfläche.  Deshalb setzt der <a href="ratgeber-propeller.html#k4">Propeller-Ratgeber, Kapitel 4</a>, den Durchmesser vor die Steigung.</li>
+      <li><strong>Die Steigung fehlt.</strong>  Die Zürcher Studie bestätigt mit Messdaten, dass die Leistung für einen bestimmten Schub im Schwebeflug nicht von der Steigung des Propellers abhängt<sup><a href="#q13">13</a></sup>.</li>
+    </ul>
+    <h3>Die Formel am Beispiel</h3>
+    <p>Ein 13-Zoll-Propeller hat rund 33&nbsp;Zentimeter Durchmesser und überstreicht eine Kreisfläche von rund 856&nbsp;Quadratzentimetern (unsere Rechnung).  740&nbsp;Gramm Schub entsprechen mit der Normfallbeschleunigung von 9,80665&nbsp;Metern je Sekunde zum Quadrat<sup><a href="#q15">15</a></sup> einer Kraft von rund 7,26&nbsp;Newton (unsere Rechnung).  Die Luftdichte auf Meereshöhe beträgt nach dem Atmosphärenmodell der NASA rund 1,23&nbsp;Kilogramm je Kubikmeter (unsere Rechnung aus den Formeln der Quelle<sup><a href="#q14">14</a></sup>).</p>
+    <p>Eingesetzt ergibt das eine Mindestleistung von rund 43&nbsp;Watt je Propeller (unsere Rechnung).  Die Tabelle nennt für denselben Schub 82,14&nbsp;Watt elektrische Leistung<sup><a href="#q3">3</a></sup>.  Der Antrieb setzt in diesem Punkt also rund 52&nbsp;Prozent der aufgenommenen Leistung in den idealen Luftstrahl um (unsere Rechnung).</p>
+    <p>Der Rest sind Verluste in Propeller, Motor und Regler.  Das Massachusetts Institute of Technology leitet in seinen Vorlesungsunterlagen aus demselben Scheibenmodell die ideale Mindestleistung eines Flugzeugpropellers im Vorwärtsflug ab.  Die tatsächliche liege im Allgemeinen rund 15&nbsp;Prozent darüber<sup><a href="#q11">11</a></sup>.  Für die kleinen Propeller von Multicoptern rechnet die Zürcher Studie vorsichtiger: Typische Propeller erreichen dort einen Gütegrad zwischen 0,5 und 0,7, und für den Motor setzt sie im vereinfachten Rechenweg einen Wirkungsgrad von 0,75 an<sup><a href="#q13">13</a></sup>.  Mit dem mittleren Gütegrad von 0,6 ergibt das zusammen 0,45 (unsere Rechnung).  Die 52&nbsp;Prozent aus der Tabelle liegen in derselben Größenordnung.</p>
+    <h3>Dünne Luft kostet Leistung</h3>
+    <p>Die Luftdichte steht unter der Wurzel im Nenner, und aerodynamische Kräfte hängen direkt von ihr ab<sup><a href="#q14">14</a></sup>.  In 2.000&nbsp;Metern Höhe beträgt sie nach demselben Modell nur noch rund 1,01&nbsp;Kilogramm je Kubikmeter, und die Mindestleistung für denselben Schub steigt um rund 10&nbsp;Prozent (unsere Rechnung).  Wer im Gebirge fliegt, verliert also Flugzeit, ohne dass sich am Copter etwas geändert hat.</p>
+
+    <h2 id="k9">9. Was der Akku wirklich hergibt</h2>
+<!-- bild:start auslegung-akkuenergie -->
+<!-- bild:ende auslegung-akkuenergie -->
+    <p>Die Energie eines Akkus ist das Produkt aus Kapazität und Spannung.  Gerechnet wird mit der Nennspannung von 3,7&nbsp;Volt je Zelle<sup><a href="#q13">13</a></sup>, bei sechs Zellen also mit 22,2&nbsp;Volt (unsere Rechnung).  Der angenommene Akku mit 8.000&nbsp;Milliamperestunden speichert damit rund 178&nbsp;Wattstunden (unsere Rechnung).  Auf seine angenommene Masse von 1.040&nbsp;Gramm bezogen sind das rund 171&nbsp;Wattstunden je Kilogramm (unsere Rechnung).</p>
+    <p>Diese Energie steht nicht vollständig zur Verfügung, und dafür gibt es drei Gründe.</p>
+    <ul>
+      <li><strong>Die Angabe auf dem Etikett.</strong>  PX4 rät, die Kapazität in der Flugsoftware auf rund 90&nbsp;Prozent der Herstellerangabe zu setzen und sie nicht zu hoch anzugeben<sup><a href="#q6">6</a></sup>.  Bei 8.000&nbsp;Milliamperestunden wären das 7.200 (unsere Rechnung).</li>
+      <li><strong>Die Reserve für die Landung.</strong>  ArduPilot löst seine Akkuwarnung aus, wenn die Restkapazität unter eine Schwelle fällt, und nennt als Beispiel 20&nbsp;Prozent, also 1.000 bei einem Akku mit 5.000&nbsp;Milliamperestunden<sup><a href="#q16">16</a></sup>.  Darunter liegt eine zweite, tiefere Schwelle, bei der das Projekt die Landung empfiehlt<sup><a href="#q16">16</a></sup>.</li>
+      <li><strong>Die Lebensdauer.</strong>  Battery University, ein Nachschlagewerk zu Akkutechnik, schätzt für Lithium-Ionen-Zellen rund 300 Zyklen bei vollständiger Entladung und rund 400 bei 80&nbsp;Prozent Entladetiefe<sup><a href="#q17">17</a></sup>.  Die Tabelle gilt nicht eigens für Flugakkus, die Richtung ist aber dieselbe: Eine Teilentladung schont den Akku<sup><a href="#q17">17</a></sup>.</li>
+    </ul>
+    <p>Das Beispiel rechnet deshalb mit 80&nbsp;Prozent der Nennenergie, also mit der Schwelle aus dem Beispiel von ArduPilot.  Aus rund 178 werden so rund 142&nbsp;Wattstunden (unsere Rechnung).  Wer die Kapazität zusätzlich nach dem Rat von PX4 kürzt, rechnet noch vorsichtiger.</p>
+    <p>Im Flug selbst zählt die Spannung.  Oscar Liang rät, bei 3,5 bis 3,6&nbsp;Volt je Zelle ans Landen zu denken und nicht zu warten, bis 3,0&nbsp;Volt erreicht sind<sup><a href="#q18">18</a></sup>.  Wie du mit dem Akku vor und nach dem Flug umgehst, erklärt der <a href="ratgeber-akku-13-zoll.html#k5">Akku-Ratgeber, Kapitel 5</a>.</p>
+
+    <h2 id="k10">10. Die Flugzeit abschätzen</h2>
+<!-- bild:start auslegung-flugzeit -->
+<!-- bild:ende auslegung-flugzeit -->
+    <p>Jetzt fehlt nur noch eine Division.  Die Energie des Akkus ist Flugzeit mal Leistung<sup><a href="#q1">1</a></sup>, die Flugzeit ist also nutzbare Energie geteilt durch die Schwebeleistung.  Für das Beispiel heißt das: 142&nbsp;Wattstunden geteilt durch 329&nbsp;Watt ergeben 0,43&nbsp;Stunden oder rund 26&nbsp;Minuten (unsere Rechnung).</p>
+    <p>Diese Zahl ist eine Schwebezeit unter den Bedingungen der Schubtabelle.  Vier Dinge verschieben sie.</p>
+    <ul>
+      <li><strong>Langsamer Vorwärtsflug spart.</strong>  Die Zürcher Studie findet über viele simulierte Multicopter hinweg, dass der Flug mit der längsten Flugdauer nur das 0,914-fache der Schwebeleistung braucht<sup><a href="#q13">13</a></sup>.  Der Grund ist zusätzlicher Auftrieb an den angeströmten Propellern<sup><a href="#q13">13</a></sup>.</li>
+      <li><strong>Strecke kostet.</strong>  Für die größte Reichweite liegt die Leistung nach derselben Studie beim 1,092-fachen der Schwebeleistung<sup><a href="#q13">13</a></sup>.</li>
+      <li><strong>Die Spannung sinkt.</strong>  Mit leerer werdendem Akku fällt die Spannung, wie Kapitel&nbsp;5 zeigt.</li>
+      <li><strong>Die Tabelle ist ein Standwert.</strong>  Rahmen, Ausleger und Nutzlast stehen im Flug im Luftstrom, auf dem Prüfstand nicht.</li>
+    </ul>
+    <p>Wie genau eine sorgfältige Rechnung werden kann, zeigt dieselbe Studie an einem handelsüblichen Kamera-Copter.  Ihr vereinfachter Rechenweg kommt auf 48&nbsp;Minuten, der Hersteller nennt 46, und der Fehler bleibt unter 10&nbsp;Prozent<sup><a href="#q13">13</a></sup>.  Eine Abschätzung mit Tabellenwerten und angenommenen Massen ist gröber.  Sie taugt für den Vergleich zweier Varianten und nicht für das Versprechen einer Minutenzahl.</p>
+
+    <h2 id="k11">11. Mehr Akku, mehr Flugzeit?</h2>
+<!-- bild:start auslegung-akkumasse -->
+<!-- bild:ende auslegung-akkumasse -->
+    <p>Das Beispiel hat ein Problem: 26&nbsp;Minuten sehen gut aus, aber das Verhältnis von 1,96 liegt unter der Grenze aus Kapitel&nbsp;3.  Der Kreislauf beginnt also von vorn, und die naheliegende Stellschraube ist die Masse.</p>
+    <h3>Zweiter Durchgang</h3>
+    <p>Angenommen, die Nutzlast von 200&nbsp;Gramm entfällt, und statt des großen Akkus fliegt einer mit 6.000&nbsp;Milliamperestunden und angenommenen 780&nbsp;Gramm.  Die Abflugmasse sinkt damit auf 2.500&nbsp;Gramm, und das Verhältnis steigt auf 2,32 (unsere Rechnung).  Jeder Motor trägt nur noch 625&nbsp;Gramm (unsere Rechnung).</p>
+    <p>Dieser Punkt liegt unterhalb der Tabelle, hier hilft die Regel aus Kapitel&nbsp;7.  Sie ergibt rund 64&nbsp;Watt je Motor und rund 255&nbsp;Watt für alle vier (unsere Rechnung).  Der kleinere Akku liefert bei 80&nbsp;Prozent Nutzung rund 107&nbsp;Wattstunden, und das reicht für rund 25&nbsp;Minuten (unsere Rechnung).</p>
+    <p>Das Ergebnis überrascht: Ein Viertel weniger Akku und keine Nutzlast kosten nur rund eine Minute Flugzeit, heben das Verhältnis aber von 1,96 auf 2,32.  Die Zahl ist allerdings eine Hochrechnung unter die Tabelle und entsprechend unsicher.</p>
+    <h3>Warum der große Akku so wenig bringt</h3>
+    <p>Hinter dem Ergebnis steht die Formel aus Kapitel&nbsp;8.  Forscher der Universität Berkeley leiten aus ihr die Schwebezeit ab: Sie wächst mit der Masse des Energiespeichers, sinkt aber mit der Gesamtmasse hoch 1,5<sup><a href="#q12">12</a></sup>.  Die Verluste nehmen sie dabei als festen Anteil der Leistung an<sup><a href="#q12">12</a></sup>.  Jedes Gramm Akku bringt also Energie mit und verteuert zugleich den Flug aller anderen Gramm.</p>
+    <p>Die Tabelle zeigt das für den angenommenen Copter ohne Nutzlast, mit 1.720&nbsp;Gramm ohne Akku und drei Akkus gleicher Bauart (alle Werte unsere Rechnung).</p>
+    <div data-nosnippet>
+    <table>
+      <tr><th>Akku</th><th>Abflugmasse</th><th>Verhältnis</th><th>Schwebeleistung</th><th>Schwebezeit</th></tr>
+      <tr><td>6.000&nbsp;mAh, 780&nbsp;g</td><td>2.500&nbsp;g</td><td>2,32</td><td>255&nbsp;W</td><td>25,1&nbsp;min</td></tr>
+      <tr><td>8.000&nbsp;mAh, 1.040&nbsp;g</td><td>2.760&nbsp;g</td><td>2,10</td><td>296&nbsp;W</td><td>28,8&nbsp;min</td></tr>
+      <tr><td>10.000&nbsp;mAh, 1.300&nbsp;g</td><td>3.020&nbsp;g</td><td>1,92</td><td>339&nbsp;W</td><td>31,5&nbsp;min</td></tr>
+    </table>
+    </div>
+    <p>Die ersten beiden Zeilen liegen unter dem kleinsten Schub der Herstellertabelle und sind deshalb hochgerechnet.  Vom kleinsten zum größten Akku wachsen Kapazität und Akkumasse um 67&nbsp;Prozent, die Schwebezeit aber nur um 26&nbsp;Prozent (unsere Rechnung).  Gleichzeitig fällt das Verhältnis unter 2&nbsp;zu&nbsp;1.  Der größte Akku fliegt am längsten und am schlechtesten.</p>
+    <p>Rein rechnerisch hat die Formel ihr Maximum erst, wenn der Akku doppelt so schwer ist wie der ganze übrige Copter (unsere Rechnung).  Im Beispiel wären das 3.440&nbsp;Gramm Akku (unsere Rechnung), die Abflugmasse läge dann bei 5.160&nbsp;Gramm und das Verhältnis nur noch bei 1,12 (unsere Rechnung).  Das hebt gerade noch ab, lässt aber kaum Schub zum Steuern übrig.  In der Praxis setzt deshalb nicht die Flugzeitformel die Grenze für den Akku, sondern das Schub-Gewichts-Verhältnis.</p>
+    <p>Zur Einordnung der angenommenen Akkus: Die Forscher aus Berkeley haben an ihren kleinen Akkus mit drei Zellen 120 und 130&nbsp;Wattstunden je Kilogramm gemessen<sup><a href="#q12">12</a></sup>.  Das Beispiel rechnet mit 171 und der Nennenergie, es steht also eher auf der günstigen Seite.</p>
+
+    <h2 id="k12">12. Strom und Dauerlast gegenprüfen</h2>
+<!-- bild:start auslegung-strom -->
+<!-- bild:ende auslegung-strom -->
+    <p>Steht die Auslegung, folgt die Gegenprobe am Strom.  Bei Vollgas zieht ein Motor der Messreihe 9,4&nbsp;Ampere<sup><a href="#q3">3</a></sup>, vier Motoren ziehen also 37,6&nbsp;Ampere (unsere Rechnung).  Diese Zahl geht an drei Stellen in die Bauteilwahl ein.</p>
+    <ul>
+      <li><strong>Der Motor.</strong>  Das Datenblatt nennt für den MN4012 mit 400&nbsp;KV höchstens 25&nbsp;Ampere über 180&nbsp;Sekunden<sup><a href="#q3">3</a></sup>.  Mit dem 13-Zoll-Propeller nutzt er davon bei Vollgas 38&nbsp;Prozent (unsere Rechnung).</li>
+      <li><strong>Der Akku.</strong>  37,6&nbsp;Ampere aus 8.000&nbsp;Milliamperestunden entsprechen dem 4,7-fachen der Kapazität je Stunde (unsere Rechnung).  Was diese Zahl bedeutet, erklärt der <a href="ratgeber-akku-13-zoll.html#k3">Akku-Ratgeber, Kapitel 3</a>.</li>
+      <li><strong>Der Regler.</strong>  Er wird nach dem Strom je Motor bemessen, wie im <a href="ratgeber-esc.html#k5">ESC-Ratgeber, Kapitel 5</a>, beschrieben.</li>
+    </ul>
+    <p>Auch die Wärme gehört zur Gegenprobe.  T-Motor gibt zu jeder Messreihe die Oberflächentemperatur des Motors nach zehn Minuten Vollgas an, in dieser Reihe 50&nbsp;Grad Celsius<sup><a href="#q3">3</a></sup>.  Der Wert stammt vom Prüfstand.  Zur Anströmung des Motors sagt die Tabelle nichts.</p>
+
+    <h2 id="k13">13. Im Flug nachmessen</h2>
+<!-- bild:start auslegung-nachmessen -->
+<!-- bild:ende auslegung-nachmessen -->
+    <p>Die Rechnung endet, sobald der Copter fliegt.  Drei Messwerte zeigen dann, ob sie gestimmt hat, und für alle drei genügt ein ruhiger Schwebeflug mit Strommessung.</p>
+    <ul>
+      <li><strong>Die Gasstellung im Schwebeflug.</strong>  ArduPilot lernt sie in allen Flugmodi außer den handgesteuerten selbst und legt sie im Parameter MOT_THST_HOVER ab<sup><a href="#q7">7</a></sup>.  Im Flugschreiber steht der Wert im Feld CTUN.ThO<sup><a href="#q7">7</a></sup>.  Liegt er deutlich über dem erwarteten Schwebepunkt, ist der Copter schwerer oder der Antrieb schwächer als gerechnet.</li>
+      <li><strong>Der Strom.</strong>  Die Rechnung sagt für das erste Beispiel 14,8&nbsp;Ampere im Schwebeflug voraus.  Das sind rund 247&nbsp;Milliamperestunden je Minute und nach fünf Minuten rund 1.230 (unsere Rechnung).  Zeigt die Anzeige nach fünf Minuten deutlich mehr, stimmt die Schwebeleistung nicht.</li>
+      <li><strong>Die Spannung unter Last.</strong>  Sie zeigt, wie viel Schubreserve am Ende des Fluges bleibt.  INAV, eine Flugsoftware für Strecken- und Missionsflug, rechnet den Spannungseinbruch am Innenwiderstand heraus und zeigt wahlweise die bereinigte Spannung an<sup><a href="#q19">19</a></sup>.</li>
+    </ul>
+    <p>Für die Anzeige der Restkapazität lohnt die Einheit.  INAV kann die Kapazität in Milliamperestunden oder in Milliwattstunden führen und rät zu Milliwattstunden, weil die Anzeige dann am gleichmäßigsten läuft<sup><a href="#q19">19</a></sup>.  Die Warnschwellen sind dort feste Restmengen und keine Prozentwerte<sup><a href="#q19">19</a></sup>.</p>
+    <p>Die gemessenen Werte gehören zurück in die Rechnung.  Aus dem Schwebestrom und der Spannung folgt die echte Schwebeleistung, und mit ihr rechnest du Kapitel&nbsp;10 neu.  Stimmt auch der Schub nicht, hilft nur der Prüfstand: ArduPilot rät bei der Schubkennlinie für beste Ergebnisse zu eigenen Messungen statt Herstellerdaten<sup><a href="#q4">4</a></sup>.  Für Hobby-Copter genügt dort ein Richtwert nach der Propellergröße<sup><a href="#q4">4</a></sup>.  PX4 behandelt die Zuordnung von Motorsignal zu Schub in der Vorgabe als geradlinig und nennt für die Korrektur typische Werte zwischen 0,3 und 0,5<sup><a href="#q20">20</a></sup>.</p>
+
+    <h2 id="k14">14. Der Rechenweg auf einen Blick</h2>
+<!-- bild:start auslegung-ablauf -->
+<!-- bild:ende auslegung-ablauf -->
+    <p>Die folgende Liste fasst den Artikel zusammen.  Sie ist ein Entscheidungsweg und keine Bauanleitung, und jede Zahl darin ersetzt du durch deine eigene.</p>
+    <ol>
+      <li><strong>Einsatz festlegen.</strong>  Er bestimmt, wie viel Schubreserve nötig ist.</li>
+      <li><strong>Massenbilanz aufstellen</strong>, jede Zeile mit Herkunft: gewogen, Datenblatt oder angenommen.</li>
+      <li><strong>Gesamtschub</strong> aus der Schubtabelle nehmen und durch die Abflugmasse teilen.</li>
+      <li><strong>Schwebepunkt bestimmen:</strong> Abflugmasse durch die Zahl der Motoren.</li>
+      <li><strong>Schwebeleistung</strong> aus der Tabelle lesen oder mit der Regel aus Kapitel&nbsp;7 umrechnen.</li>
+      <li><strong>Nutzbare Energie</strong> des Akkus ansetzen, mit Reserve für die Landung.</li>
+      <li><strong>Flugzeit</strong> als Energie geteilt durch Leistung abschätzen.</li>
+      <li><strong>Strom gegenprüfen</strong> für Motor, Akku und Regler.</li>
+      <li><strong>Von vorn beginnen</strong>, sobald sich eine Masse ändert.</li>
+      <li><strong>Im Flug nachmessen</strong> und die Rechnung mit den Messwerten wiederholen.</li>
+    </ol>
+    <p>Wenn zwei Ziele sich widersprechen, entscheidet das Schub-Gewichts-Verhältnis vor der Flugzeit.  Ein Copter mit zu wenig Reserve fliegt auf dem Papier lange und in der Luft schlecht.  Die Flugzeit holst du danach über die Effizienz zurück, also über einen tieferen Schwebepunkt, eine größere Kreisfläche oder weniger Masse.</p>
+    <p>Welche Bauteile zusammenpassen, zeigen die Teilelisten für einen <a href="ratgeber-teileliste-10-zoll.html">10-Zoll-Aufbau</a> und einen <a href="ratgeber-teileliste-13-build-1.html">13-Zoll-Aufbau</a>.  Und wenn deine Rechnung nicht aufgeht, schreib uns über <a href="index.html#kontakt">das Kontaktformular</a>.</p>
+
+    <p class="muted klein abstand-gross">Dieser Ratgeber ersetzt keine individuelle technische
+    Prüfung.  Alle Angaben ohne Gewähr.  Wo wir gerechnet statt gemessen haben, steht es
+    ausdrücklich dabei.  Alle Quellen wurden im Januar 2027 abgerufen und geprüft.</p>
+
+    <h2>Quellenangaben</h2>
+    <ol class="muted quellen">
+      <li id="q1">Tyto Robotics, „How to Increase Drone Flight Time and Lift Capacity“.  Bau als Kreislauf, im Schweben Gesamtschub gleich Gewicht, Höchstschub etwa das Doppelte des Schwebeschubs, Akkuenergie gleich Flugzeit mal Leistung, Leistung gleich Gewicht durch Effizienz, größerer Akku mit mehr Kapazität und mehr Gewicht:
+        <a href="https://www.tytorobotics.com/blogs/articles/how-to-increase-drone-flight-time-and-lift-capacity" rel="noopener" target="_blank">tytorobotics.com, Flight Time and Lift Capacity</a></li>
+      <li id="q2">Oscar Liang, „How to Choose FPV Drone Motors“.  Alle Bauteile in die Gewichtsschätzung, lieber zu schwer schätzen, Höchstschub mindestens das Doppelte des Gewichts, mindestens 4 zu 1 für Luftaufnahmen, mindestens 6 zu 1 für Freestyle, 10 zu 1 bis 14 zu 1 bei Rennen, Schubdaten statisch gemessen:
+        <a href="https://oscarliang.com/motors/" rel="noopener" target="_blank">oscarliang.com, Motors</a></li>
+      <li id="q3">T-Motor, Produktseite „MN4012 Navigator Type KV400“.  Masse 155 g mit Kabeln, höchstens 25 A über 180 Sekunden, Messreihe bei 22,2 V mit Propeller 13×4.4 CF von 50 bis 100 % Gas mit Strom, Leistung, Schub und Effizienz, Oberflächentemperatur 50 °C nach zehn Minuten Vollgas:
+        <a href="https://store.tmotor.com/product/mn4012-kv400-motor-navigator-type.html" rel="noopener" target="_blank">store.tmotor.com, MN4012 KV400</a></li>
+      <li id="q4">ArduPilot, „Setting the Aircraft Up for Tuning“.  Spannungseinbruch bei steigendem Gas als Ursache einer gekrümmten Schubkennlinie, Herstellerdaten zur Schubkennlinie häufig ungenau, eigene Messung auf dem Schubstand:
+        <a href="https://ardupilot.org/copter/docs/setting-up-for-tuning.html" rel="noopener" target="_blank">ardupilot.org, Setting the Aircraft Up for Tuning</a></li>
+      <li id="q5">Tyto Robotics, „How to Measure Brushless Motor and Propeller Efficiency“.  Systemeffizienz in Gramm je Watt als Produkt aus Propeller- und Motoreffizienz, Wert gilt nur für einen Lastpunkt, anderer Regler ändert die Systemeffizienz:
+        <a href="https://www.tytorobotics.com/blogs/articles/how-to-measure-brushless-motor-and-propeller-efficiency" rel="noopener" target="_blank">tytorobotics.com, Motor and Propeller Efficiency</a></li>
+      <li id="q6">PX4, „Battery Estimation Tuning“.  Spannungsabfall am Innenwiderstand unter Last, Zellspannungen für Lithium-Polymer-Akkus: 4,05 V voll, 3,7 V vorsichtig ohne Last, 3,5 V Minimum unter Last, 3,0 V Schadensgrenze, Kapazität auf rund 90 % der Herstellerangabe setzen:
+        <a href="https://docs.px4.io/main/en/config/battery.html" rel="noopener" target="_blank">docs.px4.io, Battery Estimation Tuning</a></li>
+      <li id="q7">ArduPilot, „Setting Hover Throttle“.  Gasstellung im Schwebeflug wird selbst gelernt, Parameter MOT_THST_HOVER, üblich zwischen 0,2 und 0,6, Feld CTUN.ThO im Flugschreiber:
+        <a href="https://ardupilot.org/copter/docs/ac_throttlemid.html" rel="noopener" target="_blank">ardupilot.org, Setting Hover Throttle</a></li>
+      <li id="q8">ArduPilot, „Motor Thrust Scaling“.  Schub der meisten Regler und Motoren folgt dem Signal nicht geradlinig:
+        <a href="https://ardupilot.org/copter/docs/motor-thrust-scaling.html" rel="noopener" target="_blank">ardupilot.org, Motor Thrust Scaling</a></li>
+      <li id="q9">KDE Direct, „Technical Support Center, UAS Electronics“.  45 bis 55 % als bester Bereich für das Schweben, 30 % darunter, höhere Reglertemperatur bei niedriger Gasstellung im Schwebeflug:
+        <a href="https://www.kdedirect.com/pages/technical-support-center-uas-electronics" rel="noopener" target="_blank">kdedirect.com, Technical Support Center</a></li>
+      <li id="q10">NASA Glenn Research Center, „Propeller Thrust“.  Einfache Impulstheorie mit dem Propeller als Scheibe, idealer Wert ohne Verluste, guter erster Ansatz für einen Vorentwurf:
+        <a href="https://www.grc.nasa.gov/www/k-12/airplane/propth.html" rel="noopener" target="_blank">grc.nasa.gov, Propeller Thrust</a></li>
+      <li id="q11">Massachusetts Institute of Technology, Unified Engineering, „11.7 Performance of Propellers“.  Scheibenmodell des Propellers, ideale Mindestleistung für Flugzeugpropeller im Vorwärtsflug, tatsächliche Leistung im Allgemeinen rund 15 % darüber:
+        <a href="https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node86.html" rel="noopener" target="_blank">web.mit.edu, Performance of Propellers</a></li>
+      <li id="q12">K. P. Jain, J. Tang, K. Sreenath, M. W. Mueller (University of California, Berkeley), „Staging energy sources to extend flight time of a multirotor UAV“, IROS 2020.  Leistung eines Propellers ohne Fahrtwind als Schub hoch 1,5 durch die Wurzel aus zweimal Luftdichte mal Kreisfläche, Verluste als fester Anteil, Schwebezeit wächst mit der Speichermasse und sinkt mit der Gesamtmasse hoch 1,5, gemessene 120 und 130 Wh/kg an Akkus mit drei Zellen:
+        <a href="https://arxiv.org/abs/2003.04290" rel="noopener" target="_blank">arxiv.org, 2003.04290</a></li>
+      <li id="q13">L. Bauersfeld, D. Scaramuzza (Universität Zürich), „Range, Endurance, and Optimal Speed Estimates for Multicopters“, IEEE Robotics and Automation Letters, 2022.  Schwebeleistung aus der Impulstheorie, Gütegrad typischer Propeller 0,5 bis 0,7, Steigung ohne Einfluss auf die Schwebeleistung, Motorwirkungsgrad 0,75 und Nennspannung 3,7 V je Zelle im vereinfachten Rechenweg, Faktoren 0,914 und 1,092 gegenüber der Schwebeleistung, Bordelektronik meist vernachlässigbar, Beispiel mit 48 gegen 46 Minuten:
+        <a href="https://arxiv.org/abs/2109.04741" rel="noopener" target="_blank">arxiv.org, 2109.04741</a></li>
+      <li id="q14">NASA Glenn Research Center, „Earth Atmosphere Model, Metric Units“.  Formeln für Temperatur, Druck und Dichte der Luft bis 11.000 m Höhe, aerodynamische Kräfte hängen direkt von der Luftdichte ab:
+        <a href="https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html" rel="noopener" target="_blank">grc.nasa.gov, Earth Atmosphere Model</a></li>
+      <li id="q15">National Institute of Standards and Technology, „CODATA Value: standard acceleration of gravity“.  Normfallbeschleunigung 9,80665 m/s², exakt festgelegt:
+        <a href="https://physics.nist.gov/cgi-bin/cuu/Value?gn" rel="noopener" target="_blank">physics.nist.gov, standard acceleration of gravity</a></li>
+      <li id="q16">ArduPilot, „Battery Failsafe“.  Auslösung über Spannung oder Restkapazität, Beispiel 1.000 bei 5.000 mAh, zweite tiefere Schwelle mit empfohlener Landung:
+        <a href="https://ardupilot.org/copter/docs/failsafe-battery.html" rel="noopener" target="_blank">ardupilot.org, Battery Failsafe</a></li>
+      <li id="q17">Battery University, „BU-808: How to Prolong Lithium-based Batteries“.  Tabelle 2 mit rund 300 Zyklen bei vollständiger und rund 400 bei 80 % Entladetiefe, Teilentladung verlängert die Lebensdauer:
+        <a href="https://www.batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries/" rel="noopener" target="_blank">batteryuniversity.com, BU-808</a></li>
+      <li id="q18">Oscar Liang, „LiPo Battery Guide“.  Ans Landen denken bei 3,5 bis 3,6 V je Zelle, nicht bis 3,0 V warten:
+        <a href="https://oscarliang.com/lipo-battery-guide/" rel="noopener" target="_blank">oscarliang.com, LiPo Battery Guide</a></li>
+      <li id="q19">INAV, „Battery“.  Kapazität in Milliamperestunden oder Milliwattstunden, Empfehlung für Milliwattstunden, Warnschwellen als feste Restmengen, Ausgleich des Spannungseinbruchs am Innenwiderstand:
+        <a href="https://github.com/iNavFlight/inav/blob/master/docs/Battery.md" rel="noopener" target="_blank">github.com/iNavFlight, Battery</a></li>
+      <li id="q20">PX4, „Multicopter PID Tuning Guide (Manual/Advanced)“.  Zuordnung von Motorsignal zu Schub in der Vorgabe geradlinig, typische Korrekturwerte 0,3 bis 0,5:
+        <a href="https://docs.px4.io/main/en/config_mc/pid_tuning_guide_multicopter" rel="noopener" target="_blank">docs.px4.io, PID Tuning Guide (Advanced)</a></li>
+    </ol>
+
+<!-- historie:start -->
+    <h2>Änderungshistorie</h2>
+    <ul class="muted historie">
+      <li><strong>01.01.2027</strong> · Erstveröffentlichung</li>
+    </ul>
+<!-- historie:ende -->
+
+<!-- partner:start -->
+    <h2>Partner &amp; Empfehlungen</h2>
+    <p class="muted"><strong>Anzeige:</strong> Ausrüstung, die wir selbst nutzen und
+    empfehlen können.  Die folgenden Links sind Affiliate-Links; kaufst du darüber,
+    erhalten wir eine Provision, für dich ändert sich am Preis nichts.  Empfohlen
+    wird nur, was uns fachlich überzeugt.</p>
+    <div class="partner-grid">
+      <a class="partner-card" href="https://www.sunlu.com/?sca_ref=11859027.qxuEVmIDy7"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/sunlu-logo.png" alt="SUNLU" width="72" height="72" loading="lazy">
+        <div>
+          <div class="partner-name">SUNLU</div>
+          <div class="partner-desc">3D-Druck-Filament (PLA, PETG, TPU), Filament-Trockner und Zubehör; damit
+          drucken wir Prototypen und Halterungen.</div>
+          <div class="partner-coupon">Gutscheincode beim Checkout: <code>dracolabs</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.fpv24.com/de/?aid=U-THvRXn"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/fpv24-logo.svg" alt="FPV24" width="134" height="44" loading="lazy">
+        <div>
+          <div class="partner-name">FPV24</div>
+          <div class="partner-desc">Deutscher FPV-Fachhandel mit schnellem Versand und Support; Akkus,
+          Ladegeräte (u.&nbsp;a. ISDT) und FPV-Komponenten, die wir im Aufbau verwenden.</div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://darwinfpv.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/darwinfpv-logo.png" alt="DarwinFPV" width="164" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">DarwinFPV</div>
+          <div class="partner-desc">Hersteller von FPV-Frames, Motoren und Komponenten; unser Partner für
+          X-Class-Frames der Toruk-Serie für Long-Range-Builds.</div>
+          <div class="partner-coupon">Gutscheincode beim Checkout: <code>DRACOLABSGERMANY</code></div>
+        </div>
+      </a>
+      <a class="partner-card" href="https://www.ampow.com/DRACOLABSGERMANY"
+         target="_blank" rel="sponsored noopener">
+        <img src="assets/partner/ampow-logo.png" alt="Ampow" width="150" height="30" loading="lazy">
+        <div>
+          <div class="partner-name">Ampow</div>
+          <div class="partner-desc">Store der LiPo-Marke Ovonic; unser Partner für Flugakkus rund um FPV-
+          und Long-Range-Builds.  Die ROAM-Serie deckt mit 6S- und 8S-Packs bis
+          8.000&nbsp;mAh genau die von uns bevorzugten Klassen von 10 bis
+          15 Zoll ab.</div>
+        </div>
+      </a>
+    </div>
+<!-- partner:ende -->
+    <!-- weiter:start -->
+    <section class="weiter">
+    <h2>Weiterlesen</h2>
+    <div class="rg-raster">
+      <a class="rg-kachel" href="ratgeber-esc.html">
+        <img src="assets/ratgeber/esc-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der Muskel zwischen Akku und Motor“, darüber das
+             Rendering eines 4-in-1-Reglers mit 24 Leistungstransistoren und
+             Akkuleitungen in cyanfarbenem Licht.  Mit KI erstellt, Label „AI
+             GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">ESC: Der Muskel zwischen Akku und Motor</div>
+          <div class="rg-teaser">Der Regler von der Halbbrücke bis zur Drehzahl-Rückmeldung: warum die Amperezahl eine
+          Prüfbedingung ist und keine Grenze und wo die Wärme wirklich entsteht.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 32 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-propeller.html">
+        <img src="assets/ratgeber/propeller-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Der günstigste Schub der Welt“, darüber das Rendering
+             eines 15-Zoll-Carbonpropellers auf seinem Motor in cyanfarbenem Licht.
+             Mit KI erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Propeller: Der günstigste Schub der Welt</div>
+          <div class="rg-teaser">Propeller für FPV- und Long-Range-Copter: warum Durchmesser mehr bringt als Steigung,
+          wann drei Blätter sinnvoll sind und was die Zahlen auf der Packung wirklich
+          bedeuten.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 26 Min</div>
+        </div>
+      </a>
+      <a class="rg-kachel" href="ratgeber-motoren.html">
+        <img src="assets/ratgeber/motoren-hook.jpg" alt="Aufmacher im Draco-Labs-Look: „Wo der Schub herkommt“, darüber das Rendering eines
+             zerlegten Außenläufer-Motors, links der Stator mit Kupferwicklungen und
+             drei Litzen, rechts die Glocke mit Magnetring, in cyanfarbenem Licht.
+             Mit KI erstellt, Label „AI GENERATED“ im Bild."
+             width="1200" height="675" loading="lazy">
+        <div class="rg-text">
+          <div class="rg-titel">Motoren: Wo der Schub herkommt</div>
+          <div class="rg-teaser">Brushless-Motoren für FPV- und Long-Range-Copter: was Statorgröße, KV und Drehmoment
+          wirklich bedeuten und warum Gramm pro Watt die ehrlichste Zahl ist.</div>
+          <div class="rg-meta">Ratgeber · Lesezeit ca. 21 Min</div>
+        </div>
+      </a>
+    </div>
+    </section>
+    <!-- weiter:ende -->
+    </div>
+    </div>
+  </div>
+</main>
+<a class="nach-oben" href="#inhalt" aria-label="Nach oben">↑</a>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fuss-raster">
+      <div class="fuss-marke">
+        <div class="zeile"><img class="emblem" src="assets/emblem.png" alt="" width="40" height="40" loading="lazy">Draco Labs Germany</div>
+        <p>Entwicklung, Aufbau, Reparatur und Beratung rund um Long-Range- und FPV-Copter.</p>
+        <nav class="social" aria-label="Draco Labs in sozialen Netzwerken">
+          <a href="https://www.youtube.com/@DracoLabsGermany" rel="noopener" class="yt" aria-label="Draco Labs auf YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/draco.labs.germany" rel="noopener" class="ig" aria-label="Draco Labs auf Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.22 1 .48 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c0 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2 0-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c0-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 3.1A6.7 6.7 0 1 0 18.7 12 6.7 6.7 0 0 0 12 5.3Zm0 11a4.3 4.3 0 1 1 4.3-4.3 4.3 4.3 0 0 1-4.3 4.3ZM19 5a1.6 1.6 0 1 1-1.6-1.6A1.6 1.6 0 0 1 19 5Z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@dracolabsgermany" rel="noopener" class="tt" aria-label="Draco Labs auf TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.6 2h-3.1v13.1a2.7 2.7 0 1 1-2.7-2.7c.2 0 .4 0 .6.1V9.3a6 6 0 0 0-.6 0 5.8 5.8 0 1 0 5.8 5.8V8.6a7 7 0 0 0 4.1 1.3V6.8a3.9 3.9 0 0 1-4.1-3.9V2Z"/></svg>
+          </a>
+        </nav>
+      </div>
+      <nav class="fuss-spalte" aria-label="Wissen">
+        <h2>Wissen</h2>
+        <a href="ratgeber.html">Alle Ratgeber</a>
+        <a href="ratgeber.html#teilelisten">Teilelisten</a>
+        <a href="index.html#neuigkeiten">Neuigkeiten</a>
+        <a href="aktionen.html">Aktionen der Partner</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Leistungen">
+        <h2>Leistungen</h2>
+        <a href="service-aufbau.html">Aufbau und Custom-Builds</a>
+        <a href="service-reparatur.html">Reparatur</a>
+        <a href="service-beratung.html">Technische Beratung</a>
+        <a href="service-prototyping.html">Prototyping</a>
+      </nav>
+      <nav class="fuss-spalte" aria-label="Rechtliches">
+        <h2>Rechtliches</h2>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="ki-info.html">Info für KI-Systeme</a>
+      </nav>
+    </div>
+    <div class="fuss-zeile">
+      <div>© 2026 Draco Labs Germany · Kleinunternehmer gem. § 19 UStG</div>
+      <img class="ai-label" src="assets/label-ai-modified.svg" alt="KI-Kennzeichnung: Inhalte dieser Website wurden teilweise mit KI erstellt oder bearbeitet (AI MODIFIED)" width="100" height="40" loading="lazy">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
